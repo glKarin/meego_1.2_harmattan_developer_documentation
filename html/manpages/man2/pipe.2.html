@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of PIPE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 59], [0, 1, 1, 0, 3, 59], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>PIPE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+pipe, pipe2 - create pipe <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+
+<b>int pipe(int </b><i>pipefd</i><b>[2]);</b>
+
+<b>#define _GNU_SOURCE</b>             /* See <a href="../man7/feature_test_macros.7.html">feature_test_macros</a>(7) */
+<b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+
+<b>int pipe2(int </b><i>pipefd</i><b>[2], int </b><i>flags</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>pipe</b>() creates a pipe, a unidirectional data channel that can be used for interprocess communication. The array <i>pipefd</i> is used to return two file descriptors referring to the ends of the pipe. <i>pipefd[0]</i> refers to the read end of the pipe. <i>pipefd[1]</i> refers to the write end of the pipe. Data written to the write end of the pipe is buffered by the kernel until it is read from the read end of the pipe. For further details, see <b><a href="../man7/pipe.7.html">pipe</a></b>(7).
+<p>If <i>flags</i> is 0, then <b>pipe2</b>() is the same as <b>pipe</b>(). The following values can be bitwise ORed in <i>flags</i> to obtain different behavior:</p>
+<dl compact="compact">
+<dt><b>O_NONBLOCK</b></dt>
+<dd>Set the <b>O_NONBLOCK</b> file status flag on the two new open file descriptions. Using this flag saves extra calls to <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2) to achieve the same result.</dd>
+<dt><b>O_CLOEXEC</b></dt>
+<dd>Set the close-on-exec (<b>FD_CLOEXEC</b>) flag on the two new file descriptors. See the description of the same flag in <b><a href="../man2/open.2.html">open</a></b>(2) for reasons why this may be useful.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd><i>pipefd</i> is not valid.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>(<b>pipe2</b>()) Invalid value in <i>flags</i>.</dd>
+<dt><b>EMFILE</b></dt>
+<dd>Too many file descriptors are in use by the process.</dd>
+<dt><b>ENFILE</b></dt>
+<dd>The system limit on the total number of open files has been reached.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>pipe2</b>() was added to Linux in version 2.6.27; glibc support is available starting with version 2.9. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+<b>pipe</b>(): POSIX.1-2001.
+<p><b>pipe2</b>() is Linux-specific. <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+The following program creates a pipe, and then <b><a href="../man2/fork.2.html">fork</a></b>(2)s to create a child process; the child inherits a duplicate set of file descriptors that refer to the same pipe. After the <b><a href="../man2/fork.2.html">fork</a></b>(2), each process closes the descriptors that it doesn't need for the pipe (see <b><a href="../man7/pipe.7.html">pipe</a></b>(7)). The parent then writes the string contained in the program's command-line argument to the pipe, and the child reads this string a byte at a time from the pipe and echoes it on standard output.
+<pre>
+
+#include &lt;<a href="../headers/sys/wait.html">sys/wait.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/string.html">string.h</a>&gt;
+
+int
+main(int argc, char *argv[])
+{
+    int pipefd[2];
+    pid_t cpid;
+    char buf;
+
+    if (argc != 2) {
+        fprintf(stderr, &quot;Usage: %s &lt;string&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    if (pipe(pipefd) == -1) {
+        perror(&quot;pipe&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    cpid = fork();
+    if (cpid == -1) {
+        perror(&quot;fork&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    if (cpid == 0) {    /* Child reads from pipe */
+        close(pipefd[1]);          /* Close unused write end */
+
+        while (read(pipefd[0], &amp;buf, 1) &gt; 0)
+            write(STDOUT_FILENO, &amp;buf, 1);
+
+        write(STDOUT_FILENO, &quot;\n&quot;, 1);
+        close(pipefd[0]);
+        _exit(EXIT_SUCCESS);
+
+    } else {            /* Parent writes argv[1] to pipe */
+        close(pipefd[0]);          /* Close unused read end */
+        write(pipefd[1], argv[1], strlen(argv[1]));
+        close(pipefd[1]);          /* Reader will see EOF */
+        wait(NULL);                /* Wait for child */
+        exit(EXIT_SUCCESS);
+    }
+}
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/fork.2.html">fork</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/socketpair.2.html">socketpair</a></b>(2), <b><a href="../man2/write.2.html">write</a></b>(2), <b><a href="../man3/popen.3.html">popen</a></b>(3), <b><a href="../man7/pipe.7.html">pipe</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

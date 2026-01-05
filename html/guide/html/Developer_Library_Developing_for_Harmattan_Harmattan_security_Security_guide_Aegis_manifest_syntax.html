@@ -1,0 +1,547 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Aegis manifest syntax</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 1, 5]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Aegis manifest syntax</h1>
+<div id="bodyContent">
+<p>MeeGo 1.2 Harmattan applications must list the protected services they need or provide in the Aegis manifest XML file. Applications that do not access or provide any protected services do not need the Aegis manifest file. For more information on Harmattan security, see the <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">Security guide</a>.</p>
+<p>The manifest is an XML document that has the <tt>aegis</tt> element as the top level. All elements under the top level are optional and, except for the <tt>provide</tt> element, they can be in any order and occur multiple times.</p>
+<pre>
+&lt;aegis name="..."&gt;
+  &lt;provide&gt; ... &lt;/provide&gt;
+  &lt;constraint&gt; ... &lt;/constraint&gt;
+  &lt;account&gt; ... &lt;/account&gt;
+  &lt;request&gt; ... &lt;/request&gt;
+  &lt;domain&gt; ... &lt;/domain&gt;
+  &lt;docstring&gt; ... &lt;/docstring&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The parser only recognizes the above, and ignores everything else silently. To be on the safe side, the Aegis manifest files should be verified against the schema or DTD before being included into a Debian package. See the <a href="http://harmattan-dev.nokia.com/docs/aegis-manifest-schema" class="external text" title="http://harmattan-dev.nokia.com/docs/aegis-manifest-schema" rel="nofollow" target="_blank">Aegis manifest syntax attachment page</a>.</p>
+<p>The <tt>docstring</tt> contains optional documentation in XHTML. It can appear anywhere within the manifest file, either on top level or within any element at any level.</p>
+<p>The <tt>name</tt> attribute is only used in specifying <a href="#Special_policy_configurations" title="">Special policy configurations</a>, as described later.</p>
+<a id="Defining_resources_and_protected_services"></a>
+<h2><span class="mw-headline">Defining resources and protected services</span></h2>
+<p>The following example is an Aegis manifest file for a package which contains a data manager application for accessing user's location:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+      &lt;credential name="Location" /&gt;
+      &lt;for path="/usr/bin/userdatamanager" /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The above example states that whenever <code>/usr/bin/userdatamanager</code> is executed, the task context includes the credential <code>Location</code>.</p>
+<p>The value of the <code>name</code> attribute <code>&lt;credential&gt;</code> element defines the requested credential. The general syntax of credential value is:</p>
+<pre>
+[namespace "::"] name
+</pre>
+<p>If the namespace is omitted, the name refers either to the package's local token or global token. The currently usable namespaces are:</p>
+<ul>
+<li><code>CAP::capability</code>, request Linux capability (the <code>capability</code> is the lower case string of the capability defined in <code>usr/include/linux/capability.h</code> with the <code>CAP_</code> prefix removed, for example, <code>CAP_CHOWN</code> is represented as <code>CAP::chown</code></li>
+<li><code>UID::user</code>, request to set UID to user, as defined in <code>/etc/passwd</code></li>
+<li><code>GID::group</code>, request to set GID to group, as defined in <code>/etc/group</code></li>
+<li><code>GRP::group</code>, request to have the group included in supplementary groups</li>
+<li><code>pkgname::token</code>, request for a token defined in package <code>pkgname</code></li>
+</ul>
+<p>The following namespaces are also possible, but they are not purposeful in a request:</p>
+<ul>
+<li><code>SRC::origin</code>, defines a symbol for software origin</li>
+<li><code>AID::id</code>, namespace for generated application IDs</li>
+</ul>
+<p>If a package implements a private service with controlled access, you can define a private credential token for the service. This token can be requested by other applications. For example:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;provide&gt;
+     &lt;credential name="userdata" /&gt;
+   &lt;/provide&gt;
+&lt;/aegis&gt;
+</pre>
+<p>An Aegis manifest file with a <code>provide</code> section can also be used to document the credentials:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;provide&gt;
+  ...
+     &lt;credential name=&quot;phone-control&quot;&gt;
+        &lt;docstring&gt;
+         A resource which gives access to the lower level phone functionality. For example,
+         see the DBus services
+         &lt;ul&gt;
+           &lt;li&gt;com.nokia.phone.SMS (Phone.SMS)&lt;/li&gt;
+           &lt;li&gt;com.nokia.phone.SIM (Phone.Sim, Phone.Sim.Security, Phone.Sim.Phonebook)&lt;/li&gt;
+           &lt;li&gt;com.nokia.phone.net (Phone.Net)&lt;/li&gt; 
+         &lt;/ul&gt;
+         &lt;/docstring&gt;
+     &lt;/credential&gt;
+     ...
+  &lt;/provide&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The predefined credentials token can then be referenced in other <code>provide</code> definitions. See the following example for a <code>libsms</code>. Because <code>libsms</code> implements a D-Bus service, the example uses the <code>dbus</code> element:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;provide&gt;
+     &lt;dbus name="com.nokia.phone.SMS" own="csd::csd"&gt;
+       &lt;node name="/"&gt;
+         &lt;interface name="Phone.SMS"&gt;
+               &lt;annotation name="com.maemo.Aegis" value="phone-control"/&gt;
+         &lt;/interface&gt;
+       &lt;/node&gt;
+    &lt;/dbus&gt;
+  &lt;/provide&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The content of the <code>dbus</code> element is an extract from the introspect notation, where the access control is indicated by special annotations using the identifier <code>com.maemo.Aegis</code>. In above example the same access control is required for all methods and signals, therefore the annotation is on the interface level and the rest of the introspect definition does not need to be included. For more information, see <a href="http://dbus.freedesktop.org/doc/dbus-specification.html" class="external text" title="http://dbus.freedesktop.org/doc/dbus-specification.html" rel="nofollow" target="_blank">D-Bus Specification</a>.</p>
+<a id=".3Cprovide.3E_element"></a>
+<h2><span class="mw-headline">&lt;provide&gt; element</span></h2>
+<pre>
+&lt;provide&gt;
+  &lt;credential&gt; ... &lt;/credential&gt;
+  &lt;for&gt; ... &lt;/for&gt;
+  &lt;dbus&gt; ... &lt;/dbus&gt;
+&lt;/provide&gt;
+</pre>
+<p>The <code>&lt;provide&gt;</code> element defines the new package-specific credential tokens. The element, when present, contains one or more <code>&lt;credential&gt;</code> elements.</p>
+<p>The <tt>dbus</tt> element, which generates a DBus policy configuration, is described in the section <a href="#Controlling_automatic_DBus_policy_configuration" title="">Controlling automatic DBus policy configuration</a>.</p>
+<a id=".3Ccredential.3E_within_.3Cprovide.3E"></a>
+<h3><span class="mw-headline">&lt;credential&gt; within &lt;provide&gt;</span></h3>
+<p>Each <tt>credential</tt> defines a new package specific token. The name given in the credential element is implicitly prefixed with the name of the package. It cannot have a namespace definition and it is not possible to provide a token that belongs to another package. The valid attributes in provide context are:</p>
+<ul>
+<li><tt>name</tt>: The name of the provided credential.</li>
+<li><tt>checkorigin:</tt> Include credential into origin check process if the value is <tt>yes</tt>. If omitted, the value defaults to <tt>no</tt> and the credential is not included into origin checked credentials.</li>
+</ul>
+<p>Example:</p>
+<pre>
+  &lt;credential name="foo" /&gt;
+  &lt;credential name="bar" checkorigin="yes" /&gt;
+</pre>
+<a id=".3Cfor.3E_within_.3Cprovide.3E"></a>
+<h3><span class="mw-headline">&lt;for&gt; within &lt;provide&gt;</span></h3>
+<p>The <tt>for</tt> element within <tt>provide</tt> defines which origins can grant the provided tokens. The element must specify the attribute <tt>origin</tt> and the value must be one of the following:</p>
+<ul>
+<li><tt>"trusted"</tt>: The provided credentials can be granted from current and higher ranked origins. This is the default, when the <tt>for</tt> element is omitted.</li>
+<li><tt>"current"</tt>: The provided credentials can be granted only from the origin of the package</li>
+<li><tt>"all"</tt>: The provided credentials can be granted by any origin</li>
+<li><tt>"none"</tt>: The provided credentials are only usable within this package (do not enable checkorigin)</li>
+</ul>
+<p>Example:</p>
+<pre>
+ &lt;for origin="current" /&gt;
+</pre>
+<p><b>Note</b>: Using any other mode except the default <tt>trusted</tt> when combined with <tt>checkorigin="yes"</tt> requires good understanding of the implications of the origin checking. An executable code, such as main program, library or a script started as a command, executes only if it comes from an origin that can grant all origin checked credentials in the current context.</p>
+<a id=".3Crequest.3E_element"></a>
+<h2><span class="mw-headline">&lt;request&gt; element</span></h2>
+<pre>
+&lt;request policy="..." context="..."&gt;
+  &lt;credential&gt; ... &lt;/credential&gt;
+  &lt;for&gt; ... &lt;/for&gt;
+&lt;/request&gt;
+</pre>
+<p>The <code>&lt;request&gt;</code> element defines the credentials that are requested for a component of the package. The element includes zero or more <code>&lt;credential&gt;</code> elements, and one or more <code>&lt;for&gt;</code> elements. The ordering of the elements is not significant: all listed credentials apply to all components listed. By default, a component is an executable installed from the package and it is identified by the absolute install path of the executable.</p>
+<p>If different sets of credentials are needed, the Aegis manifest file can include multiple <code>&lt;request&gt;</code> elements (with the restriction that the same target file can only occur in one <code>&lt;request&gt;</code> section).</p>
+<a id="The_policy_attribute"></a>
+<h3><span class="mw-headline">The policy attribute</span></h3>
+<p>The mode in which the requested credentials are used can be controlled with the optional <tt>policy</tt> attribute. The value of the policy attribute is in the form of a space-separated keyword list.</p>
+<ul>
+<li><code>not-inheritable</code> modifier: When set, the requested credentials apply only to the specified executable(s). If that executable calls another executable (performs <code>execve</code>) without defined policy, all capabilities and tokens are removed and only supplementary groups, UID and GID remain. The default mode is represented by the keyword <code>inheritable</code>.</li>
+<li><code>setxid</code> modifier: When set, and if the request contains <code>UID::user</code> or <code>GID::group</code>, then the real GID or UID remains unchanged. This modifier emulates the file <code>setuid</code>/<code>setgid</code> bits. In default mode (<code>realxid</code>) policy sets both real and effective GID or UID.</li>
+<li><code>trust-zone</code> modifier: When set, the new credentials resulting from processing the policy are included into the set of credentials which are checked against the origins of any subsequent executables started by this task. For example, if the set includes the token <tt>tcb</tt>, then all possible helper utilities used by the application must also come from origin that can grant it.</li>
+<li><code>inherit</code> policy type: In this mode, the final credentials are the intersection of the requested and the current credentials set.</li>
+<li><code>add</code> policy type: In this mode, the final credentials are the union of the requested and current credentials.</li>
+<li><code>set</code> policy type (the default if policy attribute or type keyword is omitted): In this mode, the final credentials are the requested set.</li>
+</ul>
+<p>Each keyword can only appear only once in the list, and only one of the type keywords (<tt>inherit</tt>, <tt>add</tt> or <tt>set</tt>) is allowed.</p>
+<p>Example:</p>
+<pre>
+  &lt;request policy="trust-zone not-inheritable add"&gt;
+     &lt;credential name="foo::bar" /&gt;
+  &lt;/request&gt;
+</pre>
+<a id="The_context_attribute"></a>
+<h3><span class="mw-headline">The context attribute</span></h3>
+<p>This attribute gives additional instructions for request processing. Currently, only supported value of this attribute is <tt>INSTALL</tt>.</p>
+<p>By default the Debian maintainer scripts are run as the root user without any capabilities. If the maintainer scripts need something more, the <tt>context="INSTALL"</tt> in one <tt>request</tt> element can be used to specify that it also applies to the maintainer scripts (in addition to whatever is specified with <tt>&lt;for&gt;</tt> elements).</p>
+<p>For example, a request for capability to kill processes running under another UID than your maintainer script, can be expressed with the following:</p>
+<pre>
+&lt;request context="INSTALL"&gt;
+   &lt;credential name="CAP::kill" /&gt;
+&lt;/request&gt;
+</pre>
+<a id=".3Cfor.3E_within_.3Crequest.3E"></a>
+<h3><span class="mw-headline">&lt;for&gt; within &lt;request&gt;</span></h3>
+<pre>
+&lt;for path="..." id="..." /&gt;
+</pre>
+<p>The <code>&lt;for&gt;</code> element within <code>&lt;request&gt;</code> defines a receiver of the credentials in the request list for the component identified by the path attribute.</p>
+<p>A plain absolute path starting with <code>/</code> refers to an executable installed from the current package.</p>
+<pre>
+&lt;request&gt;
+   &lt;credential name=" ... " /&gt;
+  &lt;for path="/usr/bin/foo" /&gt;
+&lt;/request&gt;
+</pre>
+<p>The Aegis manifest file can also request credentials for an executable in another package. For example, this is the case with an application invoker/launcher, when the application launcher daemon needs to have all the credentials for launching an application. In such cases, the path must be prefixed with the target package name. This package must be already installed and the referenced executable must come from that package. Also, you must set the dependency to the application launcher in your binary package so that application launcher is always available before your package is being installed.</p>
+<pre>
+&lt;request&gt;
+   &lt;credential name=" ... " /&gt;
+   &lt;for path="foopackage::/usr/bin/foo" /&gt;
+&lt;/request&gt;
+</pre>
+<p>This method of adding credentials to an executable of an another package is only allowed if that other package has a manifest, and the target executable is mentioned there. At minimum, the receiving package must declare an empty request, for example in package <tt>foopackage</tt></p>
+<pre>
+&lt;request&gt;
+  &lt;for path="/usr/bin/foo" /&gt;
+&lt;/request&gt;
+</pre>
+<p>In addition to the <code>path</code> attribute, the <code>&lt;for&gt;</code> element can include a request for an application identifier by adding an <code>id</code> attribute. The value of this attribute is combined with the source domain and package name, and the resulting string is the actual application identifier, example</p>
+<pre>
+ &lt;for path="/usr/bin/foo" id="foo" /&gt;
+ &lt;for path="barpackage::/usr/bin/bar" id="foo" /&gt;
+</pre>
+<p><br />
+would add a generated credential</p>
+<pre>
+AID::com.nokia.maemo/ovi.foopkg.foo
+</pre>
+<p>to the target executables, assuming the package name was <tt>foopkg</tt> and that it came from origin <tt>com.nokia.maemo/ovi</tt>.</p>
+<a id=".3Ccredential.3E_within_.3Crequest.3E"></a>
+<h3><span class="mw-headline">&lt;credential&gt; within &lt;request&gt;</span></h3>
+<pre>
+&lt;credential name="..." match="..." /&gt;
+</pre>
+<p>Specifies the requested credential(s) with either with <tt>name</tt> or <tt>match</tt> attribute:</p>
+<ul>
+<li><tt>name</tt>: The value is the exact credential name.</li>
+<li><tt>match</tt>: The value is a simple wildcard expression that matches against available credential names. The only supported match rules are: <code>*</code> matches zero or more characters, <code>?</code> matches exactly one character. The expression must match the complete credential name - there is no implied <code>*</code> in the beginning or in the end. All matched credentials allowed by the package origin are included into the request.</li>
+</ul>
+<p>If a credential is defined by <tt>name</tt>, it must be known at the package installation time. If a credential is not defined, installer gives a warning message and ignores it.</p>
+<p>There will be no warnings if <tt>match</tt> results an empty set.</p>
+<a id=".3Caccount.3E_element"></a>
+<h2><span class="mw-headline">&lt;account&gt; element</span></h2>
+<p>The <code>&lt;account&gt;</code> is an optional element. It creates users and groups while installing the package.</p>
+<a id=".3Cuser.3E_within_.3Caccount.3E"></a>
+<h3><span class="mw-headline">&lt;user&gt; within &lt;account&gt;</span></h3>
+<pre>
+&lt;user name="..." group="..." /&gt;
+</pre>
+<ul>
+<li><tt>name</tt>: The attribute is the user name.</li>
+<li><tt>group</tt>: The attribute is the group name.</li>
+</ul>
+<p>For example:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;account&gt;
+    &lt;user name="donald" group="duck"/&gt;
+    &lt;user name="mickey" group="mouse"/&gt;
+  &lt;/account&gt;
+&lt;/aegis&gt;
+</pre>
+<p>If you specify a non-existing group, the group is created. You are allowed to specify an existing user and/or an existing group.</p>
+<p><b>Note:</b> The users or groups created while installing the package are not removed when the package is removed.</p>
+<a id=".3Cdomain.3E_element"></a>
+<h2><span class="mw-headline">&lt;domain&gt; element</span></h2>
+<pre>
+&lt;domain name="..." rank="..." untrusted="..."&gt;
+  &lt;allow&gt; ... &lt;/allow&gt;
+  &lt;origin&gt; ... &lt;/origin&gt;
+&lt;/domain&gt;
+   
+</pre>
+<p>Each domain represents a possible program source and defines the access rights that can be potentially granted for programs originating from this domain.</p>
+<p>The device maintains a list of identifiable program sources (origins/domains). The default initial file is part of the installed factory image.</p>
+<p>The program sources can be updated by Debian packages, which include an Aegis manifest file with a domain section. This element is placed directly under the <tt>aegis</tt> element.</p>
+<p>The information for the domain can come from multiple packages. For example, the configuration for each distinct physical repository bound to the same domain can come from different packages. The domain defining packages are ordinary Debian packages, which can also be uninstalled.</p>
+<p>Example:</p>
+<pre>
+ &lt;aegis&gt;
+  &lt;domain name="Nokia" rank="20"&gt;
+    &lt;allow&gt;
+     ... credentials to be allowed from this domain ...
+      &lt;credential name="telephony"/&gt;
+      &lt;credential name="netservice"/&gt;
+      &lt;credential match="CAP::cap_net*"/&gt;
+      &lt;deny&gt;
+         &lt;credential name="CAP::cap_net_admin" /&gt;
+      &lt;/deny&gt;
+    &lt;/allow&gt;
+    &lt;origin&gt;
+      &lt;keyinfo&gt;
+         ...base64 coded binary value...
+      &lt;/keyinfo&gt;
+      &lt;access data="deb http://repository.example.com test main" /&gt;
+   &lt;/origin&gt;
+  &lt;/domain&gt;
+ &lt;/aegis&gt;
+</pre>
+<p>The normal credential checking rules apply for the policy request. All allowed credentials in the list must be available for the source domain.</p>
+<p>Any domain can create a new domain. The domain name is treated like a path name. The device can have a preconfigured list of domains, for example Aegis, Nokia, Maemo, etc. Any of those can create new domains, but the real name of the new domain will be a concatenation of the creating domain and new name, for example, if Maemo creates a new domain <tt>special</tt>, the real name of the domain will be <tt>Maemo/special</tt>. Therefore if the above example policy packet came from Nokia, it would create a new domain called <tt>Nokia/Nokia</tt>, if it came from <tt>Maemo</tt>, the new domain would be <tt>Maemo/Nokia</tt>.</p>
+<a id="The_name_attribute"></a>
+<h3><span class="mw-headline">The name attribute</span></h3>
+<p>The name attribute identifies the domain. The name ties in locally to the necessary information, which is used to authenticate the source. If omitted, the current origin domain is assumed.</p>
+<a id="The_rank_attribute"></a>
+<h3><span class="mw-headline">The rank attribute</span></h3>
+<p>The rank defines the ordering of the child domains. This attribute is effective only if the <tt>name</tt> attribute specifies a child domain. The rank value must be in range -10000..+10000. If omitted, the rank value defaults to 0.</p>
+<p>A package installed from a higher ranking domain will not be automatically installed from the lower ranking domain, even if it advertises higher version number.</p>
+<p>The tree structure of the domains defines the ordering. Each domain parent in the tree structure can define the ordering of child domains, and the position of self within them as follows:</p>
+<ul>
+<li>The rank in parent-children context is defined by signed integer.</li>
+<li>The ordering is defined by ascending order of the assigned rank values.</li>
+<li>The parent in this context has fixed rank of zero.</li>
+<li>If a child has a negative rank, it precedes the parent in ordering.</li>
+<li>If a child has a positive rank, it follows the parent in ordering.</li>
+<li>Ordering of domains with the same rank value is undeterministic.</li>
+</ul>
+<a id="The_untrusted_attribute"></a>
+<h3><span class="mw-headline">The untrusted attribute</span></h3>
+<p>The untrusted signals to the package manager that the child domain is <tt>untrusted</tt>. This attribute is effective only if the <tt>name</tt> attribute specifies a child domain. Once a domain is marked as untrusted, all its children are also be untrusted.</p>
+<p>The value of this attribute is not checked, as the presence of the attribute itself is sufficient. However, because XML syntax always requires a value, then <tt>untrusted="true"</tt> should be used.</p>
+<p><b>Note:</b> The Aegis framework does not use this value for anything internally.</p>
+<a id=".3Callow.3E"></a>
+<h3><span class="mw-headline">&lt;allow&gt;</span></h3>
+<pre>
+&lt;allow&gt;
+  &lt;credential&gt; ... &lt;/credential&gt;
+  &lt;deny&gt; ... &lt;/deny&gt;
+&lt;/allow&gt;
+</pre>
+<p>The list of <tt>credential</tt> elements specify the allowed credential(s) for the domain using the <tt>name</tt> or <tt>match</tt> attributes. The <tt>deny</tt> section subtracts from this set.</p>
+<a id=".3Cdeny.3E"></a>
+<h3><span class="mw-headline">&lt;deny&gt;</span></h3>
+<pre>
+&lt;deny&gt;
+  &lt;credential&gt; ... &lt;/credential&gt;
+&lt;/deny&gt;
+</pre>
+<p>Each <tt>credential</tt> identifies the credential(s), which are removed from the initial set of credentials created by the containing <tt>allow</tt>.</p>
+<a id=".3Corigin.3E"></a>
+<h3><span class="mw-headline">&lt;origin&gt;</span></h3>
+<p>The origin element collects the repository information: the public key(s) and how to access the content of the repository. A domain can be bound to multiple physical repositories of different or same type. The origin has single attribute <tt>type</tt>, which is the type of repository. The following values are currently recognized:</p>
+<ul>
+<li><tt>DEBIAN</tt>: (The default if type is omitted) A Debian repository with PGP keys.</li>
+<li><tt>X509</tt>: Origin identified by X.509 signature in the Debian package.</li>
+<li><tt>LOCAL</tt>: Origin identified by local signature in the Debian pacakge.</li>
+</ul>
+<p>The type determines the handling of the key info and access elements. For <tt>DEBIAN</tt>, the keys are added to the apt key ring and all access lines will be written into file <tt>/etc/apt/sources.list.d/aegis.pkg-name.list</tt>.</p>
+<a id=".3Ckeyinfo.3E"></a>
+<h3><span class="mw-headline">&lt;keyinfo&gt;</span></h3>
+<p>This section defines or updates the key information associated with the indicated origin. The content of this element is base64 encoded binary blob. The interpretation of the key information depends on the type of the origin being defined.</p>
+<p>For <tt>DEBIAN</tt> the key information is a raw PGP packet as defined in chapter 5 of <a href="http://www.ietf.org/rfc/rfc2440.txt" class="external text" title="http://www.ietf.org/rfc/rfc2440.txt" rel="nofollow" target="_blank">RFC-2440</a>.</p>
+<p>For example, the pgp key information is the output of</p>
+<pre>
+ gpg --export &lt;key-selection&gt; | base64
+</pre>
+<a id=".3Caccess.3E"></a>
+<h3><span class="mw-headline">&lt;access&gt;</span></h3>
+<p>The <tt>&lt;access&gt;</tt> element defines how the repository content can be accessed. The element has one attribute: <tt>data</tt> for accessing information.</p>
+<p>The content of the <tt>data</tt> attribute depends on the type of the origin being defined.</p>
+<p>For example, defining a access to Debian repository would use</p>
+<pre>
+ &lt;access data="deb URL1 foo" /&gt;
+ &lt;access date="deb URL2 bar" /&gt;
+</pre>
+<p>and assuming the package name is <tt>myrepo</tt>, the install would create the file</p>
+<pre>
+ /etc/apt/sources.d/aegis.myrepo.list
+</pre>
+<p>with content (the values of <tt>data</tt> attributes are copied verbatim)</p>
+<pre>
+ deb URL1 foo
+ deb URL2 bar
+</pre>
+<a id=".3Cconstraint.3E_element"></a>
+<h2><span class="mw-headline">&lt;constraint&gt; element</span></h2>
+<p>The constraint element can be used to limit the package installation to a specific device, or devices which fill the specific constrain requirement. The attributes of the element are:</p>
+<ul>
+<li><tt>name</tt> The name of the constraint to be tested</li>
+<li><tt>value</tt> The required value</li>
+</ul>
+<p>Currently, the only supported names are <tt>imei</tt> and <tt>mode</tt>.</p>
+<p>The following allows installation of the package only to a device that has the IMEI 123456789:</p>
+<pre>
+ &lt;aegis&gt;
+    ...
+    &lt;constraint name="imei" value="123456789" /&gt;
+    ...
+  &lt;/aegis&gt;
+</pre>
+<a id="Special_policy_configurations"></a>
+<h2><span class="mw-headline">Special policy configurations</span></h2>
+<p>All policy settings on the device can be modified and updated by Debian packages and a suitably written Aegis manifest file. However, some of the settings require special handling by the installer.</p>
+<p>The <tt>aegis</tt> element can have a name attribute, which selects and triggers the special handling. Valid attribute value must start and end with an underscore (<tt>_</tt>). Only one package at a time can own an action. Installing a new package with an action will completely replace any previously installed package using the same action.</p>
+<p>The source ranking applies also to the special keywords: a package cannot activate the special feature, if the system already has another package from higher precedence source activating this same action.</p>
+<p>A package, which declares to be a policy configuration through the use of a name attribute in the <tt>aegis</tt> element, cannot be removed. Such packages can only be updated. To remove the package, you must first update the package so that it does not have binding to policy configuration.</p>
+<p>The installer recognizes the following special actions:</p>
+<ul>
+<li><tt>_system_</tt></li>
+<li><tt>_default_</tt></li>
+</ul>
+<a id="_system_"></a>
+<h3><span class="mw-headline">_system_</span></h3>
+<p>A package that declares <tt>_system_</tt> indicates that it provides global tokens. The <tt>provide</tt> section of the package declares the tokens. For example:</p>
+<pre>
+ &lt;aegis name="_system_"&gt;
+   &lt;provide&gt;
+     &lt;credential name="tcb" checkorigin="yes" /&gt;
+     &lt;credential name="Cellular" checkorigin="yes" /&gt;
+     &lt;credential name="Synchronization" checkorigin="yes" /&gt;
+     &lt;credential name="TrackerReadAccess" checkorigin="yes" /&gt;
+     &lt;credential name="TrackerWriteAccess" checkorigin="yes" /&gt;
+     &lt;credential name="Location" checkorigin="yes" /&gt;
+     &lt;credential name="WrtDmServiceAccess" checkorigin="yes" /&gt;
+     &lt;credential name="LocalSourceOrigin" checkorigin="yes" /&gt;
+   &lt;/provide&gt;
+ &lt;/aegis&gt;
+</pre>
+<a id="_default_"></a>
+<h3><span class="mw-headline">_default_</span></h3>
+<p>A package that declares <tt>_default_</tt> defines the credentials which are available for applications from unknown sources. The credentials are defined in the standard way in the request section, and the source of this package must have rights to them. For example:</p>
+<pre>
+ &lt;aegis name="_default_"&gt;
+   &lt;request&gt;
+     &lt;credential match="*" /&gt;
+     &lt;deny&gt;
+       &lt;credential match="CAP::*" /&gt;
+       &lt;credential name="tcb" /&gt;
+     &lt;/deny&gt;
+   &lt;/request&gt;
+ &lt;/aegis&gt;
+</pre>
+<a id="Controlling_automatic_DBus_policy_configuration"></a>
+<h2><span class="mw-headline">Controlling automatic DBus policy configuration</span></h2>
+<a id=".3Cdbus.3E_within_.3Cprovide.3E"></a>
+<h3><span class="mw-headline">&lt;dbus&gt; within &lt;provide&gt;</span></h3>
+<p>The <code>dbus</code> element can be used when the service is implemented as a D-Bus service. When used, the <code>dbus</code> element informs the installer that access control for this service is delegated to the D-Bus daemon, and that the policy is generated automatically at installation.</p>
+<p>DBus instrospect format defines the XML syntax usable within the <tt>dbus</tt> element.</p>
+<p>For example, the following Aegis manifest file is used in aegis-dbus-example:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;provide&gt;
+    &lt;credential name="access" /&gt;
+    &lt;dbus name="com.maemo.Aegis.example" own="aegis-dbus-server" bus="session"&gt;
+      &lt;node name="/"&gt;
+        &lt;interface name="Aegis.Example"&gt;
+           &lt;annotation name="com.maemo.Aegis" value="access"/&gt;
+         &lt;/interface&gt;
+      &lt;/node&gt;
+    &lt;/dbus&gt;
+  &lt;/provide&gt;
+  &lt;request&gt;
+    &lt;for path="/usr/bin/aegis-dbus-server" /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The <code>dbus</code> element is allowed inside the provide, and uses the introspect definitions with supplemented access annotations.</p>
+<ul>
+<li><tt>name</tt>: The attribute gives the well-known bus name for the service.</li>
+<li><tt>own</tt>: The attribute, when listed, defines the required credential for owning this bus name. If omitted, installer does not generate any configuration to control the owning of the service name.</li>
+<li><tt>bus</tt>: The attribute defines the bus for which the policy is intended. The value can be either <tt>"session"</tt> or <tt>"system"</tt></li>
+</ul>
+<p>The generated policy goes into file</p>
+<pre>
+ /etc/dbus-1/system.d/aegis.pkgname.conf
+</pre>
+<p>or</p>
+<pre>
+ /etc/dbus-1/session.d/aegis.pkgname.conf
+</pre>
+<p>depending on the value of the <tt>bus</tt> attribute.</p>
+<a id=".3Cannotation.3E_element"></a>
+<h3><span class="mw-headline">&lt;annotation&gt; element</span></h3>
+<p>The <code>&lt;annotation&gt;</code> element is defined by the D-Bus introspect format. This document defines only the new annotation name value: <code>com.maemo.Aegis</code>. When present, the annotation value specifies the required credential for the action. The access annotation can be placed at any level (dbus, node, interface, method or signal) to get the desired granularity of the access control.</p>
+<ul>
+<li><tt>name="com.maemo.Aegis"</tt></li>
+<li><tt>value</tt>: Defines the credentials requirement.</li>
+</ul>
+<p>If the value attribute is an empty string, it requests a default allow policy at the indicated level.</p>
+<a id="Integration_with_Debian_packaging"></a>
+<h2><span class="mw-headline">Integration with Debian packaging</span></h2>
+<p>Integration with Debian packaging is basically done by adding the Aegis manifest file into the <code>.deb</code> file as <code>_aegis</code>.</p>
+<p>The following file naming convention is the proposed way of storing Aegis manifest file for a package in a debian source tree.</p>
+<pre>
+debian/&lt;package&gt;.aegis
+</pre>
+<p>The normal build process for the <b>package</b> should pick this up and add it into the <code>.deb</code> file itself (ar archive) as a member <code>_aegis</code>.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<ul>
+<li><a href="http://harmattan-dev.nokia.com/docs/aegis-manifest-schema" class="external text" title="http://harmattan-dev.nokia.com/docs/aegis-manifest-schema" rel="nofollow" target="_blank">Aegis manifest syntax attachment page</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

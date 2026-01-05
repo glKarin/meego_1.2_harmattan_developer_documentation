@@ -1,0 +1,284 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Example of rotating a web application manually</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 12, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Example of rotating a web application manually</h1>
+<div id="bodyContent">
+<p>This example illustrates how to manually implement orientation control in a web application. On the MeeGo 1.2 Harmattan platform, the recommended approach to control rotation in web applications is to use a Qt Quick Components wrapper. See <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_wrapping_a_web_application_into_QML.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of wrapping a web application into QML">Example of wrapping a web application into QML</a> for an example of using this method. If you decide not to use the recommended approach, you must control the rotation of the web application yourself. To do this, you must:</p>
+<ul>
+<li>Use the X11 orientation property to notify the system of the application's orientation.</li>
+<li>Rotate the actual content of your application in your own code.</li>
+</ul>
+<a id="Example_web_application"></a>
+<h2><span class="mw-headline">Example web application</span></h2>
+<p>This example illustrates how to manually implement orientation control in a web application on the Harmattan platform. The example creates a <tt>QGraphicsWebView</tt> object that is used to access the Google main page (http://www.google.com). It is based on the <b>Mobile Qt application</b> template provided by the Qt SDK.</p>
+<p>In the example, the orientation of the application is locked to the portrait mode. As all plain Qt WebKit and QGraphicsView applications, the example application is shown in the full-screen mode, without the status bar.</p>
+<p>To create the example layouts:</p>
+<ol>
+<li>Create a new project with the <b>Mobile Qt application</b> template.</li>
+<li>Modify the following files provided by the template:
+<dl>
+<dd>
+<ul>
+<li><a href="#main.cpp" title=""><tt>main.cpp</tt></a></li>
+<li><a href="#mainwindow.h" title=""><tt>mainwindow.h</tt></a></li>
+<li><a href="#mainwindow.cpp" title=""><tt>mainwindow.cpp</tt></a></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>Create the following files with the required content:
+<dl>
+<dd>
+<ul>
+<li><a href="#webviewer.h" title=""><tt>webviewer.h</tt></a></li>
+<li><a href="#webviewer.cpp" title=""><tt>webviewer.cpp</tt></a></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ol>
+<p><b>Note</b>: You can use the same approach in any QGraphicsView application. The web application shown here is just an example.</p>
+<a id="main.cpp"></a>
+<h3><span class="mw-headline"><tt>main.cpp</tt></span></h3>
+<p>This is the <tt>main.cpp</tt> file of the example web application:</p>
+<pre>
+#include &quot;mainwindow.h&quot;
+
+#include &lt;QtGui/QApplication&gt;
+
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+
+    MainWindow mainWindow;
+
+    // In Harmattan, we need to show in full screen mode
+    mainWindow.showFullScreen();
+
+    return app.exec();
+}
+</pre>
+<a id="mainwindow.h"></a>
+<h3><span class="mw-headline"><tt>mainwindow.h</tt></span></h3>
+<p>This is the <tt>mainwindow.h</tt> file of the example web application:</p>
+<pre>
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include &lt;QtGui/QMainWindow&gt;
+
+class WebViewer;
+
+class MainWindow&nbsp;: public QMainWindow
+{
+    Q_OBJECT
+public:
+    explicit MainWindow(QWidget *parent = 0);
+    virtual ~MainWindow();
+
+private:
+    WebViewer *webview;
+};
+
+#endif // MAINWINDOW_H
+</pre>
+<a id="mainwindow.cpp"></a>
+<h3><span class="mw-headline"><tt>mainwindow.cpp</tt></span></h3>
+<p>This is the <tt>mainwindow.cpp</tt> file of the example web application. The following example shows how to use the X11 property to notify the system of the application's orientation:</p>
+<pre>
+#include &quot;mainwindow.h&quot;
+
+#include &lt;QtCore/QCoreApplication&gt;
+#include &lt;QWidget&gt;
+#include &lt;QVBoxLayout&gt;
+#include &lt;QLineEdit&gt;
+#include &quot;webviewer.h&quot;
+
+#ifdef Q_OS_UNIX
+#include &lt;QX11Info&gt;
+#include &lt;X11/Xatom.h&gt;
+#include &lt;X11/Xlib.h&gt;
+#endif
+
+enum ScreenOrientation
+{
+    Landscape = 0,
+    Portrait = 270,
+    LandscapeInverted = 180,
+    PortraitInverted = 90
+};
+
+static void writeX11OrientationAngleProperty(QWidget* widget, ScreenOrientation orientation = Portrait)
+{
+#ifdef Q_WS_X11
+    if (widget) {
+        WId id = widget-&gt;winId();
+        Display *display = QX11Info::display();
+        if (!display) return;
+        Atom orientationAngleAtom = XInternAtom(display, &quot;_MEEGOTOUCH_ORIENTATION_ANGLE&quot;, False);
+        XChangeProperty(display, id, orientationAngleAtom, XA_CARDINAL, 32, PropModeReplace, (unsigned char*)&amp;orientation, 1);
+    }
+#endif
+}
+
+
+MainWindow::MainWindow(QWidget *parent)
+   &nbsp;: QMainWindow(parent)
+{
+    // Orientation fixed to portrait
+    writeX11OrientationAngleProperty(this, Portrait);
+
+    webview = new WebViewer();
+    setCentralWidget(webview);
+
+    webview-&gt;setFixedSize(854, 480);
+    webview-&gt;setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    webview-&gt;setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+}
+
+MainWindow::~MainWindow()
+{
+}
+</pre>
+<a id="webviewer.h"></a>
+<h3><span class="mw-headline"><tt>webviewer.h</tt></span></h3>
+<p>This is the <tt>webviewer.h</tt> file of the example web application:</p>
+<pre>
+#ifndef WEBVIEWER_H
+#define WEBVIEWER_H
+
+#include &lt;QGraphicsView&gt;
+
+class QGraphicsScene;
+class QGraphicsWebView;
+
+class WebViewer&nbsp;: public QGraphicsView
+{
+    Q_OBJECT
+public:
+    explicit WebViewer(QWidget *parent = 0);
+
+signals:
+
+public slots:
+
+private:
+    QGraphicsScene *scene;
+    QGraphicsWebView *webitem;
+
+};
+
+#endif // WEBVIEWER_H
+</pre>
+<a id="webviewer.cpp"></a>
+<h3><span class="mw-headline"><tt>webviewer.cpp</tt></span></h3>
+<p>This is the <tt>webviewer.cpp</tt> file of the example web application. The following example shows how to rotate the actual content of the application manually:</p>
+<pre>
+#include &lt;QGraphicsScene&gt;
+#include &lt;QtWebKit/QGraphicsWebView&gt;
+#include &quot;webviewer.h&quot;
+
+WebViewer::WebViewer(QWidget *parent)&nbsp;:
+    QGraphicsView(parent)
+{
+    scene = new QGraphicsScene(this);
+    scene-&gt;setItemIndexMethod(QGraphicsScene::NoIndex);
+    scene-&gt;setSceneRect(0, 0, 854, 480);
+    setScene(scene);
+    setCacheMode(CacheBackground);
+    setViewportUpdateMode(BoundingRectViewportUpdate);
+    setRenderHint(QPainter::Antialiasing);
+    setTransformationAnchor(AnchorUnderMouse);
+    setResizeAnchor(AnchorViewCenter);
+
+    webitem = new QGraphicsWebView();
+    scene-&gt;addItem(webitem);
+
+    // Orientation fixed to portrait in this example
+    webitem-&gt;setGeometry(QRectF(0, 0, 480, 854));
+    webitem-&gt;setRotation(270);
+    webitem-&gt;setPos(QPointF(0, 480));
+
+    webitem-&gt;setUrl(QUrl(&quot;http://www.google.com&quot;));
+
+}
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

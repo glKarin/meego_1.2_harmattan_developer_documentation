@@ -1,0 +1,293 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using swaplogger</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 11]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using swaplogger</h1>
+<div id="bodyContent">
+<p>The swaplogger tool measures application frame update/drawing rate. For GL applications FPS (frames per second) is measured by timing GL SwapBuffers calls that are made after each frame is completed, for non-GL applications FPS is deduced from image copy operations. SwapBuffers based FPS values are usually reliable, whereas the reliability of image copy based FPS values depend on the actions of the application.</p>
+<p>As swaplogger uses LD_PRELOAD to track the functions signifying frame completion, you need to restart the application with it.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: swaplogger</p>
+<p><b>binary</b>: swaplogger</p>
+<a id="Installing_swaplogger_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing swaplogger on the Harmattan device</span></h2>
+<p>Install swaplogger through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Performance</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_swaplogger_tool_with_the_Instrumentation_Dashboard"></a>
+<h2><span class="mw-headline">Using the swaplogger tool with the Instrumentation Dashboard</span></h2>
+<p>Instrumentation Dashboard is an extension to Qt Creator that provides data gathering and visualisation features.</p>
+<p><b>Precondition:</b></p>
+<p>Instrumentation Dashboard has been installed and connected to the Harmattan device. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Using_Instrumentation_Dashboard.html" title="Developer Library/Developing for Harmattan/Developer tools/Using Instrumentation Dashboard">Using Instrumentation Dashboard</a>.</p>
+<p>The swaplogger user interface contains the following views:</p>
+<ul>
+<li>Dump View: The Dump view displays the terminal output.</li>
+<li>Frame Duration View: Frame Duration view provides a visual representation of average frame per second.</li>
+<li>AFPS_N View: Provides a visual representation of Average FPS in previous N frames.</li>
+</ul>
+<a id="Tool_settings"></a>
+<h3><span class="mw-headline">Tool settings</span></h3>
+<p>To invoke the settings window, click the Settings button <a href="../figures/Instr_dashb_strace.settings.png" class="image" title="file:Instr_dashb_strace.settings.png"><img alt="file:Instr_dashb_strace.settings.png" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a> in the tool bar. The options for running swaplogger are as follows:</p>
+<ul>
+<li><b>-q</b> -- Quiet operation; don't print info for every frame</li>
+<li><b>-i</b> -- Enable interactive mode (press 'h' for help)</li>
+<li><b>-p N</b> -- Set number of frames for calculating moving average FPS</li>
+<li><b>-w</b> -- Show results without rounding</li>
+<li><b>-g</b> -- Show swap geometry</li>
+<li><b>--only-x</b> -- Count only XSHMPutImage call as a frame</li>
+<li><b>--only-egl</b> -- Count only eglSwapBuffers call as a frame</li>
+<li><b>--only-dmg</b> -- Count only XDamage events as a frame</li>
+<li><b>-v</b> -- verbose mode: print unabbreviated argv, stat, termio[s], etc. args</li>
+<li><b>-x</b> -- print non-ascii strings in hex, <b>-xx</b> -- print all strings in hex</li>
+<li><b>-a</b> column -- alignment COLUMN for printing syscall results (default 40)</li>
+<li><b>-e</b> expr -- a qualifying expression: option=[!]all or option=[!]val1[,val2]...</li>
+<li><b>-o</b> file -- send trace output to FILE instead of stderr</li>
+<li><b>-O</b> overhead -- set overhead for tracing syscalls to OVERHEAD usecs</li>
+<li><b>-s</b> strsize -- limit length of print strings to STRSIZE chars (default 32)</li>
+<li><b>-S</b> sortby -- sort syscall counts by: time, calls, name, nothing (default time)</li>
+</ul>
+<p><br />
+The following table presents the fields in the output generated by the tool:</p>
+<table class="maintable">
+<caption><b>Output fields of swaplogger</b></caption>
+<tr>
+<th class="coltitle">Field</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td><tt>source</tt></td>
+<td>Component that triggered the swap (EGL, XSHM, XDMG)</td>
+</tr>
+<tr>
+<td><tt>frame</tt></td>
+<td>Frame number since program start or reset</td>
+</tr>
+<tr>
+<td><tt>dur</tt></td>
+<td>Duration of current frame in milliseconds</td>
+</tr>
+<tr>
+<td><tt>ifps</tt></td>
+<td>Instantaneous FPS (frames per second) for current frame</td>
+</tr>
+<tr>
+<td><tt>min</tt></td>
+<td>Minimum FPS since start or reset</td>
+</tr>
+<tr>
+<td><tt>max</tt></td>
+<td>Maximum FPS since start or reset</td>
+</tr>
+<tr>
+<td><tt>afps_N</tt></td>
+<td>Average FPS in previous N frames</td>
+</tr>
+<tr>
+<td><tt>afps</tt></td>
+<td>Average FPS since start or reset</td>
+</tr>
+</table>
+<a id="Using_the_swaplogger_visualisation"></a>
+<h3><span class="mw-headline">Using the swaplogger visualisation</span></h3>
+<p>To get the swaplogger data in a visual format, follow these steps:</p>
+<ol>
+<li>Click <b>Tools</b> in the Instrumentation Dashboard top menu bar and select <b>strace</b>.</li>
+<li>Select <b>Select Target App</b> in tool bar. The Target Application Selector window opens.</li>
+<li>Enter the Executable path, for example <tt>/opt/apnews/bin/apnews</tt> and click <b>OK</b>.</li>
+<li>Click <b>Start</b> on the tool bar. This launches the AP Mobile application on the device and starts updating the Dump View, Frame duration View and AFPS_N View in the Intrumentation Dashboard window.
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:647px;"><a href="../figures/Instr_dashb_swaplogger.png" class="image" title="swaplogger visualisation"><img alt="" src="../figures/Instr_dashb_swaplogger.png" width="645" height="422" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">swaplogger visualisation</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>After the required data is collected, click <b>Stop</b>.</li>
+<li>Use the different views to analyse the aquired data. You can select the required view using the <b>Views</b> menu at any time.</li>
+</ol>
+<p>The following table presents the button elements in the example figure.</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Element in the example figure</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Selecttargetapp.png" class="image" title="Selecttargetapp.png"><img alt="" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Opens the Target Application Selector window. The button is disabled if an application is running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Start.png" class="image" title="Start.png"><img alt="" src="../figures/Start.png" width="36" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>Start button launches the application on Harmattan device and shows the collected XDMG, EGL or XShmPutImage information in dump, frame duration and AFPS_N view. The button is disabled if no application has been specified, or when an application is already running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Stop.png" class="image" title="Stop.png"><img alt="" src="../figures/Stop.png" width="30" height="29" border="0" /></a></div>
+</div>
+</td>
+<td>Stop button stops the collecting of application profiling data and stops updating the visualisations. The button is disabled if the application is not running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Instr_dashb_strace.settings.png" class="image" title="Instr dashb strace.settings.png"><img alt="" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a></div>
+</div>
+</td>
+<td>Settings button launches the swaplogger settings window.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Slider.png" class="image" title="Slider.png"><img alt="" src="../figures/Slider.png" width="123" height="27" border="0" /></a></div>
+</div>
+</td>
+<td>Slider controls the number of lines the dump view stores. The minimum value is 500 and the maximum value is 9000.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Clearview.png" class="image" title="Clearview.png"><img alt="" src="../figures/Clearview.png" width="36" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>The Clear button clears the content of the dump view.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Saveview.png" class="image" title="Saveview.png"><img alt="" src="../figures/Saveview.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>The Save button saves the dump view data to a persistent file system.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Help.png" class="image" title="Help.png"><img alt="" src="../figures/Help.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Help button launches the tool help.</td>
+</tr>
+</table>
+<a id="Using_the_tool_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Using the tool on the Harmattan device</span></h2>
+<p>For more detailed instructions for using the tool, enter the following command:</p>
+<pre>
+swaplogger -h 
+</pre>
+<p><b>Note</b>: To use this tool with the <i>developer</i> account, run the swaplogger tool with the <tt>aegis-exec</tt> command. For example:</p>
+<pre>
+ aegis-exec -u user swaplogger -i &lt;process&gt; &lt;options for the process&gt;
+</pre>
+<a id="Starting_swaplogger"></a>
+<h3><span class="mw-headline">Starting swaplogger</span></h3>
+<p>To start swaplogger, use the following option:</p>
+<pre>
+ $ swaplogger -i &lt;process&gt; &lt;options for the process&gt;
+</pre>
+<p>See <a href="#Tool_settings" title="">Tool settings</a> for the swaplogger output fields.</p>
+<a id="Measuring_FPS_of_applications_with_a_status_bar"></a>
+<h4><span class="mw-headline">Measuring FPS of applications with a status bar</span></h4>
+<p>If an application shows a status bar, its charging animation can cause application FPS fluctuations. To prevent <tt>sysuid</tt> from updating the application status bar contents, stop it temporarily. Enter the following command:</p>
+<pre>
+ killall -STOP sysuid
+</pre>
+<p>After the tool has taken the measurements, enter the following command:</p>
+<pre>
+ killall -CONT sysuid
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>if.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* net/if.h -- declarations for inquiring about network interfaces
+   Copyright (C) 1997,98,99,2000,2001 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _NET_IF_H</strong></font>
+<font color="#0000FF"><strong>#define _NET_IF_H  1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/socket.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Length of interface name.  */</font>
+<font color="#0000FF"><strong>#define IF_NAMESIZE        16</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">if_nameindex</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">if_index</font><font color="#4444FF">;</font>   <font color="#444444">/* 1, 2, ... */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">if_name</font><font color="#4444FF">;</font>                <font color="#444444">/* null terminated name: &quot;eth0&quot;, ... */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Standard interface flags. */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">IFF_UP</font> <font color="#4444FF">=</font> <font color="#FF0000">0x1</font>,         <font color="#444444">/* Interface is up.  */</font>
+<font color="#0000FF"><strong># define IFF_UP    IFF_UP</strong></font>
+    <font color="#2040A0">IFF_BROADCAST</font> <font color="#4444FF">=</font> <font color="#FF0000">0x2</font>,  <font color="#444444">/* Broadcast address valid.  */</font>
+<font color="#0000FF"><strong># define IFF_BROADCAST     IFF_BROADCAST</strong></font>
+    <font color="#2040A0">IFF_DEBUG</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4</font>,              <font color="#444444">/* Turn on debugging.  */</font>
+<font color="#0000FF"><strong># define IFF_DEBUG IFF_DEBUG</strong></font>
+    <font color="#2040A0">IFF_LOOPBACK</font> <font color="#4444FF">=</font> <font color="#FF0000">0x8</font>,           <font color="#444444">/* Is a loopback net.  */</font>
+<font color="#0000FF"><strong># define IFF_LOOPBACK      IFF_LOOPBACK</strong></font>
+    <font color="#2040A0">IFF_POINTOPOINT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x10</font>,       <font color="#444444">/* Interface is point-to-point link.  */</font>
+<font color="#0000FF"><strong># define IFF_POINTOPOINT IFF_POINTOPOINT</strong></font>
+    <font color="#2040A0">IFF_NOTRAILERS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x20</font>,        <font color="#444444">/* Avoid use of trailers.  */</font>
+<font color="#0000FF"><strong># define IFF_NOTRAILERS    IFF_NOTRAILERS</strong></font>
+    <font color="#2040A0">IFF_RUNNING</font> <font color="#4444FF">=</font> <font color="#FF0000">0x40</font>,           <font color="#444444">/* Resources allocated.  */</font>
+<font color="#0000FF"><strong># define IFF_RUNNING       IFF_RUNNING</strong></font>
+    <font color="#2040A0">IFF_NOARP</font> <font color="#4444FF">=</font> <font color="#FF0000">0x80</font>,             <font color="#444444">/* No address resolution protocol.  */</font>
+<font color="#0000FF"><strong># define IFF_NOARP IFF_NOARP</strong></font>
+    <font color="#2040A0">IFF_PROMISC</font> <font color="#4444FF">=</font> <font color="#FF0000">0x100</font>,  <font color="#444444">/* Receive all packets.  */</font>
+<font color="#0000FF"><strong># define IFF_PROMISC       IFF_PROMISC</strong></font>
+
+    <font color="#444444">/* Not supported */</font>
+    <font color="#2040A0">IFF_ALLMULTI</font> <font color="#4444FF">=</font> <font color="#FF0000">0x200</font>, <font color="#444444">/* Receive all multicast packets.  */</font>
+<font color="#0000FF"><strong># define IFF_ALLMULTI      IFF_ALLMULTI</strong></font>
+
+    <font color="#2040A0">IFF_MASTER</font> <font color="#4444FF">=</font> <font color="#FF0000">0x400</font>,           <font color="#444444">/* Master of a load balancer.  */</font>
+<font color="#0000FF"><strong># define IFF_MASTER        IFF_MASTER</strong></font>
+    <font color="#2040A0">IFF_SLAVE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x800</font>,            <font color="#444444">/* Slave of a load balancer.  */</font>
+<font color="#0000FF"><strong># define IFF_SLAVE IFF_SLAVE</strong></font>
+
+    <font color="#2040A0">IFF_MULTICAST</font> <font color="#4444FF">=</font> <font color="#FF0000">0x1000</font>,       <font color="#444444">/* Supports multicast.  */</font>
+<font color="#0000FF"><strong># define IFF_MULTICAST     IFF_MULTICAST</strong></font>
+
+    <font color="#2040A0">IFF_PORTSEL</font> <font color="#4444FF">=</font> <font color="#FF0000">0x2000</font>, <font color="#444444">/* Can set media type.  */</font>
+<font color="#0000FF"><strong># define IFF_PORTSEL       IFF_PORTSEL</strong></font>
+    <font color="#2040A0">IFF_AUTOMEDIA</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4000</font>,       <font color="#444444">/* Auto media select active.  */</font>
+<font color="#0000FF"><strong># define IFF_AUTOMEDIA     IFF_AUTOMEDIA</strong></font>
+    <font color="#2040A0">IFF_DYNAMIC</font> <font color="#4444FF">=</font> <font color="#FF0000">0x8000</font>  <font color="#444444">/* Dialup device with changing addresses.  */</font>
+<font color="#0000FF"><strong># define IFF_DYNAMIC       IFF_DYNAMIC</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The ifaddr structure contains information about one address of an
+   interface.  They are maintained by the different address families,
+   are allocated and attached when an address is set, and are linked
+   together so all addresses for an interface can be located.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">ifaddr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifa_addr</font><font color="#4444FF">;</font>    <font color="#444444">/* Address of interface.  */</font>
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font>   <font color="#2040A0">ifu_broadaddr</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font>   <font color="#2040A0">ifu_dstaddr</font><font color="#4444FF">;</font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ifa_ifu</font><font color="#4444FF">;</font>
+    <strong>struct</strong> <font color="#2040A0">iface</font> <font color="#4444FF">*</font><font color="#2040A0">ifa_ifp</font><font color="#4444FF">;</font>   <font color="#444444">/* Back-pointer to interface.  */</font>
+    <strong>struct</strong> <font color="#2040A0">ifaddr</font> <font color="#4444FF">*</font><font color="#2040A0">ifa_next</font><font color="#4444FF">;</font> <font color="#444444">/* Next address for interface.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># define ifa_broadaddr     ifa_ifu.ifu_broadaddr<font color="#444444">     /* broadcast address    */</font></strong></font>
+<font color="#0000FF"><strong># define ifa_dstaddr       ifa_ifu.ifu_dstaddr<font color="#444444">       /* other end of link    */</font></strong></font>
+
+<font color="#444444">/* Device mapping structure. I'd just gone off and designed a
+   beautiful scheme using only loadable modules with arguments for
+   driver options and along come the PCMCIA people 8)
+
+   Ah well. The get() side of this is good for WDSETUP, and it'll be
+   handy for debugging things. The set side is fine for now and being
+   very small might be worth keeping for clean configuration.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">ifmap</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">mem_start</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">mem_end</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">base_addr</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">irq</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">dma</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">port</font><font color="#4444FF">;</font>
+    <font color="#444444">/* 3 bytes spare */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Interface request structure used for socket ioctl's.  All interface
+   ioctl's must have parameter definitions which begin with ifr_name.
+   The remainder may be interface specific.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">ifreq</font>
+  <font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong># define IFHWADDRLEN       6</strong></font>
+<font color="#0000FF"><strong># define IFNAMSIZ  IF_NAMESIZE</strong></font>
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong> <font color="#2040A0">ifrn_name</font><font color="#4444FF">[</font><font color="#2040A0">IFNAMSIZ</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* Interface name, e.g. &quot;en0&quot;.  */</font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ifr_ifrn</font><font color="#4444FF">;</font>
+
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifru_addr</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifru_dstaddr</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifru_broadaddr</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifru_netmask</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">ifru_hwaddr</font><font color="#4444FF">;</font>
+        <strong>short</strong> <strong>int</strong> <font color="#2040A0">ifru_flags</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">ifru_ivalue</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">ifru_mtu</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">ifmap</font> <font color="#2040A0">ifru_map</font><font color="#4444FF">;</font>
+        <strong>char</strong> <font color="#2040A0">ifru_slave</font><font color="#4444FF">[</font><font color="#2040A0">IFNAMSIZ</font><font color="#4444FF">]</font><font color="#4444FF">;</font>       <font color="#444444">/* Just fits the size */</font>
+        <strong>char</strong> <font color="#2040A0">ifru_newname</font><font color="#4444FF">[</font><font color="#2040A0">IFNAMSIZ</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__caddr_t</font> <font color="#2040A0">ifru_data</font><font color="#4444FF">;</font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ifr_ifru</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define ifr_name  ifr_ifrn.ifrn_name<font color="#444444">        /* interface name       */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_hwaddr        ifr_ifru.ifru_hwaddr<font color="#444444">      /* MAC address          */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_addr  ifr_ifru.ifru_addr<font color="#444444">        /* address              */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_dstaddr       ifr_ifru.ifru_dstaddr<font color="#444444">     /* other end of p-p lnk */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_broadaddr     ifr_ifru.ifru_broadaddr<font color="#444444">   /* broadcast address    */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_netmask       ifr_ifru.ifru_netmask<font color="#444444">     /* interface net mask   */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_flags ifr_ifru.ifru_flags<font color="#444444">       /* flags                */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_metric        ifr_ifru.ifru_ivalue<font color="#444444">      /* metric               */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_mtu   ifr_ifru.ifru_mtu<font color="#444444"> /* mtu                  */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_map   ifr_ifru.ifru_map<font color="#444444"> /* device map           */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_slave ifr_ifru.ifru_slave<font color="#444444">       /* slave device         */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_data  ifr_ifru.ifru_data<font color="#444444">        /* for use by interface */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_ifindex       ifr_ifru.ifru_ivalue   <font color="#444444"> /* interface index      */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_bandwidth     ifr_ifru.ifru_ivalue<font color="#444444">      /* link bandwidth       */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_qlen  ifr_ifru.ifru_ivalue<font color="#444444">      /* queue length         */</font></strong></font>
+<font color="#0000FF"><strong># define ifr_newname       ifr_ifru.ifru_newname<font color="#444444">     /* New name             */</font></strong></font>
+<font color="#0000FF"><strong># define _IOT_ifreq        _IOT(_IOTS(char),IFNAMSIZ,_IOTS(char),16,0,0)</strong></font>
+<font color="#0000FF"><strong># define _IOT_ifreq_short _IOT(_IOTS(char),IFNAMSIZ,_IOTS(short),1,0,0)</strong></font>
+<font color="#0000FF"><strong># define _IOT_ifreq_int    _IOT(_IOTS(char),IFNAMSIZ,_IOTS(int),1,0,0)</strong></font>
+
+
+<font color="#444444">/* Structure used in SIOCGIFCONF request.  Used to retrieve interface
+   configuration for machine (useful for programs which must know all
+   networks accessible).  */</font>
+
+<strong>struct</strong> <font color="#2040A0">ifconf</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>int</strong>        <font color="#2040A0">ifc_len</font><font color="#4444FF">;</font>                       <font color="#444444">/* Size of buffer.  */</font>
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__caddr_t</font> <font color="#2040A0">ifcu_buf</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">ifreq</font> <font color="#4444FF">*</font><font color="#2040A0">ifcu_req</font><font color="#4444FF">;</font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ifc_ifcu</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define ifc_buf   ifc_ifcu.ifcu_buf<font color="#444444"> /* Buffer address.  */</font></strong></font>
+<font color="#0000FF"><strong># define ifc_req   ifc_ifcu.ifcu_req<font color="#444444"> /* Array of structures.  */</font></strong></font>
+<font color="#0000FF"><strong># define _IOT_ifconf _IOT(_IOTS(struct ifconf),1,0,0,0,0)<font color="#444444"> /* not right */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Misc.  */</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Convert an interface name to an index, and vice versa.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">if_nametoindex</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__ifname</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">if_indextoname</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__ifindex</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__ifname</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return a list of all interfaces and their indices.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">if_nameindex</font> <font color="#4444FF">*</font><font color="#2040A0">if_nameindex</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free the data returned from if_nameindex.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">if_freenameindex</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">if_nameindex</font> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* net/if.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

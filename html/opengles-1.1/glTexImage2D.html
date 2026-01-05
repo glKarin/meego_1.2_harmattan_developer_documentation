@@ -1,0 +1,442 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glTexImage2D</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 87], [0, 0, 2, 87], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glTexImage2D"><a id="glTexImage2D" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glTexImage2D — specify a two-dimensional texture image</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexImage2D</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">level</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">internalformat</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">width</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">height</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">border</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">format</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">type</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLvoid * <var class="pdparam">pixels</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>target</code></em></span></dt>
+<dd>
+<p>Specifies the target texture. Must be <code class="constant">GL_TEXTURE_2D</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>level</code></em></span></dt>
+<dd>
+<p>Specifies the level-of-detail number. Level 0 is the base image level. Level <em class="parameter"><code>n</code></em> is the <em class="parameter"><code>n</code></em>th mipmap reduction image. Must be greater or equal 0.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>internalformat</code></em></span></dt>
+<dd>
+<p>Specifies the color components in the texture. Must be same as <em class="parameter"><code>format</code></em>. The following symbolic values are accepted: <code class="constant">GL_ALPHA</code>, <code class="constant">GL_RGB</code>, <code class="constant">GL_RGBA</code>, <code class="constant">GL_LUMINANCE</code>, or <code class="constant">GL_LUMINANCE_ALPHA</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>width</code></em></span></dt>
+<dd>
+<p>Specifies the width of the texture image. Must be <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159084" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">n</span></sup><span id="id159096" class="mo">+</span><span class="mn">2</span><span class="mi">border</span></span> for some integer <em class="replaceable"><code>n</code></em>. All implementations support texture images that are at least 64 texels wide.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>height</code></em></span></dt>
+<dd>
+<p>Specifies the height of the texture image. Must be <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159127" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">m</span></sup><span id="id159137" class="mo">+</span><span class="mn">2</span><span class="mi">border</span></span> for some integer <em class="replaceable"><code>m</code></em>. All implementations support texture images that are at least 64 texels high.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>border</code></em></span></dt>
+<dd>
+<p>Specifies the width of the border. Must be 0.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>format</code></em></span></dt>
+<dd>
+<p>Specifies the format of the pixel data. Must be same as <em class="parameter"><code>internalformat</code></em>. The following symbolic values are accepted: <code class="constant">GL_ALPHA</code>, <code class="constant">GL_RGB</code>, <code class="constant">GL_RGBA</code>, <code class="constant">GL_LUMINANCE</code>, and <code class="constant">GL_LUMINANCE_ALPHA</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>type</code></em></span></dt>
+<dd>
+<p>Specifies the data type of the pixel data. The following symbolic values are accepted: <code class="constant">GL_UNSIGNED_BYTE</code>, <code class="constant">GL_UNSIGNED_SHORT_5_6_5</code>, <code class="constant">GL_UNSIGNED_SHORT_4_4_4_4</code>, and <code class="constant">GL_UNSIGNED_SHORT_5_5_5_1</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pixels</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to the image data in memory.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p>Texturing maps a portion of a specified texture image onto each graphical primitive for which texturing is enabled. To enable and disable two-dimensional texturing, call <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a> and <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDisable</span></span></a> with argument <code class="constant">GL_TEXTURE_2D</code>. Two-dimensional texturing is initially disabled.</p>
+<p>To define texture images, call <code class="function">glTexImage2D</code>. The arguments describe the parameters of the texture image, such as height, width, width of the border, level-of-detail number (see <a class="citerefentry" href="glTexParameter.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexParameter</span></span></a>), and number of color components provided. The last three arguments describe how the image is represented in memory.</p>
+<p>Data is read from <em class="parameter"><code>pixels</code></em> as a sequence of unsigned bytes or shorts, depending on <em class="parameter"><code>type</code></em>. These values are grouped into sets of one, two, three, or four values, depending on <em class="parameter"><code>format</code></em>, to form elements.</p>
+<p>When <em class="parameter"><code>type</code></em> is <code class="constant">GL_UNSIGNED_BYTE</code>, each of these bytes is interpreted as one color component, depending on <em class="parameter"><code>format</code></em>. When <em class="parameter"><code>type</code></em> is one of <code class="constant">GL_UNSIGNED_SHORT_5_6_5</code>, <code class="constant">GL_UNSIGNED_SHORT_4_4_4_4</code>, <code class="constant">GL_UNSIGNED_SHORT_5_5_5_1</code>, each unsigned value is interpreted as containing all the components for a single pixel, with the color components arranged according to format.</p>
+<p>The first element corresponds to the lower left corner of the texture image. Subsequent elements progress left-to-right through the remaining texels in the lowest row of the texture image, and then in successively higher rows of the texture image. The final element corresponds to the upper right corner of the texture image.</p>
+<p>By default, adjacent pixels are taken from adjacent memory locations, except that after all <em class="parameter"><code>width</code></em> pixels are read, the read pointer is advanced to the next four-byte boundary. The four-byte row alignment is specified by <a class="citerefentry" href="glPixelStorei.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glPixelStorei</span></span></a> with argument <code class="constant">GL_UNPACK_ALIGNMENT</code>, and it can be set to one, two, four, or eight bytes.</p>
+<p><em class="parameter"><code>format</code></em> determines the composition of each element in <em class="parameter"><code>pixels</code></em>. It can assume one of the following symbolic values:</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_ALPHA</code></span></dt>
+<dd>
+<p>Each element is a single alpha component. The GL converts it to floating point and assembles it into an RGBA element by attaching 0 for red, green, and blue.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_RGB</code></span></dt>
+<dd>
+<p>Each element is an RGB triple. The GL converts it to fixed-point or floating-point and assembles it into an RGBA element by attaching 1 for alpha.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_RGBA</code></span></dt>
+<dd>
+<p>Each element contains all four components. The GL converts it to fixed-point or floating-point.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LUMINANCE</code></span></dt>
+<dd>
+<p>Each element is a single luminance value. The GL converts it to fixed-point or floating-point, then assembles it into an RGBA element by replicating the luminance value three times for red, green, and blue and attaching 1 for alpha.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LUMINANCE_ALPHA</code></span></dt>
+<dd>
+<p>Each element is a luminance/alpha pair. The GL converts it to fixed-point or floating point, then assembles it into an RGBA element by replicating the luminance value three times for red, green, and blue.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p><em class="parameter"><code>pixels</code></em> may be <code class="constant">NULL</code>. In this case texture memory is allocated to accommodate a texture of width <em class="parameter"><code>width</code></em> and height <em class="parameter"><code>height</code></em>. You can then download subtextures to initialize this texture memory. The image is undefined if the user tries to apply an uninitialized portion of the texture image to a primitive.</p>
+<p><code class="function">glTexImage2D</code> specifies the two-dimensional texture for the currently bound texture specified with <a class="citerefentry" href="glBindTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBindTexture</span></span></a>, and the current texture unit, specified with <a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>.</p>
+</div>
+<div class="refsect1" title="Errors"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>target</code></em> is not <code class="constant">GL_TEXTURE_2D</code>.</p>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>format</code></em> is not an accepted constant.</p>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>type</code></em> is not an accepted constant.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>level</code></em> is less than 0.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> may be generated if <em class="parameter"><code>level</code></em> is greater than <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159703" class="mrow"><span><span id="id159708" class="mo">log</span></span><sub><span class="mn">2</span></sub><span class="mi">max</span></span>, where <em class="replaceable"><code>max</code></em> is the returned value of <code class="constant">GL_MAX_TEXTURE_SIZE</code>.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>internalformat</code></em> is not an accepted constant.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>width</code></em> or <em class="parameter"><code>height</code></em> is less than 0 or greater than <code class="constant">GL_MAX_TEXTURE_SIZE</code>, or if either cannot be represented as <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159766" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">k</span></sup><span id="id159775" class="mo">+</span><span class="mn">2</span><span class="mi">border</span></span> for some integer <em class="replaceable"><code>k</code></em>.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>border</code></em> is not 0.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>internalformat</code></em> and <em class="parameter"><code>format</code></em> are not the same.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>type</code></em> is <code class="constant">GL_UNSIGNED_SHORT_5_6_5</code> and <em class="parameter"><code>format</code></em> is not <code class="constant">GL_RGB</code>.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>type</code></em>is one of <code class="constant">GL_UNSIGNED_SHORT_4_4_4_4</code>, or <code class="constant">GL_UNSIGNED_SHORT_5_5_5_1</code> and <em class="parameter"><code>format</code></em>is not <code class="constant">GL_RGBA</code>.</p>
+</div>
+<div class="refsect1" title="Associated Gets"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_MAX_TEXTURE_SIZE</code></p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>, <a class="citerefentry" href="glBindTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBindTexture</span></span></a>, <a class="citerefentry" href="glCopyTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexImage2D</span></span></a>, <a class="citerefentry" href="glCopyTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexSubImage2D</span></span></a>, <a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a>, <a class="citerefentry" href="glMatrixMode.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glMatrixMode</span></span></a>, <a class="citerefentry" href="glPixelStorei.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glPixelStorei</span></span></a>, <a class="citerefentry" href="glTexEnv.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexEnv</span></span></a>, <a class="citerefentry" href="glTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexSubImage2D</span></span></a>, <a class="citerefentry" href="glTexParameter.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexParameter</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

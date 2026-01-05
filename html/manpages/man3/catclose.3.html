@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of CATCLOSE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 2, 52], [0, 1, 1, 1, 2, 52], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>CATCLOSE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+catopen, catclose - open/close a message catalog <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/nl_types.html">nl_types.h</a>&gt;</b>
+<p><b>nl_catd catopen(const char *</b><i>name</i><b>, int</b> <i>flag</i><b>);</b></p>
+<p><b>int catclose(nl_catd</b> <i>catalog</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The function <b>catopen</b>() opens a message catalog and returns a catalog descriptor. The descriptor remains valid until <b>catclose</b>() or <b><a href="../man2/execve.2.html">execve</a></b>(2). If a file descriptor is used to implement catalog descriptors then the <b>FD_CLOEXEC</b> flag will be set.
+<p>The argument <i>name</i> specifies the name of the message catalog to be opened. If <i>name</i> specifies and absolute path (i.e., contains a '/'), then <i>name</i> specifies a pathname for the message catalog. Otherwise, the environment variable <b>NLSPATH</b> is used with <i>name</i> substituted for <b>%N</b> (see <b><a href="../man7/locale.7.html">locale</a></b>(7)). It is unspecified whether <b>NLSPATH</b> will be used when the process has root privileges. If <b>NLSPATH</b> does not exist in the environment, or if a message catalog cannot be opened in any of the paths specified by it, then an implementation defined path is used. This latter default path may depend on the <b>LC_MESSAGES</b> locale setting when the <i>flag</i> argument is <b>NL_CAT_LOCALE</b> and on the <b>LANG</b> environment variable when the <i>flag</i> argument is 0. Changing the <b>LC_MESSAGES</b> part of the locale may invalidate open catalog descriptors.</p>
+<p>The <i>flag</i> argument to <b>catopen</b>() is used to indicate the source for the language to use. If it is set to <b>NL_CAT_LOCALE</b> then it will use the current locale setting for <b>LC_MESSAGES</b>. Otherwise it will use the <b>LANG</b> environment variable.</p>
+<p>The function <b>catclose</b>() closes the message catalog identified by <i>catalog</i>. It invalidates any subsequent references to the message catalog defined by <i>catalog</i>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+The function <b>catopen</b>() returns a message catalog descriptor of type <i>nl_catd</i> on success. On failure, it returns <i>(nl_catd)&nbsp;-1</i> and sets <i>errno</i> to indicate the error. The possible error values include all possible values for the <b><a href="../man2/open.2.html">open</a></b>(2) call.
+<p>The function <b>catclose</b>() returns 0 on success, or -1 on failure. <a id="lbAF">&nbsp;</a></p>
+<h2>ENVIRONMENT</h2>
+<dl compact="compact">
+<dt><b>LC_MESSAGES</b></dt>
+<dd>May be the source of the <b>LC_MESSAGES</b> locale setting, and thus determine the language to use if <i>flag</i> is set to <b>NL_CAT_LOCALE</b>.</dd>
+<dt><b>LANG</b></dt>
+<dd>The language to use if <i>flag</i> is 0.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. It is unclear what the source was for the constants <b>MCLoadBySet</b> and <b>MCLoadAll</b> (see below). <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+The above is the POSIX.1-2001 description. The glibc value for <b>NL_CAT_LOCALE</b> is 1. (Compare <b>MCLoadAll</b> below.) The default path varies, but usually looks at a number of places below <i>/usr/share/locale</i>. <a id="lbAI">&nbsp;</a>
+<h3>Linux Notes</h3>
+These functions are available for Linux since libc 4.4.4c. In the case of linux libc4 and libc5, the catalog descriptor <i>nl_catd</i> is a <b><a href="../man2/mmap.2.html">mmap</a></b>(2)'ed area of memory and not a file descriptor. The <i>flag</i> argument to <b>catopen</b>() should be either <b>MCLoadBySet</b> (=0) or <b>MCLoadAll</b> (=1). The former value indicates that a set from the catalog is to be loaded when needed, whereas the latter causes the initial call to <b>catopen</b>() to load the entire catalog into memory. The default search path varies, but usually looks at a number of places below <i>/etc/locale</i> and <i>/usr/lib/locale</i>. <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/catgets.3.html">catgets</a></b>(3), <b><a href="../man3/setlocale.3.html">setlocale</a></b>(3) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ENVIRONMENT</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAI">Linux Notes</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

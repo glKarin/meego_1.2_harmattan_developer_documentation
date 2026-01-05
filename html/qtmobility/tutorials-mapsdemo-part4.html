@@ -1,0 +1,325 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- mapsdemo.qdoc -->
+<title>Qt Mobility 1.2: Part 4 - Stopping for directions</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+<link rel="prev" href="tutorials-mapsdemo-part3.html" />
+<link rel="next" href="tutorials-mapsdemo-part5.html" />
+<link rel="start" href="tutorials-mapsdemo.html" />
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>QtMobility Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Part 4 - Stopping for directions</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<p class="naviNextPrevious headerNavi">[Previous: <a href="tutorials-mapsdemo-part3.html">Part 3 - Listening to satellites</a>] [Next: <a href="tutorials-mapsdemo-part5.html">Part 5 - Tuning for mobile devices</a>]</p>
+<h1 class="title">Part 4 - Stopping for directions</h1>
+<!-- $$$tutorials-mapsdemo-part4.html-description -->
+<div class="descr"><a id="details"></a>
+<p>To complete our tour of the Maps API, we're going to add some very basic support for finding transport routes across a map. There is much more functionality available in the routing and navigation API than we are going to use, though some backend plugins may place restrictions on its use to develop, for example, voice-aided navigation applications (such as the Nokia Ovi maps plugin).</p>
+<p class="centerAlign"><img src="images/mapsdemo-routing.png" /></p>
+<p>We are going to add support for a simple dialog that can be used to search for a destination point and display a line on the map giving the route from the current GPS &quot;My Location&quot; (which we implemented in part 3) to that destination.</p>
+<p>First, we implement the dialog along similar lines to the SearchDialog we created earlier:</p>
+<pre class="cpp">
+ <span class="keyword">class</span> NavigateDialog : <span class="keyword">public</span> <span class="type"><a href="../qt4/qdialog.html">QDialog</a></span>
+ {
+     Q_OBJECT
+ <span class="keyword">public</span>:
+     NavigateDialog(<span class="type"><a href="../qt4/qwidget.html">QWidget</a></span> <span class="operator">*</span>parent<span class="operator">=</span><span class="number">0</span>);
+     <span class="operator">~</span>NavigateDialog();
+
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> destinationAddress() <span class="keyword">const</span>;
+     <span class="type"><a href="qgeorouterequest.html">QGeoRouteRequest</a></span><span class="operator">::</span>TravelModes travelMode() <span class="keyword">const</span>;
+
+ <span class="keyword">private</span>:
+     <span class="type"><a href="../qt4/qlineedit.html">QLineEdit</a></span> <span class="operator">*</span>addressEdit;
+     <span class="type"><a href="../qt4/qcombobox.html">QComboBox</a></span> <span class="operator">*</span>modeCombo;
+ };
+</pre>
+<p>Once again we make use of a <a href="../qt4/qformlayout.html">QFormLayout</a> inside the dialog to align the widgets together. We have a <a href="../qt4/qlineedit.html">QLineEdit</a> for the address of the destination, and a <a href="../qt4/qcombobox.html">QComboBox</a> listing possible travel modes.</p>
+<p>In <a href="../qt4/designer-to-know.html">MainWindow</a>, we create a new slot for showing the navigate dialog:</p>
+<pre class="cpp">
+ <span class="type">void</span> MainWindow<span class="operator">::</span>showNavigateDialog()
+ {
+     NavigateDialog nd;
+     <span class="keyword">if</span> (nd<span class="operator">.</span>exec() <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="../qt4/qdialog.html">QDialog</a></span><span class="operator">::</span>Accepted) {
+         <span class="keyword">if</span> (markerManager) {
+             <span class="comment">// will fill this out later</span>
+         }
+     }
+ }
+</pre>
+<p>And we hook it up to a Menu action:</p>
+<pre class="cpp">
+ MainWindow<span class="operator">::</span>MainWindow() :
+     <span class="operator">.</span><span class="operator">.</span><span class="operator">.</span>
+ {
+     <span class="operator">.</span><span class="operator">.</span><span class="operator">.</span>
+     <span class="type"><a href="../qt4/qmenu.html">QMenu</a></span> <span class="operator">*</span>navigateMenu <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qmenu.html">QMenu</a></span>(<span class="string">&quot;Directions&quot;</span>);
+     mbar<span class="operator">-</span><span class="operator">&gt;</span>addMenu(navigateMenu);
+
+     navigateMenu<span class="operator">-</span><span class="operator">&gt;</span>addAction(<span class="string">&quot;From here to address&quot;</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(showNavigateDialog()));
+     <span class="operator">.</span><span class="operator">.</span><span class="operator">.</span><span class="operator">.</span>
+ }
+</pre>
+<p>Now we need a new class to manage routing. Finding a route to an address is a two-stage process: first, a geocode search is performed on the address to get a lat/lon coordinate. Then this coordinate is used in a route request which finally returns the desired route.</p>
+<p>Our new class is called Navigator, and includes private slots to handle each of these events:</p>
+<pre class="cpp">
+ <span class="keyword">class</span> Navigator : <span class="keyword">public</span> <span class="type"><a href="../qt4/qobject.html">QObject</a></span>
+ {
+     Q_OBJECT
+ <span class="keyword">public</span>:
+     Navigator(<span class="type"><a href="qgeoroutingmanager.html">QGeoRoutingManager</a></span> <span class="operator">*</span>routingManager<span class="operator">,</span> <span class="type"><a href="qgeosearchmanager.html">QGeoSearchManager</a></span> <span class="operator">*</span>searchManager<span class="operator">,</span>
+               MapsWidget <span class="operator">*</span>mapsWidget<span class="operator">,</span> <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> <span class="operator">&amp;</span>address<span class="operator">,</span>
+               <span class="keyword">const</span> <span class="type"><a href="qgeorouterequest.html">QGeoRouteRequest</a></span> <span class="operator">&amp;</span>requestTemplate);
+     <span class="operator">~</span>Navigator();
+
+     <span class="type">void</span> start();
+     <span class="type"><a href="qgeoroute.html">QGeoRoute</a></span> route() <span class="keyword">const</span>;
+
+ <span class="keyword">signals</span>:
+     <span class="type">void</span> finished();
+     <span class="type">void</span> searchError(<span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span><span class="operator">::</span>Error error<span class="operator">,</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> errorString);
+     <span class="type">void</span> routingError(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>Error error<span class="operator">,</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> errorString);
+
+ <span class="keyword">private</span> <span class="keyword">slots</span>:
+     <span class="type">void</span> on_addressSearchFinished();
+     <span class="type">void</span> on_routingFinished();
+
+ <span class="keyword">private</span>:
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> address;
+     <span class="type"><a href="qgeorouterequest.html">QGeoRouteRequest</a></span> request;
+
+     <span class="type"><a href="qgeoroutingmanager.html">QGeoRoutingManager</a></span> <span class="operator">*</span>routingManager;
+     <span class="type"><a href="qgeosearchmanager.html">QGeoSearchManager</a></span> <span class="operator">*</span>searchManager;
+     MapsWidget <span class="operator">*</span>mapsWidget;
+
+     <span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span> <span class="operator">*</span>addressReply;
+     <span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span> <span class="operator">*</span>routeReply;
+
+     <span class="type"><a href="qgeomaprouteobject.html">QGeoMapRouteObject</a></span> <span class="operator">*</span>routeObject;
+     Marker <span class="operator">*</span>endMarker;
+     Marker <span class="operator">*</span>startMarker;
+
+     <span class="type"><a href="qgeoroute.html">QGeoRoute</a></span> firstRoute;
+ };
+</pre>
+<p>The intended lifecycle of a Navigator is to be created when the dialog is accepted, then <i>start()</i> is called to begin the requests. The requests will either error out or complete, emitting one of <i>finished()</i>, <i>searchError()</i>, or <i>routingError()</i> signals. If the request is successful, the Navigator creates the appropriate markers and draws the route on the map (using a <a href="qgeomaprouteobject.html">QGeoMapRouteObject</a>). It then owns these map objects and will remove them when deleted.</p>
+<p>Now for the Navigator's implementation: first, the <i>start()</i> method, which begins the process by launching the search request.</p>
+<p>A <a href="qgeorouterequest.html">QGeoRouteRequest</a> is specified first and foremost by the points the route must pass through (the <i>waypoints</i>). In our case we only wish two have two waypoints, the user's starting location, and the destination. We add the first of these in <i>start()</i> and the second after the search request returns.</p>
+<pre class="cpp">
+ <span class="type">void</span> Navigator<span class="operator">::</span>start()
+ {
+     <span class="type"><a href="../qt4/qlist.html">QList</a></span><span class="operator">&lt;</span><span class="type"><a href="qgeocoordinate.html">QGeoCoordinate</a></span><span class="operator">&gt;</span> waypoints <span class="operator">=</span> request<span class="operator">.</span>waypoints();
+     waypoints<span class="operator">.</span>append(mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>markerManager()<span class="operator">-</span><span class="operator">&gt;</span>myLocation());
+     request<span class="operator">.</span>setWaypoints(waypoints);
+
+     startMarker <span class="operator">=</span> <span class="keyword">new</span> Marker(Marker<span class="operator">::</span>StartMarker);
+     startMarker<span class="operator">-</span><span class="operator">&gt;</span>setCoordinate(mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>markerManager()<span class="operator">-</span><span class="operator">&gt;</span>myLocation());
+     startMarker<span class="operator">-</span><span class="operator">&gt;</span>setName(<span class="string">&quot;Start point&quot;</span>);
+     mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>map()<span class="operator">-</span><span class="operator">&gt;</span>addMapObject(startMarker);
+
+     addressReply <span class="operator">=</span> searchManager<span class="operator">-</span><span class="operator">&gt;</span>search(address);
+     <span class="keyword">if</span> (addressReply<span class="operator">-</span><span class="operator">&gt;</span>isFinished()) {
+         on_addressSearchFinished();
+     } <span class="keyword">else</span> {
+         connect(addressReply<span class="operator">,</span> SIGNAL(error(<span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>))<span class="operator">,</span>
+                 <span class="keyword">this</span><span class="operator">,</span> SIGNAL(searchError(<span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>)));
+         connect(addressReply<span class="operator">,</span> SIGNAL(finished())<span class="operator">,</span>
+                 <span class="keyword">this</span><span class="operator">,</span> SLOT(on_addressSearchFinished()));
+     }
+ }
+</pre>
+<p>After the request finishes, the <i>on_addressSearchFinished()</i> slot will be invoked, which finishes off the routing request and sends it in a similar fashion:</p>
+<pre class="cpp">
+ <span class="type">void</span> Navigator<span class="operator">::</span>on_addressSearchFinished()
+ {
+     <span class="keyword">if</span> (addressReply<span class="operator">-</span><span class="operator">&gt;</span>places()<span class="operator">.</span>size() <span class="operator">&lt;</span><span class="operator">=</span> <span class="number">0</span>) {
+         addressReply<span class="operator">-</span><span class="operator">&gt;</span>deleteLater();
+         <span class="keyword">return</span>;
+     }
+
+     <span class="type"><a href="qgeoplace.html">QGeoPlace</a></span> place <span class="operator">=</span> addressReply<span class="operator">-</span><span class="operator">&gt;</span>places()<span class="operator">.</span>at(<span class="number">0</span>);
+
+     <span class="type"><a href="../qt4/qlist.html">QList</a></span><span class="operator">&lt;</span><span class="type"><a href="qgeocoordinate.html">QGeoCoordinate</a></span><span class="operator">&gt;</span> waypoints <span class="operator">=</span> request<span class="operator">.</span>waypoints();
+     waypoints<span class="operator">.</span>append(place<span class="operator">.</span>coordinate());
+     request<span class="operator">.</span>setWaypoints(waypoints);
+
+     routeReply <span class="operator">=</span> routingManager<span class="operator">-</span><span class="operator">&gt;</span>calculateRoute(request);
+     <span class="keyword">if</span> (routeReply<span class="operator">-</span><span class="operator">&gt;</span>isFinished()) {
+         on_routingFinished();
+     } <span class="keyword">else</span> {
+         connect(routeReply<span class="operator">,</span> SIGNAL(error(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>))<span class="operator">,</span>
+                 <span class="keyword">this</span><span class="operator">,</span> SIGNAL(routingError(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>)));
+         connect(routeReply<span class="operator">,</span> SIGNAL(finished())<span class="operator">,</span>
+                 <span class="keyword">this</span><span class="operator">,</span> SLOT(on_routingFinished()));
+     }
+
+     endMarker <span class="operator">=</span> <span class="keyword">new</span> Marker(Marker<span class="operator">::</span>EndMarker);
+     endMarker<span class="operator">-</span><span class="operator">&gt;</span>setCoordinate(place<span class="operator">.</span>coordinate());
+     endMarker<span class="operator">-</span><span class="operator">&gt;</span>setAddress(place<span class="operator">.</span>address());
+     endMarker<span class="operator">-</span><span class="operator">&gt;</span>setName(<span class="string">&quot;Destination&quot;</span>);
+     mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>map()<span class="operator">-</span><span class="operator">&gt;</span>addMapObject(endMarker);
+
+     addressReply<span class="operator">-</span><span class="operator">&gt;</span>deleteLater();
+ }
+</pre>
+<p>And then finally, when the routing request returns we can create the route object on the map and emit <i>finished()</i>:</p>
+<pre class="cpp">
+ <span class="type">void</span> Navigator<span class="operator">::</span>on_routingFinished()
+ {
+     <span class="keyword">if</span> (routeReply<span class="operator">-</span><span class="operator">&gt;</span>routes()<span class="operator">.</span>size() <span class="operator">&lt;</span><span class="operator">=</span> <span class="number">0</span>) {
+         <span class="keyword">emit</span> routingError(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>NoError<span class="operator">,</span> <span class="string">&quot;No valid routes returned&quot;</span>);
+         routeReply<span class="operator">-</span><span class="operator">&gt;</span>deleteLater();
+         <span class="keyword">return</span>;
+     }
+
+     <span class="type"><a href="qgeoroute.html">QGeoRoute</a></span> route <span class="operator">=</span> routeReply<span class="operator">-</span><span class="operator">&gt;</span>routes()<span class="operator">.</span>at(<span class="number">0</span>);
+     firstRoute <span class="operator">=</span> route;
+
+     routeObject <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="qgeomaprouteobject.html">QGeoMapRouteObject</a></span>;
+     routeObject<span class="operator">-</span><span class="operator">&gt;</span>setRoute(route);
+     routeObject<span class="operator">-</span><span class="operator">&gt;</span>setPen(<span class="type"><a href="../qt4/qpen.html">QPen</a></span>(<span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>blue<span class="operator">,</span> <span class="number">2.0</span>));
+
+     mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>map()<span class="operator">-</span><span class="operator">&gt;</span>addMapObject(routeObject);
+
+     <span class="keyword">emit</span> finished();
+     routeReply<span class="operator">-</span><span class="operator">&gt;</span>deleteLater();
+ }
+</pre>
+<p>Now in <a href="../qt4/designer-to-know.html">MainWindow</a> we have to create a new Navigator instance after the dialog returns. We store the Navigator instance in a member variable so that we can delete the last one in order to remove its map objects before the new one is constructed:</p>
+<pre class="cpp">
+ <span class="keyword">class</span> MainWindow : <span class="keyword">public</span> <span class="type"><a href="../qt4/qmainwindow.html">QMainWindow</a></span>
+ {
+ <span class="keyword">private</span>:
+     Navigator <span class="operator">*</span>lastNavigator;
+     <span class="operator">.</span><span class="operator">.</span><span class="operator">.</span>
+ };
+
+ <span class="type">void</span> MainWindow<span class="operator">::</span>showNavigateDialog()
+ {
+     NavigateDialog nd;
+     <span class="keyword">if</span> (nd<span class="operator">.</span>exec() <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="../qt4/qdialog.html">QDialog</a></span><span class="operator">::</span>Accepted) {
+         <span class="keyword">if</span> (markerManager) {
+             <span class="type"><a href="qgeorouterequest.html">QGeoRouteRequest</a></span> req;
+
+             req<span class="operator">.</span>setTravelModes(nd<span class="operator">.</span>travelMode());
+
+             <span class="keyword">if</span> (lastNavigator)
+                 lastNavigator<span class="operator">-</span><span class="operator">&gt;</span>deleteLater();
+
+             Navigator <span class="operator">*</span>nvg <span class="operator">=</span> <span class="keyword">new</span> Navigator(serviceProvider<span class="operator">-</span><span class="operator">&gt;</span>routingManager()<span class="operator">,</span>
+                                            serviceProvider<span class="operator">-</span><span class="operator">&gt;</span>searchManager()<span class="operator">,</span>
+                                            mapsWidget<span class="operator">,</span> nd<span class="operator">.</span>destinationAddress()<span class="operator">,</span>
+                                            req);
+
+             lastNavigator <span class="operator">=</span> nvg;
+
+             connect(nvg<span class="operator">,</span> SIGNAL(searchError(<span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>))<span class="operator">,</span>
+                     <span class="keyword">this</span><span class="operator">,</span> SLOT(showErrorMessage(<span class="type"><a href="qgeosearchreply.html">QGeoSearchReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>)));
+             connect(nvg<span class="operator">,</span> SIGNAL(routingError(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>))<span class="operator">,</span>
+                     <span class="keyword">this</span><span class="operator">,</span> SLOT(showErrorMessage(<span class="type"><a href="qgeoroutereply.html">QGeoRouteReply</a></span><span class="operator">::</span>Error<span class="operator">,</span><span class="type"><a href="../qt4/qstring.html">QString</a></span>)));
+
+             mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>statusBar()<span class="operator">-</span><span class="operator">&gt;</span>setText(<span class="string">&quot;Routing...&quot;</span>);
+             mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>statusBar()<span class="operator">-</span><span class="operator">&gt;</span>show();
+
+             nvg<span class="operator">-</span><span class="operator">&gt;</span>start();
+
+             connect(nvg<span class="operator">,</span> SIGNAL(finished())<span class="operator">,</span>
+                     mapsWidget<span class="operator">-</span><span class="operator">&gt;</span>statusBar()<span class="operator">,</span> SLOT(hide()));
+         }
+     }
+ }
+</pre>
+<p>And now we have basic support for calculating and displaying routes on the map. In addition to this, we could quite easily use the <a href="qgeoroute.html">QGeoRoute</a> object to show a list of directions and overall statistics about the journey. For more information see the documentation about <a href="qgeoroute.html">QGeoRoute</a>.</p>
+<p>In the final part of this tutorial, we will optimise the maps demo so far for mobile platforms in order to deploy it to a phone.</p>
+</div>
+<!-- @@@tutorials-mapsdemo-part4.html -->
+<p class="naviNextPrevious footerNavi">[Previous: <a href="tutorials-mapsdemo-part3.html">Part 3 - Listening to satellites</a>] [Next: <a href="tutorials-mapsdemo-part5.html">Part 5 - Tuning for mobile devices</a>]</p>
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

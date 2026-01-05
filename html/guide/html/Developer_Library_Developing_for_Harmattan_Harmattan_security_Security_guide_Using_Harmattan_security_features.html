@@ -1,0 +1,650 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using Harmattan security features</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 1, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using Harmattan security features</h1>
+<div id="bodyContent"><a id="Overview_of_application_security"></a>
+<h2><span class="mw-headline">Overview of application security</span></h2>
+<p>Application security refers to procedures used in the design, development, deployment, upgrade, and maintenance of an application to ensure that it functions according to the security policy used by it and the system it runs on. These procedures include, for example, <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Secure_coding.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Secure coding">secure coding</a>. This guide concentrates in giving instructions on how to use the Harmattan platform security framework to make your application secure. If Harmattan applications need to access protected resources or the application provides protected resources, they must be defined in the Aegis manifest file.</p>
+<p>A protected resource is a system resource or service that is not available by default for an application. Such resources are protected with the corresponding resource token or another credential. Applications are required to announce to which protected resources they request access, and to define if they provide the same kind of protected resources to other applications. For example, an application can access the cellular function, or a service can provide location services. Only the processes that have the required security credentials can access protected resources. Moreover, software from different software sources may be blocked from accessing certain resources.</p>
+<p>When assessing the security needs of your application, consider the following questions:</p>
+<ul>
+<li>Does your application need to access protected resources?
+<dl>
+<dd>If it does, you need to request any relevant protected resources. If this does not happen automatically with the SDK tools, see the instructions for creating the Aegis manifest file manually <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Creating_a_manifest_file_manually_with_Qt_SDK.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Creating a manifest file manually with Qt SDK">for the Qt SDK</a> and for the <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_a_manifest_file_manually_in_Scratchbox.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating a manifest file manually in Scratchbox">Platform SDK</a>.
+<ul>
+<li><a href="#Requesting_specific_user_accounts_and_groups" title="">Requesting specific user accounts and groups</a></li>
+<li><a href="#Requesting_supplementary_groups" title="">Requesting supplementary groups</a></li>
+<li><a href="#Requesting_POSIX_capabilities" title="">Requesting POSIX capabilities</a></li>
+<li><a href="#Requesting_resource_tokens" title="">Requesting resource tokens</a></li>
+<li><a href="#Requesting_an_application_identifier" title="">Requesting an application identifier</a></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>Do you need to protect the data your application handles?
+<dl>
+<dd>
+<ul>
+<li><a href="#Protecting_the_server.27s_data_store_by_using_encryption_and_signing" title="">Protecting the server's data store by using encryption and signing</a></li>
+<li><a href="#Protecting_the_server.27s_data_store_by_using_standard_Linux_permissions" title="">Protecting the server's data store by using standard Linux file permissions</a></li>
+<li><a href="#Protecting_the_server.27s_data_store_by_using_the_protected_storage_API" title="">Protecting the server's data store by using the protected storage API</a></li>
+<li><a href="#Protecting_the_server.27s_data_by_storing_it_in_.2Fhome.2Fuser.2Fprivate" title="">Protecting the server's data by storing it in /home/user/private</a></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>Does your application provide services for other applications?
+<dl>
+<dd>
+<ul>
+<li><a href="#Securing_the_communication_between_the_server_and_client_by_using_data_signing_and_encryption" title="">Securing the communication between the server and client by using data signing and encryption</a></li>
+<li><a href="#Protecting_the_server.27s_D-Bus_interface_by_using_resource_tokens" title="">Protecting the server's D-Bus interface by using resource tokens</a></li>
+<li><a href="#Protecting_the_server.27s_interfaces_by_using_server-enforced_access_control" title="">Protecting the server's interfaces by using server-enforced access control</a></li>
+<li><a href="#Protecting_the_application.27s_UNIX_socket_interface" title="">Protecting the application's UNIX socket interface</a></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>Does your application need to access Harmattan device certificates or store private keys?
+<dl>
+<dd>
+<ul>
+<li><a href="#Managing_certificates_with_Certificate_Manager" title="">Managing certificates with Certificate Manager</a></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>If you answer 'yes' to any of the questions, see the instructions that apply to your application.</p>
+<p>If you have no specific needs, you still have to consider <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Secure_coding.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Secure coding">secure coding</a>.</p>
+<a id="Providing_protected_resources"></a>
+<h3><span class="mw-headline">Providing protected resources</span></h3>
+<p>The following file provides an example of an Aegis manifest file for a server. The Aegis manifest file provides a number of interfaces over D-Bus. The example assumes that there is a global resource token, <code>TestToken</code>, in the system. The server in the example provides the following interfaces:</p>
+<ul>
+<li><code>com.nokia.server.datarequest</code> with the methods:
+<ul>
+<li><code>get_data</code></li>
+<li><code>get_raw_data</code></li>
+<li><code>check_data_status</code></li>
+</ul>
+<dl>
+<dd>For the <code>com.nokia.server.datarequest</code> interface, the server uses local resource tokens to protect the <code>get_data</code> ("get-data" resource token) and <code>get_raw_data</code> ("get-raw-data" resource token) methods. The <code>check_data_status</code> method should not be protected with any resource tokens.</dd>
+</dl>
+</li>
+<li><code>com.nokia.server.datainfo</code>
+<dl>
+<dd>For the <code>com.nokia.server.datainfo</code> interface, the server would like to use the global token <code>TestToken</code> to protect the entire interface.</dd>
+<dd>The binding to the service name is protected with a local <code>dbus-server-bind</code> token.</dd>
+</dl>
+</li>
+</ul>
+<p><br /></p>
+<pre>
+&lt;aegis&gt;
+        &lt;provide&gt;
+                &lt;credential name="get-data" /&gt;
+                &lt;credential name="get-raw-data" /&gt;
+                &lt;credential name="dbus-server-bind" /&gt;
+                &lt;dbus name="com.maemo.server" own="dbus-server-bind" bus="session"&gt;
+                        &lt;node name="/"&gt;
+                                &lt;interface name="server.datarequest"&gt;
+                                        &lt;method name="get_data"&gt;
+                                                &lt;annotation name="com.maemo.Aegis" value="get-data"/&gt;
+                                        &lt;/method&gt;
+                                        &lt;method name="get_raw_data"&gt;
+                                                &lt;annotation name="com.maemo.Aegis" value="get-raw-data"/&gt;
+                                        &lt;/method&gt;
+                                &lt;interface name="server.datainfo"&gt;
+                                        &lt;annotation name="com.maemo.Aegis" value="TestToken"/&gt;
+                                &lt;/interface&gt;
+                        &lt;/node&gt;
+                &lt;/dbus&gt;
+        &lt;/provide&gt;
+        &lt;request&gt;
+                &lt;credential name="dbus-server-bind" /&gt;
+                &lt;for path="/usr/bin/aegis-dbus-server" /&gt;
+        &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Creating_specific_user_accounts_and_groups"></a>
+<h3><span class="mw-headline">Creating specific user accounts and groups</span></h3>
+<p>To create specific user accounts and groups by using the Aegis manifest file, use the optional <code>&lt;account&gt;</code> element. The element creates users and groups when the application package is installed, even if you specify a non-existent group.</p>
+<p>To define the name and group for the account, use the <code>&lt;user&gt;</code> element within the <code>&lt;account&gt;</code> element:</p>
+<ul>
+<li><code>name</code> attribute is the user name (UID)</li>
+<li><code>group</code> attribute is the group name (GID)</li>
+</ul>
+<p>The following is an example of an <code>&lt;account&gt;</code> definition:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;account&gt;
+    &lt;user name=&quot;donald&quot; group=&quot;duck&quot;/&gt;
+    &lt;user name=&quot;mickey&quot; group=&quot;mouse&quot;/&gt;
+  &lt;/account&gt;
+&lt;/aegis&gt;
+</pre>
+<p><b>Note:</b> The users and groups created when the application package is installed are not removed if the application package itself is removed.</p>
+<a id="Requesting_specific_user_accounts_and_groups"></a>
+<h3><span class="mw-headline">Requesting specific user accounts and groups</span></h3>
+<p><b>Note:</b> You can only use an account created through an Aegis manifest file to run applications with the UID and GID defined in it. You cannot use the account, for example, to log into the device. In addition, the account does not have a home folder.</p>
+<p>To define the requested credential, use the value of the <code>name</code> attribute within a <code>&lt;credential&gt;</code> element. The general syntax is:</p>
+<pre>
+[namespace &quot;::&quot;] name
+</pre>
+<p>To request the system to run your application under a specific user identifier or group identifier, use the <code>UID::username</code> and <code>GID::groupname</code> attribute values. The UID and GID must already exist on the device or the request fails. To create new UIDs and GIDs, see section <a href="#Creating_specific_user_accounts_and_groups" title="">Creating specific user accounts and groups</a>.</p>
+<p>The following is an example of a <code>&lt;credential&gt;</code> definition:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+     &lt;credential name=&quot;UID::myuser&quot; /&gt;
+     &lt;credential name=&quot;GID::mygroup&quot; /&gt;
+     &lt;for path=&quot;/usr/bin/myapp&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Requesting_supplementary_groups"></a>
+<h3><span class="mw-headline">Requesting supplementary groups</span></h3>
+<p>To request to have the group included in supplementary groups, use the <code>GRP::group</code> attribute value.</p>
+<p>The following is an example of a supplementary group request:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+     &lt;credential name=&quot;GRP::dial-out&quot; /&gt;
+     &lt;for path=&quot;/usr/bin/myapp&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Requesting_POSIX_capabilities"></a>
+<h3><span class="mw-headline">Requesting POSIX capabilities</span></h3>
+<p>If your application needs any POSIX capabilities, the following example shows how to request POSIX capabilities for your application.</p>
+<p>Note that POSIX capabilities are sensitive credentials. Even if you use the request, whether you get the capabilities or not depends on the software source.</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+      &lt;credential name=&quot;CAP::chown&quot; /&gt;
+      &lt;credential name=&quot;CAP::kill&quot; /&gt;
+      &lt;for path=&quot;/usr/bin/myapp&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Requesting_resource_tokens"></a>
+<h3><span class="mw-headline">Requesting resource tokens</span></h3>
+<p>The Aegis manifest file syntax depends on the token that the application package needs to request. There are two types of tokens:</p>
+<ul>
+<li>Global tokens are declared in the <code>aegis-global-tokens</code> package. You can request these tokens directly in the <code>&lt;request&gt;</code> sections.
+<dl>
+<dd>The following is an example of a global token request:</dd>
+</dl>
+</li>
+</ul>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+      &lt;credential name=&quot;Cellular&quot; /&gt;
+      &lt;for path=&quot;/usr/bin/userdatamanager&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The above example states that whenever <code>/usr/bin/userdatamanager</code> is executed, its credential set includes the <code>Cellular</code> credential.</p>
+<ul>
+<li>Internal tokens can be provided by any package. When you request an internal token, you need to add the package name as the prefix in the name attribute.
+<dl>
+<dd>The following is an example of an Aegis manifest file requesting an internal token:</dd>
+</dl>
+</li>
+</ul>
+<p>A package called <code>cool-tools</code> includes the following <code>&lt;provide&gt;</code> section:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;provide&gt;
+     &lt;credential name=&quot;UserData&quot; /&gt;
+   &lt;/provide&gt;
+&lt;/aegis&gt;
+</pre>
+<p>To request this resource token, a package must include the following <code>&lt;request&gt;</code> section in its Aegis manifest file:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+      &lt;credential name=&quot;cool-tools::UserData&quot; /&gt;
+      &lt;for path=&quot;/usr/bin/userdatamanager&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Requesting_an_application_identifier"></a>
+<h3><span class="mw-headline">Requesting an application identifier</span></h3>
+<p>On the Harmattan system, the term 'application identifier' refers to a unique identifier for an application on the platform. Such a unique identifier can be used in order to keep application data secure. For more information, see <a href="#Protecting_the_server.27s_data_store_by_using_encryption_and_signing" title="">Protecting the server's data store by using encryption and signing</a>.</p>
+<p>By default, all binaries that have even an empty request in their Aegis manifest file get an application identifier in the format <code>AID::sw_source_name.packagename.</code>. To request different application identifiers for two or more binaries in the same package, add an additional <code>id</code> attribute in the <code>&lt;for&gt;</code> element of your request. The value of the <code>id</code> attribute is combined with the source domain and package name, and the resulting string is the actual application identifier (<code>AID::sw_source_name.packagename.id</code>).</p>
+<p>The following is an example of an application identifier request:</p>
+<pre>
+&lt;aegis&gt;
+   &lt;request&gt;
+      &lt;for path=&quot;/usr/bin/foo&quot; id=&quot;foo&quot; /&gt;
+   &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Requesting_additional_credentials_for_a_different_binary_from_plug-in_package"></a>
+<h3><span class="mw-headline">Requesting additional credentials for a different binary from plug-in package</span></h3>
+<p>If you are creating a plug-in that needs some credentials in order to access protected interfaces, you may need to request these credentials for the main application binary that usually resides in another package. In order to do that, the main application binary should have at least an empty manifest request in its package:</p>
+<pre>
+&lt;aegis&gt;
+     &lt;request&gt;
+         &lt;for path=&quot;/full/path/to/main/application&quot; /&gt;
+     &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>In order to request credentials for the main application binary package that includes the above Aegis manifest file, create the following Aegis manifest file:</p>
+<pre>
+&lt;aegis&gt;
+     &lt;request&gt;
+         &lt;credential name=&quot;cred_name_1&quot; /&gt;
+         &lt;credential name=&quot;cred_name_2&quot; /&gt;
+         &lt;for path=&quot;main_application_package::/full/path/to/main/application&quot; /&gt;
+     &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>In some cases, you may want the main application to drop unnecessary credentials before loading a plug-in (a shared library). This is a good practice if you want to limit the amount of credentials that plug-in has access to.</p>
+<a id="Dropping_the_credentials_to_the_level_of_the_plug-in"></a>
+<h4><span class="mw-headline">Dropping the credentials to the level of the plug-in</span></h4>
+<p>In order to drop the credentials to the level needed by a certain plug-in that the main application loads, an application should use the <a href="http://meego.gitorious.org/meego-platform-security/libcreds2/blobs/master/sys/creds.h#line416" class="external text" title="http://meego.gitorious.org/meego-platform-security/libcreds2/blobs/master/sys/creds.h#line416" rel="nofollow" target="_blank"><code>creds_confine2()</code> function from the <code>libcreds2</code> library</a>. Provide a full path to the plug-in (shared library) with the function. However, in order for this function to work, the plug-in package should not only request credentials for the main application in its manifest, but also for itself:</p>
+<pre>
+&lt;aegis&gt;
+     &lt;request&gt;
+         &lt;credential name=&quot;cred_name_1&quot; /&gt;
+         &lt;credential name=&quot;cred_name_2&quot; /&gt;
+         &lt;for path=&quot;main_application_package::/full/path/to/main/application&quot; /&gt;
+         &lt;for path=&quot;/full/path/to/the/plug-in&quot; /&gt;
+     &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>The main application should call <code>creds_confine2</code> providing the <code>/full/path/to/the/plug-in</code> before loading the plug-in (shared library).</p>
+<a id="Requesting_credentials_for_a_pre-started_application"></a>
+<h3><span class="mw-headline">Requesting credentials for a pre-started application</span></h3>
+<p>If your application is pre-started with the application launcher, you need one more line in your Aegis manifest file, which grants the same set of credentials to the application launcher binary:</p>
+<pre>
+&lt;aegis&gt;
+     &lt;request&gt;
+         &lt;credential name=&quot;cred_name_1&quot; /&gt;
+         &lt;credential name=&quot;cred_name_2&quot; /&gt;
+         &lt;for path=&quot;/usr/bin/myapp&quot; /&gt;
+         &lt;for path=&quot;applauncherd-launcher::/usr/bin/applauncherd.bin&quot; id=&quot;&quot; /&gt;
+     &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<p>This definition also makes sure that your application is started with the correct application identifier.</p>
+<p>Everything that is requested for the application binary must be requested to the application launcher binary as well.</p>
+<p>If you specify your own application identifier, you must also refer to the same identifier in the <code>for</code> statement for the application launcher:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;credential name=&quot;cred_name_1&quot; /&gt;
+    &lt;credential name=&quot;cred_name_2&quot; /&gt;
+    &lt;for path=&quot;/usr/bin/myapp&quot; id=&quot;myappid&quot; /&gt;
+    &lt;for path=&quot;applauncherd-launcher::/usr/bin/applauncherd.bin&quot; id=&quot;myappid&quot; /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Addressing_specific_security_needs"></a>
+<h2><span class="mw-headline">Addressing specific security needs</span></h2>
+<p>This section presents <a href="#Basic_example_of_server_and_client_communication" title="">a simple example of server and client applications</a> to demonstrate certain security features that applications can use. New features are gradually added to the example with references to <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo" rel="nofollow" target="_blank">corresponding branches in the repository</a>. The example uses Qt APIs. Therefore, you can more easily follow the examples if you are familiar with creating Qt applications.</p>
+<p>To evaluate which features your application needs, see the questions in <a href="#Overview_of_application_security" title="">Overview of application security</a>.</p>
+<a id="Providing_new_resource_tokens"></a>
+<h3><span class="mw-headline">Providing new resource tokens</span></h3>
+<p>To use the examples in the following sections, you must understand how to create new resource tokens in the Harmattan system. This is done with the <code>&lt;provide&gt;</code> element.</p>
+<p>Use the <code>&lt;provide&gt;</code> element to define credential tokens specific to your application. The <code>&lt;provide&gt;</code> element can contain one or more <code>&lt;credential&gt;</code> elements. Each <code>&lt;credential&gt;</code> definition defines a new application-specific token. The name you give in the <code>&lt;credential&gt;</code> element is implicitly prefixed with the name of the application package, and cannot have a namespace definition. You cannot provide a token that belongs to another package.</p>
+<p>The following example shows how to use the <code>&lt;provide&gt;</code> element:</p>
+<pre>
+&lt;aegis&gt; 
+   &lt;provide&gt; 
+      &lt;credential name=&quot;encrypt&quot;&gt; 
+          &lt;docstring&gt; 
+             A Token that is used for encrypting data. 
+          &lt;/docstring&gt; 
+      &lt;/credential&gt; 
+   &lt;/provide&gt; 
+&lt;/aegis&gt; 
+</pre>
+<a id="Basic_example_of_server_and_client_communication"></a>
+<h3><span class="mw-headline">Basic example of server and client communication</span></h3>
+<p>The <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/trees/master" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/trees/master" rel="nofollow" target="_blank">master branch</a> of the server and client application example contains the Qt implementation of the client and server without any additional security features. The server provides two interfaces:</p>
+<ul>
+<li><code>com.meego.mssf</code>, a D-Bus interface on the system bus</li>
+<li><code>/tmp/mssf.socket</code>, a Unix domain socket interface</li>
+</ul>
+<p>The only method, provided by the server over the <code>com.meego.mssf</code> D-Bus interface is <code>setState</code>, which enables setting the internal state of the server. The same functionality is available over the <code>/tmp/mssf.socket</code> local socket interface. The client program calls the server D-Bus interface with all possible states and tries to set a state by using local socket communication. For more information, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/master/client/client.cpp" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/master/client/client.cpp" rel="nofollow" target="_blank"><code>Client::run</code> method</a>.</p>
+<p>The server also provides a standard D-Bus configuration policy, <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/master/daemon/com.meego.mssf.conf" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/master/daemon/com.meego.mssf.conf" rel="nofollow" target="_blank"><code>com.meego.mssf.conf</code></a>, which allows all applications to access this interface. The daemon stores its configuration settings in the <code>/tmp/mssf-demo.storage</code> file and has two classes, <code>ConfigWriter</code> and <code>Configuration</code>, to access this storage.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:697px;"><a href="../figures/MSSF_Demo.png" class="image" title="Communication between server and client"><img alt="" src="../figures/MSSF_Demo.png" width="695" height="225" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Communication between server and client</div>
+</div>
+</div>
+<a id="Protecting_the_server.27s_data_store_by_using_standard_Linux_permissions"></a>
+<h3><span class="mw-headline">Protecting the server's data store by using standard Linux permissions</span></h3>
+<p>In the basic example above, the server uses the configuration data from the <code>/tmp/mssf-demo.storage</code> file. To protect the integrity and confidentiality of the data stored in this file, you can use the standard Linux file system permissions, which work in the same way on the device.</p>
+<p>As a number of online tutorials on Linux file system access control are available (for example, <a href="http://www.makelinux.net/alp/082.htm" class="external text" title="http://www.makelinux.net/alp/082.htm" rel="nofollow" target="_blank">File System Permissions</a>), all details of suitable setups for different use cases are not covered in this topic. Instead, one possible setting is presented in the example below.</p>
+<p>To allow only the server application to read and write in the data storage, and others only to read the storage, specify the permissions for the file in the following way:</p>
+<pre>
+    &nbsp;% ls -l /tmp/mssf-demo.storage
+      -rw-rw-r-- 1 appd appd 123 Jan 22 16:29 mssf-demo.storage
+</pre>
+<p>In this setting, the user and group that own the file are called <code>appd</code>, and only this user and group have a right to read and write in the file. Others are only allowed to read. You must <a href="#Creating_specific_user_accounts_and_groups" title="">create this user and group</a> and <a href="#Requesting_supplementary_groups" title="">request the corresponding group</a> in the Aegis manifest file of the server application.</p>
+<a id="Protecting_the_server.27s_data_store_by_using_encryption_and_signing"></a>
+<h3><span class="mw-headline">Protecting the server's data store by using encryption and signing</span></h3>
+<p>Protecting the configuration data file of the application server against offline attacks is necessary because data can be modified even if the device is switched off. Linux access control permissions cannot be used for this because they are not enforced when the device is switched off.</p>
+<p>The <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s1-daemon_crypto" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s1-daemon_crypto" rel="nofollow" target="_blank">next branch</a> presents a method to provide confidentiality of the daemon's configuration data by using encryption and decryption methods. This example does not guarantee the integrity of configuration data, because it does not use signing methods. To add integrity protection, use the signing and verification methods provided below.</p>
+<p>To see how encryption and signing of data transmitted from the server to client is added to the example, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/d63799991eabd151577044d4ea0f6d62dacf3876" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/d63799991eabd151577044d4ea0f6d62dacf3876" rel="nofollow" target="_blank">the difference between this branch and the previous one</a>.</p>
+<p>The main difference is the presence of a new class, <code>AegisCrypto</code>, which provides methods to sign and verify, as well as encrypt and decrypt the data. The daemon program uses this class to encrypt and decrypt the configuration data in the <code>ConfigWriter</code> class. For information on <code>AegisCrypto</code> API, see <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a>.</p>
+<p>If you take a look at the code inside the <code>AegisCrypto</code> class, you see that it uses methods declared in <a href="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_crypto.h" class="external text" title="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_crypto.h" rel="nofollow" target="_blank"><code>aegis_crypto.h</code></a> (<code>libaegis-crypto</code> library). This library provides a method to perform cryptographic operations by using the keys stored securely in the Trusted Execution Environment (TEE) of the device. For each cryptographic operation, a key is derived inside TEE from the device-specific symmetric key and the credential defined in the method. The credential can be either a resource token or an application identifier. (If a resource token is not specified, an application identifier is used by default.) The choice of credential defines, for example, which applications can decrypt the encrypted data. The security driver in the device ensures that the calling application possesses a credential specified in the method. The method returns the requested result only if this credential is found. In this example, only an application identifier is used, and therefore all the encryption and decryption calls succeed.</p>
+<p>A more detailed look at the simple <code>encryptData</code> method reveals that it first checks the input parameters and declares needed variables. After this, it calls the <code>aegis_crypto_encrypt</code> method, where it supplies the clear text data, its length, and the credential to be used for encryption (<code>token</code>), and receives the cipher text with its length. If something fails, the returned data is cleaned. If everything is successful, the data is copied and returned.</p>
+<p>The following example illustrates the <code>encryptData</code> method:</p>
+<pre>
+ 
+     if (aegis_crypto_encrypt(clearText.data(), clearText.length(), token, &amp;cipherText, &amp;cipherLength)&nbsp;!= aegis_crypto_ok)
+     {
+        aegis_crypto_free(cipherText);
+        qDebug(&quot;Failed to encrypt data:&nbsp;%s&quot;, aegis_crypto_last_error_str());
+        return QByteArray();
+     }  
+     QByteArray encrypted((char *)cipherText, cipherLength);
+     aegis_crypto_free(cipherText);
+     return encrypted;
+
+</pre>
+<a id="Protecting_the_server.27s_data_store_by_using_the_protected_storage_API"></a>
+<h3><span class="mw-headline">Protecting the server's data store by using the protected storage API</span></h3>
+<p>You can use another set of methods to store the configuration data securely and manage the file operations. These methods are defined in <a href="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_storage.h" class="external text" title="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_storage.h" rel="nofollow" target="_blank"><code>aegis-storage.h</code></a> provided by the <code>libaegis-crypto</code> library. You can use the methods to:</p>
+<ul>
+<li>Create a protected storage (such as a virtual container) for a number of files.</li>
+<li>Specify the credentials needed to access the protected storage (similar to the examples presented in <a href="#Protecting_the_server.27s_data_store_by_using_encryption_and_signing" title="">Protecting data store of a server with encryption and signing</a>).</li>
+</ul>
+<p>To learn how to use these methods, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s1-2-daemon_storage" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s1-2-daemon_storage" rel="nofollow" target="_blank">the next branch</a> of the server and client example.</p>
+<p>The main addition compared to the previous branch is a new class, <code>AegisStorage</code>, which operates with the protected storage content directly. It contains methods for reading and writing data into the files stored in the protected storage, and for cleaning the protected storage and listing the files.</p>
+<p>The most important functionality is in the <code>aegisStorageWrite</code> function:</p>
+<pre>
+        QSharedPointer&lt;storage&gt; aegisStorage(new storage(storageName, token, storage::vis_private, storage::prot_encrypted));
+        if (aegisStorage-&gt;put_file(storagePath, (void *)data.data(), data.length())&nbsp;!= 0)
+        {
+          qDebug(&quot;Failed To create or retrieve an Aegis-Storage location:&nbsp;%s&quot;, aegis_crypto_last_error_str());
+          return false;
+        }
+        aegisStorage-&gt;commit();
+</pre>
+<p>This function creates a new encrypted storage with a specified storage name. Because the function includes the flags <code>vis_private</code> and <code>prot_encrypted</code>, only the current application can read and write into the storage. The function also adds a new file into the storage with specified data and commits the storage. For more information about the different flags, see <a href="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_storage.h#line304" class="external text" title="http://meego.gitorious.org/meego-platform-security/aegis-crypto/blobs/master/include/aegis_storage.h#line304" rel="nofollow" target="_blank">lines 304-337 in the <code>aegis-storage.h</code> file</a>.</p>
+<a id="Protecting_the_server.27s_data_by_storing_it_in_.2Fhome.2Fuser.2Fprivate"></a>
+<h3><span class="mw-headline">Protecting the server's data by storing it in /home/user/private</span></h3>
+<p>AegisFS is a cryptographic userspace file system that enables mounting protected stores or zip files as directories anywhere in the file system. It starts automatically at boot time and mounts the directories defined in its configuration files. Applications can use these directories as any other directories in the system, provided that they have the necessary credentials. Almost all POSIX file system calls are supported including managing sub-directories, symbolic links and hard links, file locking, random access, regular file attributes and discretionary access control.</p>
+<p>AegisFS supports two types of directories. Signed directories are implemented by help of signed protected stores to guarantee data integrity. Typically anyone is free to read the files in them but modification is allowed only for processes that have a speficic resource token. Encrypted directories store their data in encrypted protected stores and both reading and writing require an access token.</p>
+<p>A number of platform packages define mountpoints for their own use by adding configuration files in the <code>/etc/aegisfs.d</code> directory. Each configuration file needs to be registered by command <code>aegisfs --install &lt;configuration-file&gt;</code>, which requires credential <code>aegisfs::AegisFSMountAdd</code>. Non-platform packages cannot register new mountpoints.</p>
+<p>The encrypted <code>/home/user/private</code> directory is available for all applications for storing sensitive information. Anything written to this directory will be automatically encrypted and available only to the package that created it.</p>
+<p>How does this work? Each binary mentioned in a security manifest is automatically assigned a special resource token called the application ID. It is of form <tt>AID::&lt;source-id&gt;.&lt;package-name&gt;.[&lt;binary-id&gt;]</tt>, for instance <tt>AID::com.nokia.maemo.aegis-crypto-tools.apscli</tt>. Processes that have not been assigned an application ID use the default <tt>AID::unknown.unknown.</tt>.</p>
+<p>When the aegisfs process that serves <code>/home/user/private</code> receives requests it checks what is the application ID of the caller and selects a private protected store for the directory contents accordingly. If the application ID has not been seen earlier, a new protected store is created and an empty directory is shown. To illustrate how this works.</p>
+<p>A remote developer shell through SSH connection does not have identity</p>
+<pre>
+ $ accli -qI
+ Credentials:
+         UID::user
+         GID::users
+         GRP::adm
+         GRP::dialout
+         GRP::video
+         GRP::pulse-access
+         GRP::users
+</pre>
+<p>...so everything it does in <code>/home/user/private</code> goes into the <tt>unknown</tt> store.</p>
+<pre>
+ $ date &gt; /home/user/private/edate
+ $ cat /home/user/private/edate 
+ Sat Jan  1 03:15:49 EET 2000
+ $ ls -l /home/user/private/
+ total 1
+ -rw-r--r--    1 user     users           29 Jan  1 03:15 edate
+</pre>
+<p>A local terminal on the other hand inherits its identity from the Home Screen application:</p>
+<pre>
+ $ accli -qI
+ Credentials:
+         UID::user
+         GID::users
+         SRC::com.nokia.maemo
+         AID::com.nokia.maemo.meegotouchhome-nokia.
+         meegotouchhome-nokia::meegotouchhome-nokia
+</pre>
+<p>So it has its own idea of what <code>/home/user/private</code> contains:</p>
+<pre>
+ $ ls -l /home/user/private/
+ total 0
+ $ date &gt; /home/user/private/edate
+ $ cat /home/user/private/edate
+ Sat Jan  1 03:19:55 EET 2000
+</pre>
+<p>Even if both clients created a file called <tt>/home/user/private/edate</tt> they are two physically different files encrypted by different keys and stored in two different protected stores:</p>
+<pre>
+ $ apscli -lu | grep ^private
+ private@com.nokia.maemo.meegotouchhome-nokia.:Pe
+ private@unknown.unknown.:Pe
+</pre>
+<p>To get identity a binary needs to be mentioned in a for-tag of a manifest. This is a minimal security manifest required to create a new application id:</p>
+<pre>
+ &lt;aegis&gt;
+   &lt;request policy="add"&gt;
+      &lt;for path="/opt/coolapp/mainbin" /&gt;
+   &lt;/request&gt;
+ &lt;/aegis&gt;
+</pre>
+<p>By default all binaries from the same package get the same application id, so they have the same view to <code>/home/user/private</code>. If the data must be accessible only by a single binary it can be given an optional binary ID in the manifest as <code>&lt;for path="/opt/coolapp/mainbin" id="mainbin"/&gt;</code>.</p>
+<a id="Securing_the_communication_between_the_server_and_client_by_using_data_signing_and_encryption"></a>
+<h3><span class="mw-headline">Securing the communication between the server and client by using data signing and encryption</span></h3>
+<p>To learn how to secure communication between the server and client, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/4f540726402cbd195da50df81cea374d5147d021" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/4f540726402cbd195da50df81cea374d5147d021" rel="nofollow" target="_blank">the next branch</a>.</p>
+<p>In this example, the server sends an encrypted reply over the Unix domain socket to the client:</p>
+<dl>
+<dd><tt>QByteArray encrypted = AegisCrypto::encryptData(data, Mssf::tokenName);</tt></dd>
+</dl>
+<p>The server uses the methods from the <code>AegisCrypto</code> class again, but this time it specifies a credential. This credential is the <code>Mssf::tokenName</code> variable, which contains the <code>mssf-demo::encrypt</code> internal resource token used to <a href="#Protecting_the_server.27s_data_store_by_using_encryption_and_signing" title="">derive the key for the encryption</a>. The server application also has <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/s2-client_shared-crypto/daemon/mssf-demo.aegis.xml" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/s2-client_shared-crypto/daemon/mssf-demo.aegis.xml" rel="nofollow" target="_blank">an Aegis manifest file</a> where it provides this new credential, and requests it and a number of other credentials.</p>
+<p>The client application also requests the new resource token in its <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/4f540726402cbd195da50df81cea374d5147d021" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/4f540726402cbd195da50df81cea374d5147d021" rel="nofollow" target="_blank">Aegis manifest file</a>, and uses the <code>AegisCrypto</code> class to decrypt the server reply:</p>
+<dl>
+<dd><tt>QDataStream byteStream(AegisCrypto::decryptData(data, Mssf::tokenName));</tt></dd>
+</dl>
+<a id="Protecting_the_server.27s_D-Bus_interface_by_using_resource_tokens"></a>
+<h3><span class="mw-headline">Protecting the server's D-Bus interface by using resource tokens</span></h3>
+<p>The master branch includes a D-Bus configuration file, which specifies that all applications can send messages and bind to this interface. To protect the D-Bus interface provided by the server, you must create a more restricted policy by using an Aegis manifest file, as shown in <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s3-daemon_aegis_dbus" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s3-daemon_aegis_dbus" rel="nofollow" target="_blank">the next branch</a>.</p>
+<p>The main difference to the master branch is that the <code>com.meego.mssf.conf</code> file is removed and <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/s3-daemon_aegis_dbus/daemon/mssf-demo.aegis.xml" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/blobs/s3-daemon_aegis_dbus/daemon/mssf-demo.aegis.xml" rel="nofollow" target="_blank">the server Aegis manifest file</a> is extended. The Aegis manifest file provides two new resource tokens: <code>MssfDBusServiceOwn</code> and <code>StateSetter</code>. <code>MssfDBusServiceOwn</code> is used to define which application can own the specified interface on a system bus:</p>
+<dl>
+<dd><tt>&lt;dbus name="com.meego.mssf" own="MssfDBusServiceOwn" bus="system"&gt;</tt></dd>
+</dl>
+<p><code>StateSetter</code> is used to specify the credential required to call a <code>setState</code> method:</p>
+<pre>
+    &lt;node name=&quot;/&quot;&gt;
+        &lt;interface name=&quot;com.meego.mssf&quot;&gt;
+           &lt;annotation name=&quot;com.maemo.Aegis&quot; value=&quot;&quot;/&gt;
+              &lt;method name=&quot;setState&quot;&gt;
+                &lt;annotation name=&quot;com.maemo.Aegis&quot; value=&quot;StateSetter&quot;/&gt;
+              &lt;/method&gt;
+       &lt;/interface&gt;
+    &lt;/node&gt;
+</pre>
+<p>The server also <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/643b6ed4912ac35f7b1e6e9b65c044b35d6cecc7" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/643b6ed4912ac35f7b1e6e9b65c044b35d6cecc7" rel="nofollow" target="_blank">requests both new credentials</a> in addition to the ones in the original Aegis manifest file.</p>
+<p>If you compile and start the client and server in this branch, you see that the client receives the message "Access denied" from the D-Bus daemon when trying to call the <code>setState</code> method. This happens because the client does not possess the required <code>mssf-demo::StateSetter</code> credential.</p>
+<p>To learn how to request the missing credential for the client, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s4-client_aegis_dbus" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s4-client_aegis_dbus" rel="nofollow" target="_blank">the next branch</a>. One line is added into <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3e158dece305232a3db5da0d1fef41a0b87feed" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3e158dece305232a3db5da0d1fef41a0b87feed" rel="nofollow" target="_blank">the client Aegis manifest file</a>, enabling the client to call the <code>setState</code> method from the <code>com.meego.mssf</code> interface.</p>
+<a id="Protecting_the_server.27s_interfaces_by_using_server-enforced_access_control"></a>
+<h3><span class="mw-headline">Protecting the server's interfaces by using server-enforced access control</span></h3>
+<p>Some cases demand a more secure or fine-grained solution than <a href="#Protecting_the_server.27s_D-Bus_interface_by_using_resource_tokens" title="">specifying a credential to call a particular method</a>. This means that access control decisions cannot be delegated to the D-Bus daemon, but the server must make the access decisions itself. In <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s5-daemon_libcreds_dbus" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commits/s5-daemon_libcreds_dbus" rel="nofollow" target="_blank">this example</a>, the server makes access control decisions itself using a special user space library, <code>libcreds2</code>.</p>
+<p>See <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3251e3b916e7116a7b207e91859b0db1464277c" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3251e3b916e7116a7b207e91859b0db1464277c" rel="nofollow" target="_blank">the changes that are needed to the daemon part</a>.</p>
+<p>You can use the <code>libcreds2</code> library through two APIs:</p>
+<ul>
+<li><a href="http://meego.gitorious.org/meego-platform-security/libcreds2/blobs/master/sys/creds.h" class="external text" title="http://meego.gitorious.org/meego-platform-security/libcreds2/blobs/master/sys/creds.h" rel="nofollow" target="_blank">C API</a></li>
+<li><a href="http://meego.gitorious.org/meego-platform-security/mssf-qt/blobs/master/src/creds/credentialsmanager.h" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-qt/blobs/master/src/creds/credentialsmanager.h" rel="nofollow" target="_blank">Qt wrapper <code>mssf-qt</code></a> for the main methods</li>
+</ul>
+<p>This example uses the Qt wrapper.</p>
+<p>In <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3251e3b916e7116a7b207e91859b0db1464277c" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e3251e3b916e7116a7b207e91859b0db1464277c" rel="nofollow" target="_blank">the example code</a>, you can see that the daemon defines two new resource tokens: <code>Stop_State</code> and <code>Clean_State</code>. These are required to perform calls to <code>setState</code> method to change the daemon state to <code>stop</code> or <code>clean</code>, respectively. (As presented in the <a href="#Protecting_the_server.27s_D-Bus_interface_by_using_resource_tokens" title="">previous section</a>, you also need the resource token required to invoke the <code>setState</code> method itself.) Other state changes do not require a token.</p>
+<p>The first daemon sets the credential value based on the requested state:</p>
+<pre>
+     switch ((Mssf::State)state)
+     {
+        case Mssf::Clean:
+                      credential = QLatin1String(&quot;mssf-demo::Clean_State&quot;);
+                      break;
+        case Mssf::Stopped:
+                      credential = QLatin1String(&quot;mssf-demo::Stop_State&quot;);
+                      break;
+        default:
+                      break;
+     }
+</pre>
+<p>Then, if a credential is needed to change the state, the daemon checks it in the following call:</p>
+<pre>
+      if (!DBusContextAccessManager::hasClientCredential(*this, credential, &amp;errorString))
+      {
+           qDebug() &lt;&lt; &quot;Failed to validate credential: &quot; &lt;&lt; errorString;
+           sendErrorReply(QDBusError::AccessDenied, &quot;Caller does not possess the correct credentials&quot;);
+           return false;
+      }
+</pre>
+<p>If the client does not possess the necessary credential, the daemon sends an error as a reply and does not change the state. If you compile and run this branch, you see that the client cannot set the <code>Clean</code> and <code>Stop</code> states because it does not have the necessary credentials. <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/2c0ce86dcea5558bdef7fecbf7cd0944d985243e" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/2c0ce86dcea5558bdef7fecbf7cd0944d985243e" rel="nofollow" target="_blank">The next branch</a> adds credentials to the client, enabling the client to set all possible states for the daemon.</p>
+<a id="Protecting_the_application.27s_UNIX_socket_interface"></a>
+<h3><span class="mw-headline">Protecting the application's UNIX socket interface</span></h3>
+<p>After protecting the D-Bus socket interface of the server, you must also protect the Unix local socket interface. Because there is no D-Bus daemon between the server and client, the server must use <code>libcreds2</code> library, as in <a href="#Protecting_the_server.27s_interfaces_by_using_server-enforced_access_control" title="">the previous example</a>.</p>
+<p>To learn how to protect the Unix local socket interface, see <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e436c46249e488e20c2171b50855e724b1844651" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/e436c46249e488e20c2171b50855e724b1844651" rel="nofollow" target="_blank">the changes required for the server</a>. In the Aegis manifest file, the server provides an additional resource token, <code>SocketSetter</code>, which is checked for all clients connecting over a Unix socket to the server.</p>
+<p>The server checks the client credentials in the following call:</p>
+<pre>
+    if (!CredentialsManager::hasSocketCredential(sockClient-&gt;socketDescriptor(), Mssf::SocketSetter, &amp;errorString))
+    {
+        qDebug() &lt;&lt; &quot;Failed to validate credential: &quot; &lt;&lt; errorString;
+    }
+</pre>
+<p>If the client does not have the required <code>mssf-demo::SocketSetter</code> credential, the error is printed and the state is not set. As in the previous example, if you compile and run this branch, you see that the client cannot set the state of the server through a Unix local socket interface. To succeed, the client must <a href="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/acaa1527cf6541b1647d4c8e617a9d4b70b122d9" class="external text" title="http://meego.gitorious.org/meego-platform-security/mssf-demo/commit/acaa1527cf6541b1647d4c8e617a9d4b70b122d9" rel="nofollow" target="_blank">request the <code>mssf-demo::SocketSetter</code> token in its Aegis manifest file</a>.</p>
+<a id="Managing_certificates_with_Certificate_Manager"></a>
+<h3><span class="mw-headline">Managing certificates with Certificate Manager</span></h3>
+<p>When communicating and authenticating with servers using the secure SSL/TLS protocol, take care of the integrity of the related X.509 certificates and the privacy of their private keys. For this purpose, the Harmattan platform provides a protected certificate store which is based on the protected storage implementation mentioned above.</p>
+<p>The integrity of the certificates must be protected because the authenticity of the remote servers is verified by using them. The device comes with a pre-installed set of root Certificate Authority (CA) certificates, which cannot be verified by any other means but just have to be trusted. An attacker that is able to inject malicious root CA certificates in the system can spoof SSL/TLS servers and perform a man-in-the-middle attack, for example, against secure connection to banking sites.</p>
+<p>When user certificates are used to log in to remote services, the security is based on the privacy of the private keys which are used to sign a challenge sent by a server. If private keys can be extracted from the system, they can be used to log in as the device owner and fake the owner's identity.</p>
+<p>On the other hand, it must be possible to install new CA certificates in the system to authenticate servers that are signed, for example, with a corporate key. To limit the damage a fake CA certificate can cause, they are divided into certificate domains according to the intended use:</p>
+<ul>
+<li>Each device comes with a pre-installed <code>common-ca</code> root certificate store, which cannot be modified by any means other than by an authorized software update from trusted source. These root certificates can be used for all purposes.</li>
+</ul>
+<ul>
+<li>The domains <code>ssl-ca</code>, <code>ssl-user</code>, <code>wifi-ca</code> and <code>wifi-user</code> contain the signing CA and user certificates for authenticating and logging in to SSL/TLS servers and WiFi access points. These domains can be modified by the Certificate management applet available in the settings, which allows adding and removing new CA and user certificates. The purpose of a certificate can be selected by the user at installation time.</li>
+</ul>
+<ul>
+<li>There are also the domains, <code>smime-ca</code>, <code>smime-user</code>, <code>codesign-ca</code> and <code>codesign-user</code>, for certificates used from S/MIME e-mail and code signing purposes. Currently there are no applications that would use these domains, so they are typically empty.</li>
+</ul>
+<p>Applications can use the secure certificate stores in one of three ways:</p>
+<ul>
+<li>Using the proprietary <code>aegis_certman.h</code> API.
+<dl>
+<dd>This is a low-level C-API that has been designed as an extension to the OpenSSL crypto and communication library. The function call, <code>aegis_certman_collect</code>, can be used to retrieve a populated certificate store of type <code>X509_STORE</code> that contains the certificates from one or more domains and used in the SSL handshake for authenticating the peer. An application that uses this function can rely on the integrity of the certificate set.</dd>
+</dl>
+</li>
+</ul>
+<ul>
+<li>Using the PKCS#11 interface.
+<dl>
+<dd>Applications that use the Network Security Services (NSS) crypto and communication library can configure <code>libaegis_certman.so.0</code> as a loadable security module and access the certificate stores in a secure way through it by using the NSS library's functions in the normal way. Only reading of certificates is currently supported through the PKCS#11 module.</dd>
+</dl>
+</li>
+</ul>
+<ul>
+<li>Reading certificates from the OpenSSL's default directory <code>/etc/ssl/certs</code>.
+<dl>
+<dd>This method is also secure because the directory is served by the secure file system which maps the contents of the directory to the combined contents of the <code>common-ca</code> and <code>ssl-ca</code> certificate stores.</dd>
+</dl>
+</li>
+</ul>
+<p>The last method is usually the easiest way to ensure the integrity of the root CA set. Since QNetwork uses this directory by default, all Qt applications that do not change the default settings use it with no further effort.</p>
+<p>If your application requires implementing secure authentication using the stored user certificates and private keys, it should use the functions of <code>aegis_certman.h</code> to iterate through the certificates stored for a purpose and to access their private keys, which are stored as encrypted PKCS#8 envelope files.</p>
+<p>Modifying the modifiable CA domains requires having one of resource tokens <code>CertCASSLAdd</code>, <code>CertCAWifiAdd</code>, <code>CertCASMIMEAdd</code> or <code>CertCACodeSignAdd</code>, depending on which certificate store is being modified. Using the private keys requires one of tokens <code>CertUserSSLUse</code>, <code>CertUserWifiUse</code>, <code>CertUserSMIMEUse</code> or <code>CertUserCodeSignUse</code> in the same way. All these resource tokens are declared in package <code>aegis-certman-common-ca</code> and must be prefixed by the package name. An application that requires modifying CA domains or getting access to the private keys must claim the respective resource tokens in its package manifest.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on security, see the following:</p>
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Secure_coding.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Secure coding">Secure coding</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_syntax.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest syntax">Aegis manifest syntax</a></li>
+<li><a href="http://meego.gitorious.org/meego-platform-security/manifest-schema/blobs/master/xsd/mssf1.xsd" class="external text" title="http://meego.gitorious.org/meego-platform-security/manifest-schema/blobs/master/xsd/mssf1.xsd" rel="nofollow" target="_blank">Aegis Manifest Schema</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Harmattan_security_FAQ.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Harmattan security FAQ">Harmattan Security FAQ</a>: Includes frequently asked questions about security components and how they affect applications.</li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_file_generation_tool.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest file generation tool">Aegis manifest file generation tool</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Creating_a_manifest_file_manually_with_Qt_SDK.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Creating a manifest file manually with Qt SDK">Creating the Aegis manifest file manually with Qt SDK</a></li>
+<li><a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_a_manifest_file_manually_in_Scratchbox.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating a manifest file manually in Scratchbox">Creating the Aegis manifest file manually with Platform SDK</a></li>
+<li><a href="http://www.itu.int/rec/T-REC-X.509-200508-I" class="external text" title="http://www.itu.int/rec/T-REC-X.509-200508-I" rel="nofollow" target="_blank">ITU-T Recommendation X.509</a>: Public-key and attribute certificate frameworks, International Telecommunications Union</li>
+<li><a href="http://www.rsa.com/rsalabs/node.asp?id=2124" class="external text" title="http://www.rsa.com/rsalabs/node.asp?id=2124" rel="nofollow" target="_blank">Public-Key Cryptography Standards (PKCS) PKCS#11</a>, RSA Laboratories</li>
+<li><a href="http://www.rsa.com/rsalabs/node.asp?id=2130" class="external text" title="http://www.rsa.com/rsalabs/node.asp?id=2130" rel="nofollow" target="_blank">Private-Key Information Syntax Standard PKCS#8</a>, RSA Laboratories</li>
+<li><a href="http://www.openssl.org/" class="external text" title="http://www.openssl.org/" rel="nofollow" target="_blank">OpenSSL</a></li>
+<li><a href="http://www.mozilla.org/projects/security/pki/nss/" class="external text" title="http://www.mozilla.org/projects/security/pki/nss/" rel="nofollow" target="_blank">Network Security Services (NSS)</a>, Mozilla</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

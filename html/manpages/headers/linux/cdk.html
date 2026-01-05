@@ -1,0 +1,561 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>cdk.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+
+<font color="#444444">/*
+ *      cdk.h  -- CDK interface definitions.
+ *
+ *      Copyright (C) 1996-1998  Stallion Technologies
+ *      Copyright (C) 1994-1996  Greg Ungerer.
+ *
+ *      This program is free software; you can redistribute it and/or modify
+ *      it under the terms of the GNU General Public License as published by
+ *      the Free Software Foundation; either version 2 of the License, or
+ *      (at your option) any later version.
+ *
+ *      This program is distributed in the hope that it will be useful,
+ *      but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *      GNU General Public License for more details.
+ *
+ *      You should have received a copy of the GNU General Public License
+ *      along with this program; if not, write to the Free Software
+ *      Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */</font>
+
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+<font color="#0000FF"><strong>#ifndef    _CDK_H</strong></font>
+<font color="#0000FF"><strong>#define    _CDK_H</strong></font>
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+
+<font color="#0000FF"><strong>#pragma    pack(2)</strong></font>
+
+<font color="#444444">/*
+ *      The following set of definitions is used to communicate with the
+ *      shared memory interface of the Stallion intelligent multiport serial
+ *      boards. The definitions in this file are taken directly from the
+ *      document titled &quot;Generic Stackable Interface, Downloader and
+ *      Communications Development Kit&quot;.
+ */</font>
+
+<font color="#444444">/*
+ *      Define the set of important shared memory addresses. These are
+ *      required to initialize the board and get things started. All of these
+ *      addresses are relative to the start of the shared memory.
+ */</font>
+<font color="#0000FF"><strong>#define    CDK_SIGADDR     0x200</strong></font>
+<font color="#0000FF"><strong>#define    CDK_FEATADDR    0x280</strong></font>
+<font color="#0000FF"><strong>#define    CDK_CDKADDR     0x300</strong></font>
+<font color="#0000FF"><strong>#define    CDK_RDYADDR     0x262</strong></font>
+
+<font color="#0000FF"><strong>#define    CDK_ALIVEMARKER 13</strong></font>
+
+<font color="#444444">/*
+ *      On hardware power up the ROMs located on the EasyConnection 8/64 will
+ *      fill out the following signature information into shared memory. This
+ *      way the host system can quickly determine that the board is present
+ *      and is operational.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkecpsig</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">magic</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">romver</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cputype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">panelid</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkecpsig_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    ECP_MAGIC       0x21504345</strong></font>
+
+<font color="#444444">/*
+ *      On hardware power up the ROMs located on the ONboard, Stallion and
+ *      Brumbys will fill out the following signature information into shared
+ *      memory. This way the host system can quickly determine that the board
+ *      is present and is operational.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkonbsig</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">magic0</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">magic1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">magic2</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">magic3</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">romver</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">memoff</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">memseg</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">amask0</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">pic</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">status</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">btype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">clkticks</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">clkspeed</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">amask1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">amask2</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkonbsig_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    ONB_MAGIC0      0xf2a7</strong></font>
+<font color="#0000FF"><strong>#define    ONB_MAGIC1      0xa149</strong></font>
+<font color="#0000FF"><strong>#define    ONB_MAGIC2      0x6352</strong></font>
+<font color="#0000FF"><strong>#define    ONB_MAGIC3      0xf121</strong></font>
+
+<font color="#444444">/*
+ *      Define the feature area structure. The feature area is the set of
+ *      startup parameters used by the slave image when it starts executing.
+ *      They allow for the specification of buffer sizes, debug trace, etc.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkfeature</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">debug</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">banner</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">etype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">nrdevs</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">brdspec</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txrqsize</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxrqsize</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkfeature_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    ETYP_DDK        0</strong></font>
+<font color="#0000FF"><strong>#define    ETYP_CDK        1</strong></font>
+
+<font color="#444444">/*
+ *      Define the CDK header structure. This is the info that the slave
+ *      environment sets up after it has been downloaded and started. It
+ *      essentially provides a memory map for the shared memory interface.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkhdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">command</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">status</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">port</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">mode</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">cmd_buf</font><font color="#4444FF">[</font><font color="#FF0000">14</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">alive_cnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">intrpt_mode</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">intrpt_id</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ver_release</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ver_modification</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ver_fix</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">deadman_restart</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">deadman</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">nrdevs</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">memp</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">hostp</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">slavep</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">hostreq</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">slavereq</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cmd_reserved</font><font color="#4444FF">[</font><font color="#FF0000">30</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkhdr_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    MODE_DDK        0</strong></font>
+<font color="#0000FF"><strong>#define    MODE_CDK        1</strong></font>
+
+<font color="#0000FF"><strong>#define    IMD_INTR        0x0</strong></font>
+<font color="#0000FF"><strong>#define    IMD_PPINTR      0x1</strong></font>
+<font color="#0000FF"><strong>#define    IMD_POLL        0xff</strong></font>
+
+<font color="#444444">/*
+ *      Define the memory mapping structure. This structure is pointed to by
+ *      the memp field in the stlcdkhdr struct. As many as these structures
+ *      as required are layed out in shared memory to define how the rest of
+ *      shared memory is divided up. There will be one for each port.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkmem</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">dtype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">offset</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkmem_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    TYP_UNDEFINED   0x0</strong></font>
+<font color="#0000FF"><strong>#define    TYP_ASYNCTRL    0x1</strong></font>
+<font color="#0000FF"><strong>#define    TYP_ASYNC       0x20</strong></font>
+<font color="#0000FF"><strong>#define    TYP_PARALLEL    0x40</strong></font>
+<font color="#0000FF"><strong>#define    TYP_SYNCX21     0x60</strong></font>
+
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+
+<font color="#444444">/*
+ *      Following is a set of defines and structures used to actually deal
+ *      with the serial ports on the board. Firstly is the set of commands
+ *      that can be applied to ports.
+ */</font>
+<font color="#0000FF"><strong>#define    ASYCMD          (((unsigned long) 'a') &lt;&lt; 8)</strong></font>
+
+<font color="#0000FF"><strong>#define    A_NULL          (ASYCMD | 0)</strong></font>
+<font color="#0000FF"><strong>#define    A_FLUSH         (ASYCMD | 1)</strong></font>
+<font color="#0000FF"><strong>#define    A_BREAK         (ASYCMD | 2)</strong></font>
+<font color="#0000FF"><strong>#define    A_GETPORT       (ASYCMD | 3)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETPORT       (ASYCMD | 4)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETPORTF      (ASYCMD | 5)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETPORTFTX    (ASYCMD | 6)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETPORTFRX    (ASYCMD | 7)</strong></font>
+<font color="#0000FF"><strong>#define    A_GETSIGNALS    (ASYCMD | 8)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETSIGNALS    (ASYCMD | 9)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETSIGNALSF   (ASYCMD | 10)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETSIGNALSFTX (ASYCMD | 11)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETSIGNALSFRX (ASYCMD | 12)</strong></font>
+<font color="#0000FF"><strong>#define    A_GETNOTIFY     (ASYCMD | 13)</strong></font>
+<font color="#0000FF"><strong>#define    A_SETNOTIFY     (ASYCMD | 14)</strong></font>
+<font color="#0000FF"><strong>#define    A_NOTIFY        (ASYCMD | 15)</strong></font>
+<font color="#0000FF"><strong>#define    A_PORTCTRL      (ASYCMD | 16)</strong></font>
+<font color="#0000FF"><strong>#define    A_GETSTATS      (ASYCMD | 17)</strong></font>
+<font color="#0000FF"><strong>#define    A_RQSTATE       (ASYCMD | 18)</strong></font>
+<font color="#0000FF"><strong>#define    A_FLOWSTATE     (ASYCMD | 19)</strong></font>
+<font color="#0000FF"><strong>#define    A_CLEARSTATS    (ASYCMD | 20)</strong></font>
+
+<font color="#444444">/*
+ *      Define those arguments used for simple commands.
+ */</font>
+<font color="#0000FF"><strong>#define    FLUSHRX         0x1</strong></font>
+<font color="#0000FF"><strong>#define    FLUSHTX         0x2</strong></font>
+
+<font color="#0000FF"><strong>#define    BREAKON         -1</strong></font>
+<font color="#0000FF"><strong>#define    BREAKOFF        -2</strong></font>
+
+<font color="#444444">/*
+ *      Define the port setting structure, and all those defines that go along
+ *      with it. Basically this structure defines the characteristics of this
+ *      port: baud rate, chars, parity, input/output char cooking etc.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">asyport</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">baudout</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">baudin</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">iflag</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">oflag</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">lflag</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">pflag</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">flow</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">spare1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">vtime</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">vmin</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">txlo</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">txhi</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">rxlo</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">rxhi</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">rxhog</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">spare2</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">csize</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">stopbs</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">parity</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">stopin</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">startin</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">stopout</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">startout</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">parmark</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">brkmark</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cc</font><font color="#4444FF">[</font><font color="#FF0000">11</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">asyport_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    PT_STOP1        0x0</strong></font>
+<font color="#0000FF"><strong>#define    PT_STOP15       0x1</strong></font>
+<font color="#0000FF"><strong>#define    PT_STOP2        0x2</strong></font>
+
+<font color="#0000FF"><strong>#define    PT_NOPARITY     0x0</strong></font>
+<font color="#0000FF"><strong>#define    PT_ODDPARITY    0x1</strong></font>
+<font color="#0000FF"><strong>#define    PT_EVENPARITY   0x2</strong></font>
+<font color="#0000FF"><strong>#define    PT_MARKPARITY   0x3</strong></font>
+<font color="#0000FF"><strong>#define    PT_SPACEPARITY  0x4</strong></font>
+
+<font color="#0000FF"><strong>#define    F_NONE          0x0</strong></font>
+<font color="#0000FF"><strong>#define    F_IXON          0x1</strong></font>
+<font color="#0000FF"><strong>#define    F_IXOFF         0x2</strong></font>
+<font color="#0000FF"><strong>#define    F_IXANY         0x4</strong></font>
+<font color="#0000FF"><strong>#define    F_IOXANY        0x8</strong></font>
+<font color="#0000FF"><strong>#define    F_RTSFLOW       0x10</strong></font>
+<font color="#0000FF"><strong>#define    F_CTSFLOW       0x20</strong></font>
+<font color="#0000FF"><strong>#define    F_DTRFLOW       0x40</strong></font>
+<font color="#0000FF"><strong>#define    F_DCDFLOW       0x80</strong></font>
+<font color="#0000FF"><strong>#define    F_DSROFLOW      0x100</strong></font>
+<font color="#0000FF"><strong>#define    F_DSRIFLOW      0x200</strong></font>
+
+<font color="#0000FF"><strong>#define    FI_NORX         0x1</strong></font>
+<font color="#0000FF"><strong>#define    FI_RAW          0x2</strong></font>
+<font color="#0000FF"><strong>#define    FI_ISTRIP       0x4</strong></font>
+<font color="#0000FF"><strong>#define    FI_UCLC         0x8</strong></font>
+<font color="#0000FF"><strong>#define    FI_INLCR        0x10</strong></font>
+<font color="#0000FF"><strong>#define    FI_ICRNL        0x20</strong></font>
+<font color="#0000FF"><strong>#define    FI_IGNCR        0x40</strong></font>
+<font color="#0000FF"><strong>#define    FI_IGNBREAK     0x80</strong></font>
+<font color="#0000FF"><strong>#define    FI_DSCRDBREAK   0x100</strong></font>
+<font color="#0000FF"><strong>#define    FI_1MARKBREAK   0x200</strong></font>
+<font color="#0000FF"><strong>#define    FI_2MARKBREAK   0x400</strong></font>
+<font color="#0000FF"><strong>#define    FI_XCHNGBREAK   0x800</strong></font>
+<font color="#0000FF"><strong>#define    FI_IGNRXERRS    0x1000</strong></font>
+<font color="#0000FF"><strong>#define    FI_DSCDRXERRS   0x2000</strong></font>
+<font color="#0000FF"><strong>#define    FI_1MARKRXERRS  0x4000</strong></font>
+<font color="#0000FF"><strong>#define    FI_2MARKRXERRS  0x8000</strong></font>
+<font color="#0000FF"><strong>#define    FI_XCHNGRXERRS  0x10000</strong></font>
+<font color="#0000FF"><strong>#define    FI_DSCRDNULL    0x20000</strong></font>
+
+<font color="#0000FF"><strong>#define    FO_OLCUC        0x1</strong></font>
+<font color="#0000FF"><strong>#define    FO_ONLCR        0x2</strong></font>
+<font color="#0000FF"><strong>#define    FO_OOCRNL       0x4</strong></font>
+<font color="#0000FF"><strong>#define    FO_ONOCR        0x8</strong></font>
+<font color="#0000FF"><strong>#define    FO_ONLRET       0x10</strong></font>
+<font color="#0000FF"><strong>#define    FO_ONL          0x20</strong></font>
+<font color="#0000FF"><strong>#define    FO_OBS          0x40</strong></font>
+<font color="#0000FF"><strong>#define    FO_OVT          0x80</strong></font>
+<font color="#0000FF"><strong>#define    FO_OFF          0x100</strong></font>
+<font color="#0000FF"><strong>#define    FO_OTAB1        0x200</strong></font>
+<font color="#0000FF"><strong>#define    FO_OTAB2        0x400</strong></font>
+<font color="#0000FF"><strong>#define    FO_OTAB3        0x800</strong></font>
+<font color="#0000FF"><strong>#define    FO_OCR1         0x1000</strong></font>
+<font color="#0000FF"><strong>#define    FO_OCR2         0x2000</strong></font>
+<font color="#0000FF"><strong>#define    FO_OCR3         0x4000</strong></font>
+<font color="#0000FF"><strong>#define    FO_OFILL        0x8000</strong></font>
+<font color="#0000FF"><strong>#define    FO_ODELL        0x10000</strong></font>
+
+<font color="#0000FF"><strong>#define    P_RTSLOCK       0x1</strong></font>
+<font color="#0000FF"><strong>#define    P_CTSLOCK       0x2</strong></font>
+<font color="#0000FF"><strong>#define    P_MAPRTS        0x4</strong></font>
+<font color="#0000FF"><strong>#define    P_MAPCTS        0x8</strong></font>
+<font color="#0000FF"><strong>#define    P_LOOPBACK      0x10</strong></font>
+<font color="#0000FF"><strong>#define    P_DTRFOLLOW     0x20</strong></font>
+<font color="#0000FF"><strong>#define    P_FAKEDCD       0x40</strong></font>
+
+<font color="#0000FF"><strong>#define    P_RXIMIN        0x10000</strong></font>
+<font color="#0000FF"><strong>#define    P_RXITIME       0x20000</strong></font>
+<font color="#0000FF"><strong>#define    P_RXTHOLD       0x40000</strong></font>
+
+<font color="#444444">/*
+ *      Define a structure to communicate serial port signal and data state
+ *      information.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">asysigs</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">signal</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">sigvalue</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">asysigs_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    DT_TXBUSY       0x1</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXEMPTY      0x2</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXLOW        0x4</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXHIGH       0x8</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXFULL       0x10</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXHOG        0x20</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXFLOWED     0x40</strong></font>
+<font color="#0000FF"><strong>#define    DT_TXBREAK      0x80</strong></font>
+
+<font color="#0000FF"><strong>#define    DT_RXBUSY       0x100</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXEMPTY      0x200</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXLOW        0x400</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXHIGH       0x800</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXFULL       0x1000</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXHOG        0x2000</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXFLOWED     0x4000</strong></font>
+<font color="#0000FF"><strong>#define    DT_RXBREAK      0x8000</strong></font>
+
+<font color="#0000FF"><strong>#define    SG_DTR          0x1</strong></font>
+<font color="#0000FF"><strong>#define    SG_DCD          0x2</strong></font>
+<font color="#0000FF"><strong>#define    SG_RTS          0x4</strong></font>
+<font color="#0000FF"><strong>#define    SG_CTS          0x8</strong></font>
+<font color="#0000FF"><strong>#define    SG_DSR          0x10</strong></font>
+<font color="#0000FF"><strong>#define    SG_RI           0x20</strong></font>
+
+<font color="#444444">/*
+ *      Define the notification setting structure. This is used to tell the
+ *      port what events we want to be informed about. Fields here use the
+ *      same defines as for the asysigs structure above.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">asynotify</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">ctrl</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">signal</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">sigvalue</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">asynotify_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Define the port control structure. It is used to do fine grain
+ *      control operations on the port.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxctrl</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txctrl</font><font color="#4444FF">;</font>
+        <strong>char</strong>           <font color="#2040A0">rximdch</font><font color="#4444FF">;</font>
+        <strong>char</strong>           <font color="#2040A0">tximdch</font><font color="#4444FF">;</font>
+        <strong>char</strong>           <font color="#2040A0">spare1</font><font color="#4444FF">;</font>
+        <strong>char</strong>           <font color="#2040A0">spare2</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">asyctrl_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define    CT_ENABLE       0x1</strong></font>
+<font color="#0000FF"><strong>#define    CT_DISABLE      0x2</strong></font>
+<font color="#0000FF"><strong>#define    CT_STOP         0x4</strong></font>
+<font color="#0000FF"><strong>#define    CT_START        0x8</strong></font>
+<font color="#0000FF"><strong>#define    CT_STARTFLOW    0x10</strong></font>
+<font color="#0000FF"><strong>#define    CT_STOPFLOW     0x20</strong></font>
+<font color="#0000FF"><strong>#define    CT_SENDCHR      0x40</strong></font>
+
+<font color="#444444">/*
+ *      Define the stats structure kept for each port. This is a useful set
+ *      of data collected for each port on the slave. The A_GETSTATS command
+ *      is used to retrieve this data from the slave.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">asystats</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">opens</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txchars</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxchars</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txringq</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxringq</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txmsgs</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxmsgs</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txflushes</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxflushes</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">overruns</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">framing</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">parity</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">ringover</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">lost</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxstart</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxstop</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txstart</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txstop</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">dcdcnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">dtrcnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">ctscnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rtscnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">dsrcnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">ricnt</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">txbreaks</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rxbreaks</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">signals</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">state</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">hwid</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">asystats_t</font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+
+<font color="#444444">/*
+ *      All command and control communication with a device on the slave is
+ *      via a control block in shared memory. Each device has its own control
+ *      block, defined by the following structure. The control block allows
+ *      the host to open, close and control the device on the slave.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkctrl</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">open</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">close</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">openarg</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">closearg</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">cmd</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">status</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">args</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkctrl_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Each device on the slave passes data to and from the host via a ring
+ *      queue in shared memory. Define a ring queue structure to hold the
+ *      vital information about each ring queue. Two ring queues will be
+ *      allocated for each port, one for receive data and one for transmit
+ *      data.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkasyrq</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">offset</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">size</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">head</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">tail</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkasyrq_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Each asynchronous port is defined in shared memory by the following
+ *      structure. It contains a control block to command a device, and also
+ *      the necessary data channel information as well.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">cdkasy</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">cdkctrl_t</font>  <font color="#2040A0">ctrl</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">notify</font><font color="#4444FF">;</font>
+        <font color="#2040A0">asynotify_t</font>        <font color="#2040A0">changed</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">receive</font><font color="#4444FF">;</font>
+        <font color="#2040A0">cdkasyrq_t</font> <font color="#2040A0">rxq</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">transmit</font><font color="#4444FF">;</font>
+        <font color="#2040A0">cdkasyrq_t</font> <font color="#2040A0">txq</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">cdkasy_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#pragma    pack()</strong></font>
+
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+
+<font color="#444444">/*
+ *      Define the set of ioctls used by the driver to do special things
+ *      to the board. These include interrupting it, and initializing
+ *      the driver after board startup and shutdown.
+ */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/ioctl.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define    STL_BINTR       _IO('s',20)</strong></font>
+<font color="#0000FF"><strong>#define    STL_BSTART      _IO('s',21)</strong></font>
+<font color="#0000FF"><strong>#define    STL_BSTOP       _IO('s',22)</strong></font>
+<font color="#0000FF"><strong>#define    STL_BRESET      _IO('s',23)</strong></font>
+
+<font color="#444444">/*
+ *      Define a set of ioctl extensions, used to get at special stuff.
+ */</font>
+<font color="#0000FF"><strong>#define    STL_GETPFLAG    _IO('s',80)</strong></font>
+<font color="#0000FF"><strong>#define    STL_SETPFLAG    _IO('s',81)</strong></font>
+
+<font color="#444444"><i>/*****************************************************************************/</i></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

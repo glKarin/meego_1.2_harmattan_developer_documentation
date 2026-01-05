@@ -1,0 +1,610 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>nameser.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * Copyright (c) 1983, 1989, 1993
+ *    The Regents of the University of California.  All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 4. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ */</font>
+
+<font color="#444444">/*
+ * Copyright (c) 2004 by Internet Systems Consortium, Inc. (&quot;ISC&quot;)
+ * Copyright (c) 1996-1999 by Internet Software Consortium.
+ *
+ * Permission to use, copy, modify, and distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND INTERNET SOFTWARE CONSORTIUM DISCLAIMS
+ * ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL INTERNET SOFTWARE
+ * CONSORTIUM BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+ * DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+ * PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
+ * ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
+ * SOFTWARE.
+ */</font>
+
+<font color="#444444">/*
+ *      $BINDId: nameser.h,v 8.37 2000/03/30 21:16:49 vixie Exp $
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _ARPA_NAMESER_H_</strong></font>
+<font color="#0000FF"><strong>#define _ARPA_NAMESER_H_</strong></font>
+
+<font color="#444444">/*! \file */</font>
+
+<font color="#0000FF"><strong>#define BIND_4_COMPAT</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/param.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#if (!defined(BSD)) || (BSD &lt; 199306)</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/bitypes.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/cdefs.h&gt;</font></strong></font>
+
+<font color="#444444">/*%
+ * Revision information.  This is the release date in YYYYMMDD format.
+ * It can change every day so the right thing to do with it is use it
+ * in preprocessor commands such as &quot;#if (__NAMESER &gt; 19931104)&quot;.  Do not
+ * compare for equality; rather, use it to determine whether your libbind.a
+ * contains a new enough lib/nameser/ to support the feature you need.
+ */</font>
+
+<font color="#0000FF"><strong>#define __NAMESER  19991006<font color="#444444">  /*%&lt; New interface version stamp. */</font></strong></font>
+<font color="#444444">/*
+ * Define constants based on RFC 883, RFC 1034, RFC 1035
+ */</font>
+<font color="#0000FF"><strong>#define NS_PACKETSZ        512<font color="#444444">       /*%&lt; default UDP packet size */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_MAXDNAME        1025<font color="#444444">      /*%&lt; maximum domain name */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_MAXMSG  65535<font color="#444444">     /*%&lt; maximum message size */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_MAXCDNAME       255<font color="#444444">       /*%&lt; maximum compressed domain name */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_MAXLABEL        63<font color="#444444">        /*%&lt; maximum length of domain label */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_HFIXEDSZ        12<font color="#444444">        /*%&lt; #/bytes of fixed data in header */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_QFIXEDSZ        4<font color="#444444"> /*%&lt; #/bytes of fixed data in query */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_RRFIXEDSZ       10<font color="#444444">        /*%&lt; #/bytes of fixed data in r record */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_INT32SZ 4<font color="#444444"> /*%&lt; #/bytes of data in a u_int32_t */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_INT16SZ 2<font color="#444444"> /*%&lt; #/bytes of data in a u_int16_t */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_INT8SZ  1<font color="#444444"> /*%&lt; #/bytes of data in a u_int8_t */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_INADDRSZ        4<font color="#444444"> /*%&lt; IPv4 T_A */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_IN6ADDRSZ       16<font color="#444444">        /*%&lt; IPv6 T_AAAA */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_CMPRSFLGS       0xc0<font color="#444444">      /*%&lt; Flag bits indicating name compression. */</font></strong></font>
+<font color="#0000FF"><strong>#define NS_DEFAULTPORT     53<font color="#444444">        /*%&lt; For both TCP and UDP. */</font></strong></font>
+<font color="#444444">/*
+ * These can be expanded with synonyms, just keep ns_parse.c:ns_parserecord()
+ * in synch with it.
+ */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_sect</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_s_qd</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,              <font color="#444444">/*%&lt; Query: Question. */</font>
+        <font color="#2040A0">ns_s_zn</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,              <font color="#444444">/*%&lt; Update: Zone. */</font>
+        <font color="#2040A0">ns_s_an</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,              <font color="#444444">/*%&lt; Query: Answer. */</font>
+        <font color="#2040A0">ns_s_pr</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,              <font color="#444444">/*%&lt; Update: Prerequisites. */</font>
+        <font color="#2040A0">ns_s_ns</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,              <font color="#444444">/*%&lt; Query: Name servers. */</font>
+        <font color="#2040A0">ns_s_ud</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,              <font color="#444444">/*%&lt; Update: Update. */</font>
+        <font color="#2040A0">ns_s_ar</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,              <font color="#444444">/*%&lt; Query|Update: Additional records. */</font>
+        <font color="#2040A0">ns_s_max</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_sect</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*%
+ * This is a message handle.  It is caller allocated and has no dynamic data.
+ * This structure is intended to be opaque to all but ns_parse.c, thus the
+ * leading _'s on the member names.  Use the accessor functions, not the _'s.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">__ns_msg</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>const</strong> <font color="#2040A0">u_char</font>      <font color="#4444FF">*</font><font color="#2040A0">_msg</font>, <font color="#4444FF">*</font><font color="#2040A0">_eom</font><font color="#4444FF">;</font>
+        <font color="#2040A0">u_int16_t</font>  <font color="#2040A0">_id</font>, <font color="#2040A0">_flags</font>, <font color="#2040A0">_counts</font><font color="#4444FF">[</font><font color="#2040A0">ns_s_max</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>const</strong> <font color="#2040A0">u_char</font>      <font color="#4444FF">*</font><font color="#2040A0">_sections</font><font color="#4444FF">[</font><font color="#2040A0">ns_s_max</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ns_sect</font>            <font color="#2040A0">_sect</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">_rrnum</font><font color="#4444FF">;</font>
+        <strong>const</strong> <font color="#2040A0">u_char</font>      <font color="#4444FF">*</font><font color="#2040A0">_msg_ptr</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_msg</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Private data structure - do not use from outside library. */</font>
+<strong>struct</strong> <font color="#2040A0">_ns_flagdata</font> <font color="#4444FF"><strong>{</strong></font>  <strong>int</strong> <font color="#2040A0">mask</font>, <font color="#2040A0">shift</font><font color="#4444FF">;</font>  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>const</strong> <strong>struct</strong> <font color="#2040A0">_ns_flagdata</font> <font color="#2040A0">_ns_flagdata</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Accessor macros - this is part of the public interface. */</font>
+
+<font color="#0000FF"><strong>#define ns_msg_id(handle) ((handle)._id + 0)</strong></font>
+<font color="#0000FF"><strong>#define ns_msg_base(handle) ((handle)._msg + 0)</strong></font>
+<font color="#0000FF"><strong>#define ns_msg_end(handle) ((handle)._eom + 0)</strong></font>
+<font color="#0000FF"><strong>#define ns_msg_size(handle) ((handle)._eom - (handle)._msg)</strong></font>
+<font color="#0000FF"><strong>#define ns_msg_count(handle, section) ((handle)._counts[section] + 0)</strong></font>
+
+<font color="#444444">/*%
+ * This is a parsed record.  It is caller allocated and has no dynamic data.
+ */</font>
+<strong>typedef</strong>        <strong>struct</strong> <font color="#2040A0">__ns_rr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong>           <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#2040A0">NS_MAXDNAME</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">u_int16_t</font>  <font color="#2040A0">type</font><font color="#4444FF">;</font>
+        <font color="#2040A0">u_int16_t</font>  <font color="#2040A0">rr_class</font><font color="#4444FF">;</font>
+        <font color="#2040A0">u_int32_t</font>  <font color="#2040A0">ttl</font><font color="#4444FF">;</font>
+        <font color="#2040A0">u_int16_t</font>  <font color="#2040A0">rdlength</font><font color="#4444FF">;</font>
+        <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>        <font color="#2040A0">rdata</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_rr</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Accessor macros - this is part of the public interface. */</font>
+<font color="#0000FF"><strong>#define ns_rr_name(rr)     (((rr).name[0] != '\0') ? (rr).name : <font color="#008000">&quot;.&quot;</font>)</strong></font>
+<font color="#0000FF"><strong>#define ns_rr_type(rr)     ((ns_type)((rr).type + 0))</strong></font>
+<font color="#0000FF"><strong>#define ns_rr_class(rr)    ((ns_class)((rr).rr_class + 0))</strong></font>
+<font color="#0000FF"><strong>#define ns_rr_ttl(rr)      ((rr).ttl + 0)</strong></font>
+<font color="#0000FF"><strong>#define ns_rr_rdlen(rr)    ((rr).rdlength + 0)</strong></font>
+<font color="#0000FF"><strong>#define ns_rr_rdata(rr)    ((rr).rdata + 0)</strong></font>
+
+<font color="#444444">/*%
+ * These don't have to be in the same order as in the packet flags word,
+ * and they can even overlap in some cases, but they will need to be kept
+ * in synch with ns_parse.c:ns_flagdata[].
+ */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_flag</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_f_qr</font>,           <font color="#444444">/*%&lt; Question/Response. */</font>
+        <font color="#2040A0">ns_f_opcode</font>,               <font color="#444444">/*%&lt; Operation code. */</font>
+        <font color="#2040A0">ns_f_aa</font>,           <font color="#444444">/*%&lt; Authoritative Answer. */</font>
+        <font color="#2040A0">ns_f_tc</font>,           <font color="#444444">/*%&lt; Truncation occurred. */</font>
+        <font color="#2040A0">ns_f_rd</font>,           <font color="#444444">/*%&lt; Recursion Desired. */</font>
+        <font color="#2040A0">ns_f_ra</font>,           <font color="#444444">/*%&lt; Recursion Available. */</font>
+        <font color="#2040A0">ns_f_z</font>,                    <font color="#444444">/*%&lt; MBZ. */</font>
+        <font color="#2040A0">ns_f_ad</font>,           <font color="#444444">/*%&lt; Authentic Data (DNSSEC). */</font>
+        <font color="#2040A0">ns_f_cd</font>,           <font color="#444444">/*%&lt; Checking Disabled (DNSSEC). */</font>
+        <font color="#2040A0">ns_f_rcode</font>,                <font color="#444444">/*%&lt; Response code. */</font>
+        <font color="#2040A0">ns_f_max</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_flag</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*%
+ * Currently defined opcodes.
+ */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_opcode</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_o_query</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,           <font color="#444444">/*%&lt; Standard query. */</font>
+        <font color="#2040A0">ns_o_iquery</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,  <font color="#444444">/*%&lt; Inverse query (deprecated/unsupported). */</font>
+        <font color="#2040A0">ns_o_status</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,  <font color="#444444">/*%&lt; Name server status query (unsupported). */</font>
+                                <font color="#444444">/* Opcode 3 is undefined/reserved. */</font>
+        <font color="#2040A0">ns_o_notify</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,  <font color="#444444">/*%&lt; Zone change notification. */</font>
+        <font color="#2040A0">ns_o_update</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,  <font color="#444444">/*%&lt; Zone update message. */</font>
+        <font color="#2040A0">ns_o_max</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_opcode</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*%
+ * Currently defined response codes.
+ */</font>
+<strong>typedef</strong>        <strong>enum</strong> <font color="#2040A0">__ns_rcode</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_r_noerror</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>, <font color="#444444">/*%&lt; No error occurred. */</font>
+        <font color="#2040A0">ns_r_formerr</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>, <font color="#444444">/*%&lt; Format error. */</font>
+        <font color="#2040A0">ns_r_servfail</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,        <font color="#444444">/*%&lt; Server failure. */</font>
+        <font color="#2040A0">ns_r_nxdomain</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,        <font color="#444444">/*%&lt; Name error. */</font>
+        <font color="#2040A0">ns_r_notimpl</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>, <font color="#444444">/*%&lt; Unimplemented. */</font>
+        <font color="#2040A0">ns_r_refused</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>, <font color="#444444">/*%&lt; Operation refused. */</font>
+        <font color="#444444">/* these are for BIND_UPDATE */</font>
+        <font color="#2040A0">ns_r_yxdomain</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,        <font color="#444444">/*%&lt; Name exists */</font>
+        <font color="#2040A0">ns_r_yxrrset</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>, <font color="#444444">/*%&lt; RRset exists */</font>
+        <font color="#2040A0">ns_r_nxrrset</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>, <font color="#444444">/*%&lt; RRset does not exist */</font>
+        <font color="#2040A0">ns_r_notauth</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>, <font color="#444444">/*%&lt; Not authoritative for zone */</font>
+        <font color="#2040A0">ns_r_notzone</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,        <font color="#444444">/*%&lt; Zone of record different from zone section */</font>
+        <font color="#2040A0">ns_r_max</font> <font color="#4444FF">=</font> <font color="#FF0000">11</font>,
+        <font color="#444444">/* The following are EDNS extended rcodes */</font>
+        <font color="#2040A0">ns_r_badvers</font> <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+        <font color="#444444">/* The following are TSIG errors */</font>
+        <font color="#2040A0">ns_r_badsig</font> <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+        <font color="#2040A0">ns_r_badkey</font> <font color="#4444FF">=</font> <font color="#FF0000">17</font>,
+        <font color="#2040A0">ns_r_badtime</font> <font color="#4444FF">=</font> <font color="#FF0000">18</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_rcode</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* BIND_UPDATE */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_update_operation</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_uop_delete</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+        <font color="#2040A0">ns_uop_add</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">ns_uop_max</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_update_operation</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*%
+ * This structure is used for TSIG authenticated messages
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ns_tsig_key</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong> <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#2040A0">NS_MAXDNAME</font><font color="#4444FF">]</font>, <font color="#2040A0">alg</font><font color="#4444FF">[</font><font color="#2040A0">NS_MAXDNAME</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">ns_tsig_key</font> <font color="#2040A0">ns_tsig_key</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*%
+ * This structure is used for TSIG authenticated TCP messages
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">counter</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">dst_key</font> <font color="#4444FF">*</font><font color="#2040A0">key</font><font color="#4444FF">;</font>
+        <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">ctx</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sig</font><font color="#4444FF">[</font><font color="#2040A0">NS_PACKETSZ</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">siglen</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#2040A0">ns_tcp_tsig_state</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define NS_TSIG_FUDGE 300</strong></font>
+<font color="#0000FF"><strong>#define NS_TSIG_TCP_COUNT 100</strong></font>
+<font color="#0000FF"><strong>#define NS_TSIG_ALG_HMAC_MD5 <font color="#008000">&quot;HMAC-MD5.SIG-ALG.REG.INT&quot;</font></strong></font>
+
+<font color="#0000FF"><strong>#define NS_TSIG_ERROR_NO_TSIG -10</strong></font>
+<font color="#0000FF"><strong>#define NS_TSIG_ERROR_NO_SPACE -11</strong></font>
+<font color="#0000FF"><strong>#define NS_TSIG_ERROR_FORMERR -12</strong></font>
+
+<font color="#444444">/*%
+ * Currently defined type values for resources and queries.
+ */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_type</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_t_invalid</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>, <font color="#444444">/*%&lt; Cookie. */</font>
+        <font color="#2040A0">ns_t_a</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,               <font color="#444444">/*%&lt; Host address. */</font>
+        <font color="#2040A0">ns_t_ns</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,              <font color="#444444">/*%&lt; Authoritative server. */</font>
+        <font color="#2040A0">ns_t_md</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,              <font color="#444444">/*%&lt; Mail destination. */</font>
+        <font color="#2040A0">ns_t_mf</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,              <font color="#444444">/*%&lt; Mail forwarder. */</font>
+        <font color="#2040A0">ns_t_cname</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,           <font color="#444444">/*%&lt; Canonical name. */</font>
+        <font color="#2040A0">ns_t_soa</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,             <font color="#444444">/*%&lt; Start of authority zone. */</font>
+        <font color="#2040A0">ns_t_mb</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,              <font color="#444444">/*%&lt; Mailbox domain name. */</font>
+        <font color="#2040A0">ns_t_mg</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,              <font color="#444444">/*%&lt; Mail group member. */</font>
+        <font color="#2040A0">ns_t_mr</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,              <font color="#444444">/*%&lt; Mail rename name. */</font>
+        <font color="#2040A0">ns_t_null</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,           <font color="#444444">/*%&lt; Null resource record. */</font>
+        <font color="#2040A0">ns_t_wks</font> <font color="#4444FF">=</font> <font color="#FF0000">11</font>,            <font color="#444444">/*%&lt; Well known service. */</font>
+        <font color="#2040A0">ns_t_ptr</font> <font color="#4444FF">=</font> <font color="#FF0000">12</font>,            <font color="#444444">/*%&lt; Domain name pointer. */</font>
+        <font color="#2040A0">ns_t_hinfo</font> <font color="#4444FF">=</font> <font color="#FF0000">13</font>,  <font color="#444444">/*%&lt; Host information. */</font>
+        <font color="#2040A0">ns_t_minfo</font> <font color="#4444FF">=</font> <font color="#FF0000">14</font>,  <font color="#444444">/*%&lt; Mailbox information. */</font>
+        <font color="#2040A0">ns_t_mx</font> <font color="#4444FF">=</font> <font color="#FF0000">15</font>,             <font color="#444444">/*%&lt; Mail routing information. */</font>
+        <font color="#2040A0">ns_t_txt</font> <font color="#4444FF">=</font> <font color="#FF0000">16</font>,            <font color="#444444">/*%&lt; Text strings. */</font>
+        <font color="#2040A0">ns_t_rp</font> <font color="#4444FF">=</font> <font color="#FF0000">17</font>,             <font color="#444444">/*%&lt; Responsible person. */</font>
+        <font color="#2040A0">ns_t_afsdb</font> <font color="#4444FF">=</font> <font color="#FF0000">18</font>,  <font color="#444444">/*%&lt; AFS cell database. */</font>
+        <font color="#2040A0">ns_t_x25</font> <font color="#4444FF">=</font> <font color="#FF0000">19</font>,            <font color="#444444">/*%&lt; X_25 calling address. */</font>
+        <font color="#2040A0">ns_t_isdn</font> <font color="#4444FF">=</font> <font color="#FF0000">20</font>,           <font color="#444444">/*%&lt; ISDN calling address. */</font>
+        <font color="#2040A0">ns_t_rt</font> <font color="#4444FF">=</font> <font color="#FF0000">21</font>,             <font color="#444444">/*%&lt; Router. */</font>
+        <font color="#2040A0">ns_t_nsap</font> <font color="#4444FF">=</font> <font color="#FF0000">22</font>,           <font color="#444444">/*%&lt; NSAP address. */</font>
+        <font color="#2040A0">ns_t_nsap_ptr</font> <font color="#4444FF">=</font> <font color="#FF0000">23</font>,       <font color="#444444">/*%&lt; Reverse NSAP lookup (deprecated). */</font>
+        <font color="#2040A0">ns_t_sig</font> <font color="#4444FF">=</font> <font color="#FF0000">24</font>,            <font color="#444444">/*%&lt; Security signature. */</font>
+        <font color="#2040A0">ns_t_key</font> <font color="#4444FF">=</font> <font color="#FF0000">25</font>,            <font color="#444444">/*%&lt; Security key. */</font>
+        <font color="#2040A0">ns_t_px</font> <font color="#4444FF">=</font> <font color="#FF0000">26</font>,             <font color="#444444">/*%&lt; X.400 mail mapping. */</font>
+        <font color="#2040A0">ns_t_gpos</font> <font color="#4444FF">=</font> <font color="#FF0000">27</font>,           <font color="#444444">/*%&lt; Geographical position (withdrawn). */</font>
+        <font color="#2040A0">ns_t_aaaa</font> <font color="#4444FF">=</font> <font color="#FF0000">28</font>,           <font color="#444444">/*%&lt; Ip6 Address. */</font>
+        <font color="#2040A0">ns_t_loc</font> <font color="#4444FF">=</font> <font color="#FF0000">29</font>,            <font color="#444444">/*%&lt; Location Information. */</font>
+        <font color="#2040A0">ns_t_nxt</font> <font color="#4444FF">=</font> <font color="#FF0000">30</font>,            <font color="#444444">/*%&lt; Next domain (security). */</font>
+        <font color="#2040A0">ns_t_eid</font> <font color="#4444FF">=</font> <font color="#FF0000">31</font>,            <font color="#444444">/*%&lt; Endpoint identifier. */</font>
+        <font color="#2040A0">ns_t_nimloc</font> <font color="#4444FF">=</font> <font color="#FF0000">32</font>, <font color="#444444">/*%&lt; Nimrod Locator. */</font>
+        <font color="#2040A0">ns_t_srv</font> <font color="#4444FF">=</font> <font color="#FF0000">33</font>,            <font color="#444444">/*%&lt; Server Selection. */</font>
+        <font color="#2040A0">ns_t_atma</font> <font color="#4444FF">=</font> <font color="#FF0000">34</font>,           <font color="#444444">/*%&lt; ATM Address */</font>
+        <font color="#2040A0">ns_t_naptr</font> <font color="#4444FF">=</font> <font color="#FF0000">35</font>,  <font color="#444444">/*%&lt; Naming Authority PoinTeR */</font>
+        <font color="#2040A0">ns_t_kx</font> <font color="#4444FF">=</font> <font color="#FF0000">36</font>,             <font color="#444444">/*%&lt; Key Exchange */</font>
+        <font color="#2040A0">ns_t_cert</font> <font color="#4444FF">=</font> <font color="#FF0000">37</font>,           <font color="#444444">/*%&lt; Certification record */</font>
+        <font color="#2040A0">ns_t_a6</font> <font color="#4444FF">=</font> <font color="#FF0000">38</font>,             <font color="#444444">/*%&lt; IPv6 address (deprecated, use ns_t_aaaa) */</font>
+        <font color="#2040A0">ns_t_dname</font> <font color="#4444FF">=</font> <font color="#FF0000">39</font>,  <font color="#444444">/*%&lt; Non-terminal DNAME (for IPv6) */</font>
+        <font color="#2040A0">ns_t_sink</font> <font color="#4444FF">=</font> <font color="#FF0000">40</font>,           <font color="#444444">/*%&lt; Kitchen sink (experimentatl) */</font>
+        <font color="#2040A0">ns_t_opt</font> <font color="#4444FF">=</font> <font color="#FF0000">41</font>,            <font color="#444444">/*%&lt; EDNS0 option (meta-RR) */</font>
+        <font color="#2040A0">ns_t_apl</font> <font color="#4444FF">=</font> <font color="#FF0000">42</font>,            <font color="#444444">/*%&lt; Address prefix list (RFC3123) */</font>
+        <font color="#2040A0">ns_t_tkey</font> <font color="#4444FF">=</font> <font color="#FF0000">249</font>,  <font color="#444444">/*%&lt; Transaction key */</font>
+        <font color="#2040A0">ns_t_tsig</font> <font color="#4444FF">=</font> <font color="#FF0000">250</font>,  <font color="#444444">/*%&lt; Transaction signature. */</font>
+        <font color="#2040A0">ns_t_ixfr</font> <font color="#4444FF">=</font> <font color="#FF0000">251</font>,  <font color="#444444">/*%&lt; Incremental zone transfer. */</font>
+        <font color="#2040A0">ns_t_axfr</font> <font color="#4444FF">=</font> <font color="#FF0000">252</font>,  <font color="#444444">/*%&lt; Transfer zone of authority. */</font>
+        <font color="#2040A0">ns_t_mailb</font> <font color="#4444FF">=</font> <font color="#FF0000">253</font>, <font color="#444444">/*%&lt; Transfer mailbox records. */</font>
+        <font color="#2040A0">ns_t_maila</font> <font color="#4444FF">=</font> <font color="#FF0000">254</font>, <font color="#444444">/*%&lt; Transfer mail agent records. */</font>
+        <font color="#2040A0">ns_t_any</font> <font color="#4444FF">=</font> <font color="#FF0000">255</font>,           <font color="#444444">/*%&lt; Wildcard match. */</font>
+        <font color="#2040A0">ns_t_zxfr</font> <font color="#4444FF">=</font> <font color="#FF0000">256</font>,  <font color="#444444">/*%&lt; BIND-specific, nonstandard. */</font>
+        <font color="#2040A0">ns_t_max</font> <font color="#4444FF">=</font> <font color="#FF0000">65536</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_type</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Exclusively a QTYPE? (not also an RTYPE) */</font>
+<font color="#0000FF"><strong>#define    ns_t_qt_p(t) (ns_t_xfr_p(t) || (t) == ns_t_any || \</strong></font>
+                      <font color="#4444FF">(</font><font color="#2040A0">t</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">ns_t_mailb</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">t</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">ns_t_maila</font><font color="#4444FF">)</font>
+<font color="#444444">/* Some kind of meta-RR? (not a QTYPE, but also not an RTYPE) */</font>
+<font color="#0000FF"><strong>#define    ns_t_mrr_p(t) ((t) == ns_t_tsig || (t) == ns_t_opt)</strong></font>
+<font color="#444444">/* Exclusively an RTYPE? (not also a QTYPE or a meta-RR) */</font>
+<font color="#0000FF"><strong>#define ns_t_rr_p(t) (!ns_t_qt_p(t) &amp;&amp; !ns_t_mrr_p(t))</strong></font>
+<font color="#0000FF"><strong>#define ns_t_udp_p(t) ((t) != ns_t_axfr &amp;&amp; (t) != ns_t_zxfr)</strong></font>
+<font color="#0000FF"><strong>#define ns_t_xfr_p(t) ((t) == ns_t_axfr || (t) == ns_t_ixfr || \</strong></font>
+                       <font color="#4444FF">(</font><font color="#2040A0">t</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">ns_t_zxfr</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*%
+ * Values for class field
+ */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_class</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_c_invalid</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>, <font color="#444444">/*%&lt; Cookie. */</font>
+        <font color="#2040A0">ns_c_in</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,              <font color="#444444">/*%&lt; Internet. */</font>
+        <font color="#2040A0">ns_c_2</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,               <font color="#444444">/*%&lt; unallocated/unsupported. */</font>
+        <font color="#2040A0">ns_c_chaos</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,           <font color="#444444">/*%&lt; MIT Chaos-net. */</font>
+        <font color="#2040A0">ns_c_hs</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,              <font color="#444444">/*%&lt; MIT Hesiod. */</font>
+        <font color="#444444">/* Query class values which do not appear in resource records */</font>
+        <font color="#2040A0">ns_c_none</font> <font color="#4444FF">=</font> <font color="#FF0000">254</font>,  <font color="#444444">/*%&lt; for prereq. sections in update requests */</font>
+        <font color="#2040A0">ns_c_any</font> <font color="#4444FF">=</font> <font color="#FF0000">255</font>,           <font color="#444444">/*%&lt; Wildcard match. */</font>
+        <font color="#2040A0">ns_c_max</font> <font color="#4444FF">=</font> <font color="#FF0000">65536</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_class</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* DNSSEC constants. */</font>
+
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_key_types</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ns_kt_rsa</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,            <font color="#444444">/*%&lt; key type RSA/MD5 */</font>
+        <font color="#2040A0">ns_kt_dh</font>  <font color="#4444FF">=</font> <font color="#FF0000">2</font>,            <font color="#444444">/*%&lt; Diffie Hellman */</font>
+        <font color="#2040A0">ns_kt_dsa</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,            <font color="#444444">/*%&lt; Digital Signature Standard (MANDATORY) */</font>
+        <font color="#2040A0">ns_kt_private</font> <font color="#4444FF">=</font> <font color="#FF0000">254</font>       <font color="#444444">/*%&lt; Private key type starts with OID */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_key_types</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__ns_cert_types</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">cert_t_pkix</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,  <font color="#444444">/*%&lt; PKIX (X.509v3) */</font>
+        <font color="#2040A0">cert_t_spki</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,  <font color="#444444">/*%&lt; SPKI */</font>
+        <font color="#2040A0">cert_t_pgp</font>  <font color="#4444FF">=</font> <font color="#FF0000">3</font>,  <font color="#444444">/*%&lt; PGP */</font>
+        <font color="#2040A0">cert_t_url</font>  <font color="#4444FF">=</font> <font color="#FF0000">253</font>,        <font color="#444444">/*%&lt; URL private type */</font>
+        <font color="#2040A0">cert_t_oid</font>  <font color="#4444FF">=</font> <font color="#FF0000">254</font> <font color="#444444">/*%&lt; OID private type */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ns_cert_types</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Flags field of the KEY RR rdata. */</font>
+<font color="#0000FF"><strong>#define    NS_KEY_TYPEMASK         0xC000<font color="#444444">    /*%&lt; Mask for &quot;type&quot; bits */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_TYPE_AUTH_CONF   0x0000<font color="#444444">    /*%&lt; Key usable for both */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_TYPE_CONF_ONLY   0x8000<font color="#444444">    /*%&lt; Key usable for confidentiality */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_TYPE_AUTH_ONLY   0x4000<font color="#444444">    /*%&lt; Key usable for authentication */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_TYPE_NO_KEY      0xC000<font color="#444444">    /*%&lt; No key usable for either; no key */</font></strong></font>
+<font color="#444444">/* The type bits can also be interpreted independently, as single bits: */</font>
+<font color="#0000FF"><strong>#define    NS_KEY_NO_AUTH          0x8000<font color="#444444">    /*%&lt; Key unusable for authentication */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NO_CONF          0x4000<font color="#444444">    /*%&lt; Key unusable for confidentiality */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED2        0x2000<font color="#444444">    /* Security is *mandatory* if bit=0 */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_EXTENDED_FLAGS   0x1000<font color="#444444">    /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED4        0x0800 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED5        0x0400 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NAME_TYPE        0x0300<font color="#444444">    /*%&lt; these bits determine the type */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NAME_USER        0x0000<font color="#444444">    /*%&lt; key is assoc. with user */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NAME_ENTITY      0x0200<font color="#444444">    /*%&lt; key is assoc. with entity eg host */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NAME_ZONE        0x0100<font color="#444444">    /*%&lt; key is zone key */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_NAME_RESERVED    0x0300<font color="#444444">    /*%&lt; reserved meaning */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED8        0x0080 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED9        0x0040 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED10       0x0020 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED11       0x0010 <font color="#444444"> /*%&lt; reserved - must be zero */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_SIGNATORYMASK    0x000F<font color="#444444">    /*%&lt; key can sign RR's of same name */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_KEY_RESERVED_BITMASK ( NS_KEY_RESERVED2 | \</strong></font>
+                                  <font color="#2040A0">NS_KEY_RESERVED4</font> <font color="#4444FF">|</font> \
+                                  <font color="#2040A0">NS_KEY_RESERVED5</font> <font color="#4444FF">|</font> \
+                                  <font color="#2040A0">NS_KEY_RESERVED8</font> <font color="#4444FF">|</font> \
+                                  <font color="#2040A0">NS_KEY_RESERVED9</font> <font color="#4444FF">|</font> \
+                                  <font color="#2040A0">NS_KEY_RESERVED10</font> <font color="#4444FF">|</font> \
+                                  <font color="#2040A0">NS_KEY_RESERVED11</font> <font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define NS_KEY_RESERVED_BITMASK2 0xFFFF<font color="#444444"> /*%&lt; no bits defined here */</font></strong></font>
+<font color="#444444">/* The Algorithm field of the KEY and SIG RR's is an integer, {1..254} */</font>
+<font color="#0000FF"><strong>#define    NS_ALG_MD5RSA           1<font color="#444444"> /*%&lt; MD5 with RSA */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_ALG_DH               2<font color="#444444"> /*%&lt; Diffie Hellman KEY */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_ALG_DSA              3<font color="#444444"> /*%&lt; DSA KEY */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_ALG_DSS              NS_ALG_DSA</strong></font>
+<font color="#0000FF"><strong>#define    NS_ALG_EXPIRE_ONLY      253<font color="#444444">       /*%&lt; No alg, no security */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_ALG_PRIVATE_OID      254<font color="#444444">       /*%&lt; Key begins with OID giving alg */</font></strong></font>
+<font color="#444444">/* Protocol values  */</font>
+<font color="#444444">/* value 0 is reserved */</font>
+<font color="#0000FF"><strong>#define NS_KEY_PROT_TLS         1</strong></font>
+<font color="#0000FF"><strong>#define NS_KEY_PROT_EMAIL       2</strong></font>
+<font color="#0000FF"><strong>#define NS_KEY_PROT_DNSSEC      3</strong></font>
+<font color="#0000FF"><strong>#define NS_KEY_PROT_IPSEC       4</strong></font>
+<font color="#0000FF"><strong>#define NS_KEY_PROT_ANY            255</strong></font>
+
+<font color="#444444">/* Signatures */</font>
+<font color="#0000FF"><strong>#define    NS_MD5RSA_MIN_BITS       512<font color="#444444">      /*%&lt; Size of a mod or exp in bits */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_MD5RSA_MAX_BITS      4096</strong></font>
+        <font color="#444444">/* Total of binary mod and exp */</font>
+<font color="#0000FF"><strong>#define    NS_MD5RSA_MAX_BYTES     ((NS_MD5RSA_MAX_BITS+7/8)*2+3)</strong></font>
+        <font color="#444444">/* Max length of text sig block */</font>
+<font color="#0000FF"><strong>#define    NS_MD5RSA_MAX_BASE64    (((NS_MD5RSA_MAX_BYTES+2)/3)*4)</strong></font>
+<font color="#0000FF"><strong>#define NS_MD5RSA_MIN_SIZE ((NS_MD5RSA_MIN_BITS+7)/8)</strong></font>
+<font color="#0000FF"><strong>#define NS_MD5RSA_MAX_SIZE ((NS_MD5RSA_MAX_BITS+7)/8)</strong></font>
+
+<font color="#0000FF"><strong>#define NS_DSA_SIG_SIZE         41</strong></font>
+<font color="#0000FF"><strong>#define NS_DSA_MIN_SIZE         213</strong></font>
+<font color="#0000FF"><strong>#define NS_DSA_MAX_BYTES        405</strong></font>
+
+<font color="#444444">/* Offsets into SIG record rdata to find various values */</font>
+<font color="#0000FF"><strong>#define    NS_SIG_TYPE     0<font color="#444444"> /*%&lt; Type flags */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_ALG      2<font color="#444444"> /*%&lt; Algorithm */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_LABELS   3<font color="#444444"> /*%&lt; How many labels in name */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_OTTL     4<font color="#444444"> /*%&lt; Original TTL */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_EXPIR    8<font color="#444444"> /*%&lt; Expiration time */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_SIGNED   12<font color="#444444">        /*%&lt; Signature time */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_FOOT     16<font color="#444444">        /*%&lt; Key footprint */</font></strong></font>
+<font color="#0000FF"><strong>#define    NS_SIG_SIGNER   18<font color="#444444">        /*%&lt; Domain name of who signed it */</font></strong></font>
+<font color="#444444">/* How RR types are represented as bit-flags in NXT records */</font>
+<font color="#0000FF"><strong>#define    NS_NXT_BITS 8</strong></font>
+<font color="#0000FF"><strong>#define    NS_NXT_BIT_SET(  n,p) (p[(n)/NS_NXT_BITS] |=  (0x80&gt;&gt;((n)%NS_NXT_BITS)))</strong></font>
+<font color="#0000FF"><strong>#define    NS_NXT_BIT_CLEAR(n,p) (p[(n)/NS_NXT_BITS] &amp;= ~(0x80&gt;&gt;((n)%NS_NXT_BITS)))</strong></font>
+<font color="#0000FF"><strong>#define    NS_NXT_BIT_ISSET(n,p) (p[(n)/NS_NXT_BITS] &amp;   (0x80&gt;&gt;((n)%NS_NXT_BITS)))</strong></font>
+<font color="#0000FF"><strong>#define NS_NXT_MAX 127</strong></font>
+
+<font color="#444444">/*%
+ * EDNS0 extended flags and option codes, host order.
+ */</font>
+<font color="#0000FF"><strong>#define NS_OPT_DNSSEC_OK        0x8000U</strong></font>
+<font color="#0000FF"><strong>#define NS_OPT_NSID                3</strong></font>
+
+<font color="#444444">/*%
+ * Inline versions of get/put short/long.  Pointer is advanced.
+ */</font>
+<font color="#0000FF"><strong>#define NS_GET16(s, cp) do { \</strong></font>
+        <strong>register</strong> <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">t_cp</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int16_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">8</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int16_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font> <font color="#4444FF">+</font><font color="#4444FF">=</font> <font color="#2040A0">NS_INT16SZ</font><font color="#4444FF">;</font> \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define NS_GET32(l, cp) do { \</strong></font>
+        <strong>register</strong> <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">t_cp</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">l</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">24</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">16</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">8</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font><font color="#2040A0">t_cp</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font> \
+            <font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font> <font color="#4444FF">+</font><font color="#4444FF">=</font> <font color="#2040A0">NS_INT32SZ</font><font color="#4444FF">;</font> \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define NS_PUT16(s, cp) do { \</strong></font>
+        <strong>register</strong> <font color="#2040A0">u_int16_t</font> <font color="#2040A0">t_s</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">u_int16_t</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <strong>register</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">t_cp</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#4444FF">=</font> <font color="#2040A0">t_s</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">8</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font>   <font color="#4444FF">=</font> <font color="#2040A0">t_s</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font> <font color="#4444FF">+</font><font color="#4444FF">=</font> <font color="#2040A0">NS_INT16SZ</font><font color="#4444FF">;</font> \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define NS_PUT32(l, cp) do { \</strong></font>
+        <strong>register</strong> <font color="#2040A0">u_int32_t</font> <font color="#2040A0">t_l</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">l</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <strong>register</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">t_cp</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#4444FF">=</font> <font color="#2040A0">t_l</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">24</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#4444FF">=</font> <font color="#2040A0">t_l</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">16</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#4444FF">=</font> <font color="#2040A0">t_l</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">8</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">*</font><font color="#2040A0">t_cp</font>   <font color="#4444FF">=</font> <font color="#2040A0">t_l</font><font color="#4444FF">;</font> \
+        <font color="#4444FF">(</font><font color="#2040A0">cp</font><font color="#4444FF">)</font> <font color="#4444FF">+</font><font color="#4444FF">=</font> <font color="#2040A0">NS_INT32SZ</font><font color="#4444FF">;</font> \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+<strong>int</strong>            <font color="#2040A0">ns_msg_getflag</font> <font color="#4444FF">(</font><font color="#2040A0">ns_msg</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">u_int</font>              <font color="#2040A0">ns_get16</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">u_long</font>             <font color="#2040A0">ns_get32</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">ns_put16</font> <font color="#4444FF">(</font><font color="#2040A0">u_int</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">ns_put32</font> <font color="#4444FF">(</font><font color="#2040A0">u_long</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_initparse</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">ns_msg</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_skiprr</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">ns_sect</font>, <strong>int</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_parserr</font> <font color="#4444FF">(</font><font color="#2040A0">ns_msg</font> <font color="#4444FF">*</font>, <font color="#2040A0">ns_sect</font>, <strong>int</strong>, <font color="#2040A0">ns_rr</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sprintrr</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">ns_msg</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">ns_rr</font> <font color="#4444FF">*</font>,
+                             <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sprintrrf</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>,
+                              <font color="#2040A0">ns_class</font>, <font color="#2040A0">ns_type</font>, <font color="#2040A0">u_long</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                              <font color="#2040A0">size_t</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>,
+                              <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_format_ttl</font> <font color="#4444FF">(</font><font color="#2040A0">u_long</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_parse_ttl</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">u_long</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">u_int32_t</font>  <font color="#2040A0">ns_datetosecs</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_ntol</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_ntop</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_pton</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_unpack</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                                <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_pack</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>,
+                              <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_uncompress</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                                    <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_compress</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font>,
+                                  <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_name_skip</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">ns_name_rollback</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>,
+                                  <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sign</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <strong>void</strong> <font color="#4444FF">*</font>,
+                         <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <font color="#2040A0">time_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sign2</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <strong>void</strong> <font color="#4444FF">*</font>,
+                          <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <font color="#2040A0">time_t</font>,
+                          <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sign_tcp</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>,
+                             <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sign_tcp2</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>,
+                              <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF">*</font>, <strong>int</strong>,
+                              <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_sign_tcp_init</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>,
+                                  <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">u_char</font>             <font color="#4444FF">*</font><font color="#2040A0">ns_find_tsig</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_verify</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <strong>void</strong> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>,
+                           <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <font color="#2040A0">time_t</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_verify_tcp</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font>, <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_verify_tcp_init</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>,
+                                    <font color="#2040A0">ns_tcp_tsig_state</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_samedomain</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_subdomain</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_makecanon</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">ns_samename</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#ifdef BIND_4_COMPAT</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;arpa/nameser_compat.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* !_ARPA_NAMESER_H_ */</font></strong></font>
+<font color="#444444">/*! \file */</font>
+</pre></div>
+</div>
+</body>
+</html>

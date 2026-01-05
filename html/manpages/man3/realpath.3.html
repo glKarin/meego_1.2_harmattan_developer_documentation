@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of REALPATH</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 13, 19], [0, 1, 1, 1, 13, 19], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>REALPATH</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+realpath - return the canonicalized absolute pathname <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/limits.html">limits.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;</b>
+
+<b>char *realpath(const char *</b><i>path</i><b>, char *</b><i>resolved_path</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>realpath</b>():</p>
+<dl compact="compact">
+<dd>_BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 || _XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED</dd>
+</dl>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>realpath</b>() expands all symbolic links and resolves references to <i>/./</i>, <i>/../</i> and extra '/' characters in the null-terminated string named by <i>path</i> to produce a canonicalized absolute pathname. The resulting pathname is stored as a null-terminated string, up to a maximum of <b>PATH_MAX</b> bytes, in the buffer pointed to by <i>resolved_path</i>. The resulting path will have no symbolic link, <i>/./</i> or <i>/../</i> components.
+<p>If <i>resolved_path</i> is specified as NULL, then <b>realpath</b>() uses <b><a href="../man3/malloc.3.html">malloc</a></b>(3) to allocate a buffer of up to <b>PATH_MAX</b> bytes to hold the resolved pathname, and returns a pointer to this buffer. The caller should deallocate this buffer using <b><a href="../man3/free.3.html">free</a></b>(3). <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+If there is no error, <b>realpath</b>() returns a pointer to the <i>resolved_path</i>.
+<p>Otherwise it returns a NULL pointer, and the contents of the array <i>resolved_path</i> are undefined, and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>Read or search permission was denied for a component of the path prefix.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Either <i>path</i> or <i>resolved_path</i> is NULL. (In libc5 this would just cause a segfault.) But, see NOTES below.</dd>
+<dt><b>EIO</b></dt>
+<dd>An I/O error occurred while reading from the file system.</dd>
+<dt><b>ELOOP</b></dt>
+<dd>Too many symbolic links were encountered in translating the pathname.</dd>
+<dt><b>ENAMETOOLONG</b></dt>
+<dd>A component of a pathname exceeded <b>NAME_MAX</b> characters, or an entire pathname exceeded <b>PATH_MAX</b> characters.</dd>
+<dt><b>ENOENT</b></dt>
+<dd>The named file does not exist.</dd>
+<dt><b>ENOTDIR</b></dt>
+<dd>A component of the path prefix is not a directory.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+On Linux this function appeared in libc 4.5.21. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+4.4BSD, POSIX.1-2001.
+<p>POSIX.1-2001 says that the behavior if <i>resolved_path</i> is NULL is implementation-defined. POSIX.1-2008 specifies the behavior described in this page. <a id="lbAI">&nbsp;</a></p>
+<h2>NOTES</h2>
+In 4.4BSD and Solaris the limit on the pathname length is <b>MAXPATHLEN</b> (found in <i>&lt;<a href="../headers/sys/param.html">sys/param.h</a>&gt;</i>). SUSv2 prescribes <b>PATH_MAX</b> and <b>NAME_MAX</b>, as found in <i>&lt;<a href="../headers/limits.html">limits.h</a>&gt;</i> or provided by the <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3) function. A typical source fragment would be
+<pre>
+#ifdef PATH_MAX
+  path_max = PATH_MAX;
+#else
+  path_max = pathconf(path, _PC_PATH_MAX);
+  if (path_max &lt;= 0)
+    path_max = 4096;
+#endif
+</pre>
+<p>(But see the BUGS section.)</p>
+<p>The 4.4BSD, Linux and SUSv2 versions always return an absolute pathname. Solaris may return a relative pathname when the <i>path</i> argument is relative. The prototype of <b>realpath</b>() is given in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i> in libc4 and libc5, but in <i>&lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;</i> everywhere else. <a id="lbAJ">&nbsp;</a></p>
+<h2>BUGS</h2>
+The POSIX.1-2001 standard version of this function is broken by design, since it is impossible to determine a suitable size for the output buffer, <i>resolved_path</i>. According to POSIX.1-2001 a buffer of size <b>PATH_MAX</b> suffices, but <b>PATH_MAX</b> need not be a defined constant, and may have to be obtained using <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3). And asking <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3) does not really help, since, on the one hand POSIX warns that the result of <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3) may be huge and unsuitable for mallocing memory, and on the other hand <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3) may return -1 to signify that <b>PATH_MAX</b> is not bounded. The <i>resolved_path&nbsp;==&nbsp;NULL</i> feature, not standardized in POSIX.1-2001, but standardized in POSIX.1-2008, allows this design problem to be avoided.
+<p>The libc4 and libc5 implementation contains a buffer overflow (fixed in libc-5.4.13). Thus, set-user-ID programs like <b>mount</b>(8) need a private version. <a id="lbAK">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/readlink.2.html">readlink</a></b>(2), <b><a href="../man3/canonicalize_file_name.3.html">canonicalize_file_name</a></b>(3), <b><a href="../man3/getcwd.3.html">getcwd</a></b>(3), <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3), <b><a href="../man3/sysconf.3.html">sysconf</a></b>(3) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">BUGS</a></dt>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

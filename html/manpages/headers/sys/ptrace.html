@@ -1,0 +1,243 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ptrace.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* `ptrace' debugger support interface.  Linux version.
+   Copyright (C) 1996-1999,2000,2006,2007 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _SYS_PTRACE_H</strong></font>
+<font color="#0000FF"><strong>#define _SYS_PTRACE_H      1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Type of the REQUEST argument to `ptrace.'  */</font>
+<strong>enum</strong> <font color="#2040A0">__ptrace_request</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#444444">/* Indicate that the process making this request should be traced.
+     All signals received by this process can be intercepted by its
+     parent, and its parent can use the other `ptrace' requests.  */</font>
+  <font color="#2040A0">PTRACE_TRACEME</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+<font color="#0000FF"><strong>#define PT_TRACE_ME PTRACE_TRACEME</strong></font>
+
+  <font color="#444444">/* Return the word in the process's text space at address ADDR.  */</font>
+  <font color="#2040A0">PTRACE_PEEKTEXT</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+<font color="#0000FF"><strong>#define PT_READ_I PTRACE_PEEKTEXT</strong></font>
+
+  <font color="#444444">/* Return the word in the process's data space at address ADDR.  */</font>
+  <font color="#2040A0">PTRACE_PEEKDATA</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+<font color="#0000FF"><strong>#define PT_READ_D PTRACE_PEEKDATA</strong></font>
+
+  <font color="#444444">/* Return the word in the process's user area at offset ADDR.  */</font>
+  <font color="#2040A0">PTRACE_PEEKUSER</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+<font color="#0000FF"><strong>#define PT_READ_U PTRACE_PEEKUSER</strong></font>
+
+  <font color="#444444">/* Write the word DATA into the process's text space at address ADDR.  */</font>
+  <font color="#2040A0">PTRACE_POKETEXT</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+<font color="#0000FF"><strong>#define PT_WRITE_I PTRACE_POKETEXT</strong></font>
+
+  <font color="#444444">/* Write the word DATA into the process's data space at address ADDR.  */</font>
+  <font color="#2040A0">PTRACE_POKEDATA</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+<font color="#0000FF"><strong>#define PT_WRITE_D PTRACE_POKEDATA</strong></font>
+
+  <font color="#444444">/* Write the word DATA into the process's user area at offset ADDR.  */</font>
+  <font color="#2040A0">PTRACE_POKEUSER</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+<font color="#0000FF"><strong>#define PT_WRITE_U PTRACE_POKEUSER</strong></font>
+
+  <font color="#444444">/* Continue the process.  */</font>
+  <font color="#2040A0">PTRACE_CONT</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,
+<font color="#0000FF"><strong>#define PT_CONTINUE PTRACE_CONT</strong></font>
+
+  <font color="#444444">/* Kill the process.  */</font>
+  <font color="#2040A0">PTRACE_KILL</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,
+<font color="#0000FF"><strong>#define PT_KILL PTRACE_KILL</strong></font>
+
+  <font color="#444444">/* Single step the process.
+     This is not supported on all machines.  */</font>
+  <font color="#2040A0">PTRACE_SINGLESTEP</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,
+<font color="#0000FF"><strong>#define PT_STEP PTRACE_SINGLESTEP</strong></font>
+
+  <font color="#444444">/* Get all general purpose registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_GETREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">12</font>,
+<font color="#0000FF"><strong>#define PT_GETREGS PTRACE_GETREGS</strong></font>
+
+  <font color="#444444">/* Set all general purpose registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_SETREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">13</font>,
+<font color="#0000FF"><strong>#define PT_SETREGS PTRACE_SETREGS</strong></font>
+
+  <font color="#444444">/* Get all floating point registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_GETFPREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">14</font>,
+<font color="#0000FF"><strong>#define PT_GETFPREGS PTRACE_GETFPREGS</strong></font>
+
+  <font color="#444444">/* Set all floating point registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_SETFPREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">15</font>,
+<font color="#0000FF"><strong>#define PT_SETFPREGS PTRACE_SETFPREGS</strong></font>
+
+  <font color="#444444">/* Attach to a process that is already running. */</font>
+  <font color="#2040A0">PTRACE_ATTACH</font> <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+<font color="#0000FF"><strong>#define PT_ATTACH PTRACE_ATTACH</strong></font>
+
+  <font color="#444444">/* Detach from a process attached to with PTRACE_ATTACH.  */</font>
+  <font color="#2040A0">PTRACE_DETACH</font> <font color="#4444FF">=</font> <font color="#FF0000">17</font>,
+<font color="#0000FF"><strong>#define PT_DETACH PTRACE_DETACH</strong></font>
+
+  <font color="#444444">/* Get all extended floating point registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_GETFPXREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">18</font>,
+<font color="#0000FF"><strong>#define PT_GETFPXREGS PTRACE_GETFPXREGS</strong></font>
+
+  <font color="#444444">/* Set all extended floating point registers used by a processes.
+     This is not supported on all machines.  */</font>
+   <font color="#2040A0">PTRACE_SETFPXREGS</font> <font color="#4444FF">=</font> <font color="#FF0000">19</font>,
+<font color="#0000FF"><strong>#define PT_SETFPXREGS PTRACE_SETFPXREGS</strong></font>
+
+  <font color="#444444">/* Continue and stop at the next (return from) syscall.  */</font>
+  <font color="#2040A0">PTRACE_SYSCALL</font> <font color="#4444FF">=</font> <font color="#FF0000">24</font>,
+<font color="#0000FF"><strong>#define PT_SYSCALL PTRACE_SYSCALL</strong></font>
+
+  <font color="#444444">/* Set ptrace filter options.  */</font>
+  <font color="#2040A0">PTRACE_SETOPTIONS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4200</font>,
+<font color="#0000FF"><strong>#define PT_SETOPTIONS PTRACE_SETOPTIONS</strong></font>
+
+  <font color="#444444">/* Get last ptrace message.  */</font>
+  <font color="#2040A0">PTRACE_GETEVENTMSG</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4201</font>,
+<font color="#0000FF"><strong>#define PT_GETEVENTMSG PTRACE_GETEVENTMSG</strong></font>
+
+  <font color="#444444">/* Get siginfo for process.  */</font>
+  <font color="#2040A0">PTRACE_GETSIGINFO</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4202</font>,
+<font color="#0000FF"><strong>#define PT_GETSIGINFO PTRACE_GETSIGINFO</strong></font>
+
+  <font color="#444444">/* Set new siginfo for process.  */</font>
+  <font color="#2040A0">PTRACE_SETSIGINFO</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4203</font>
+<font color="#0000FF"><strong>#define PT_SETSIGINFO PTRACE_SETSIGINFO</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Options set using PTRACE_SETOPTIONS.  */</font>
+<strong>enum</strong> <font color="#2040A0">__ptrace_setoptions</font> <font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTRACE_O_TRACESYSGOOD</font>    <font color="#4444FF">=</font> <font color="#FF0000">0x00000001</font>,
+  <font color="#2040A0">PTRACE_O_TRACEFORK</font>       <font color="#4444FF">=</font> <font color="#FF0000">0x00000002</font>,
+  <font color="#2040A0">PTRACE_O_TRACEVFORK</font>   <font color="#4444FF">=</font> <font color="#FF0000">0x00000004</font>,
+  <font color="#2040A0">PTRACE_O_TRACECLONE</font>      <font color="#4444FF">=</font> <font color="#FF0000">0x00000008</font>,
+  <font color="#2040A0">PTRACE_O_TRACEEXEC</font>       <font color="#4444FF">=</font> <font color="#FF0000">0x00000010</font>,
+  <font color="#2040A0">PTRACE_O_TRACEVFORKDONE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x00000020</font>,
+  <font color="#2040A0">PTRACE_O_TRACEEXIT</font>       <font color="#4444FF">=</font> <font color="#FF0000">0x00000040</font>,
+  <font color="#2040A0">PTRACE_O_MASK</font>            <font color="#4444FF">=</font> <font color="#FF0000">0x0000007f</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait extended result codes for the above trace options.  */</font>
+<strong>enum</strong> <font color="#2040A0">__ptrace_eventcodes</font> <font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTRACE_EVENT_FORK</font>        <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+  <font color="#2040A0">PTRACE_EVENT_VFORK</font>       <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+  <font color="#2040A0">PTRACE_EVENT_CLONE</font>       <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+  <font color="#2040A0">PTRACE_EVENT_EXEC</font>        <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+  <font color="#2040A0">PTRACE_EVENT_VFORK_DONE</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+  <font color="#2040A0">PTRACE_EVENT_EXIT</font>        <font color="#4444FF">=</font> <font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Perform process tracing functions.  REQUEST is one of the values
+   above, and determines the action to be taken.
+   For all requests except PTRACE_TRACEME, PID specifies the process to be
+   traced.
+
+   PID and the other arguments described above for the various requests should
+   appear (those that are used for the particular request) as:
+     pid_t PID, void *ADDR, int DATA, void *ADDR2
+   after REQUEST.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">ptrace</font> <font color="#4444FF">(</font><strong>enum</strong> <font color="#2040A0">__ptrace_request</font> <font color="#2040A0">__request</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _SYS_PTRACE_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Designing for performance</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 1, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Designing for performance</h1>
+<div id="bodyContent">
+<p>When developing applications, consider performance issues at the very beginning, because the design is usually the main factor behind the performance of the final software. If poor performance is caused by design issues, you cannot improve the performance of your application by micro-optimising the code. Design may cause problems in the following ways, for example:</p>
+<ul>
+<li>poorly chosen central algorithms</li>
+<li>inefficient architecture</li>
+<li>expensive UI design that causes heavy CPU or memory utilisation</li>
+</ul>
+<p>Performance problems caused by the design are not necessarily noticed early enough in the project. When several components are already working together, changes in the design are simply too expensive to carry out.</p>
+<p>Building prototypes is usually the best way to test the design. Build the very first prototypes as early as possible to prove the initial design concepts. If it seems that some requirements cannot be fulfilled with the initial design, you can redesign the application when it is still affordable.</p>
+<p><b>Note</b>: Verify performance at all levels and especially with prototypes, with realistic data amounts. This is very important to remember when prototyping, otherwise crucial design decisions can go wrong.</p>
+<p>Prototypes must provide enough performance statistics for verifying that the required performance level can be reached. In addition to data handling speed, the resource consumption of the prototypes must be realistic enough. Even though production quality cannot be expected since most of the functionality does not typically exist in prototypes, you can prove the design concepts based on the main functions. However, never assume that you can safely use 100&nbsp;% of any type of system resources (CPU, RAM, IO), since there are some critical tasks that must be executable at any time!</p>
+<p><b>Note</b>: Minimise direct and and indirect file accesses and usage of resources (such as RAM and textures).</p>
+<a id="Improving_performance_during_the_design_phase"></a>
+<h2><span class="mw-headline">Improving performance during the design phase</span></h2>
+<p>Estimate the speed of your application in advance by considering the following:</p>
+<ul>
+<li>What is the true, actually measured hardware performance? How fast does it perform certain duties? This covers low-level issues such as speed of copying pieces of memory around the Harmattan device, doing different types of calculations, and basic IO.</li>
+<li>What are the requirements for the software? What is the software exactly supposed to do? For example, how many pieces of data and how much memory is needed to move around and how fast does it happen?</li>
+</ul>
+<p>Based on this information, you can determine what is achievable and what is not. Nevertheless, performance evaluations based on software requirements and hardware expectations enable you to estimate the possible performance of certain simple use cases where only some parts of the hardware are taxed at once.</p>
+<p>Performance capabilities of more complex use cases in which the final application executes high-level scenarios can only be estimated properly by prototyping with the actual (or as close to actual as possible) hardware.</p>
+<a id="Designing_testable_software"></a>
+<h3><span class="mw-headline">Designing testable software</span></h3>
+<p>If the design of an application is clean, well-documented and easy to understand, software developers and testers can quickly learn and understand the design and thus make good use of this knowledge in their work. This also makes the software easier to develop and test.</p>
+<p>Take testing into account when writing the code of your application by adding enough logging and refactoring the code so that it is easier to understand its logic and execution flow. If it is easy to understand the code, it is also easier to implement modifications, if needed. In general, planning the testing already when designing and writing the code can save a lot of time in the long run. <a href="http://en.wikipedia.org/wiki/Test-driven_development" class="external text" title="http://en.wikipedia.org/wiki/Test-driven_development" rel="nofollow" target="_blank">Test-driven development (TDD)</a> illustrates how you can start your development by creating the test cases for the code before the actual code is written.</p>
+<a id="Minimising_active_working_time"></a>
+<h3><span class="mw-headline">Minimising active working time</span></h3>
+<p>Make sure that tasks are done as quickly as possible (in other words, use optimal algorithms) and when the task is finished, the application does not do anything before the user (or some other external party) requires the application to react. If the application wakes up periodically just to check if there is something to do, it diminishes the battery life.</p>
+<p>In general, keep the amount of work required to carry out a specific task to a minimum. For example, if an object needs to be drawn to the screen, update only those parts of the screen that need to be updated. Each additional pixel costs four (4) bytes of memory and memory handling requires activities from many parts of the device.</p>
+<p>To perform tasks required by the user as efficiently as possible, certain activities can be carried out in advance. For instance, your application can prerender a set of items that a list object will display, instead of rendering them only when the list is accessed</p>
+<p>Even if all the results are not used, this prevents unnecessary delays later on. For instance, even if only a few entries of the precalculated sin table are accessed, the increased access speed usually justifies the additional effort.</p>
+<p><b>Note</b>: Caching is a compromise between memory usage and performance. Too high memory usage can also reduce performance.</p>
+<a id="Choosing_algorithms_and_data_structures"></a>
+<h3><span class="mw-headline">Choosing algorithms and data structures</span></h3>
+<p>If the input size is fairly large (which means that there are at least several dozens of items), the algorithmic efficiency usually determines the performance. If the execution time of a chosen algorithm increases very rapidly in relation to input, and the increase is, for example O( n<sup>2</sup> ) or faster, there is not much point in tuning the performance. Micro-optimisation efforts only make sense if algorithmic efficiency is good enough.</p>
+<p>Try out different options before you start coding. In general, performance requirements can be used to determine the required speed and amount of data managed by the software on average and in the worst case. Based on this information, you can select the algorithms and data structures. Consider tradeoffs between time and space (CPU usage and memory usage), and possibly between continuous data throughput and latency to handle a single piece of data. If the chosen algorithms and data structures are not suitable, optimisation efforts at code level do not usually solve the situation.</p>
+<p>For coding hints and tips with Qt containers, see the Qt documentation online.</p>
+<a id="Avoiding_messaging_between_processes"></a>
+<h3><span class="mw-headline">Avoiding messaging between processes</span></h3>
+<p>If there are several process instances (or threads) that need to communicate with one another, it often complicates issues. Message passing between separate processes usually slows down the application logic as well due to additional interrupts, network delays and possible synchronisation issues.</p>
+<p>Since using high-level messaging systems is always very slow, avoid D-Bus if you can. Instead of D-Bus messaging, consider following options:</p>
+<ul>
+<li>If you need to transfer small amounts of data between multiple processes, use sockets. They provide a simple and efficient way to communicate between processes.</li>
+<li>If you need to transfer large amounts of data between multiple processes, use shared memory. It provides an efficient way to transfer complex or large data structures between processes.</li>
+</ul>
+<p>For more information on basic approaches and optimisation guidelines for inter-process communications, see <a href="Developer_Library_Best_practices_for_application_development_Inter-process_communication_guidelines.html" title="Developer Library/Best practices for application development/Inter-process communication guidelines">Inter-process communication guidelines</a>.</p>
+<a id="Timing_of_IO_activities"></a>
+<h3><span class="mw-headline">Timing of IO activities</span></h3>
+<p>Design all IO-related activities, like reading or writing files, or reading from the network, so that they do not disturb UI activities. For example, reading a large amount of data from files when the application is starting up can significantly slow down the application startup. Consider the following options instead:</p>
+<ul>
+<li>Minimise the data read and write operations. In the worst case, file reading may be blocked for several seconds when the filesystem is excessively used by multiple processes. Avoid write operations especially at start-up because they slow down the read operations. If the filesystem is full, write operations will fail completely.</li>
+<li>To make the application startup faster, read files only after the application has already constructed and displayed (an empty) UI. Since sudden, partial changes in UI layout are always annoying, make sure that the UI layout does not change when the file data is accessed.</li>
+<li>If some data must be read from the file even before an empty UI can be displayed, read only those pieces of data that are absolutely necessary for the initial setup of the application. That is, do not even try to read all the data at once unless it is faster than any other option. The rest of the data can be read when the user has already seen that the application starts up quickly.</li>
+<li>If the state of the application has to be saved into a file when the application exits, this can cause a long, perceivable delay. Instead of blocking the UI and writing lots of data when the exit is requested, select one of the following approaches:
+<ul>
+<li>When a user requests to exit, only close the visible UI and place the application in the background but do not exit yet. Do the state saving activities only after it would appear to the user to that the application has closed very quickly. The real exit can happen silently after the state-related data has been saved.</li>
+</ul>
+<dl>
+<dd><b>Note</b>: This solution cannot recover state changes if the system suddenly needs to go down.</dd>
+</dl>
+<ul>
+<li>Save state-related changes to a file shortly after the changes have happened and the device is idle. This way the information in the file reflects the latest state of application. When the user wants to exit, nothing needs to be saved to the file anymore, and the application can shut down immediately.</li>
+</ul>
+</li>
+</ul>
+<a id="Using_parallel_processing_only_when_necessary"></a>
+<h3><span class="mw-headline">Using parallel processing only when necessary</span></h3>
+<p>Splitting logical activities over several processes or threads usually causes problems. As a general rule, keep all activities within single process instances. Multithreading is difficult to get right, and when it causes problems, it is especially difficult to debug applications that contain several threads (or several process instances).</p>
+<p>However, more than one thread or process instance can improve the usability or performance in the following cases:</p>
+<ul>
+<li>File IO: using a separate thread to access file system can help keep the UI responsive.</li>
+<li>Network IO: using separate thread for network access can help avoid long network time-outs and keep the UI responsive.</li>
+</ul>
+<a id="Using_virtual_functions_only_when_they_are_really_needed"></a>
+<h3><span class="mw-headline">Using virtual functions only when they are really needed</span></h3>
+<p>A single virtual function in a class requires that every instantiated object (and instantiated derived object) contain an extra pointer. For simple classes, this can even double the size of objects. Creating virtual objects costs more than creating non-virtual objects, because the virtual function table must be initialised. It also takes a slightly longer time to call virtual functions than non-virtual functions because of the additional level of indirection. This is especially important if you have a large amount of such objects or the methods are called very frequently.</p>
+<p>However, when virtual functions are really needed, it is the fastest mechanism to build the same functionality. If you need to track an object's type, you must store a type flag in the class, which increases the size of objects. Then you have to construct a switch statement that is used to select what to do based on the flag; virtual function table is faster, less error prone and more flexible than a custom built switch statement.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

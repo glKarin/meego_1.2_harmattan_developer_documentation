@@ -1,0 +1,425 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using strace</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 2, 5]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using strace</h1>
+<div id="bodyContent">
+<p>The strace tool shows how an application interacts with the operating system, and how it uses the system calls or a subset of them. It displays the used system calls and their parameters. It also shows the return codes of the system calls. In addition, strace can be attached to an already running process (<tt>-p &lt;pid&gt;</tt>). The strace can also timestamp each syscall for approximate profiling.</p>
+<p>Use strace to find out the following:</p>
+<ul>
+<li>Why does the program fail to start or exits early?</li>
+<li>Which (configuration) files are used by the program?</li>
+<li>Is the program idle or wasting battery unnecessarily?</li>
+<li>Where did a frozen program become unresponsive?</li>
+<li>How does an application communicate with the network?</li>
+</ul>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: strace</p>
+<p><b>binary</b>: strace</p>
+<a id="Installing_strace_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing strace on the Harmattan device</span></h2>
+<p>Install strace through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Tracing</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_tool_with_the_Instrumentation_Dashboard"></a>
+<h2><span class="mw-headline">Using the tool with the Instrumentation Dashboard</span></h2>
+<p>Instrumentation Dashboard is an extension to Qt Creator that provides data gathering and visualisation features.</p>
+<p><b>Precondition:</b></p>
+<p>Instrumentation Dashboard has been installed and connected to the Harmattan device. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Using_Instrumentation_Dashboard.html" title="Developer Library/Developing for Harmattan/Developer tools/Using Instrumentation Dashboard">Using Instrumentation Dashboard</a>.</p>
+<p>The strace user interface contains the following views:</p>
+<ul>
+<li>Dump view: The Dump view displays the terminal output.</li>
+<li>Summary view: The Summary view displays processed output (output from the Dump view is processed). The following information is displayed:
+<ul>
+<li>Name of the system call</li>
+<li>Number of calls made to the system call</li>
+<li>Total time processor spent in the system call</li>
+<li>Minimum and maximum time the processor spent in this system call</li>
+<li>Line number in strace dumped output that resulted in minimum processor time</li>
+<li>Line number in strace dumped output that resulted in maximum processor time</li>
+</ul>
+</li>
+<li>Time sample view: The Time sample view provides a visual representation of count of read, write and I/O system calls over a period of time. The data is processed based on the Dump view output.</li>
+<li>Size sample view: The Size sample view provides a visual representation of the number of bytes read during read system call and number of bytes written during write system call over a period of time. The data is processed based on the Dump view output.</li>
+</ul>
+<p>The views may be selectively viewed by selecting or deselecting them from the <b>Chart Selector</b> button.</p>
+<a id="Settings_in_the_Instrumentation_Dashboard"></a>
+<h3><span class="mw-headline">Settings in the Instrumentation Dashboard</span></h3>
+<p>To invoke the settings window, click the strace Settings icon <a href="../figures/Instr_dashb_strace.settings.png" class="image" title="file:Instr_dashb_strace.settings.png"><img alt="file:Instr_dashb_strace.settings.png" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a> in the tool bar.</p>
+<ul>
+<li><b>-c</b> -- count time, calls, and errors for each syscall and report summary</li>
+<li><b>-f</b> -- follow forks, <b>-ff</b> -- with output into separate files</li>
+<li><b>-F</b> -- attempt to follow vforks, <b>-h</b> -- print help message</li>
+<li><b>-i</b> -- print instruction pointer at time of syscall</li>
+<li><b>-q</b> -- suppress messages about attaching, detaching, etc.</li>
+<li><b>-r</b> -- print relative timestamp, <b>-t</b> -- absolute timestamp, <b>-tt</b> -- with usecs</li>
+<li><b>-f</b> -- follow forks, <b>-ff</b> -- with output into separate files</li>
+<li><b>-T</b> -- print time spent in each syscall, <b>-V</b> -- print version</li>
+<li><b>-v</b> -- verbose mode: print unabbreviated argv, stat, termio(s), etc. args</li>
+<li><b>-x</b> -- print non-ascii strings in hex, <b>-xx</b> -- print all strings in hex</li>
+<li><b>-a</b> column -- alignment COLUMN for printing syscall results (default 40)</li>
+<li><b>-e</b> expr -- a qualifying expression: option=[!]all or option=[!]val1[,val2]...</li>
+<li><b>-o</b> file -- send trace output to FILE instead of stderr</li>
+<li><b>-O</b> overhead -- set overhead for tracing syscalls to OVERHEAD usecs</li>
+<li><b>-s</b> strsize -- limit length of print strings to STRSIZE chars (default 32)</li>
+<li><b>-S</b> sortby -- sort syscall counts by: time, calls, name, nothing (default time)</li>
+</ul>
+<a id="Using_the_strace_visualisation"></a>
+<h3><span class="mw-headline">Using the strace visualisation</span></h3>
+<p>To get the strace data in a visual format, follow these steps:</p>
+<ol>
+<li>Click <b>Tools</b> in the Instrumentation Dashboard top menu bar and select <b>strace</b>.</li>
+<li>Select <b>Select Target App</b> in tool bar. The Target Application Selector window opens.
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:300px;"><a href="../figures/Instr_dashb_select_target.png" class="image" title="Select target application"><img alt="" src="../figures/Instr_dashb_select_target.png" width="298" height="158" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Select target application</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>Enter the Executable path, for example <tt>/opt/apnews/bin/apnews</tt> and click <b>OK</b>.</li>
+<li>Click <b>Start</b> on the tool bar. This launches the AP Mobile application on the device and starts updating the Dump View, Summary View, Time Sample View and Size Sample View in the Intrumentation Dashboard window.
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:647px;"><a href="../figures/Instr_dashb_strace.png" class="image" title="strace window"><img alt="" src="../figures/Instr_dashb_strace.png" width="645" height="423" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">strace window</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>After the required data is collected, click <b>Stop</b>.</li>
+</ol>
+<p>Use the different views to analyse the aquired data. You can select the required view using the <b>Views</b> menu at any time.</p>
+<p>The following table presents the button elements in the example figure.</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Element in the example figure</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Selecttargetapp.png" class="image" title="Selecttargetapp.png"><img alt="" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Opens the Target Application Selector window. The icon is disabled if an application is running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Start.png" class="image" title="Start.png"><img alt="" src="../figures/Start.png" width="36" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>Start icon launches the application on Harmattan device and starts collection of application profiling data. The icon is disabled until a target application is selected or when an application is already running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Stop.png" class="image" title="Stop.png"><img alt="" src="../figures/Stop.png" width="30" height="29" border="0" /></a></div>
+</div>
+</td>
+<td>Stop icon stops the collecting of application profiling data and stops updating the visualisations.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Instr_dashb_strace.settings.png" class="image" title="Instr dashb strace.settings.png"><img alt="" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a></div>
+</div>
+</td>
+<td>Settings button launches the strace settings window.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Help.png" class="image" title="Help.png"><img alt="" src="../figures/Help.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Help button launches the tool help.</td>
+</tr>
+</table>
+<a id="Using_the_tool_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Using the tool on the Harmattan device</span></h2>
+<p>You can run the following examples in the Harmattan device.</p>
+<a id="Tracing_system_calls_within_an_application"></a>
+<h4><span class="mw-headline">Tracing system calls within an application</span></h4>
+<p>The following example illustrates how to generate a simple list of system calls made by the application by running strace with the program path as a parameter.</p>
+<pre>
+$ strace -f ls
+execve(&quot;/bin/ls&quot;, [&quot;ls&quot;], [/* 15 vars */]) = 0
+brk(0)                                  = 0x70000
+uname({sys=&quot;Linux&quot;, node=&quot;RM680&quot;, ...}) = 0
+access(&quot;/etc/ld.so.preload&quot;, R_OK)      = -1 ENOENT (No such file or directory)
+open(&quot;/etc/ld.so.cache&quot;, O_RDONLY)      = 3
+fstat64(3, {st_mode=S_IFREG|0644, st_size=69545, ...}) = 0
+mmap2(NULL, 69545, PROT_READ, MAP_PRIVATE, 3, 0) = 0x3aad3000
+close(3)                                = 0
+open(&quot;/lib/libc.so.6&quot;, O_RDONLY)        = 3
+read(3, &quot;\177ELF\1\1\1\0\0\0\0\0\0\0\0\0\3\0(\0\1\0\0\0\234V\1\0004\0\0\0&quot;..., 512) = 512
+fstat64(3, {st_mode=S_IFREG|0755, st_size=1320436, ...}) = 0
+mmap2(NULL, 1357076, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x3aae4000
+mprotect(0x3ac22000, 32768, PROT_NONE)  = 0
+mmap2(0x3ac2a000, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x13e) = 0x3ac2a000
+mmap2(0x3ac2d000, 9492, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x3ac2d000
+close(3)                                = 0
+mmap2(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x3aac9000
+set_tls(0x3aac97d0, 0x3aac9ea7, 0xc5536160, 0x3aac97d0, 0x3aad2000) = 0
+mprotect(0x3ac2a000, 8192, PROT_READ)   = 0
+mprotect(0x3aad1000, 4096, PROT_READ)   = 0
+munmap(0x3aad3000, 69545)               = 0
+getuid32()                              = 0
+gettimeofday({1293943486, 152648}, NULL) = 0
+ioctl(0, TIOCGWINSZ, {ws_row=24, ws_col=80, ws_xpixel=0, ws_ypixel=0}) = 0
+ioctl(1, SNDCTL_TMR_TIMEBASE or TCGETS, {B38400 opost isig icanon echo ...}) = 0
+stat64(&quot;.&quot;, {st_mode=S_IFDIR|0755, st_size=4096, ...}) = 0
+brk(0)                                  = 0x70000
+brk(0x91000)                            = 0x91000
+open(&quot;.&quot;, O_RDONLY|O_NONBLOCK|O_LARGEFILE|O_DIRECTORY|O_CLOEXEC) = 3
+fcntl64(3, F_GETFD)                     = 0x1 (flags FD_CLOEXEC)
+getdents64(3, /* 11 entries */, 32768)  = 336
+getdents64(3, /* 0 entries */, 32768)   = 0
+close(3)                                = 0
+exit_group(0)                           =&nbsp;?
+</pre>
+<p>Essentially, one line in the output refers to one system call made to the Linux kernel. Every line has the name of the system call, the parameters to the call, and finally the return value of the system call.</p>
+<p>For example, the following line shows that the system call that was called from ls was <code>open()</code> with parameters <code>("/etc/ld.so.cache", O_RDONLY)</code> and it succeeded with the return value of <code>3</code> (a file descriptor):</p>
+<pre>
+ open("/etc/ld.so.cache", O_RDONLY)      = 3
+</pre>
+<p><b>Note</b>: Failed system calls usually (not always) return a return code of -1.</p>
+<p>The following example illustrates a failed <code>access()</code> call:</p>
+<pre>
+access(&quot;/etc/ld.so.preload&quot;, R_OK)      = -1 ENOENT (No such file or directory)
+</pre>
+<p>In the above example, the <code>access()</code> return value of -1 is displayed together with the symbolic name of <code>ENOENT</code> error code. This means that the file does not exist.</p>
+<p>The first calls in the strace output are from the dynamic linker loading the program library dependencies and setting up the memory mappings for them.</p>
+<p>The <code>-f</code> option tells strace to track all threads of a given process. Even though <code>ls</code> does not have any, this is the recommended practice.</p>
+<p><b>Note</b>: Do not use <code>-f</code> option with strace if the program forks additional processes and you do not want to trace them.</p>
+<a id="Attaching_to_a_running_process_with_strace"></a>
+<h4><span class="mw-headline">Attaching to a running process with strace</span></h4>
+<p>You can use strace to attach to a running process. This is especially helpful when you are debugging a daemon type of an application. The strace tool shows which system calls the daemon is calling without restarting the daemon.</p>
+<p>The following example shows how to start the top program on the device and leave it running in one terminal. After this, you can open another terminal and attach strace to the top program.</p>
+<p>1. To start the top program on the Harmattan device, enter the following command:</p>
+<pre>
+$ top
+
+## the screen clears and top starts to loop...
+
+Mem: 409744K used, 81760K free, 0K shrd, 5148K buff, 112048K cached
+CPU:  1.3% usr  0.9% sys  0.0% nic 97.6% idle  0.0% io  0.0% irq  0.0% sirq
+Load average: 0.00 0.02 0.00 1/310 4714
+  PID  PPID USER     STAT   VSZ&nbsp;%VSZ&nbsp;%CPU COMMAND
+ 4714  4702 root     R     2152  0.4  0.9 top
+  778     1 user     S     127m 26.5  0.7 /usr/bin/sysuid
+...
+</pre>
+<p>2. Start another terminal window and enter the following command:</p>
+<pre>
+ strace -f -p $(pidof top)
+</pre>
+<p>The <code>-f</code> option tells strace to track all the given process threads. Even though top does not have any, this is the recommended practice. You can attach the <code>-p</code> flag strace to a running process.</p>
+<p>The <code>pidof</code> command tells the process ID (PID) of a running program. The PID depends on the workstation. The following example shows the output of strace when PID is 4714.</p>
+<pre>
+Process 4714 attached - interrupt to quit                                       
+restart_syscall(&lt;... resuming interrupted call ...&gt;) = 0                        
+ioctl(1, TIOCGWINSZ, {ws_row=24, ws_col=80, ws_xpixel=0, ws_ypixel=0}) = 0      
+open(&quot;/proc&quot;, O_RDONLY|O_NONBLOCK|O_LARGEFILE|O_DIRECTORY|O_CLOEXEC) = 3        
+getdents64(3, /* 244 entries */, 32768) = 6184                                  
+stat64(&quot;/proc/1/&quot;, {st_mode=S_IFDIR|0555, st_size=0, ...}) = 0                  
+open(&quot;/proc/1/stat&quot;, O_RDONLY|O_LARGEFILE) = 4                                  
+read(4, &quot;1 (init) S 0 1 1 0 -1 4194560 24&quot;..., 1023) = 195                      
+close(4)                                = 0                                     
+stat64(&quot;/proc/2/&quot;, {st_mode=S_IFDIR|0555, st_size=0, ...}) = 0                  
+open(&quot;/proc/2/stat&quot;, O_RDONLY|O_LARGEFILE) = 4                                  
+read(4, &quot;2 (kthreadd) S 0 0 0 0 -1 214961&quot;..., 1023) = 135                      
+close(4)
+
+... long list of output ...
+</pre>
+<p>In the output, you can see which system calls the top program is calling during its main loop. In this case, top is opening a lot of files under the <code>/proc/</code> file system to obtain information about the running processes in the system.</p>
+<a id="Tracing_all_running_applications"></a>
+<h4><span class="mw-headline">Tracing all running applications</span></h4>
+<p>You can also trace several applications that run on the device. For example, you can use strace to find out which process accesses a specific file but does not keep it open all the time. If it is kept open all the time, you can find it in <code>/proc/*/fd/</code> or with <code>lsof</code>.</p>
+<p>The following example illustrates how to trace the <code>open()</code> system calls from all running programs started after the <code>Xorg</code> process.</p>
+<pre>
+strace -e trace=open \
+      $(cd /proc/; first=$(pidof Xorg|cut -d' ' -f1); \
+      for pid in [0-9]*; do \
+         if [ $pid -gt $first ] &amp;&amp; [ $pid&nbsp;!= $$ ]; then \
+             echo &quot;-p $pid&quot;; \
+         fi; \
+      done) 
+</pre>
+<p><b>Note</b>: Do not trace all processes started early in the boot. If you accidentally suspend certain processes that hardware or software watchdogs are monitoring, the device can be rebooted.</p>
+<p>The following output is displayed:</p>
+<pre>
+# strace -e trace=open \
+&gt;       $(cd /proc/; first=$(pidof Xorg|cut -d' ' -f1); \
+&gt;       for pid in [0-9]*; do \
+&gt;          if [ $pid -gt $first ] &amp;&amp; [ $pid&nbsp;!= $$ ]; then \
+&gt;              echo &quot;-p $pid&quot;; \
+&gt;          fi; \
+&gt;       done)
+Process 1069 attached - interrupt to quit
+Process 1082 attached - interrupt to quit
+...snip...
+Process 663 attached - interrupt to quit
+attach: ptrace(PTRACE_ATTACH, ...): Operation not permitted
+attach: ptrace(PTRACE_ATTACH, ...): Operation not permitted
+Process 689 attached - interrupt to quit
+...snip...
+[pid   553] open(&quot;/sys/class/leds/lp5523:channel0/device/engine3_mode&quot;, O_WRONLY|O_CREAT|O_TRUNC, 0666 &lt;unfinished ...&gt;
+[pid   644] open(&quot;/dev/ak89740&quot;, O_RDONLY &lt;unfinished ...&gt;
+[pid   553] &lt;... open resumed&gt; )        = 21
+[pid   793] open(&quot;/dev/input/gpio-keys&quot;, O_RDONLY) = 23
+... etc ...
+</pre>
+<p>The output shows which processes strace attaches to and which files are opened by the processes. If strace attaches to multiple threads or processes, it adds the PID of the process before each output line.</p>
+<p><b>Note</b>: If the processes make a lot of system calls, strace may not show all of them, and the output is only indicative. For more detailed information, trace a specific single process.</p>
+<a id="Monitoring_multiple_system_calls"></a>
+<h4><span class="mw-headline">Monitoring multiple system calls</span></h4>
+<p>To trace multiple system calls, use the <code>-e</code> option. For example, instead of <code>-e trace=open</code>, enter the following command:</p>
+<pre>
+-e trace=open,close,pipe2
+</pre>
+<p><b>Note</b>: If you also want to trace new processes created by the traced processes, give the <code>-f</code> argument.</p>
+<a id="Adding_timestamps_to_an_application"></a>
+<h4><span class="mw-headline">Adding timestamps to an application</span></h4>
+<p>To add timestamps into your program, do the following:</p>
+<pre>
+#define profile_mark(s) access(&quot;MARK: &quot; s, F_OK)
+...
+profile_mark(&quot;here we call gtk_init()&quot;);
+</pre>
+<p>You can then track these and use, for example, <code>fork</code> and <code>exec</code> for additional processes. Enter the following command:</p>
+<pre>
+strace -ttt -f -e process,access -o strace.log my-program
+</pre>
+<p>To obtain more detailed information on the activities the application carried out between the marks you added, use <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_latrace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using latrace">latrace</a>.</p>
+<a id="Using_other_strace_options"></a>
+<h4><span class="mw-headline">Using other strace options</span></h4>
+<p>The following strace options are also useful:</p>
+<ul>
+<li><code>-f</code>: tells strace to also trace the given process threads and any other processes it forks. By default, strace does not do this.</li>
+<li><code>-e expr</code>: limits the scope of the output.
+<ul>
+<li>The following example only includes network-related calls in the output:</li>
+</ul>
+<dl>
+<dd><tt>strace -e network wget meego.com</tt></dd>
+</dl>
+<ul>
+<li>The following example only shows the system calls related to accessing files:</li>
+</ul>
+<dl>
+<dd><tt>strace -e file ls</tt></dd>
+</dl>
+</li>
+<li><code>-tt</code>: adds the time when the system call was made before each call. You can use this for initial performance analysis.
+<dl>
+<dd><b>Note</b>: The timestamps given by strace can be inaccurate because strace itself needs to do system calls to determine the timings.</dd>
+<dd>The following example shows how to trace all the given process IPC and network-related system calls and timestamp for each traced system call:</dd>
+</dl>
+</li>
+</ul>
+<dl>
+<dd><tt>strace -tt -e trace=ipc,network ./some_program -programs -own -args</tt></dd>
+</dl>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tool, see the following links:</p>
+<ul>
+<li><a href="http://www.ibm.com/developerworks/aix/library/au-unix-strace.html" class="external text" title="http://www.ibm.com/developerworks/aix/library/au-unix-strace.html" rel="nofollow" target="_blank">Fun with strace and the GDB Debugger</a></li>
+<li><a href="http://www.gnome.org/~federico/news-2006-03.html#login-time-2" class="external text" title="http://www.gnome.org/~federico/news-2006-03.html#login-time-2" rel="nofollow" target="_blank">Useful script for producing timestamp graphs in the strace log</a></li>
+<li><a href="http://blogs.gnome.org/mortenw/2005/12/14/strace-account/" class="external text" title="http://blogs.gnome.org/mortenw/2005/12/14/strace-account/" rel="nofollow" target="_blank">Extracting file access statistics from the strace log</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

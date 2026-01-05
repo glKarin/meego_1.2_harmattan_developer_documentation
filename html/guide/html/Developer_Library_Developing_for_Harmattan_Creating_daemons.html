@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Creating daemons</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 13]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Creating daemons</h1>
+<div id="bodyContent">
+<p>Daemons, also known as background applications or services, are applications that are launched at device startup and do not feature a UI or require other direct user input. They perform a defined operation and are usually launched at predefined times or in response to events on the device. Common usages for daemons include e-mail handler applications and monitoring tools, among others.</p>
+<p>However, Daemons are a specialized type of application, and in general you do not need to concern yourself with daemon development.</p>
+<a id="Daemons_and_power_consumption"></a>
+<h2><span class="mw-headline">Daemons and power consumption</span></h2>
+<p>Any software that is running regularly or all the time is potentially risky for the device battery lifetime. Therefore, when implementing daemons, power saving must be taken into account with special care. For a general discussion on saving power, see <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption.html" title="Developer Library/Best practices for application development/Optimising power consumption">Optimising power consumption</a>.</p>
+<p>Before you start designing a daemon, take the following considerations into account:</p>
+<ul>
+<li>Is a daemon necessary at all?
+<dl>
+<dd>Consider carefully if your application requires a daemon or any background functionality at all. For example, if updates that the daemon does are only related to the content shown in the application UI, it may be enough to only perform the updates when the application UI is running and visible. A daemon should be used only when necessary.</dd>
+</dl>
+</li>
+<li>Can the background functionality be handled with Synchronization Framework?
+<dl>
+<dd>Many applications that require some background functionality can be handled with the Synchronization Framework instead of creating a daemon. When you create a plugin for the SyncFW, it can be run in the background according to a predefined schedule. However, this process is not running constantly, which saves power. For an example on using Synchronization Framework, see <a href="Developer_Library_Developing_for_Harmattan_Integrating_event_feed_into_applications.html" title="Developer Library/Developing for Harmattan/Integrating event feed into applications">Integrating event feed into applications</a>.</dd>
+</dl>
+</li>
+</ul>
+<p>If after these considerations, a daemon is still the best available solution, make sure you design it carefully in order not to drain the battery of the device. To accomplish that, try to follow these guidelines:</p>
+<ul>
+<li>The daemon should preferably react to events rather than running on a timer or a schedule.</li>
+<li>If you need to do periodic operations, use the <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption_Using_heartbeat.html" title="Developer Library/Best practices for application development/Optimising power consumption/Using heartbeat">System Heartbeat API</a> instead of an exact timer.</li>
+<li>Stop all network-related activities when the device is not connected to a network. For more information on the topic, see <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption.html" title="Developer Library/Best practices for application development/Optimising power consumption">Optimising power consumption</a>.</li>
+</ul>
+<a id="Creating_daemons"></a>
+<h2><span class="mw-headline">Creating daemons</span></h2>
+<p>On Harmattan devices, the configuration files of third party daemons must be placed into the <tt>/etc/init/apps/</tt> directory when they are installed on the device. At the end of the device boot sequence, the <a href="http://upstart.ubuntu.com/" class="external text" title="http://upstart.ubuntu.com/" rel="nofollow" target="_blank">Upstart framework</a> executes applications within that directory. Note that the boot sequence may last up to a minute even though the device main view is already loaded.</p>
+<p>To install your files into the correct directory, add the following lines to your project file:</p>
+<pre>
+mydaemon.path = /etc/init/apps
+mydaemon.files = &lt;path/to/daemon_config_file&gt;
+
+INSTALLS += mydaemon
+</pre>
+<p>The contents of the config file should contain at least commands for <tt>start</tt>ing, <tt>stop</tt>ping and <tt>exec</tt>uting the daemon. Here is an example template for the config file.</p>
+<pre>
+#
+# Example 3rd party application/daemon startup script.
+#
+# Install the startup script to /etc/init/apps
+#
+# Applications are started after official stuff is done.
+#
+# The name of the script has to be unique, suffix .conf is mandatory.
+#
+# Applications are started in alphabetical order; note that
+# 3rd party applications are not run in malfunction state nor in
+# charging/act-dead mode.
+#
+# Stanzas that are limited:
+# oom (negative values)
+# nice (negative values)
+# reboot (not allowed)
+# start on (not allowed)
+# stop on (only &quot;core_shutdown&quot; and &quot;stopping xsession&quot; allowed)
+#
+# During installation, application can be  started by issuing command
+# &quot;start apps/myapp&quot; in post-install script. Note that suffix .conf must
+# be omitted.
+#
+
+# Description of the script, mandatory
+description &quot;Example startup script&quot;
+
+# Author e-mail address, mandatory
+author &quot;somebody@example.invalid&quot;
+
+#
+# Start on stanza is ignored for 3rd party apps
+#
+
+
+#
+# One and only one &quot;stop on&quot; is allowed (mandatory)
+# If missing or invalid, it'll be forced to &quot;stopping xsession&quot;
+#
+
+# stop when xsession is stopped
+stop on stopping xsession
+
+# stop when device is shut down (keep running in charging/act-dead mode)
+# stop on core_shutdown
+
+
+# stdout to /dev/null, use &quot;console output&quot; to direct stdout to console (optional)
+console none
+
+# if application exits, restart it (optional)
+respawn
+
+# restart max 3 times withing 300 secs (optional, you need respawn defined)
+respawn limit 3 300
+
+# not a critical task (optional, negative nice not allowed)
+nice 2
+
+
+# do not restart if exitcode is 0 (optional)
+# normal exit 0
+
+# start the app (/usr/bin/myapp)
+# (change the pathname of the exec, of course);
+# If you need to do preparations, you can use normal Upstart stanzas
+# such as pre-start, post-start, script, pre-stop and post-stop sections
+
+# Start myapp as user
+exec /usr/bin/aegis-exec -s -u user /opt/myapp/bin/myapp 
+
+# Start myapp as root
+# exec /opt/myapp/bin/myapp
+</pre>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on creating daemons, see the following links:</p>
+<ul>
+<li><a href="http://upstart.ubuntu.com/cookbook/" class="external text" title="http://upstart.ubuntu.com/cookbook/" rel="nofollow" target="_blank">Upstart Cookbook</a></li>
+<li><a href="../../qtmobility/service-frameworks.html" class="external text" title="../../qtmobility/service-frameworks.html" rel="nofollow">Qt Service Framework</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

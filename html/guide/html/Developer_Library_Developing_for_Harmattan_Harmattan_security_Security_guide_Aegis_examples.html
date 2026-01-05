@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Aegis examples</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 1, 6]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Aegis examples</h1>
+<div id="bodyContent">
+<p>This section provides Aegis manifest file examples that certain applications need for requesting credentials and capabilities. Disclaimer: Certain tokens and credentials are available only for packages coming from a trusted origin (that is, <tt>com.nokia.maemo</tt>). For more information, see <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_syntax.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest syntax">Aegis manifest syntax</a>.</p>
+<a id="Network"></a>
+<h2><span class="mw-headline">Network</span></h2>
+<p>This is an example manifest file of an application that needs a network connection. This example requests the following credentials:</p>
+<ul>
+<li><tt>CAP::net_bind_service</tt>: Allows binding to TCP/UDP sockets below 1024 and to ATM VCIs below 32.</li>
+<li><tt>CAP::net_broadcast</tt>: Allows broadcasting and listening to multicast.</li>
+<li><tt>CAP::net_admin</tt>: Allows several functions, for example, interface configuration, administration of IP firewall, masquerading and accounting, setting a debug option on sockets and modification of routing tables.</li>
+<li><tt>CAP::net_raw</tt>: Allows the use of RAW and PACKET sockets.</li>
+</ul>
+<pre>
+   &lt;aegis&gt;
+     &lt;request&gt;
+       &lt;credential name="CAP::net_bind_service" /&gt;
+       &lt;credential name="CAP::net_broadcast" /&gt;
+       &lt;credential name="CAP::net_admin" /&gt;
+       &lt;credential name="CAP::net_raw" /&gt;
+       &lt;for path="/usr/bin/foobar" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Camera"></a>
+<h2><span class="mw-headline">Camera</span></h2>
+<p>This is an example manifest file of a built-in camera application. It requests the following credentials:</p>
+<ul>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+<li><tt>tracker::tracker-miner-fs-access</tt>: Allows the D-Bus calls to get progress updates and use pausing and resuming.</li>
+<li><tt>GID::metadata-users</tt>: Allows the Tracker directly read metadata without using D-Bus. This credential is relevant to the main group identifier (GID).</li>
+<li><tt>GRP::metadata-users</tt>: Allows the Tracker directly read metadata without using D-Bus. This credential is relevant to the supplementary group (GRP).</li>
+<li><tt>GRP::video</tt>: Provides direct access to the video devices.</li>
+<li><tt>GRP::pulse-access</tt>: Allows access to the PulseAudio daemon. <b>Note:</b> The user <tt>user</tt> is already in this group, but the default policy is <tt>set</tt> meaning that each group is dropped unless you request them all. You do not need to request them explicitly, if you use <tt>add</tt> policy which is not the default behaviour. If the process is run under a user not belonging to the <tt>pulse-access</tt> group, it always needs to be requested (that is, no matter what policy is in effect). This credential is not needed from PR1.1 because Harmattan is a single-user system. The group exists in upstream so that system administrators on other operating systems can block some users from accessing audio.</li>
+<li><tt>Location</tt>: Allows access to the location information, such as GPRS data.</li>
+</ul>
+<pre>
+   &lt;aegis&gt;
+     &lt;request&gt;
+       &lt;credential name="TrackerReadAccess" /&gt;
+       &lt;credential name="TrackerWriteAccess" /&gt;
+       &lt;credential name="tracker::tracker-miner-fs-access" /&gt;
+       &lt;credential name="GRP::metadata-users" /&gt;
+       &lt;credential name="GID::metadata-users" /&gt;
+       &lt;credential name="GRP::video" /&gt;
+       &lt;credential name="GRP::pulse-access" /&gt;
+       &lt;credential name="Location" /&gt;
+       &lt;for path="/usr/bin/camera-ui" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Contacts"></a>
+<h2><span class="mw-headline">Contacts</span></h2>
+<p>This example manifest file can be used with applications which need access to the contact information. It requests the following credentials:</p>
+<ul>
+<li><tt>Cellular</tt>: Sends an SMS or MMS and makes a CS Call.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+<li><tt>GRP::metadata-users</tt>: Allows the Tracker directly read metadata without using D-Bus. This credential is relevant to the main group identifier (GRP).</li>
+<li><tt>FacebookSocial</tt>: Allows to use Facebook data if there is a need for interacting with the Facebook accounts across the email client. <b>Note:</b> Do not use this since exporting Facebook data is not allowed. It resides here only for showing an example of the internal tokens you can reveal in the <tt>/var/lib/aegis/restok/restok.conf</tt> file.</li>
+</ul>
+<pre>
+   &lt;aegis&gt;
+       &lt;request&gt;
+           &lt;credential name="Cellular" /&gt;
+           &lt;credential name="TrackerReadAccess" /&gt;
+           &lt;credential name="TrackerWriteAccess" /&gt;
+           &lt;credential name="GRP::metadata-users" /&gt;
+           &lt;credential name="FacebookSocial" /&gt;
+           &lt;for path="/usr/bin/contacts" /&gt;
+       &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Email"></a>
+<h2><span class="mw-headline">Email</span></h2>
+<p>This is an example manifest file for an email application. It requests the following credentials:</p>
+<ul>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+<li><tt>GRP::metadata-users</tt>: Allows the Tracker directly read metadata without using D-Bus. This credential is relevant to the main group identifier (GRD).</li>
+<li><tt>FacebookSocial</tt>: Allows to use Facebook data if there is a need for interacting with the Facebook accounts across the email client. <b>Note:</b> Do not use this since exporting Facebook data is not allowed. It resides here only for showing an example of the internal tokens you can reveal in the <tt>/var/lib/aegis/restok/restok.conf</tt> file.</li>
+</ul>
+<pre>
+   &lt;aegis&gt;
+     &lt;request&gt;
+       &lt;credential name="TrackerReadAccess" /&gt;
+       &lt;credential name="TrackerWriteAccess" /&gt;
+       &lt;credential name="GRP::metadata-users" /&gt;
+       &lt;credential name="FacebookSocial" /&gt;
+       &lt;for path="/usr/bin/fenix" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Calling"></a>
+<h2><span class="mw-headline">Calling</span></h2>
+<p>This is an example manifest file for a call application, for example, call history application. It requests the following credentials:</p>
+<ul>
+<li><tt>Cellular</tt>: Allows to create an SMS or MMS and to make a CS Call.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+<li><tt>GRP::metadata-users</tt>: Allows the Tracker directly read metadata without using D-Bus. This credential is relevant to the main group identifier (GRD).</li>
+<li><tt>FacebookSocial</tt>: Allows to use Facebook data if there is a need for interacting with the Facebook accounts across the email client. <b>Note:</b> Do not use this since exporting Facebook data is not allowed. It resides here only for showing an example of the internal tokens you can reveal in the <tt>/var/lib/aegis/restok/restok.conf</tt> file.</li>
+</ul>
+<pre>
+   &lt;aegis&gt;
+     &lt;request&gt;
+       &lt;credential name="Cellular" /&gt;
+       &lt;credential name="TrackerReadAccess" /&gt;
+       &lt;credential name="TrackerWriteAccess" /&gt;
+       &lt;credential name="GRP::metadata-users" /&gt;
+       &lt;credential name="FacebookSocial" /&gt;
+       &lt;for path="/usr/bin/call-history" /&gt;
+       &lt;for path="applauncherd-launcher::/usr/bin/applauncherd.bin" id="" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Maps"></a>
+<h2><span class="mw-headline">Maps</span></h2>
+<p>This is an example manifest file for a map application. It requests the following credentials:</p>
+<ul>
+<li><tt>Location</tt>: Access to location information</li>
+<li><tt>account-plugin-ovi::noaaccess</tt>: Allows to use the Nokia account. <b>Note:</b> Do not use it externally. It resides here only for showing an example of the internal tokens you can reveal in the <tt>/var/lib/aegis/restok/restok.conf</tt> file.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+</ul>
+<p><b>Note:</b> By default post-install and pre-install scripts do not have any capabilities. If you need certain credentials, then you can use <tt>INSTALL</tt> context in the request to specify the desired capabilities. It concerns each maintainer script (that is, not granular for post-install). For example, if you need to run maintainer scripts under the user <tt>user</tt>, use the following example:</p>
+<pre>
+&lt;aegis&gt;
+  &lt;request&gt;
+     &lt;credential name=&quot;Location&quot; /&gt;
+     &lt;credential name=&quot;account-plugin-ovi::noaaccess&quot; /&gt;
+     &lt;credential name=&quot;TrackerReadAccess&quot; /&gt;
+     &lt;credential name=&quot;TrackerWriteAccess&quot; /&gt;
+     &lt;for path=&quot;/usr/bin/maps&quot; id=&quot;client&quot;/&gt;
+  &lt;/request&gt;
+  &lt;request context=&quot;INSTALL&quot;&gt;
+     &lt;credential name=&quot;UID::user&quot; /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Audio"></a>
+<h2><span class="mw-headline">Audio</span></h2>
+<p>This is an example manifest file for an application that uses audio devices. It requests the following credentials:</p>
+<ul>
+<li><tt>GRP::pulse-access</tt>: Allows access to the PulseAudio daemon. <b>Note:</b> The user <tt>user</tt> is already in this group, but the default policy is <tt>set</tt> meaning that each group is dropped unless you request them all. You do not need to request them explicitly, if you use <tt>add</tt> policy which is not the default behaviour. If the process is run under a user not belonging to the pulse-access group, it always needs to be requested (that is, no matter what policy is in effect). This credential is not needed in PR1.1 because Harmattan is a single-user system. The group exists in upstream so that system administrators on other operating systems can block some users from accessing audio.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess</tt>: Allows to use Update method in Tracker queries.</li>
+<li><tt>GRP::metadata-users</tt>: Allows the Tracker to directly read metadata without using D-Bus. This credential is relevant to the main group identifier (GRD).</li>
+<li><tt>tracker::tracker-miner-fs-access</tt>: Allows the D-Bus calls to get progress updates and use pausing and resuming.</li>
+</ul>
+<pre>
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;credential name=&quot;GRP::pulse-access&quot; /&gt;
+    &lt;credential name=&quot;TrackerReadAccess&quot; /&gt;
+    &lt;credential name=&quot;TrackerWriteAccess&quot; /&gt;
+    &lt;credential name=&quot;GRP::metadata-users&quot; /&gt;
+    &lt;credential name=&quot;tracker::tracker-miner-fs-access&quot; /&gt;
+    &lt;for path=&quot;/usr/bin/maps&quot; /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="Video"></a>
+<h2><span class="mw-headline">Video</span></h2>
+<p>This is an example manifest file for an application that uses video features. It requests the following credentials:</p>
+<ul>
+<li><tt>GRP::video</tt>: Provides direct access to video devices (for example, <tt>/dev/video0</tt>). You do not need it if you use a high-level API.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>TrackerWriteAccess:</tt> Allows to use Update method in Tracker queries.</li>
+<li><tt>GRP::pulse-access</tt>: Allows access to the PulseAudio daemon. <b>Note:</b> The user <tt>user</tt> is already in this group, but the default policy is <tt>set</tt> meaning that each group is dropped unless you request them all. You do not need to request them explicitly, if you use <tt>add</tt> policy which is not the default behaviour. If the process is run under a user not belonging to the pulse-access group, it always needs to be requested (that is, no matter what policy is in effect). This credential is not needed in PR1.1 because Harmattan is a single-user system. The group exists in upstream so that system administrators on other operating systems can block some users from accessing audio.</li>
+</ul>
+<pre>
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;credential name=&quot;GRP::video&quot; /&gt;
+    &lt;credential name=&quot;TrackerReadAccess&quot; /&gt;
+    &lt;credential name=&quot;TrackerWriteAccess&quot; /&gt;
+    &lt;credential name=&quot;GRP::pulse-access&quot; /&gt;
+    &lt;for path=&quot;/usr/bin/maps&quot; /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre>
+<a id="D-Bus"></a>
+<h2><span class="mw-headline">D-Bus</span></h2>
+<p>This is an example for providing and requesting credentials for D-Bus.</p>
+<p>The server provides <tt>access</tt> and <tt>control</tt> credentials. The control credential is requested by the <tt>aegis-dbus-server</tt> application. This is usually needed for providing credentials in Nokia Store. Since there is no dependency management in Nokia store, you need to put the client and the server parts into the same package. Otherwise your application fails the Nokia Store QA process. As for third-party repositories, for example, community or personal it is not a problem as far as the given repository in question can handle dependencies. The tokens, coming from another package, are granted when the specific application is installed (for example, after the installation of the server or similar applications providing the desired token). Once something is marked unknown for an application, it does not automatically activate, even if defined later. Alternatively, <tt>&lt;credential match="token" /&gt;</tt> can be used instead of <tt>&lt;credential name="token" /&gt;</tt>. If possible, avoid it because the match causes more overhead.</p>
+<p>The <tt>debian/server.aegis</tt> file contents where the package is <tt>server</tt>:</p>
+<pre>
+   &lt;aegis&gt;
+     &lt;provide&gt;
+       &lt;credential name="access" /&gt;
+       &lt;credential name="control" /&gt;
+       &lt;dbus name="com.maemo.Aegis.example" own="control" bus="session"&gt;
+         &lt;node name="/"&gt;
+           &lt;interface name="Aegis.Example"&gt;
+             &lt;method name="Hello"&gt;
+               &lt;annotation name="com.maemo.Aegis" value="access"/&gt;
+             &lt;/method&gt;
+             &lt;signal name="Died"&gt;
+               &lt;annotation name="com.maemo.Aegis" value="access"/&gt;
+             &lt;/signal&gt;
+           &lt;/interface&gt;
+         &lt;/node&gt;
+       &lt;/dbus&gt;
+     &lt;/provide&gt;
+     &lt;request&gt;
+       &lt;credential name="control" /&gt;
+       &lt;for path="/usr/bin/aegis-dbus-server" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<p>This short example application does not do anything else than just request the <tt>access</tt> credential provided by the server application.</p>
+<p>The <tt>debian/client.aegis</tt> file contents where the package is <tt>client</tt>:</p>
+<pre>
+   &lt;aegis&gt;
+     &lt;request&gt;
+       &lt;credential name="aegis-dbus-server::access" /&gt;
+       &lt;for path="/usr/bin/aegis-dbus-client" /&gt;
+     &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre>
+<a id="Accounts"></a>
+<h2><span class="mw-headline">Accounts</span></h2>
+<p>This example shows a manifest file for an application that needs credentials for a Skype account. It provides the following credentials:</p>
+<ul>
+<li><tt>skype-access</tt>: Credential provided to access Skype functionalities.</li>
+<li><tt>sso-encryption-token</tt>: Credential provided to access to the protected storage.</li>
+</ul>
+<p>It also requests the following credentials:</p>
+<ul>
+<li><tt>AID::com.nokia.maemo.account-plugin-skype</tt>: The application identifier of the Skype account plugin.</li>
+<li><tt>TrackerReadAccess</tt>: Allows to use Query method in Tracker queries.</li>
+<li><tt>account-plugin-skype::skype-access</tt>: Credential requested to access Skype functionalities.</li>
+<li><tt>account-plugin-skype::sso-encryption-token</tt>: Credential requested to access to the protected storage.</li>
+</ul>
+<p><b>Note:</b> In policy add mode, the final credentials are the union of the requested and current credentials (the child processes also get the relevant tokens).</p>
+<pre>
+   &lt;aegis&gt;
+      &lt;provide&gt;
+         &lt;credential name="skype-access" /&gt;
+         &lt;credential name="sso-encryption-token" /&gt;
+      &lt;/provide&gt;
+      &lt;request policy="add"&gt;
+         &lt;credential name="TrackerReadAccess" /&gt;
+         &lt;credential name="account-plugin-skype::skype-access" /&gt;
+         &lt;credential name="account-plugin-skype::sso-encryption-token" /&gt;
+         &lt;for path="/usr/lib/AccountSetup/bin/skypeplugin" /&gt;
+         &lt;for path="applauncherd-launcher::/usr/bin/applauncherd.bin" /&gt;
+      &lt;/request&gt;
+      &lt;request policy="add"&gt;
+         &lt;credential name="TrackerReadAccess" /&gt;
+         &lt;credential name="account-plugin-skype::skype-access" /&gt;
+         &lt;credential name="account-plugin-skype::sso-encryption-token" /&gt;
+         &lt;for path="telepathy-spirit::/usr/lib/telepathy/telepathy-spirit" /&gt;
+      &lt;/request&gt;
+      &lt;request policy="add"&gt;
+         &lt;credential name="account-plugin-skype::sso-encryption-token" /&gt;
+         &lt;for path="signond::/usr/bin/signond" /&gt;
+      &lt;/request&gt;
+   &lt;/aegis&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

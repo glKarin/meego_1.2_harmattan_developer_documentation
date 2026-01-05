@@ -1,0 +1,317 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of PTHREAD_ATTR_DESTROY</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 12, 24], [0, 1, 1, 1, 12, 24], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>PTHREAD_ATTR_DESTROY</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+pthread_attr_init, pthread_attr_destroy - initialize and destroy thread attributes object <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/pthread.html">pthread.h</a>&gt;</b>
+
+<b>int pthread_attr_init(pthread_attr_t *</b><i>attr</i><b>);</b>
+<b>int pthread_attr_destroy(pthread_attr_t *</b><i>attr</i><b>);</b>
+
+Compile and link with <i>-pthread</i>.
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>pthread_attr_init</b>() function initializes the thread attributes object pointed to by <i>attr</i> with default attribute values. After this call, individual attributes of the object can be set using various related functions (listed under SEE ALSO), and then the object can be used in one or more <b><a href="../man3/pthread_create.3.html">pthread_create</a></b>(3) calls that create threads.
+<p>Calling <b>pthread_attr_init</b>() on a thread attributes object that has already been initialized results in undefined behavior.</p>
+<p>When a thread attributes object is no longer required, it should be destroyed using the <b>pthread_attr_destroy</b>() function. Destroying a thread attributes object has no effect on threads that were created using that object.</p>
+<p>Once a thread attributes object has been destroyed, it can be reinitialized using <b>pthread_attr_init</b>(). Any other use of a destroyed thread attributes object has undefined results. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, these functions return 0; on error, they return a nonzero error number. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+POSIX.1-2001 documents an <b>ENOMEM</b> error for <b>pthread_attr_init</b>(); on Linux these functions always succeed (but portable and future-proof applications should nevertheless handle a possible error return). <a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+The <i>pthread_attr_t</i> type should be treated as opaque: any access to the object other than via pthreads functions is nonportable and produces undefined results. <a id="lbAI">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The program below optionally makes use of <b>pthread_attr_init</b>() and various related functions to initialize a thread attributes object that is used to create a single thread. Once created, the thread uses the <b>pthread_getattr_np</b>() function (a nonstandard GNU extension) to retrieve the thread's attributes, and then displays those attributes.
+<p>If the program is run with no command-line argument, then it passes NULL as the <i>attr</i> argument of <b><a href="../man3/pthread_create.3.html">pthread_create</a></b>(3), so that the thread is created with default attributes. Running the program on Linux/x86-32 with the NPTL threading implementation, we see the following:</p>
+<pre>
+$<b> ulimit -s</b>       # No stack imit ==&gt; default stack size is 2MB
+unlimited
+$<b> ./a.out</b>
+Thread attributes:
+        Detach state        = PTHREAD_CREATE_JOINABLE
+        Scope               = PTHREAD_SCOPE_SYSTEM
+        Inherit scheduler   = PTHREAD_INHERIT_SCHED
+        Scheduling policy   = SCHED_OTHER
+        Scheduling priority = 0
+        Guard size          = 4096 bytes
+        Stack address       = 0x40196000
+        Stack size          = 0x201000 bytes
+</pre>
+<p>When we supply a stack size as a command-line argument, the program initializes a thread attributes object, sets various attributes in that object, and passes a pointer to the object in the call to <b><a href="../man3/pthread_create.3.html">pthread_create</a></b>(3). Running the program on Linux/x86-32 with the NPTL threading implementation, we see the following:</p>
+<pre>
+$<b> ./a.out 0x3000000</b>
+posix_memalign() allocated at 0x40197000
+Thread attributes:
+        Detach state        = PTHREAD_CREATE_DETACHED
+        Scope               = PTHREAD_SCOPE_SYSTEM
+        Inherit scheduler   = PTHREAD_EXPLICIT_SCHED
+        Scheduling policy   = SCHED_OTHER
+        Scheduling priority = 0
+        Guard size          = 0 bytes
+        Stack address       = 0x40197000
+        Stack size          = 0x3000000 bytes
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#define _GNU_SOURCE     /* To get pthread_getattr_np() declaration */
+#include &lt;<a href="../headers/pthread.html">pthread.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/errno.html">errno.h</a>&gt;
+
+#define handle_error_en(en, msg) \
+        do { errno = en; perror(msg); exit(EXIT_FAILURE); } while (0)
+
+static void
+display_pthread_attr(pthread_attr_t *attr, char *prefix)
+{
+    int s, i;
+    size_t v;
+    void *stkaddr;
+    struct sched_param sp;
+
+    s = pthread_attr_getdetachstate(attr, &amp;i);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getdetachstate&quot;);
+    printf(&quot;%sDetach state        = %s\n&quot;, prefix,
+            (i == PTHREAD_CREATE_DETACHED) ? &quot;PTHREAD_CREATE_DETACHED&quot; :
+            (i == PTHREAD_CREATE_JOINABLE) ? &quot;PTHREAD_CREATE_JOINABLE&quot; :
+            &quot;???&quot;);
+
+    s = pthread_attr_getscope(attr, &amp;i);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getscope&quot;);
+    printf(&quot;%sScope               = %s\n&quot;, prefix,
+            (i == PTHREAD_SCOPE_SYSTEM)  ? &quot;PTHREAD_SCOPE_SYSTEM&quot; :
+            (i == PTHREAD_SCOPE_PROCESS) ? &quot;PTHREAD_SCOPE_PROCESS&quot; :
+            &quot;???&quot;);
+
+    s = pthread_attr_getinheritsched(attr, &amp;i);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getinheritsched&quot;);
+    printf(&quot;%sInherit scheduler   = %s\n&quot;, prefix,
+            (i == PTHREAD_INHERIT_SCHED)  ? &quot;PTHREAD_INHERIT_SCHED&quot; :
+            (i == PTHREAD_EXPLICIT_SCHED) ? &quot;PTHREAD_EXPLICIT_SCHED&quot; :
+            &quot;???&quot;);
+
+    s = pthread_attr_getschedpolicy(attr, &amp;i);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getschedpolicy&quot;);
+    printf(&quot;%sScheduling policy   = %s\n&quot;, prefix,
+            (i == SCHED_OTHER) ? &quot;SCHED_OTHER&quot; :
+            (i == SCHED_FIFO)  ? &quot;SCHED_FIFO&quot; :
+            (i == SCHED_RR)    ? &quot;SCHED_RR&quot; :
+            &quot;???&quot;);
+
+    s = pthread_attr_getschedparam(attr, &amp;sp);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getschedparam&quot;);
+    printf(&quot;%sScheduling priority = %d\n&quot;, prefix, sp.sched_priority);
+
+    s = pthread_attr_getguardsize(attr, &amp;v);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getguardsize&quot;);
+    printf(&quot;%sGuard size          = %d bytes\n&quot;, prefix, v);
+
+    s = pthread_attr_getstack(attr, &amp;stkaddr, &amp;v);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_attr_getstack&quot;);
+    printf(&quot;%sStack address       = %p\n&quot;, prefix, stkaddr);
+    printf(&quot;%sStack size          = 0x%x bytes\n&quot;, prefix, v);
+}
+
+static void *
+thread_start(void *arg)
+{
+    int s;
+    pthread_attr_t gattr;
+
+    /* pthread_getattr_np() is a non-standard GNU extension that
+       retrieves the attributes of the thread specified in its
+       first argument */
+
+    s = pthread_getattr_np(pthread_self(), &amp;gattr);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_getattr_np&quot;);
+
+    printf(&quot;Thread attributes:\n&quot;);
+    display_pthread_attr(&amp;gattr, &quot;\t&quot;);
+
+    exit(EXIT_SUCCESS);         /* Terminate all threads */
+}
+
+int
+main(int argc, char *argv[])
+{
+    pthread_t thr;
+    pthread_attr_t attr;
+    pthread_attr_t *attrp;      /* NULL or &amp;attr */
+    int s;
+
+    attrp = NULL;
+
+    /* If a command-line argument was supplied, use it to set the
+       stack-size attribute and set a few other thread attributes,
+       and set attrp pointing to thread attributes object */
+
+    if (argc &gt; 1) {
+        int stack_size;
+        void *sp;
+
+        attrp = &amp;attr;
+
+        s = pthread_attr_init(&amp;attr);
+        if (s != 0)
+            handle_error_en(s, &quot;pthread_attr_init&quot;);
+
+        s = pthread_attr_setdetachstate(&amp;attr, PTHREAD_CREATE_DETACHED);
+        if (s != 0)
+            handle_error_en(s, &quot;pthread_attr_setdetachstate&quot;);
+
+        s = pthread_attr_setinheritsched(&amp;attr, PTHREAD_EXPLICIT_SCHED);
+        if (s != 0)
+            handle_error_en(s, &quot;pthread_attr_setinheritsched&quot;);
+
+        stack_size = strtoul(argv[1], NULL, 0);
+
+        s = posix_memalign(&amp;sp, sysconf(_SC_PAGESIZE), stack_size);
+        if (s != 0)
+            handle_error_en(s, &quot;posix_memalign&quot;);
+
+        printf(&quot;posix_memalign() allocated at %p\n&quot;, sp);
+
+        s = pthread_attr_setstack(&amp;attr, sp, stack_size);
+        if (s != 0)
+            handle_error_en(s, &quot;pthread_attr_setstack&quot;);
+    }
+
+    s = pthread_create(&amp;thr, attrp, &amp;thread_start, NULL);
+    if (s != 0)
+        handle_error_en(s, &quot;pthread_create&quot;);
+
+    if (attrp != NULL) {
+        s = pthread_attr_destroy(attrp);
+        if (s != 0)
+            handle_error_en(s, &quot;pthread_attr_destroy&quot;);
+    }
+
+    pause();    /* Terminates when other thread calls exit() */
+}
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/pthread_attr_setaffinity_np.3.html">pthread_attr_setaffinity_np</a></b>(3), <b><a href="../man3/pthread_attr_setdetachstate.3.html">pthread_attr_setdetachstate</a></b>(3), <b><a href="../man3/pthread_attr_setguardsize.3.html">pthread_attr_setguardsize</a></b>(3), <b><a href="../man3/pthread_attr_setinheritsched.3.html">pthread_attr_setinheritsched</a></b>(3), <b><a href="../man3/pthread_attr_setschedparam.3.html">pthread_attr_setschedparam</a></b>(3), <b><a href="../man3/pthread_attr_setschedpolicy.3.html">pthread_attr_setschedpolicy</a></b>(3), <b><a href="../man3/pthread_attr_setscope.3.html">pthread_attr_setscope</a></b>(3), <b><a href="../man3/pthread_attr_setstack.3.html">pthread_attr_setstack</a></b>(3), <b><a href="../man3/pthread_attr_setstackaddr.3.html">pthread_attr_setstackaddr</a></b>(3), <b><a href="../man3/pthread_attr_setstacksize.3.html">pthread_attr_setstacksize</a></b>(3), <b><a href="../man3/pthread_create.3.html">pthread_create</a></b>(3), <b><a href="../man3/pthread_getattr_np.3.html">pthread_getattr_np</a></b>(3), <b><a href="../man7/pthreads.7.html">pthreads</a></b>(7) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAJ">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1418 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MATHERR</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 10, 7], [0, 1, 1, 1, 10, 7], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MATHERR</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+matherr - SVID math library exception handling <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#define _SVID_SOURCE</b>             /* See <a href="../man7/feature_test_macros.7.html">feature_test_macros</a>(7) */
+<b>#include &lt;<a href="../headers/math.html">math.h</a>&gt;</b>
+
+<b>int matherr(struct exception *</b><i>exc</i><b>);</b>
+
+<b>extern _LIB_VERSION_TYPE _LIB_VERSION;</b>
+</pre>
+<p>Link with <i>-lm</i>. <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The System V Interface Definition (SVID) specifies that various math functions should invoke a function called <b>matherr</b>() if a math exception is detected. This function is called before the math function returns; after <b>matherr</b>() returns, the system then returns to the math function, which in turn returns to the caller.
+<p>The <b>matherr</b>() mechanism is supported by glibc, but is now obsolete: new applications should use the techniques described in <b><a href="../man7/math_error.7.html">math_error</a></b>(7) and <b><a href="../man3/fenv.3.html">fenv</a></b>(3). This page documents the glibc <b>matherr</b>() mechanism as an aid for maintaining and porting older applications.</p>
+<p>To employ <b>matherr</b>(), the programmer must define the <b>_SVID_SOURCE</b> feature test macro (before including <i>any</i> header files), and assign the value <b>_SVID_</b> to the external variable <b>_LIB_VERSION</b>.</p>
+<p>The system provides a default version of <b>matherr</b>(). This version does nothing, and returns zero (see below for the significance of this). The default <b>matherr</b>() can be overridden by a programmer-defined version, which will be invoked when an exception occurs. The function is invoked with one argument, a pointer to an <i>exception</i> structure, defined as follows:</p>
+<pre>
+struct exception {
+    int    type;      /* Exception type */
+    char  *name;      /* Name of function causing exception */
+    double arg1;      /* 1st argument to function */
+    double arg2;      /* 2nd argument to function */
+    double retval;    /* Function return value */
+}
+</pre>
+<p>The <i>type</i> field has one of the following values:</p>
+<dl compact="compact">
+<dt><b>DOMAIN</b></dt>
+<dd>A domain error occurred (the function argument was outside the range for which the function is defined). The return value depends on the function; <i>errno</i> is set to <b>EDOM</b>.</dd>
+<dt><b>SING</b></dt>
+<dd>A pole error occurred (the function result is an infinity). The return value in most cases is <b>HUGE</b> (the largest single precision floating-point number), appropriately signed. In most cases, <i>errno</i> is set to <b>EDOM</b>.</dd>
+<dt><b>OVERFLOW</b></dt>
+<dd>An overflow occurred. In most cases, the value <b>HUGE</b> is returned, and <i>errno</i> is set to <b>ERANGE</b>.</dd>
+<dt><b>UNDERFLOW</b></dt>
+<dd>An underflow occurred. 0.0 is returned, and <i>errno</i> is set to <b>ERANGE</b>.</dd>
+<dt><b>TLOSS</b></dt>
+<dd>Total loss of significance. 0.0 is returned, and <i>errno</i> is set to <b>ERANGE</b>.</dd>
+<dt><b>PLOSS</b></dt>
+<dd>Partial loss of significance. This value is unused on glibc (and many other systems).</dd>
+</dl>
+<p>The <i>arg1</i> and <i>arg2</i> fields are the arguments supplied to the function (<i>arg2</i> is undefined for functions that take only one argument).</p>
+<p>The <i>retval</i> field specifies the return value that the math function will return to its caller. The programmer-defined <b>matherr</b>() can modify this field to change the return value of the math function.</p>
+<p>If the <b>matherr</b>() function returns zero, then the system sets <i>errno</i> as described above, and may print an error message on standard error (see below).</p>
+<p>If the <b>matherr</b>() function returns a nonzero value, then the system does not set <i>errno</i>, and doesn't print an error message. <a id="lbAE">&nbsp;</a></p>
+<h3>Math functions that employ matherr()</h3>
+The table below lists the functions and circumstances in which <b>matherr</b>() is called. The &quot;Type&quot; column indicates the value assigned to <i>exc-&gt;type</i> when calling <b>matherr</b>(). The &quot;Result&quot; column is the default return value assigned to <i>exc-&gt;retval</i>.
+<p>The &quot;Msg?&quot; and &quot;errno&quot; columns describe the default behavior if <b>matherr</b>() returns zero. If the &quot;Msg?&quot; columns contains &quot;y&quot;, then the system prints an error message on standard error.</p>
+<p>The table uses the following notations and abbreviations:</p>
+<dl compact="compact">
+<dd>
+<pre>
+
+x        first argument to function
+y        second argument to function
+fin      finite value for argument
+neg      negative value for argument
+int      integral value for argument
+o/f      result overflowed
+u/f      result underflowed
+|x|      absolute value of x
+X_TLOSS  is a constant defined in <i>&lt;<a href="../headers/math.html">math.h</a>&gt;</i>
+</pre></dd>
+</dl>
+<table>
+<tr valign="top">
+<td><b>Function</b></td>
+<td><b>Type</b></td>
+<td><b>Result</b></td>
+<td align="center"><b>Msg?</b></td>
+<td><b>errno</b><br /></td>
+</tr>
+<tr valign="top">
+<td>acos(|x|&gt;1)</td>
+<td>DOMAIN</td>
+<td>HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>asin(|x|&gt;1)</td>
+<td>DOMAIN</td>
+<td>HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>atan2(0,0)</td>
+<td>DOMAIN</td>
+<td>HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>acosh(x&lt;1)</td>
+<td>DOMAIN</td>
+<td>NAN</td>
+<td align="center">y</td>
+<td>EDOM atanh(|x|&gt;1)DOMAINNANyEDOM atanh(|x|==1)SING(x&gt;0.0)?yEDOM &nbsp;&nbsp;HUGE_VAL :<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>-HUGE_VAL</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>cosh(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>sinh(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>(x&gt;0.0) ?</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>HUGE : -HUGE</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>sqrt(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>hypot(fin,fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp(fin) u/f</td>
+<td>UNDERFLOW</td>
+<td>0.0</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp2(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp2(fin) u/f</td>
+<td>UNDERFLOW</td>
+<td>0.0</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp10(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>exp10(fin) u/f</td>
+<td>UNDERFLOW</td>
+<td>0.0</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>j0(|x|&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>j1(|x|&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>jn(|x|&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>y0(x&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>y1(x&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>yn(x&gt;X_TLOSS)</td>
+<td>TLOSS</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>y0(0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>y0(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>y1(0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>y1(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>yn(n,0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>yn(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>lgamma(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>lgamma(-int) or</td>
+<td>SING</td>
+<td>HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;&nbsp;lgamma(0)</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>tgamma(fin) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE_VAL</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>tgamma(-int)</td>
+<td>SING</td>
+<td>NAN</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>tgamma(0)</td>
+<td>SING</td>
+<td>copysign(</td>
+<td align="center">y</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>HUGE_VAL,x)</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>log(0)</td>
+<td>SING</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>log(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>log2(0)</td>
+<td>SING</td>
+<td>-HUGE</td>
+<td align="center">n</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>log10(x&lt;0)</td>
+<td>DOMAIN</td>
+<td>-HUGE</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>pow(0.0,0.0)</td>
+<td>DOMAIN</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>pow(x,y) o/f</td>
+<td>OVERFLOW</td>
+<td>HUGE</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>pow(x,y) u/f</td>
+<td>UNDERFLOW</td>
+<td>0.0</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>pow(NaN,0.0)</td>
+<td>DOMAIN</td>
+<td>x</td>
+<td align="center">n</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>0**neg</td>
+<td>DOMAIN</td>
+<td>0.0</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>scalb() o/f</td>
+<td>OVERFLOW</td>
+<td>(x&gt;0.0) ?</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>HUGE_VAL :</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>-HUGE_VAL</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>scalb() u/f</td>
+<td>UNDERFLOW</td>
+<td>copysign(</td>
+<td align="center">n</td>
+<td>ERANGE<br /></td>
+</tr>
+<tr valign="top">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;&nbsp;0.0,x)</td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>fmod(x,0)</td>
+<td>DOMAIN</td>
+<td>x</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>remainder(x,0)</td>
+<td>DOMAIN</td>
+<td>NAN</td>
+<td align="center">y</td>
+<td>EDOM<br /></td>
+</tr>
+<tr valign="top">
+<td>The example program demonstrates the use of</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>when calling</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>The program takes up to three command-line arguments.</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>The first argument is the floating-point number to be given to</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>If the optional second argument is provided, then</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is set to</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>so that</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is called, and the integer supplied in the</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>command-line argument is used as the return value from</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>If the optional third command-line argument is supplied,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>then it specifies an alternative return value that</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>should assign as the return value of the math function.</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>The following example run, where</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is given an argument of 0.0, does not use</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>errno: Numerical result out of range</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>x=-inf</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>In the following run,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is called, and returns 0:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>matherr SING exception in log() function</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;args:&nbsp;&nbsp;&nbsp;0.000000,&nbsp;0.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;retval:&nbsp;-340282346638528859811704183484516925440.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>log: SING error</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>errno: Numerical argument out of domain</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>x=-340282346638528859811704183484516925440.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>The message &quot;log: SING error&quot; was printed by the C library.</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>In the following run,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is called, and returns a nonzero value:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>matherr SING exception in log() function</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;args:&nbsp;&nbsp;&nbsp;0.000000,&nbsp;0.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;retval:&nbsp;-340282346638528859811704183484516925440.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>x=-340282346638528859811704183484516925440.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>In this case, the C library did not print a message, and</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>was not set.</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>In the following run,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>is called, changes the return value of the math function,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>and returns a nonzero value:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>matherr SING exception in log() function</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;args:&nbsp;&nbsp;&nbsp;0.000000,&nbsp;0.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;retval:&nbsp;-340282346638528859811704183484516925440.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>x=12345.000000</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>#define _SVID_SOURCE</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>#include &lt;<a href="../headers/errno.html">errno.h</a>&gt;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>#include &lt;<a href="../headers/math.html">math.h</a>&gt;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>static int matherr_ret = 0; /* Value that matherr()</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;should&nbsp;return&nbsp;*/</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>static int change_retval = 0; /* Should matherr() change</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function's&nbsp;return&nbsp;value?&nbsp;*/</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>static double new_retval; /* New function return value */</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>int</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>matherr(struct exception *exc)</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>{</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;matherr&nbsp;%s&nbsp;exception&nbsp;in&nbsp;%s()&nbsp;function\n&quot;,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;DOMAIN)&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&quot;DOMAIN&quot;&nbsp;:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;OVERFLOW)&nbsp;?&nbsp;&nbsp;&quot;OVERFLOW&quot;&nbsp;:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;UNDERFLOW)&nbsp;?&nbsp;&quot;UNDERFLOW&quot;&nbsp;:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;SING)&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;SING&quot;&nbsp;:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;TLOSS)&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;TLOSS&quot;&nbsp;:</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(exc-&gt;type&nbsp;==&nbsp;PLOSS)&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;PLOSS&quot;&nbsp;:&nbsp;&quot;???&quot;,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exc-&gt;name);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;args:&nbsp;&nbsp;&nbsp;%f,&nbsp;%f\n&quot;,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exc-&gt;arg1,&nbsp;exc-&gt;arg2);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;retval:&nbsp;%f\n&quot;,&nbsp;exc-&gt;retval);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(change_retval)</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exc-&gt;retval&nbsp;=&nbsp;new_retval;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;matherr_ret;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>}</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>int</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>main(int argc, char *argv[])</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>{</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;double&nbsp;x;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;2)&nbsp;{</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;argval&gt;&quot;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;&nbsp;[&lt;matherr-ret&gt;&nbsp;[&lt;new-func-retval&gt;]]\n&quot;,&nbsp;argv[0]);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;}</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2)&nbsp;{</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_LIB_VERSION&nbsp;=&nbsp;_SVID_;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matherr_ret&nbsp;=&nbsp;atoi(argv[2]);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;}</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;3)&nbsp;{</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;change_retval&nbsp;=&nbsp;1;</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new_retval&nbsp;=&nbsp;atof(argv[3]);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;}</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;=&nbsp;log(atof(argv[1]));</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(errno&nbsp;!=&nbsp;0)</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;errno&quot;);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;x=%f\n&quot;,&nbsp;x);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><br />
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS);</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>}</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>This page is part of release 3.27 of the Linux</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>project.</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>A description of the project,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>and information about reporting bugs,</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>can be found at</td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td></td>
+<td></td>
+<td align="center"></td>
+<td><br /></td>
+</tr>
+</table>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Math functions that employ matherr()</a></dt>
+</dl>
+</dd>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

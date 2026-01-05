@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of GETRUSAGE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 66], [0, 1, 1, 0, 1, 66], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>GETRUSAGE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+getrusage - get resource usage <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/time.html">sys/time.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/sys/resource.html">sys/resource.h</a>&gt;</b>
+<p><b>int getrusage(int</b> <i>who</i><b>, struct rusage *</b><i>usage</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<p><b>getrusage</b>() returns resource usage measures for <i>who</i>, which can be one of the following:</p>
+<dl compact="compact">
+<dt><b>RUSAGE_SELF</b></dt>
+<dd>Return resource usage statistics for the calling process, which is the sum of resources used by all threads in the process.</dd>
+<dt><b>RUSAGE_CHILDREN</b></dt>
+<dd>Return resource usage statistics for all children of the calling process that have terminated and been waited for. These statistics will include the resources used by grandchildren, and further removed descendants, if all of the intervening descendants waited on their terminated children.</dd>
+<dt><b>RUSAGE_THREAD</b> (since Linux 2.6.26)</dt>
+<dd>Return resource usage statistics for the calling thread.</dd>
+</dl>
+<p>The resource usages are returned in the structure pointed to by <i>usage</i>, which has the following form:</p>
+<pre>
+struct rusage {
+    struct timeval ru_utime; /* user CPU time used */
+    struct timeval ru_stime; /* system CPU time used */
+    long   ru_maxrss;        /* maximum resident set size */
+    long   ru_ixrss;         /* integral shared memory size */
+    long   ru_idrss;         /* integral unshared data size */
+    long   ru_isrss;         /* integral unshared stack size */
+    long   ru_minflt;        /* page reclaims (soft page faults) */
+    long   ru_majflt;        /* page faults (hard page faults) */
+    long   ru_nswap;         /* swaps */
+    long   ru_inblock;       /* block input operations */
+    long   ru_oublock;       /* block output operations */
+    long   ru_msgsnd;        /* IPC messages sent */
+    long   ru_msgrcv;        /* IPC messages received */
+    long   ru_nsignals;      /* signals received */
+    long   ru_nvcsw;         /* voluntary context switches */
+    long   ru_nivcsw;        /* involuntary context switches */
+};
+</pre>
+<p>Not all fields are completed; unmaintained fields are set to zero by the kernel. (The unmaintained fields are provided for compatibility with other systems, and because they may one day be supported on Linux.) The fields are interpreted as follows:</p>
+<dl compact="compact">
+<dt><i>ru_utime</i></dt>
+<dd>This is the total amount of time spent executing in user mode, expressed in a <i>timeval</i> structure (seconds plus microseconds).</dd>
+<dt><i>ru_stime</i></dt>
+<dd>This is the total amount of time spent executing in kernel mode, expressed in a <i>timeval</i> structure (seconds plus microseconds).</dd>
+<dt><i>ru_maxrss</i> (since Linux 2.6.32)</dt>
+<dd>This is the maximum resident set size used (in kilobytes). For <b>RUSAGE_CHILDREN</b>, this is the resident set size of the largest child, not the maximum resident set size of the process tree.</dd>
+<dt><i>ru_ixrss</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_idrss</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_isrss</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_minflt</i></dt>
+<dd>The number of page faults serviced without any I/O activity; here I/O activity is avoided by ``reclaiming'' a page frame from the list of pages awaiting reallocation.</dd>
+<dt><i>ru_majflt</i></dt>
+<dd>The number of page faults serviced that required I/O activity.</dd>
+<dt><i>ru_nswap</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_inblock</i> (since Linux 2.6.22)</dt>
+<dd>The number of times the file system had to perform input.</dd>
+<dt><i>ru_oublock</i> (since Linux 2.6.22)</dt>
+<dd>The number of times the file system had to perform output.</dd>
+<dt><i>ru_msgsnd</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_msgrcv</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_nsignals</i> (unmaintained)</dt>
+<dd>This field is currently unused on Linux.</dd>
+<dt><i>ru_nvcsw</i> (since Linux 2.6)</dt>
+<dd>The number of times a context switch resulted due to a process voluntarily giving up the processor before its time slice was completed (usually to await availability of a resource).</dd>
+<dt><i>ru_nivcsw</i> (since Linux 2.6)</dt>
+<dd>The number of times a context switch resulted due to a higher priority process becoming runnable or because the current process exceeded its time slice.</dd>
+</dl>
+<p><a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd><i>usage</i> points outside the accessible address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>who</i> is invalid.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.3BSD. POSIX.1-2001 specifies <b>getrusage</b>(), but only specifies the fields <i>ru_utime</i> and <i>ru_stime</i>.
+<p><b>RUSAGE_THREAD</b> is Linux-specific. <a id="lbAH">&nbsp;</a></p>
+<h2>NOTES</h2>
+Resource usage metrics are preserved across an <b><a href="../man2/execve.2.html">execve</a></b>(2).
+<p>Including <i>&lt;<a href="../headers/sys/time.html">sys/time.h</a>&gt;</i> is not required these days, but increases portability. (Indeed, <i>struct timeval</i> is defined in <i>&lt;<a href="../headers/sys/time.html">sys/time.h</a>&gt;</i>.)</p>
+<p>In Linux kernel versions before 2.6.9, if the disposition of <b>SIGCHLD</b> is set to <b>SIG_IGN</b> then the resource usages of child processes are automatically included in the value returned by <b>RUSAGE_CHILDREN</b>, although POSIX.1-2001 explicitly prohibits this. This nonconformance is rectified in Linux 2.6.9 and later.</p>
+<p>The structure definition shown at the start of this page was taken from 4.3BSD Reno.</p>
+<p>See also the description of <i>/proc/PID/stat</i> in <b>proc</b>(5). <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/clock_gettime.2.html">clock_gettime</a></b>(2), <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2), <b><a href="../man2/times.2.html">times</a></b>(2), <b><a href="../man2/wait.2.html">wait</a></b>(2), <b><a href="../man2/wait4.2.html">wait4</a></b>(2), <b><a href="../man3/clock.3.html">clock</a></b>(3) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

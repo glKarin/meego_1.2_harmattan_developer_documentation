@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ax25.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * These are the public elements of the Linux kernel AX.25 code. A similar
+ * file netrom.h exists for the NET/ROM protocol.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    AX25_KERNEL_H</strong></font>
+<font color="#0000FF"><strong>#define    AX25_KERNEL_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/socket.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define AX25_MTU   256</strong></font>
+<font color="#0000FF"><strong>#define AX25_MAX_DIGIS  8</strong></font>
+
+<font color="#0000FF"><strong>#define AX25_WINDOW        1</strong></font>
+<font color="#0000FF"><strong>#define AX25_T1            2</strong></font>
+<font color="#0000FF"><strong>#define AX25_N2            3</strong></font>
+<font color="#0000FF"><strong>#define AX25_T3            4</strong></font>
+<font color="#0000FF"><strong>#define AX25_T2            5</strong></font>
+<font color="#0000FF"><strong>#define    AX25_BACKOFF    6</strong></font>
+<font color="#0000FF"><strong>#define    AX25_EXTSEQ     7</strong></font>
+<font color="#0000FF"><strong>#define    AX25_PIDINCL    8</strong></font>
+<font color="#0000FF"><strong>#define AX25_IDLE  9</strong></font>
+<font color="#0000FF"><strong>#define AX25_PACLEN        10</strong></font>
+<font color="#0000FF"><strong>#define AX25_IAMDIGI       12</strong></font>
+
+<font color="#0000FF"><strong>#define AX25_KILL  99</strong></font>
+
+<font color="#0000FF"><strong>#define SIOCAX25GETUID             (SIOCPROTOPRIVATE+0)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25ADDUID             (SIOCPROTOPRIVATE+1)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25DELUID             (SIOCPROTOPRIVATE+2)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25NOUID              (SIOCPROTOPRIVATE+3)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25OPTRT              (SIOCPROTOPRIVATE+7)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25CTLCON             (SIOCPROTOPRIVATE+8)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25GETINFOOLD (SIOCPROTOPRIVATE+9)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25ADDFWD             (SIOCPROTOPRIVATE+10)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25DELFWD             (SIOCPROTOPRIVATE+11)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25DEVCTL          (SIOCPROTOPRIVATE+12)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAX25GETINFO         (SIOCPROTOPRIVATE+13)</strong></font>
+
+<font color="#0000FF"><strong>#define AX25_SET_RT_IPMODE 2</strong></font>
+
+<font color="#0000FF"><strong>#define AX25_NOUID_DEFAULT 0</strong></font>
+<font color="#0000FF"><strong>#define AX25_NOUID_BLOCK   1</strong></font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong>           <font color="#2040A0">ax25_call</font><font color="#4444FF">[</font><font color="#FF0000">7</font><font color="#4444FF">]</font><font color="#4444FF">;</font>     <font color="#444444">/* 6 call + SSID (shifted ascii!) */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ax25_address</font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sockaddr_ax25</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">sa_family_t</font>        <font color="#2040A0">sax25_family</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">sax25_call</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">sax25_ndigis</font><font color="#4444FF">;</font>
+        <font color="#444444">/* Digipeater ax25_address sets follow */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define sax25_uid  sax25_ndigis</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">full_sockaddr_ax25</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr_ax25</font> <font color="#2040A0">fsa_ax25</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">fsa_digipeater</font><font color="#4444FF">[</font><font color="#2040A0">AX25_MAX_DIGIS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ax25_routes_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">port_addr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">dest_addr</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">digi_count</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">digi_addr</font><font color="#4444FF">[</font><font color="#2040A0">AX25_MAX_DIGIS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ax25_route_opt_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">port_addr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">dest_addr</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">cmd</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">arg</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ax25_ctl_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ax25_address</font>            <font color="#2040A0">port_addr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>            <font color="#2040A0">source_addr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>            <font color="#2040A0">dest_addr</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>            <font color="#2040A0">cmd</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>           <font color="#2040A0">arg</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>           <font color="#2040A0">digi_count</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>            <font color="#2040A0">digi_addr</font><font color="#4444FF">[</font><font color="#2040A0">AX25_MAX_DIGIS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* this will go away. Please do not export to user land */</font>
+<strong>struct</strong> <font color="#2040A0">ax25_info_struct_deprecated</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">n2</font>, <font color="#2040A0">n2count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t1</font>, <font color="#2040A0">t1timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t2</font>, <font color="#2040A0">t2timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t3</font>, <font color="#2040A0">t3timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">idle</font>, <font color="#2040A0">idletimer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">state</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">rcv_q</font>, <font color="#2040A0">snd_q</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ax25_info_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">n2</font>, <font color="#2040A0">n2count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t1</font>, <font color="#2040A0">t1timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t2</font>, <font color="#2040A0">t2timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">t3</font>, <font color="#2040A0">t3timer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">idle</font>, <font color="#2040A0">idletimer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">state</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">rcv_q</font>, <font color="#2040A0">snd_q</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">vs</font>, <font color="#2040A0">vr</font>, <font color="#2040A0">va</font>, <font color="#2040A0">vs_max</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">paclen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">window</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ax25_fwd_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">port_from</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ax25_address</font>       <font color="#2040A0">port_to</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

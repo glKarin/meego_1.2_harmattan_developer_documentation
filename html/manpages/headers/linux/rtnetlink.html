@@ -1,0 +1,689 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>rtnetlink.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef __LINUX_RTNETLINK_H</strong></font>
+<font color="#0000FF"><strong>#define __LINUX_RTNETLINK_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/netlink.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/if_link.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/if_addr.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/neighbour.h&gt;</font></strong></font>
+
+<font color="#444444"><i>/****
+ *              Routing/neighbour discovery messages.
+ ****/</i></font>
+
+<font color="#444444">/* Types of messages */</font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RTM_BASE</font>   <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+<font color="#0000FF"><strong>#define RTM_BASE   RTM_BASE</strong></font>
+
+        <font color="#2040A0">RTM_NEWLINK</font>        <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+<font color="#0000FF"><strong>#define RTM_NEWLINK        RTM_NEWLINK</strong></font>
+        <font color="#2040A0">RTM_DELLINK</font>,
+<font color="#0000FF"><strong>#define RTM_DELLINK        RTM_DELLINK</strong></font>
+        <font color="#2040A0">RTM_GETLINK</font>,
+<font color="#0000FF"><strong>#define RTM_GETLINK        RTM_GETLINK</strong></font>
+        <font color="#2040A0">RTM_SETLINK</font>,
+<font color="#0000FF"><strong>#define RTM_SETLINK        RTM_SETLINK</strong></font>
+
+        <font color="#2040A0">RTM_NEWADDR</font>        <font color="#4444FF">=</font> <font color="#FF0000">20</font>,
+<font color="#0000FF"><strong>#define RTM_NEWADDR        RTM_NEWADDR</strong></font>
+        <font color="#2040A0">RTM_DELADDR</font>,
+<font color="#0000FF"><strong>#define RTM_DELADDR        RTM_DELADDR</strong></font>
+        <font color="#2040A0">RTM_GETADDR</font>,
+<font color="#0000FF"><strong>#define RTM_GETADDR        RTM_GETADDR</strong></font>
+
+        <font color="#2040A0">RTM_NEWROUTE</font>       <font color="#4444FF">=</font> <font color="#FF0000">24</font>,
+<font color="#0000FF"><strong>#define RTM_NEWROUTE       RTM_NEWROUTE</strong></font>
+        <font color="#2040A0">RTM_DELROUTE</font>,
+<font color="#0000FF"><strong>#define RTM_DELROUTE       RTM_DELROUTE</strong></font>
+        <font color="#2040A0">RTM_GETROUTE</font>,
+<font color="#0000FF"><strong>#define RTM_GETROUTE       RTM_GETROUTE</strong></font>
+
+        <font color="#2040A0">RTM_NEWNEIGH</font>       <font color="#4444FF">=</font> <font color="#FF0000">28</font>,
+<font color="#0000FF"><strong>#define RTM_NEWNEIGH       RTM_NEWNEIGH</strong></font>
+        <font color="#2040A0">RTM_DELNEIGH</font>,
+<font color="#0000FF"><strong>#define RTM_DELNEIGH       RTM_DELNEIGH</strong></font>
+        <font color="#2040A0">RTM_GETNEIGH</font>,
+<font color="#0000FF"><strong>#define RTM_GETNEIGH       RTM_GETNEIGH</strong></font>
+
+        <font color="#2040A0">RTM_NEWRULE</font>        <font color="#4444FF">=</font> <font color="#FF0000">32</font>,
+<font color="#0000FF"><strong>#define RTM_NEWRULE        RTM_NEWRULE</strong></font>
+        <font color="#2040A0">RTM_DELRULE</font>,
+<font color="#0000FF"><strong>#define RTM_DELRULE        RTM_DELRULE</strong></font>
+        <font color="#2040A0">RTM_GETRULE</font>,
+<font color="#0000FF"><strong>#define RTM_GETRULE        RTM_GETRULE</strong></font>
+
+        <font color="#2040A0">RTM_NEWQDISC</font>       <font color="#4444FF">=</font> <font color="#FF0000">36</font>,
+<font color="#0000FF"><strong>#define RTM_NEWQDISC       RTM_NEWQDISC</strong></font>
+        <font color="#2040A0">RTM_DELQDISC</font>,
+<font color="#0000FF"><strong>#define RTM_DELQDISC       RTM_DELQDISC</strong></font>
+        <font color="#2040A0">RTM_GETQDISC</font>,
+<font color="#0000FF"><strong>#define RTM_GETQDISC       RTM_GETQDISC</strong></font>
+
+        <font color="#2040A0">RTM_NEWTCLASS</font>      <font color="#4444FF">=</font> <font color="#FF0000">40</font>,
+<font color="#0000FF"><strong>#define RTM_NEWTCLASS      RTM_NEWTCLASS</strong></font>
+        <font color="#2040A0">RTM_DELTCLASS</font>,
+<font color="#0000FF"><strong>#define RTM_DELTCLASS      RTM_DELTCLASS</strong></font>
+        <font color="#2040A0">RTM_GETTCLASS</font>,
+<font color="#0000FF"><strong>#define RTM_GETTCLASS      RTM_GETTCLASS</strong></font>
+
+        <font color="#2040A0">RTM_NEWTFILTER</font>     <font color="#4444FF">=</font> <font color="#FF0000">44</font>,
+<font color="#0000FF"><strong>#define RTM_NEWTFILTER     RTM_NEWTFILTER</strong></font>
+        <font color="#2040A0">RTM_DELTFILTER</font>,
+<font color="#0000FF"><strong>#define RTM_DELTFILTER     RTM_DELTFILTER</strong></font>
+        <font color="#2040A0">RTM_GETTFILTER</font>,
+<font color="#0000FF"><strong>#define RTM_GETTFILTER     RTM_GETTFILTER</strong></font>
+
+        <font color="#2040A0">RTM_NEWACTION</font>      <font color="#4444FF">=</font> <font color="#FF0000">48</font>,
+<font color="#0000FF"><strong>#define RTM_NEWACTION   RTM_NEWACTION</strong></font>
+        <font color="#2040A0">RTM_DELACTION</font>,
+<font color="#0000FF"><strong>#define RTM_DELACTION   RTM_DELACTION</strong></font>
+        <font color="#2040A0">RTM_GETACTION</font>,
+<font color="#0000FF"><strong>#define RTM_GETACTION   RTM_GETACTION</strong></font>
+
+        <font color="#2040A0">RTM_NEWPREFIX</font>      <font color="#4444FF">=</font> <font color="#FF0000">52</font>,
+<font color="#0000FF"><strong>#define RTM_NEWPREFIX      RTM_NEWPREFIX</strong></font>
+
+        <font color="#2040A0">RTM_GETMULTICAST</font> <font color="#4444FF">=</font> <font color="#FF0000">58</font>,
+<font color="#0000FF"><strong>#define RTM_GETMULTICAST RTM_GETMULTICAST</strong></font>
+
+        <font color="#2040A0">RTM_GETANYCAST</font>     <font color="#4444FF">=</font> <font color="#FF0000">62</font>,
+<font color="#0000FF"><strong>#define RTM_GETANYCAST     RTM_GETANYCAST</strong></font>
+
+        <font color="#2040A0">RTM_NEWNEIGHTBL</font>    <font color="#4444FF">=</font> <font color="#FF0000">64</font>,
+<font color="#0000FF"><strong>#define RTM_NEWNEIGHTBL    RTM_NEWNEIGHTBL</strong></font>
+        <font color="#2040A0">RTM_GETNEIGHTBL</font>    <font color="#4444FF">=</font> <font color="#FF0000">66</font>,
+<font color="#0000FF"><strong>#define RTM_GETNEIGHTBL    RTM_GETNEIGHTBL</strong></font>
+        <font color="#2040A0">RTM_SETNEIGHTBL</font>,
+<font color="#0000FF"><strong>#define RTM_SETNEIGHTBL    RTM_SETNEIGHTBL</strong></font>
+
+        <font color="#2040A0">RTM_NEWNDUSEROPT</font> <font color="#4444FF">=</font> <font color="#FF0000">68</font>,
+<font color="#0000FF"><strong>#define RTM_NEWNDUSEROPT RTM_NEWNDUSEROPT</strong></font>
+
+        <font color="#2040A0">RTM_NEWADDRLABEL</font> <font color="#4444FF">=</font> <font color="#FF0000">72</font>,
+<font color="#0000FF"><strong>#define RTM_NEWADDRLABEL RTM_NEWADDRLABEL</strong></font>
+        <font color="#2040A0">RTM_DELADDRLABEL</font>,
+<font color="#0000FF"><strong>#define RTM_DELADDRLABEL RTM_DELADDRLABEL</strong></font>
+        <font color="#2040A0">RTM_GETADDRLABEL</font>,
+<font color="#0000FF"><strong>#define RTM_GETADDRLABEL RTM_GETADDRLABEL</strong></font>
+
+        <font color="#2040A0">RTM_GETDCB</font> <font color="#4444FF">=</font> <font color="#FF0000">78</font>,
+<font color="#0000FF"><strong>#define RTM_GETDCB RTM_GETDCB</strong></font>
+        <font color="#2040A0">RTM_SETDCB</font>,
+<font color="#0000FF"><strong>#define RTM_SETDCB RTM_SETDCB</strong></font>
+
+        <font color="#2040A0">__RTM_MAX</font>,
+<font color="#0000FF"><strong>#define RTM_MAX            (((__RTM_MAX + 3) &amp; ~3) - 1)</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define RTM_NR_MSGTYPES    (RTM_MAX + 1 - RTM_BASE)</strong></font>
+<font color="#0000FF"><strong>#define RTM_NR_FAMILIES    (RTM_NR_MSGTYPES &gt;&gt; 2)</strong></font>
+<font color="#0000FF"><strong>#define RTM_FAM(cmd)       (((cmd) - RTM_BASE) &gt;&gt; 2)</strong></font>
+
+<font color="#444444">/* 
+   Generic structure for encapsulation of optional route information.
+   It is reminiscent of sockaddr, but with sa_family replaced
+   with attribute type.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">rtattr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">rta_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">rta_type</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Macros to handle rtattributes */</font>
+
+<font color="#0000FF"><strong>#define RTA_ALIGNTO        4</strong></font>
+<font color="#0000FF"><strong>#define RTA_ALIGN(len) ( ((len)+RTA_ALIGNTO-1) &amp; ~(RTA_ALIGNTO-1) )</strong></font>
+<font color="#0000FF"><strong>#define RTA_OK(rta,len) ((len) &gt;= (int)sizeof(struct rtattr) &amp;&amp; \</strong></font>
+                         <font color="#4444FF">(</font><font color="#2040A0">rta</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">rta_len</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <strong>sizeof</strong><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">rtattr</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> \
+                         <font color="#4444FF">(</font><font color="#2040A0">rta</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">rta_len</font> <font color="#4444FF">&lt;</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define RTA_NEXT(rta,attrlen)      ((attrlen) -= RTA_ALIGN((rta)-&gt;rta_len), \</strong></font>
+                                 <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">rtattr</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>char</strong><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">rta</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#2040A0">RTA_ALIGN</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">rta</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">rta_len</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define RTA_LENGTH(len)    (RTA_ALIGN(sizeof(struct rtattr)) + (len))</strong></font>
+<font color="#0000FF"><strong>#define RTA_SPACE(len)     RTA_ALIGN(RTA_LENGTH(len))</strong></font>
+<font color="#0000FF"><strong>#define RTA_DATA(rta)   ((void*)(((char*)(rta)) + RTA_LENGTH(0)))</strong></font>
+<font color="#0000FF"><strong>#define RTA_PAYLOAD(rta) ((int)((rta)-&gt;rta_len) - RTA_LENGTH(0))</strong></font>
+
+
+
+
+<font color="#444444"><i>/******************************************************************************
+ *              Definitions used in routing table administration.
+ ****/</i></font>
+
+<strong>struct</strong> <font color="#2040A0">rtmsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_dst_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_src_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_tos</font><font color="#4444FF">;</font>
+
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_table</font><font color="#4444FF">;</font>     <font color="#444444">/* Routing table id */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_protocol</font><font color="#4444FF">;</font>  <font color="#444444">/* Routing protocol; see below    */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_scope</font><font color="#4444FF">;</font>     <font color="#444444">/* See below */</font>    
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtm_type</font><font color="#4444FF">;</font>      <font color="#444444">/* See below      */</font>
+
+        <strong>unsigned</strong>               <font color="#2040A0">rtm_flags</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* rtm_type */</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RTN_UNSPEC</font>,
+        <font color="#2040A0">RTN_UNICAST</font>,               <font color="#444444">/* Gateway or direct route        */</font>
+        <font color="#2040A0">RTN_LOCAL</font>,         <font color="#444444">/* Accept locally         */</font>
+        <font color="#2040A0">RTN_BROADCAST</font>,             <font color="#444444">/* Accept locally as broadcast,
+                                   send as broadcast */</font>
+        <font color="#2040A0">RTN_ANYCAST</font>,               <font color="#444444">/* Accept locally as broadcast,
+                                   but send as unicast */</font>
+        <font color="#2040A0">RTN_MULTICAST</font>,             <font color="#444444">/* Multicast route                */</font>
+        <font color="#2040A0">RTN_BLACKHOLE</font>,             <font color="#444444">/* Drop                           */</font>
+        <font color="#2040A0">RTN_UNREACHABLE</font>,   <font color="#444444">/* Destination is unreachable   */</font>
+        <font color="#2040A0">RTN_PROHIBIT</font>,              <font color="#444444">/* Administratively prohibited    */</font>
+        <font color="#2040A0">RTN_THROW</font>,         <font color="#444444">/* Not in this table              */</font>
+        <font color="#2040A0">RTN_NAT</font>,           <font color="#444444">/* Translate this address */</font>
+        <font color="#2040A0">RTN_XRESOLVE</font>,              <font color="#444444">/* Use external resolver  */</font>
+        <font color="#2040A0">__RTN_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define RTN_MAX (__RTN_MAX - 1)</strong></font>
+
+
+<font color="#444444">/* rtm_protocol */</font>
+
+<font color="#0000FF"><strong>#define RTPROT_UNSPEC      0</strong></font>
+<font color="#0000FF"><strong>#define RTPROT_REDIRECT    1       /* Route installed by ICMP redirects;</strong></font>
+                                   <font color="#2040A0">not</font> <font color="#2040A0">used</font> <font color="#2040A0">by</font> <font color="#2040A0">current</font> <font color="#2040A0">IPv4</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define RTPROT_KERNEL      2<font color="#444444"> /* Route installed by kernel            */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_BOOT        3<font color="#444444"> /* Route installed during boot          */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_STATIC      4<font color="#444444"> /* Route installed by administrator     */</font></strong></font>
+
+<font color="#444444">/* Values of protocol &gt;= RTPROT_STATIC are not interpreted by kernel;
+   they are just passed from user and back as is.
+   It will be used by hypothetical multiple routing daemons.
+   Note that protocol values should be standardized in order to
+   avoid conflicts.
+ */</font>
+
+<font color="#0000FF"><strong>#define RTPROT_GATED       8<font color="#444444"> /* Apparently, GateD */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_RA  9<font color="#444444"> /* RDISC/ND router advertisements */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_MRT 10<font color="#444444">        /* Merit MRT */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_ZEBRA       11<font color="#444444">        /* Zebra */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_BIRD        12<font color="#444444">        /* BIRD */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_DNROUTED    13<font color="#444444">        /* DECnet routing daemon */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_XORP        14<font color="#444444">        /* XORP */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_NTK 15<font color="#444444">        /* Netsukuku */</font></strong></font>
+<font color="#0000FF"><strong>#define RTPROT_DHCP        16     <font color="#444444"> /* DHCP client */</font></strong></font>
+
+<font color="#444444">/* rtm_scope
+
+   Really it is not scope, but sort of distance to the destination.
+   NOWHERE are reserved for not existing destinations, HOST is our
+   local addresses, LINK are destinations, located on directly attached
+   link and UNIVERSE is everywhere in the Universe.
+
+   Intermediate values are also possible f.e. interior routes
+   could be assigned a value between UNIVERSE and LINK.
+*/</font>
+
+<strong>enum</strong> <font color="#2040A0">rt_scope_t</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RT_SCOPE_UNIVERSE</font><font color="#4444FF">=</font><font color="#FF0000">0</font>,
+<font color="#444444">/* User defined values  */</font>
+        <font color="#2040A0">RT_SCOPE_SITE</font><font color="#4444FF">=</font><font color="#FF0000">200</font>,
+        <font color="#2040A0">RT_SCOPE_LINK</font><font color="#4444FF">=</font><font color="#FF0000">253</font>,
+        <font color="#2040A0">RT_SCOPE_HOST</font><font color="#4444FF">=</font><font color="#FF0000">254</font>,
+        <font color="#2040A0">RT_SCOPE_NOWHERE</font><font color="#4444FF">=</font><font color="#FF0000">255</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* rtm_flags */</font>
+
+<font color="#0000FF"><strong>#define RTM_F_NOTIFY               0x100<font color="#444444">     /* Notify user of route change  */</font></strong></font>
+<font color="#0000FF"><strong>#define RTM_F_CLONED               0x200<font color="#444444">     /* This route is cloned         */</font></strong></font>
+<font color="#0000FF"><strong>#define RTM_F_EQUALIZE             0x400<font color="#444444">     /* Multipath equalizer: NI      */</font></strong></font>
+<font color="#0000FF"><strong>#define RTM_F_PREFIX               0x800<font color="#444444">     /* Prefix addresses             */</font></strong></font>
+
+<font color="#444444">/* Reserved table identifiers */</font>
+
+<strong>enum</strong> <font color="#2040A0">rt_class_t</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RT_TABLE_UNSPEC</font><font color="#4444FF">=</font><font color="#FF0000">0</font>,
+<font color="#444444">/* User defined values */</font>
+        <font color="#2040A0">RT_TABLE_COMPAT</font><font color="#4444FF">=</font><font color="#FF0000">252</font>,
+        <font color="#2040A0">RT_TABLE_DEFAULT</font><font color="#4444FF">=</font><font color="#FF0000">253</font>,
+        <font color="#2040A0">RT_TABLE_MAIN</font><font color="#4444FF">=</font><font color="#FF0000">254</font>,
+        <font color="#2040A0">RT_TABLE_LOCAL</font><font color="#4444FF">=</font><font color="#FF0000">255</font>,
+        <font color="#2040A0">RT_TABLE_MAX</font><font color="#4444FF">=</font><font color="#FF0000">0xFFFFFFFF</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Routing message attributes */</font>
+
+<strong>enum</strong> <font color="#2040A0">rtattr_type_t</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RTA_UNSPEC</font>,
+        <font color="#2040A0">RTA_DST</font>,
+        <font color="#2040A0">RTA_SRC</font>,
+        <font color="#2040A0">RTA_IIF</font>,
+        <font color="#2040A0">RTA_OIF</font>,
+        <font color="#2040A0">RTA_GATEWAY</font>,
+        <font color="#2040A0">RTA_PRIORITY</font>,
+        <font color="#2040A0">RTA_PREFSRC</font>,
+        <font color="#2040A0">RTA_METRICS</font>,
+        <font color="#2040A0">RTA_MULTIPATH</font>,
+        <font color="#2040A0">RTA_PROTOINFO</font>, <font color="#444444">/* no longer used */</font>
+        <font color="#2040A0">RTA_FLOW</font>,
+        <font color="#2040A0">RTA_CACHEINFO</font>,
+        <font color="#2040A0">RTA_SESSION</font>, <font color="#444444">/* no longer used */</font>
+        <font color="#2040A0">RTA_MP_ALGO</font>, <font color="#444444">/* no longer used */</font>
+        <font color="#2040A0">RTA_TABLE</font>,
+        <font color="#2040A0">__RTA_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define RTA_MAX (__RTA_MAX - 1)</strong></font>
+
+<font color="#0000FF"><strong>#define RTM_RTA(r)  ((struct rtattr*)(((char*)(r)) + NLMSG_ALIGN(sizeof(struct rtmsg))))</strong></font>
+<font color="#0000FF"><strong>#define RTM_PAYLOAD(n) NLMSG_PAYLOAD(n,sizeof(struct rtmsg))</strong></font>
+
+<font color="#444444">/* RTM_MULTIPATH --- array of struct rtnexthop.
+ *
+ * &quot;struct rtnexthop&quot; describes all necessary nexthop information,
+ * i.e. parameters of path to a destination via this nexthop.
+ *
+ * At the moment it is impossible to set different prefsrc, mtu, window
+ * and rtt for different paths from multipath.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">rtnexthop</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>                <font color="#2040A0">rtnh_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtnh_flags</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtnh_hops</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">rtnh_ifindex</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* rtnh_flags */</font>
+
+<font color="#0000FF"><strong>#define RTNH_F_DEAD                1<font color="#444444"> /* Nexthop is dead (used by multipath)  */</font></strong></font>
+<font color="#0000FF"><strong>#define RTNH_F_PERVASIVE   2<font color="#444444"> /* Do recursive gateway lookup  */</font></strong></font>
+<font color="#0000FF"><strong>#define RTNH_F_ONLINK              4<font color="#444444"> /* Gateway is forced on link    */</font></strong></font>
+
+<font color="#444444">/* Macros to handle hexthops */</font>
+
+<font color="#0000FF"><strong>#define RTNH_ALIGNTO       4</strong></font>
+<font color="#0000FF"><strong>#define RTNH_ALIGN(len) ( ((len)+RTNH_ALIGNTO-1) &amp; ~(RTNH_ALIGNTO-1) )</strong></font>
+<font color="#0000FF"><strong>#define RTNH_OK(rtnh,len) ((rtnh)-&gt;rtnh_len &gt;= sizeof(struct rtnexthop) &amp;&amp; \</strong></font>
+                           <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">rtnh</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">rtnh_len</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define RTNH_NEXT(rtnh)    ((struct rtnexthop*)(((char*)(rtnh)) + RTNH_ALIGN((rtnh)-&gt;rtnh_len)))</strong></font>
+<font color="#0000FF"><strong>#define RTNH_LENGTH(len) (RTNH_ALIGN(sizeof(struct rtnexthop)) + (len))</strong></font>
+<font color="#0000FF"><strong>#define RTNH_SPACE(len)    RTNH_ALIGN(RTNH_LENGTH(len))</strong></font>
+<font color="#0000FF"><strong>#define RTNH_DATA(rtnh)   ((struct rtattr*)(((char*)(rtnh)) + RTNH_LENGTH(0)))</strong></font>
+
+<font color="#444444">/* RTM_CACHEINFO */</font>
+
+<strong>struct</strong> <font color="#2040A0">rta_cacheinfo</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_clntref</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_lastuse</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__s32</font>      <font color="#2040A0">rta_expires</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_error</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_used</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define RTNETLINK_HAVE_PEERINFO 1</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_id</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_ts</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rta_tsage</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* RTM_METRICS --- array of struct rtattr with types of RTAX_* */</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RTAX_UNSPEC</font>,
+<font color="#0000FF"><strong>#define RTAX_UNSPEC RTAX_UNSPEC</strong></font>
+        <font color="#2040A0">RTAX_LOCK</font>,
+<font color="#0000FF"><strong>#define RTAX_LOCK RTAX_LOCK</strong></font>
+        <font color="#2040A0">RTAX_MTU</font>,
+<font color="#0000FF"><strong>#define RTAX_MTU RTAX_MTU</strong></font>
+        <font color="#2040A0">RTAX_WINDOW</font>,
+<font color="#0000FF"><strong>#define RTAX_WINDOW RTAX_WINDOW</strong></font>
+        <font color="#2040A0">RTAX_RTT</font>,
+<font color="#0000FF"><strong>#define RTAX_RTT RTAX_RTT</strong></font>
+        <font color="#2040A0">RTAX_RTTVAR</font>,
+<font color="#0000FF"><strong>#define RTAX_RTTVAR RTAX_RTTVAR</strong></font>
+        <font color="#2040A0">RTAX_SSTHRESH</font>,
+<font color="#0000FF"><strong>#define RTAX_SSTHRESH RTAX_SSTHRESH</strong></font>
+        <font color="#2040A0">RTAX_CWND</font>,
+<font color="#0000FF"><strong>#define RTAX_CWND RTAX_CWND</strong></font>
+        <font color="#2040A0">RTAX_ADVMSS</font>,
+<font color="#0000FF"><strong>#define RTAX_ADVMSS RTAX_ADVMSS</strong></font>
+        <font color="#2040A0">RTAX_REORDERING</font>,
+<font color="#0000FF"><strong>#define RTAX_REORDERING RTAX_REORDERING</strong></font>
+        <font color="#2040A0">RTAX_HOPLIMIT</font>,
+<font color="#0000FF"><strong>#define RTAX_HOPLIMIT RTAX_HOPLIMIT</strong></font>
+        <font color="#2040A0">RTAX_INITCWND</font>,
+<font color="#0000FF"><strong>#define RTAX_INITCWND RTAX_INITCWND</strong></font>
+        <font color="#2040A0">RTAX_FEATURES</font>,
+<font color="#0000FF"><strong>#define RTAX_FEATURES RTAX_FEATURES</strong></font>
+        <font color="#2040A0">RTAX_RTO_MIN</font>,
+<font color="#0000FF"><strong>#define RTAX_RTO_MIN RTAX_RTO_MIN</strong></font>
+        <font color="#2040A0">__RTAX_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define RTAX_MAX (__RTAX_MAX - 1)</strong></font>
+
+<font color="#0000FF"><strong>#define RTAX_FEATURE_ECN   0x00000001</strong></font>
+<font color="#0000FF"><strong>#define RTAX_FEATURE_SACK  0x00000002</strong></font>
+<font color="#0000FF"><strong>#define RTAX_FEATURE_TIMESTAMP     0x00000004</strong></font>
+<font color="#0000FF"><strong>#define RTAX_FEATURE_ALLFRAG       0x00000008</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">rta_session</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">proto</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">pad1</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>      <font color="#2040A0">pad2</font><font color="#4444FF">;</font>
+
+        <strong>union</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__u16</font>      <font color="#2040A0">sport</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__u16</font>      <font color="#2040A0">dport</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ports</font><font color="#4444FF">;</font>
+
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">type</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">code</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__u16</font>      <font color="#2040A0">ident</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">icmpt</font><font color="#4444FF">;</font>
+
+                <font color="#2040A0">__u32</font>              <font color="#2040A0">spi</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">u</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/****
+ *              General form of address family dependent message.
+ ****/</i></font>
+
+<strong>struct</strong> <font color="#2040A0">rtgenmsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">rtgen_family</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/*****************************************************************
+ *              Link layer specific messages.
+ ****/</i></font>
+
+<font color="#444444">/* struct ifinfomsg
+ * passes link level specific information, not dependent
+ * on network protocol.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">ifinfomsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ifi_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">__ifi_pad</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">ifi_type</font><font color="#4444FF">;</font>              <font color="#444444">/* ARPHRD_* */</font>
+        <strong>int</strong>            <font color="#2040A0">ifi_index</font><font color="#4444FF">;</font>             <font color="#444444">/* Link index     */</font>
+        <strong>unsigned</strong>       <font color="#2040A0">ifi_flags</font><font color="#4444FF">;</font>             <font color="#444444">/* IFF_* flags    */</font>
+        <strong>unsigned</strong>       <font color="#2040A0">ifi_change</font><font color="#4444FF">;</font>            <font color="#444444">/* IFF_* change mask */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/********************************************************************
+ *              prefix information 
+ ****/</i></font>
+
+<strong>struct</strong> <font color="#2040A0">prefixmsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_pad1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">prefix_pad2</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">prefix_ifindex</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_type</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_flags</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">prefix_pad3</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong> 
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">PREFIX_UNSPEC</font>,
+        <font color="#2040A0">PREFIX_ADDRESS</font>,
+        <font color="#2040A0">PREFIX_CACHEINFO</font>,
+        <font color="#2040A0">__PREFIX_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define PREFIX_MAX (__PREFIX_MAX - 1)</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">prefix_cacheinfo</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">preferred_time</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">valid_time</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444"><i>/*****************************************************************
+ *              Traffic control messages.
+ ****/</i></font>
+
+<strong>struct</strong> <font color="#2040A0">tcmsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tcm_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tcm__pad1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">tcm__pad2</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">tcm_ifindex</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tcm_handle</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tcm_parent</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tcm_info</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">TCA_UNSPEC</font>,
+        <font color="#2040A0">TCA_KIND</font>,
+        <font color="#2040A0">TCA_OPTIONS</font>,
+        <font color="#2040A0">TCA_STATS</font>,
+        <font color="#2040A0">TCA_XSTATS</font>,
+        <font color="#2040A0">TCA_RATE</font>,
+        <font color="#2040A0">TCA_FCNT</font>,
+        <font color="#2040A0">TCA_STATS2</font>,
+        <font color="#2040A0">TCA_STAB</font>,
+        <font color="#2040A0">__TCA_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define TCA_MAX (__TCA_MAX - 1)</strong></font>
+
+<font color="#0000FF"><strong>#define TCA_RTA(r)  ((struct rtattr*)(((char*)(r)) + NLMSG_ALIGN(sizeof(struct tcmsg))))</strong></font>
+<font color="#0000FF"><strong>#define TCA_PAYLOAD(n) NLMSG_PAYLOAD(n,sizeof(struct tcmsg))</strong></font>
+
+<font color="#444444"><i>/********************************************************************
+ *              Neighbor Discovery userland options
+ ****/</i></font>
+
+<strong>struct</strong> <font color="#2040A0">nduseroptmsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">nduseropt_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">nduseropt_pad1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">nduseropt_opts_len</font><font color="#4444FF">;</font>    <font color="#444444">/* Total length of options */</font>
+        <strong>int</strong>            <font color="#2040A0">nduseropt_ifindex</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>               <font color="#2040A0">nduseropt_icmp_type</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>               <font color="#2040A0">nduseropt_icmp_code</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">nduseropt_pad2</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">nduseropt_pad3</font><font color="#4444FF">;</font>
+        <font color="#444444">/* Followed by one or more ND options */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NDUSEROPT_UNSPEC</font>,
+        <font color="#2040A0">NDUSEROPT_SRCADDR</font>,
+        <font color="#2040A0">__NDUSEROPT_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define NDUSEROPT_MAX      (__NDUSEROPT_MAX - 1)</strong></font>
+
+<font color="#444444">/* RTnetlink multicast groups - backwards compatibility for userspace */</font>
+<font color="#0000FF"><strong>#define RTMGRP_LINK                1</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_NOTIFY              2</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_NEIGH               4</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_TC          8</strong></font>
+
+<font color="#0000FF"><strong>#define RTMGRP_IPV4_IFADDR 0x10</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV4_MROUTE 0x20</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV4_ROUTE  0x40</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV4_RULE   0x80</strong></font>
+
+<font color="#0000FF"><strong>#define RTMGRP_IPV6_IFADDR 0x100</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV6_MROUTE 0x200</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV6_ROUTE  0x400</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_IPV6_IFINFO 0x800</strong></font>
+
+<font color="#0000FF"><strong>#define RTMGRP_DECnet_IFADDR    0x1000</strong></font>
+<font color="#0000FF"><strong>#define RTMGRP_DECnet_ROUTE     0x4000</strong></font>
+
+<font color="#0000FF"><strong>#define RTMGRP_IPV6_PREFIX 0x20000</strong></font>
+
+<font color="#444444">/* RTnetlink multicast groups */</font>
+<strong>enum</strong> <font color="#2040A0">rtnetlink_groups</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RTNLGRP_NONE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_NONE               RTNLGRP_NONE</strong></font>
+        <font color="#2040A0">RTNLGRP_LINK</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_LINK               RTNLGRP_LINK</strong></font>
+        <font color="#2040A0">RTNLGRP_NOTIFY</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_NOTIFY             RTNLGRP_NOTIFY</strong></font>
+        <font color="#2040A0">RTNLGRP_NEIGH</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_NEIGH              RTNLGRP_NEIGH</strong></font>
+        <font color="#2040A0">RTNLGRP_TC</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_TC         RTNLGRP_TC</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV4_IFADDR</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV4_IFADDR        RTNLGRP_IPV4_IFADDR</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV4_MROUTE</font>,
+<font color="#0000FF"><strong>#define    RTNLGRP_IPV4_MROUTE     RTNLGRP_IPV4_MROUTE</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV4_ROUTE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV4_ROUTE RTNLGRP_IPV4_ROUTE</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV4_RULE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV4_RULE  RTNLGRP_IPV4_RULE</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV6_IFADDR</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_IFADDR        RTNLGRP_IPV6_IFADDR</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV6_MROUTE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_MROUTE        RTNLGRP_IPV6_MROUTE</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV6_ROUTE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_ROUTE RTNLGRP_IPV6_ROUTE</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV6_IFINFO</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_IFINFO        RTNLGRP_IPV6_IFINFO</strong></font>
+        <font color="#2040A0">RTNLGRP_DECnet_IFADDR</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_DECnet_IFADDR      RTNLGRP_DECnet_IFADDR</strong></font>
+        <font color="#2040A0">RTNLGRP_NOP2</font>,
+        <font color="#2040A0">RTNLGRP_DECnet_ROUTE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_DECnet_ROUTE       RTNLGRP_DECnet_ROUTE</strong></font>
+        <font color="#2040A0">RTNLGRP_DECnet_RULE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_DECnet_RULE        RTNLGRP_DECnet_RULE</strong></font>
+        <font color="#2040A0">RTNLGRP_NOP4</font>,
+        <font color="#2040A0">RTNLGRP_IPV6_PREFIX</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_PREFIX        RTNLGRP_IPV6_PREFIX</strong></font>
+        <font color="#2040A0">RTNLGRP_IPV6_RULE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_IPV6_RULE  RTNLGRP_IPV6_RULE</strong></font>
+        <font color="#2040A0">RTNLGRP_ND_USEROPT</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_ND_USEROPT RTNLGRP_ND_USEROPT</strong></font>
+        <font color="#2040A0">RTNLGRP_PHONET_IFADDR</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_PHONET_IFADDR      RTNLGRP_PHONET_IFADDR</strong></font>
+        <font color="#2040A0">RTNLGRP_PHONET_ROUTE</font>,
+<font color="#0000FF"><strong>#define RTNLGRP_PHONET_ROUTE       RTNLGRP_PHONET_ROUTE</strong></font>
+        <font color="#2040A0">__RTNLGRP_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define RTNLGRP_MAX        (__RTNLGRP_MAX - 1)</strong></font>
+
+<font color="#444444">/* TC action piece */</font>
+<strong>struct</strong> <font color="#2040A0">tcamsg</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tca_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tca__pad1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">tca__pad2</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define TA_RTA(r)  ((struct rtattr*)(((char*)(r)) + NLMSG_ALIGN(sizeof(struct tcamsg))))</strong></font>
+<font color="#0000FF"><strong>#define TA_PAYLOAD(n) NLMSG_PAYLOAD(n,sizeof(struct tcamsg))</strong></font>
+<font color="#0000FF"><strong>#define TCA_ACT_TAB 1<font color="#444444"> /* attr type must be &gt;=1 */</font>  </strong></font>
+<font color="#0000FF"><strong>#define TCAA_MAX 1</strong></font>
+
+<font color="#444444">/* End of information exported to user level */</font>
+
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* __LINUX_RTNETLINK_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

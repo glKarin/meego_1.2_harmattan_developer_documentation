@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of CAPGET</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 0, 21], [0, 1, 1, 0, 0, 21], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>CAPGET</h1>
+sys/capability.h&gt;
+<p><b>int capget(cap_user_header_t</b> <i>hdrp</i><b>, cap_user_data_t</b> <i>datap</i><b>);</b></p>
+<p><b>int capset(cap_user_header_t</b> <i>hdrp</i><b>, const cap_user_data_t</b> <i>datap</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+As of Linux 2.2, the power of the superuser (root) has been partitioned into a set of discrete capabilities. Each thread has a set of effective capabilities identifying which capabilities (if any) it may currently exercise. Each thread also has a set of inheritable capabilities that may be passed through an <b><a href="../man2/execve.2.html">execve</a></b>(2) call, and a set of permitted capabilities that it can make effective or inheritable.
+<p>These two functions are the raw kernel interface for getting and setting thread capabilities. Not only are these system calls specific to Linux, but the kernel API is likely to change and use of these functions (in particular the format of the <i>cap_user_*_t</i> types) is subject to extension with each kernel revision, but old programs will keep working.</p>
+<p>The portable interfaces are <b>cap_set_proc</b>(3) and <b>cap_get_proc</b>(3); if possible you should use those interfaces in applications. If you wish to use the Linux extensions in applications, you should use the easier-to-use interfaces <b>capsetp</b>(3) and <b>capgetp</b>(3). capability(7). Note the <i>CAP_*</i> values are bit indexes and need to be bit-shifted before ORing into the bit fields. To define the structures for passing to the system call you have to use the <i>struct __user_cap_header_struct</i> and <i>struct __user_cap_data_struct</i> names because the typedefs are only pointers.</p>
+<p>Kernels prior to 2.6.25 prefer 32-bit capabilities with version <b>_LINUX_CAPABILITY_VERSION_1</b>, and kernels 2.6.25+ prefer 64-bit capabilities with version <b>_LINUX_CAPABILITY_VERSION_2</b>. Note, 64-bit capabilities use <i>datap</i>[0] and <i>datap</i>[1], whereas 32-bit capabilities only use <i>datap</i>[0].</p>
+<p>Another change affecting the behavior of these system calls is kernel support for file capabilities (VFS capability support). This support is currently a compile time option (added in kernel 2.6.24).</p>
+<p>For <b>capget</b>() calls, one can probe the capabilities of any process by specifying its process ID with the <i>hdrp-&gt;pid</i> field value. <a id="lbAF">&nbsp;</a></p>
+<h3>With VFS Capability Support</h3>
+VFS Capability support creates a file-attribute method for adding capabilities to privileged executables. This privilege model obsoletes kernel support for one process asynchronously setting the capabilities of another. That is, with VFS support, for <b>capset</b>() calls the only permitted values for <i>hdrp-&gt;pid</i> are 0 or <b><a href="../man2/getpid.2.html">getpid</a></b>(2), which are equivalent. <a id="lbAG">&nbsp;</a>
+<h3>Without VFS Capability Support</h3>
+When the kernel does not support VFS capabilities, <b>capset</b>() calls can operate on the capabilities of the thread specified by the <i>pid</i> field of <i>hdrp</i> when that is nonzero, or on the capabilities of the calling thread if <i>pid</i> is 0. If <i>pid</i> refers to a single-threaded process, then <i>pid</i> can be specified as a traditional process ID; operating on a thread of a multithreaded process requires a thread ID of the type returned by <b><a href="../man2/gettid.2.html">gettid</a></b>(2). For <b>capset</b>(), <i>pid</i> can also be: -1, meaning perform the change on all threads except the caller and <b>init</b>(8); or a value less than -1, in which case the change is applied to all members of the process group whose ID is -<i>pid</i>.
+<p>For details on the data, see <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7). <a id="lbAH">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.
+<p>The calls will fail with the error <b>EINVAL</b>, and set the <i>version</i> field of <i>hdrp</i> to the kernel preferred value of <b>_LINUX_CAPABILITY_VERSION_?</b> when an unsupported <i>version</i> value is specified. In this way, one can probe what the current preferred capability revision is. <a id="lbAI">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd>Bad memory address. <i>hdrp</i> must not be NULL. <i>datap</i> may only be NULL when the user is trying to determine the preferred capability version format supported by the kernel.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>One of the arguments was invalid.</dd>
+<dt><b>EPERM</b></dt>
+<dd>An attempt was made to add a capability to the Permitted set, or to set a capability in the Effective or Inheritable sets that is not in the Permitted set.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The caller attempted to use <b>capset</b>() to modify the capabilities of a thread other than itself, but lacked sufficient privilege. For kernels supporting VFS capabilities, this is never permitted. For kernels lacking VFS support, the <b>CAP_SETPCAP</b> capability is required. (A bug in kernels before 2.6.11 meant that this error could also occur if a thread without this capability tried to change its own capabilities by specifying the <i>pid</i> field as a nonzero value (i.e., the value returned by <b><a href="../man2/getpid.2.html">getpid</a></b>(2)) instead of 0.)</dd>
+<dt><b>ESRCH</b></dt>
+<dd>No such thread.</dd>
+</dl>
+<a id="lbAJ">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+These system calls are Linux-specific. <a id="lbAK">&nbsp;</a>
+<h2>NOTES</h2>
+The portable interface to the capability querying and setting functions is provided by the <i>libcap</i> library and is available here:<br />
+<a href="http://www.kernel.org/pub/linux/libs/security/linux-privs" target="_blank">http://www.kernel.org/pub/linux/libs/security/linux-privs</a> <a id="lbAL">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/clone.2.html">clone</a></b>(2), <b><a href="../man2/gettid.2.html">gettid</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7) <a id="lbAM">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Current details</a></dt>
+<dt><a href="#lbAF">With VFS Capability Support</a></dt>
+<dt><a href="#lbAG">Without VFS Capability Support</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAH">RETURN VALUE</a></dt>
+<dt><a href="#lbAI">ERRORS</a></dt>
+<dt><a href="#lbAJ">CONFORMING TO</a></dt>
+<dt><a href="#lbAK">NOTES</a></dt>
+<dt><a href="#lbAL">SEE ALSO</a></dt>
+<dt><a href="#lbAM">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using sp-memusage</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 8]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using sp-memusage</h1>
+<div id="bodyContent">
+<p>The sp-memusage tool is a collection of memory usage monitoring tools and scripts. The following tools are recommended for testing the performance of your application:</p>
+<ul>
+<li>mem-cpu-monitor shows both CPU and RAM usage for the whole system and requested processes at selected intervals, one line for each report. In addition, it can show the memory usage of process control groups. This tool can be used with the <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Using_Instrumentation_Dashboard.html" title="Developer Library/Developing for Harmattan/Developer tools/Using Instrumentation Dashboard">Instrumentation Dashboard</a>.</li>
+<li>mem-smaps-private shows how much of the memory used by the processes is private, shared, clean or dirty and what is the given processes' current share (proportional set size) of the whole device memory usage.</li>
+</ul>
+<p>You can also use the following tools and scripts included in the sp-memusage tool set:</p>
+<ul>
+<li>mem-dirty-code-pages lists incorrectly compiled shared libraries and how much memory is lost because the code is not fully shareable.</li>
+<li>mallinfo.so LD_PRELOAD library outputs glibc allocator statistics either at given intervals or when receiving SIGUSR1. This can be used to track the fragmentation of the process memory. This means the difference between the allocated memory estimated by the program and the actually allocated memory.</li>
+<li>run-with-mallinfo is a convenience script for using <tt>mallinfo.so</tt>.</li>
+<li>run-with-memusage is a convenience script for using the <tt>memusage.so</tt> debug library provided by <tt>glibc</tt>. Memusage collects statistics about application memory management during its runtime and reports them after the application exits.
+<dl>
+<dd><b>Note</b>: The application needs to exit normally or gathering of statistics fails.</dd>
+</dl>
+</li>
+</ul>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: sp-memusage</p>
+<p><b>binary</b>: sp-memusage, sp-memusage-dbg</p>
+<a id="Installing_sp-memusage_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing sp-memusage on the Harmattan device</span></h2>
+<p>Install sp-memusage through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Networking</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_mem-cpu-monitor_tool_with_the_Instrumentation_Dashboard"></a>
+<h2><span class="mw-headline">Using the mem-cpu-monitor tool with the Instrumentation Dashboard</span></h2>
+<p>Instrumentation Dashboard is an extension to Qt Creator that provides data gathering and visualisation features.</p>
+<p><b>Precondition:</b></p>
+<p>Instrumentation Dashboard has been installed and connected to the Harmattan device. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Using_Instrumentation_Dashboard.html" title="Developer Library/Developing for Harmattan/Developer tools/Using Instrumentation Dashboard">Using Instrumentation Dashboard</a>.</p>
+<p>The tool mem-cpu-monitor is a lightweight tool for monitoring the status of your Harmattan device and optionally the status of some processes. Device statistics are provided by default and shown in the system view window. The system view contains the following information:</p>
+<ul>
+<li>Time ([hh]:[mm]:[ss] in GMT)</li>
+<li>Memory used</li>
+<li>Memory changed</li>
+<li>CPU%</li>
+<li>CPU MHz</li>
+</ul>
+<p>In addition to the above, CPU utilization and CPU History is also shown in a graphical view.</p>
+<a id="Tool_settings"></a>
+<h3><span class="mw-headline">Tool settings</span></h3>
+<p>To open the settings window, click the Settings button <a href="../figures/Instr_dashb_strace.settings.png" class="image" title="file:Instr_dashb_strace.settings.png"><img alt="file:Instr_dashb_strace.settings.png" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a> in the tool bar. You can edit the following inputs to the tool:</p>
+<ul>
+<li>Interval: If you want to change the data acquisition time, click on spin box up and down arrow to the desired value. The default interval value is 3 seconds.</li>
+<li>System Threshold Values: If you want the output only when the CPU usage and memory change is greater than a specified threshold value, you can set the threshold for System by clicking <b>CPU Usage</b> and <b>Memory Change</b>.</li>
+<li>Process Threshold Values: If you want the output only when the CPU usage and memory change is greater than a specified threshold value, you can set the threshold for Process values by clicking <b>CPU Usage</b> and <b>Memory Change</b>.</li>
+</ul>
+<a id="Monitoring_processes"></a>
+<h3><span class="mw-headline">Monitoring processes</span></h3>
+<p>When monitoring processes, you can specify the target processes either by giving their names or their process identifiers in their corresponding edit boxes.</p>
+<p>To start the tool, click <b>Tools</b> in the Instrumentation Dashboard top menu bar and select <b>mem-cpu-monitor</b>.</p>
+<p><b>Process names</b></p>
+<p>To monitor processes names, follow these steps:</p>
+<ol>
+<li>Click <b>Select Target App</b> button in tool bar.</li>
+<li>Click on radio button <b>Process Name</b> and enter the names of processes you wish to monitor, with each name separated from the other by a semi-colon (<tt>;</tt>).
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:291px;"><a href="../figures/Instr_dashb_monitor_selector.png" class="image" title="Target Application Selector"><img alt="" src="../figures/Instr_dashb_monitor_selector.png" width="289" height="159" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Target Application Selector</div>
+</div>
+</div>
+</dd>
+<dd><b>Note:</b> Even if you do not specify a process name or PID in the target selector window, the tool still shows System View and System View CPU graph of the device.</dd>
+</dl>
+</li>
+<li>Click <b>Ok</b>.
+<dl>
+<dd>The tool displays the monitoring data for all the running instances of the process names mentioned in the edit box following the <b>Process Name</b> radio button.</dd>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:647px;"><a href="../figures/Instr_dashb_mem-cpu-monitor.png" class="image" title="mem-cpu-monitor visualisation"><img alt="" src="../figures/Instr_dashb_mem-cpu-monitor.png" width="645" height="422" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">mem-cpu-monitor visualisation</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>After you have collected the required data, click <b>Stop</b>.</li>
+</ol>
+<p>Every process window is named as the process name followed by its PID in square brackets (<tt>[]</tt>). Information about each process is shown in a separate tab containing both the statistic and the graphical view. The Statistic view contains the following information:</p>
+<ul>
+<li>Time: Time Stamp</li>
+<li>Clean: clean memory (Assumed to be easily freeable)</li>
+<li>Dirty: dirty memory (might need writing to disk or swap. Takes more work to free)</li>
+<li>Change: Memory change</li>
+<li>CPU%: percentage of Change in CPU utilization</li>
+</ul>
+<p>As in the case of system view, the process view contains the graphical representation of CPU utilization and CPU utilization history. For more information on "clean" and "dirty" memory types, see <a href="http://en.wikipedia.org/wiki/Paging" class="external free" title="http://en.wikipedia.org/wiki/Paging" rel="nofollow" target="_blank">Paging in Wikipedia</a>.</p>
+<p><br />
+<b>Process identifiers</b></p>
+<p>To monitor processes identifiers, follow these steps:</p>
+<ol>
+<li>Click <b>Select Target App</b> button in tool bar.</li>
+<li>Click on radio button <b>Process ID</b>, and enter the PIDs of processes you wish to monitor with each PID is separated from the other by a semi-colon (<tt>;</tt>).</li>
+<li>Click <b>Ok</b>.</li>
+</ol>
+<p>The tool displays the monitoring data for all the running instances of the process names mentioned in the edit box follow-ing the <b>Process ID</b> radio button.</p>
+<p><br />
+The following table presents the button elements in the example figure.</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Element in the example figure</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Selecttargetapp.png" class="image" title="Selecttargetapp.png"><img alt="" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Opens the Target Application Selector window. The button is disabled if an application is running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Start.png" class="image" title="Start.png"><img alt="" src="../figures/Start.png" width="36" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>Start button starts the data collecting. The CPU and memory information is displayed in:
+<ul>
+<li>system, process view.</li>
+<li>system, process CPU graph</li>
+<li>system and process thermometer UI</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Stop.png" class="image" title="Stop.png"><img alt="" src="../figures/Stop.png" width="30" height="29" border="0" /></a></div>
+</div>
+</td>
+<td>Stop button stops the data collecting.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Instr_dashb_strace.settings.png" class="image" title="Instr dashb strace.settings.png"><img alt="" src="../figures/Instr_dashb_strace.settings.png" width="32" height="33" border="0" /></a></div>
+</div>
+</td>
+<td>Settings button launches the mem-cpu-monitor settings window.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Help.png" class="image" title="Help.png"><img alt="" src="../figures/Help.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Help button launches the tool help.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Summaryviewsave.png" class="image" title="Summaryviewsave.png"><img alt="" src="../figures/Summaryviewsave.png" width="35" height="28" border="0" /></a></div>
+</div>
+</td>
+<td>Generate Summary Report and Save button generates the summary based on system/process view output and saves it on a persistent file system.</td>
+</tr>
+</table>
+<a id="Using_the_tool_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Using the tool on the Harmattan device</span></h2>
+<p><b>Note</b>: For a comprehensive list of the available commands, see the man pages for each tool.</p>
+<p>The mem-cpu-monitor tool displays the following output:</p>
+<pre>
+# mem-cpu-monitor -i 1 $(pidof pulseaudio)                          
+
+System total memory: 490628 kB RAM, 467196 kB swap                              
+________ __________________ ___________ _______________________________         
+        |  system memory   |system CPU |PID 1443 pulseaudio --system -&gt;         
+   time:|     used: change:|   -%: MHz:|  clean:  dirty: change: CPU-%:         
+18:10:46     289100      +0 100.0% 1000      508    2344      +0   0.0%         
+18:10:47     289132     +32  26.7% 1000      508    2344      +0   0.0%         
+18:10:48     289132      +0  17.2% 1000      508    2344      +0   0.0%         
+18:10:49     289172     +40  62.0% 1000      508    2344      +0   0.0%         
+18:10:50     277064  -12108  71.7% 1000      508    2344      +0   0.0%         
+18:10:51     277064      +0   2.0% 1000      508    2344      +0   0.0%         
+18:10:52     277056      -8   5.0% 1000      508    2344      +0   0.0%
+</pre>
+<p>The above example output shows the PulseAudio and system process information at one-second intervals.</p>
+<p>For more information and usage examples on mem-cpu-monitor, enter the following command:</p>
+<pre>
+mem-cpu-monitor -h
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

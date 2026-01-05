@@ -1,0 +1,400 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ctype.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991,92,93,95,96,97,98,99,2001,2002,2004,2007,2008,2009
+        Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard 7.4: Character handling        &lt;ctype.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _CTYPE_H</strong></font>
+<font color="#0000FF"><strong>#define    _CTYPE_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#ifndef _ISbit</strong></font>
+<font color="#444444">/* These are all the characteristics of characters.
+   If there get to be more than 16 distinct characteristics,
+   many things must be changed that use `unsigned short int's.
+
+   The characteristics are stored always in network byte order (big
+   endian).  We define the bit value interpretations here dependent on the
+   machine's byte order.  */</font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;endian.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># if __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#  define _ISbit(bit)      (1 &lt;&lt; (bit))</strong></font>
+<font color="#0000FF"><strong># else<font color="#444444"> /* __BYTE_ORDER == __LITTLE_ENDIAN */</font></strong></font>
+<font color="#0000FF"><strong>#  define _ISbit(bit)      ((bit) <font color="#008000">&lt; 8 ? ((1 &lt;&lt; (bit)) &lt;&lt; 8) : ((1 &lt;&lt; (bit)) &gt;</font>&gt; 8))</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">_ISupper</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>,     <font color="#444444">/* UPPERCASE.  */</font>
+  <font color="#2040A0">_ISlower</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font>,     <font color="#444444">/* lowercase.  */</font>
+  <font color="#2040A0">_ISalpha</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font>,     <font color="#444444">/* Alphabetic.  */</font>
+  <font color="#2040A0">_ISdigit</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font>,     <font color="#444444">/* Numeric.  */</font>
+  <font color="#2040A0">_ISxdigit</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">4</font><font color="#4444FF">)</font>,    <font color="#444444">/* Hexadecimal numeric.  */</font>
+  <font color="#2040A0">_ISspace</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">5</font><font color="#4444FF">)</font>,     <font color="#444444">/* Whitespace.  */</font>
+  <font color="#2040A0">_ISprint</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">6</font><font color="#4444FF">)</font>,     <font color="#444444">/* Printing.  */</font>
+  <font color="#2040A0">_ISgraph</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">7</font><font color="#4444FF">)</font>,     <font color="#444444">/* Graphical.  */</font>
+  <font color="#2040A0">_ISblank</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font>,     <font color="#444444">/* Blank (usually SPC and TAB).  */</font>
+  <font color="#2040A0">_IScntrl</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">9</font><font color="#4444FF">)</font>,     <font color="#444444">/* Control character.  */</font>
+  <font color="#2040A0">_ISpunct</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">10</font><font color="#4444FF">)</font>,    <font color="#444444">/* Punctuation.  */</font>
+  <font color="#2040A0">_ISalnum</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISbit</font> <font color="#4444FF">(</font><font color="#FF0000">11</font><font color="#4444FF">)</font>     <font color="#444444">/* Alphanumeric.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* ! _ISbit  */</font></strong></font>
+
+<font color="#444444">/* These are defined in ctype-info.c.
+   The declarations here must match those in localeinfo.h.
+
+   In the thread-specific locale model (see `uselocale' in &lt;locale.h&gt;)
+   we cannot use global variables for these as was done in the past.
+   Instead, the following accessor functions return the address of
+   each variable, which is local to the current thread if multithreaded.
+
+   These point into arrays of 384, so they can be indexed by any `unsigned
+   char' value [0,255]; by EOF (-1); or by any `signed char' value
+   [-128,-1).  ISO C requires that the ctype functions work for `unsigned
+   char' values and for EOF; we also support negative `signed char' values
+   for broken old programs.  The case conversion arrays are of `int's
+   rather than `unsigned char's because tolower (EOF) must be EOF, which
+   doesn't fit into an `unsigned char'.  But today more important is that
+   the arrays are also used for multi-byte character sets.  */</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_b_loc</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <font color="#2040A0">__int32_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_tolower_loc</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <font color="#2040A0">__int32_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_toupper_loc</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define __isctype(c, type) \</strong></font>
+  <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_b_loc</font> <font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">type</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    __isascii(c)    (((c) &amp; ~0x7f) == 0)<font color="#444444">  /* If C is a 7 bit value.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    __toascii(c)    ((c) &amp; 0x7f)        <font color="#444444">  /* Mask off high bits.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#define    __exctype(name) extern int name (int) __THROW</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+
+<font color="#444444">/* The following names are all functions:
+     int isCHARACTERISTIC(int c);
+   which return nonzero iff C has CHARACTERISTIC.
+   For the meaning of the characteristic names, see the `enum' above.  */</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isalnum</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isalpha</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">iscntrl</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isdigit</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">islower</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isgraph</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isprint</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">ispunct</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isspace</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isupper</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isxdigit</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the lowercase version of C.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tolower</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the uppercase version of C.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">toupper</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#444444">/* ISO C99 introduced one new function.  */</font>
+<font color="#0000FF"><strong>#ifdef     __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">isblank</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Test C for a set of character classes according to MASK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">isctype</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <strong>int</strong> <font color="#2040A0">__mask</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_MISC || defined __USE_XOPEN</strong></font>
+
+<font color="#444444">/* Return nonzero iff C is in the ASCII set
+   (i.e., is no more than 7 bits wide).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">isascii</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the part of C that is in the ASCII set
+   (i.e., the low-order 7 bits of C).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">toascii</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* These are the same as `toupper' and `tolower' except that they do not
+   check the argument for being in the range of a `char'.  */</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">_toupper</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype</font> <font color="#4444FF">(</font><font color="#2040A0">_tolower</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use SVID or use misc.  */</font></strong></font>
+
+<font color="#444444">/* This code is needed for the optimized mapping functions.  */</font>
+<font color="#0000FF"><strong>#define __tobody(c, f, a, args) \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font>                                                             \
+   <font color="#4444FF">(</font><font color="#4444FF"><strong>{</strong></font> <strong>int</strong> <font color="#2040A0">__res</font><font color="#4444FF">;</font>                                                           \
+      <strong>if</strong> <font color="#4444FF">(</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font> <font color="#4444FF">&gt;</font> <font color="#FF0000">1</font><font color="#4444FF">)</font>                                                  \
+        <font color="#4444FF"><strong>{</strong></font>                                                                \
+          <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">__builtin_constant_p</font> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                                            \
+            <font color="#4444FF"><strong>{</strong></font>                                                                    \
+              <strong>int</strong> <font color="#2040A0">__c</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                               \
+              <font color="#2040A0">__res</font> <font color="#4444FF">=</font> <font color="#2040A0">__c</font> <font color="#4444FF">&lt;</font> <font color="#4444FF">-</font><font color="#FF0000">128</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">__c</font> <font color="#4444FF">&gt;</font> <font color="#FF0000">255</font> ? <font color="#2040A0">__c</font> <font color="#4444FF">:</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#2040A0">__c</font><font color="#4444FF">]</font><font color="#4444FF">;</font>                 \
+            <font color="#4444FF"><strong>}</strong></font>                                                                    \
+          <strong>else</strong>                                                               \
+            <font color="#2040A0">__res</font> <font color="#4444FF">=</font> <font color="#2040A0">f</font> <font color="#2040A0">args</font><font color="#4444FF">;</font>                                                    \
+        <font color="#4444FF"><strong>}</strong></font>                                                                \
+      <strong>else</strong>                                                                   \
+        <font color="#2040A0">__res</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font><font color="#4444FF">]</font><font color="#4444FF">;</font>                                               \
+      <font color="#2040A0">__res</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#if !defined __NO_CTYPE &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#0000FF"><strong># define isalnum(c)        __isctype((c), _ISalnum)</strong></font>
+<font color="#0000FF"><strong># define isalpha(c)        __isctype((c), _ISalpha)</strong></font>
+<font color="#0000FF"><strong># define iscntrl(c)        __isctype((c), _IScntrl)</strong></font>
+<font color="#0000FF"><strong># define isdigit(c)        __isctype((c), _ISdigit)</strong></font>
+<font color="#0000FF"><strong># define islower(c)        __isctype((c), _ISlower)</strong></font>
+<font color="#0000FF"><strong># define isgraph(c)        __isctype((c), _ISgraph)</strong></font>
+<font color="#0000FF"><strong># define isprint(c)        __isctype((c), _ISprint)</strong></font>
+<font color="#0000FF"><strong># define ispunct(c)        __isctype((c), _ISpunct)</strong></font>
+<font color="#0000FF"><strong># define isspace(c)        __isctype((c), _ISspace)</strong></font>
+<font color="#0000FF"><strong># define isupper(c)        __isctype((c), _ISupper)</strong></font>
+<font color="#0000FF"><strong># define isxdigit(c)       __isctype((c), _ISxdigit)</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_ISOC99</strong></font>
+<font color="#0000FF"><strong>#  define isblank(c)       __isctype((c), _ISblank)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_EXTERN_INLINES</strong></font>
+<font color="#2040A0">__extern_inline</font> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">tolower</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__c</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">128</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__c</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">256</font> ? <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_tolower_loc</font> <font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#2040A0">__c</font><font color="#4444FF">]</font> <font color="#4444FF">:</font> <font color="#2040A0">__c</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_inline</font> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">toupper</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__c</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">128</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__c</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">256</font> ? <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__ctype_toupper_loc</font> <font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#2040A0">__c</font><font color="#4444FF">]</font> <font color="#4444FF">:</font> <font color="#2040A0">__c</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if __GNUC__ &gt;= 2 &amp;&amp; defined __OPTIMIZE__ &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#  define tolower(c)       __tobody (c, tolower, *__ctype_tolower_loc (), (c))</strong></font>
+<font color="#0000FF"><strong>#  define toupper(c)       __tobody (c, toupper, *__ctype_toupper_loc (), (c))</strong></font>
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Optimizing gcc */</font></strong></font>
+
+<font color="#0000FF"><strong># if defined __USE_SVID || defined __USE_MISC || defined __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong>#  define isascii(c)       __isascii (c)</strong></font>
+<font color="#0000FF"><strong>#  define toascii(c)       __toascii (c)</strong></font>
+
+<font color="#0000FF"><strong>#  define _tolower(c)      ((int) (*__ctype_tolower_loc ())[(int) (c)])</strong></font>
+<font color="#0000FF"><strong>#  define _toupper(c)      ((int) (*__ctype_toupper_loc ())[(int) (c)])</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Not __NO_CTYPE.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* The concept of one static locale per category is not very well
+   thought out.  Many applications will need to process its data using
+   information from several different locales.  Another application is
+   the implementation of the internationalization handling in the
+   upcoming ISO C++ standard library.  To support this another set of
+   the functions using locale data exist which have an additional
+   argument.
+
+   Attention: all these functions are *not* standardized in any form.
+   This is a proof-of-concept implementation.  */</font>
+
+<font color="#444444">/* Structure for reentrant locale using functions.  This is an
+   (almost) opaque type for the user level programs.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* These definitions are similar to the ones above but all functions
+   take as an argument a handle for the locale which shall be used.  */</font>
+<font color="#0000FF"><strong>#  define __isctype_l(c, type, locale) \</strong></font>
+  <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">locale</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__ctype_b</font><font color="#4444FF">[</font><font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">c</font><font color="#4444FF">)</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">type</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong># define __exctype_l(name)                                                       \</strong></font>
+  <strong>extern</strong> <strong>int</strong> <font color="#2040A0">name</font> <font color="#4444FF">(</font><strong>int</strong>, <font color="#2040A0">__locale_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+
+<font color="#444444">/* The following names are all functions:
+     int isCHARACTERISTIC(int c, locale_t *locale);
+   which return nonzero iff C has CHARACTERISTIC.
+   For the meaning of the characteristic names, see the `enum' above.  */</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isalnum_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isalpha_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">iscntrl_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isdigit_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">islower_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isgraph_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isprint_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">ispunct_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isspace_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isupper_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isxdigit_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__exctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">isblank_l</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the lowercase version of C in locale L.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__tolower_l</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tolower_l</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the uppercase version of C.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__toupper_l</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">toupper_l</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if __GNUC__ &gt;= 2 &amp;&amp; defined __OPTIMIZE__ &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#  define __tolower_l(c, locale) \</strong></font>
+  <font color="#2040A0">__tobody</font> <font color="#4444FF">(</font><font color="#2040A0">c</font>, <font color="#2040A0">__tolower_l</font>, <font color="#4444FF">(</font><font color="#2040A0">locale</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__ctype_tolower</font>, <font color="#4444FF">(</font><font color="#2040A0">c</font>, <font color="#2040A0">locale</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  define __toupper_l(c, locale) \</strong></font>
+  <font color="#2040A0">__tobody</font> <font color="#4444FF">(</font><font color="#2040A0">c</font>, <font color="#2040A0">__toupper_l</font>, <font color="#4444FF">(</font><font color="#2040A0">locale</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__ctype_toupper</font>, <font color="#4444FF">(</font><font color="#2040A0">c</font>, <font color="#2040A0">locale</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  define tolower_l(c, locale)     __tolower_l ((c), (locale))</strong></font>
+<font color="#0000FF"><strong>#  define toupper_l(c, locale)     __toupper_l ((c), (locale))</strong></font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* Optimizing gcc */</font></strong></font>
+
+
+<font color="#0000FF"><strong># ifndef __NO_CTYPE</strong></font>
+<font color="#0000FF"><strong>#  define __isalnum_l(c,l) __isctype_l((c), _ISalnum, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isalpha_l(c,l) __isctype_l((c), _ISalpha, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __iscntrl_l(c,l) __isctype_l((c), _IScntrl, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isdigit_l(c,l) __isctype_l((c), _ISdigit, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __islower_l(c,l) __isctype_l((c), _ISlower, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isgraph_l(c,l) __isctype_l((c), _ISgraph, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isprint_l(c,l) __isctype_l((c), _ISprint, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __ispunct_l(c,l) __isctype_l((c), _ISpunct, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isspace_l(c,l) __isctype_l((c), _ISspace, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isupper_l(c,l) __isctype_l((c), _ISupper, (l))</strong></font>
+<font color="#0000FF"><strong>#  define __isxdigit_l(c,l)        __isctype_l((c), _ISxdigit, (l))</strong></font>
+
+<font color="#0000FF"><strong>#  define __isblank_l(c,l) __isctype_l((c), _ISblank, (l))</strong></font>
+
+<font color="#0000FF"><strong>#  if defined __USE_SVID || defined __USE_MISC</strong></font>
+<font color="#0000FF"><strong>#   define __isascii_l(c,l)        ((l), __isascii (c))</strong></font>
+<font color="#0000FF"><strong>#   define __toascii_l(c,l)        ((l), __toascii (c))</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong>#  define isalnum_l(c,l)   __isalnum_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isalpha_l(c,l)   __isalpha_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define iscntrl_l(c,l)   __iscntrl_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isdigit_l(c,l)   __isdigit_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define islower_l(c,l)   __islower_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isgraph_l(c,l)   __isgraph_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isprint_l(c,l)   __isprint_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define ispunct_l(c,l)   __ispunct_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isspace_l(c,l)   __isspace_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isupper_l(c,l)   __isupper_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  define isxdigit_l(c,l)  __isxdigit_l ((c), (l))</strong></font>
+
+<font color="#0000FF"><strong>#  define isblank_l(c,l)   __isblank_l ((c), (l))</strong></font>
+
+<font color="#0000FF"><strong>#  if defined __USE_SVID || defined __USE_MISC</strong></font>
+<font color="#0000FF"><strong>#   define isascii_l(c,l)  __isascii_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#   define toascii_l(c,l)  __toascii_l ((c), (l))</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Not __NO_CTYPE.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX 2008.  */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* ctype.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

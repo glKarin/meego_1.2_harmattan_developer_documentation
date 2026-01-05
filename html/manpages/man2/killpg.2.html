@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of KILLPG</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 2, 30], [0, 1, 1, 0, 2, 30], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>KILLPG</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+killpg - send signal to a process group <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;</b>
+<p><b>int killpg(int</b> <i>pgrp</i><b>, int</b> <i>sig</i><b>);</b></p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<dl compact="compact">
+<dt><b>killpg</b>():</dt>
+<dd>_BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 || _XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED</dd>
+</dl>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>killpg</b>() sends the signal <i>sig</i> to the process group <i>pgrp</i>. See <b><a href="../man7/signal.7.html">signal</a></b>(7) for a list of signals.
+<p>If <i>pgrp</i> is 0, <b>killpg</b>() sends the signal to the calling process's process group. (POSIX says: If <i>pgrp</i> is less than or equal to 1, the behavior is undefined.)</p>
+<p>For a process to have permission to send a signal it must either be privileged (under Linux: have the <b>CAP_KILL</b> capability), or the real or effective user ID of the sending process must equal the real or saved set-user-ID of the target process. In the case of <b>SIGCONT</b> it suffices when the sending and receiving processes belong to the same session. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd><i>Sig</i> is not a valid signal number.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The process does not have permission to send the signal to any of the target processes.</dd>
+<dt><b>ESRCH</b></dt>
+<dd>No process can be found in the process group specified by <i>pgrp</i>.</dd>
+<dt><b>ESRCH</b></dt>
+<dd>The process group was given as 0 but the sending process does not have a process group.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.4BSD (the <b>killpg</b>() function call first appeared in 4BSD), POSIX.1-2001. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+There are various differences between the permission checking in BSD-type systems and System V-type systems. See the POSIX rationale for <b>kill</b>(). A difference not mentioned by POSIX concerns the return value <b>EPERM</b>: BSD documents that no signal is sent and <b>EPERM</b> returned when the permission check failed for at least one target process, while POSIX documents <b>EPERM</b> only when the permission check failed for all target processes.
+<p>On Linux, <b>killpg</b>() is implemented as a library function that makes the call <i>kill(-pgrp,&nbsp;sig)</i>. <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/getpgrp.2.html">getpgrp</a></b>(2), <b><a href="../man2/kill.2.html">kill</a></b>(2), <b><a href="../man2/signal.2.html">signal</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/credentials.7.html">credentials</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

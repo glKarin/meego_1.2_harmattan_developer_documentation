@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using dbus-monitor</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using dbus-monitor</h1>
+<div id="bodyContent">
+<p>The dbus-monitor command is used to monitor messages going through the <a href="http://www.freedesktop.org/wiki/Software/dbus" class="external text" title="http://www.freedesktop.org/wiki/Software/dbus" rel="nofollow" target="_blank">D-Bus message bus</a>, which handles a lot of interprocess communication on Harmattan devices. The tool is preinstalled on the Harmattan device.</p>
+<p>The MeeGo 1.2 Harmattan platform has two message buses that <tt>dbus-monitor</tt> can monitor in two modes. The message buses are the systemwide message bus and a session-specific message bus, which only monitors the activities of the session started by a single user account.</p>
+<p>The two modes are a normal monitoring mode, which returns broader information on D-Bus messages, and a profiling mode, which returns single-line D-Bus messages on a microsecond-level accuracy.</p>
+<p>Generally, you can run dbus-monitor as a root user to track messages from low-level system interactions. Filter the message stream by specifying a set of watch expressions using the <tt>dbus_bus_add_match</tt> function.</p>
+<p>You can use dbus-monitor with the following options:</p>
+<ul>
+<li><tt>--system</tt> monitors the system message bus.</li>
+<li><tt>--session</tt> monitors the session message bus (default).</li>
+<li><tt>--profile</tt> uses the profiling output format.</li>
+<li><tt>--monitor</tt> uses the monitoring output format (default).</li>
+</ul>
+<p><b>Note:</b> The default D-Bus security policy on Harmattan does not allow dbus-monitor to receive messages (except for signals) on the system message bus.</p>
+<a id="Output_examples"></a>
+<h2><span class="mw-headline">Output examples</span></h2>
+<p>The tool generates the following output for a contact creation message:</p>
+<pre>
+method call sender=:1.145 -&gt; dest=:1.30 serial=98 path=/org/gnome/evolution/dataserver/addressbook/file_3a__2f__2f__2f_home_2f_user_2f__2e_osso_2d_abook_2f_db; interface=org.gnome.evolution.dataserver.addressbook.Book; member=addContact
+   string &quot;BEGIN:VCARD
+VERSION:3.0
+FN:George Lewis
+N:Lewis;George;;;
+EMAIL:george.lewis@mail.com
+TEL;TYPE=CELL,VOICE:+25228163067
+END:VCARD&quot;
+method return sender=:1.30 -&gt; dest=:1.145 reply_serial=98
+   string &quot;7&quot;
+</pre>
+<p>The tool generates the following output for a volume change message:</p>
+<pre>
+signal sender=:1.49 -&gt; dest=(null destination) serial=89 path=/com/nokia/mafw/renderer/gstrenderer; interface=com.nokia.mafw.extension; member=property_changed
+   string &quot;volume&quot;
+   variant       uint32 23
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

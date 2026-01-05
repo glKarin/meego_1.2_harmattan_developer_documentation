@@ -1,0 +1,384 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of FCNTL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 10], [0, 1, 1, 0, 1, 10], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>FCNTL</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+fcntl - manipulate file descriptor <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/fcntl.html">fcntl.h</a>&gt;</b>
+
+<b>int fcntl(int </b><i>fd</i><b>, int </b><i>cmd</i><b>, ... /* </b><i>arg</i><b> */ );</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>fcntl</b>() performs one of the operations described below on the open file descriptor <i>fd</i>. The operation is determined by <i>cmd</i>.
+<p><b>fcntl</b>() can take an optional third argument. Whether or not this argument is required is determined by <i>cmd</i>. The required argument type is indicated in parentheses after each <i>cmd</i> name (in most cases, the required type is <i>long</i>, and we identify the argument using the name <i>arg</i>), or <i>void</i> is specified if the argument is not required. <a id="lbAE">&nbsp;</a></p>
+<h3>Duplicating a file descriptor</h3>
+<dl compact="compact">
+<dt><b>F_DUPFD</b> (<i>long</i>)</dt>
+<dd>Find the lowest numbered available file descriptor greater than or equal to <i>arg</i> and make it be a copy of <i>fd</i>. This is different from <b><a href="../man2/dup2.2.html">dup2</a></b>(2), which uses exactly the descriptor specified.</dd>
+<dd>On success, the new descriptor is returned.</dd>
+<dd>See <b><a href="../man2/dup.2.html">dup</a></b>(2) for further details.</dd>
+<dt><b>F_DUPFD_CLOEXEC</b> (<i>long</i>; since Linux 2.6.24)</dt>
+<dd>As for <b>F_DUPFD</b>, but additionally set the close-on-exec flag for the duplicate descriptor. Specifying this flag permits a program to avoid an additional <b>fcntl</b>() <b>F_SETFD</b> operation to set the <b>FD_CLOEXEC</b> flag. For an explanation of why this flag is useful, see the description of <b>O_CLOEXEC</b> in <b><a href="../man2/open.2.html">open</a></b>(2).</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h3>File descriptor flags</h3>
+The following commands manipulate the flags associated with a file descriptor. Currently, only one such flag is defined: <b>FD_CLOEXEC</b>, the close-on-exec flag. If the <b>FD_CLOEXEC</b> bit is 0, the file descriptor will remain open across an <b><a href="../man2/execve.2.html">execve</a></b>(2), otherwise it will be closed.
+<dl compact="compact">
+<dt><b>F_GETFD</b> (<i>void</i>)</dt>
+<dd>Read the file descriptor flags; <i>arg</i> is ignored.</dd>
+<dt><b>F_SETFD</b> (<i>long</i>)</dt>
+<dd>Set the file descriptor flags to the value specified by <i>arg</i>.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h3>File status flags</h3>
+Each open file description has certain associated status flags, initialized by <b><a href="../man2/open.2.html">open</a></b>(2) and possibly modified by <b>fcntl</b>(). Duplicated file descriptors (made with <b><a href="../man2/dup.2.html">dup</a></b>(2), <b>fcntl</b>(F_DUPFD), <b><a href="../man2/fork.2.html">fork</a></b>(2), etc.) refer to the same open file description, and thus share the same file status flags.
+<p>The file status flags and their semantics are described in <b><a href="../man2/open.2.html">open</a></b>(2).</p>
+<dl compact="compact">
+<dt><b>F_GETFL</b> (<i>void</i>)</dt>
+<dd>Read the file status flags; <i>arg</i> is ignored.</dd>
+<dt><b>F_SETFL</b> (<i>long</i>)</dt>
+<dd>Set the file status flags to the value specified by <i>arg</i>. File access mode (<b>O_RDONLY</b>, <b>O_WRONLY</b>, <b>O_RDWR</b>) and file creation flags (i.e., <b>O_CREAT</b>, <b>O_EXCL</b>, <b>O_NOCTTY</b>, <b>O_TRUNC</b>) in <i>arg</i> are ignored. On Linux this command can only change the <b>O_APPEND</b>, <b>O_ASYNC</b>, <b>O_DIRECT</b>, <b>O_NOATIME</b>, and <b>O_NONBLOCK</b> flags.</dd>
+</dl>
+<a id="lbAH">&nbsp;</a>
+<h3>Advisory locking</h3>
+<b>F_GETLK</b>, <b>F_SETLK</b> and <b>F_SETLKW</b> are used to acquire, release, and test for the existence of record locks (also known as file-segment or file-region locks). The third argument, <i>lock</i>, is a pointer to a structure that has at least the following fields (in unspecified order).
+<pre>
+
+struct flock {
+    ...
+    short l_type;    /* Type of lock: F_RDLCK,
+                        F_WRLCK, F_UNLCK */
+    short l_whence;  /* How to interpret l_start:
+                        SEEK_SET, SEEK_CUR, SEEK_END */
+    off_t l_start;   /* Starting offset for lock */
+    off_t l_len;     /* Number of bytes to lock */
+    pid_t l_pid;     /* PID of process blocking our lock
+                        (F_GETLK only) */
+    ...
+};
+</pre>
+<p>The <i>l_whence</i>, <i>l_start</i>, and <i>l_len</i> fields of this structure specify the range of bytes we wish to lock. Bytes past the end of the file may be locked, but not bytes before the start of the file.</p>
+<p><i>l_start</i> is the starting offset for the lock, and is interpreted relative to either: the start of the file (if <i>l_whence</i> is <b>SEEK_SET</b>); the current file offset (if <i>l_whence</i> is <b>SEEK_CUR</b>); or the end of the file (if <i>l_whence</i> is <b>SEEK_END</b>). In the final two cases, <i>l_start</i> can be a negative number provided the offset does not lie before the start of the file.</p>
+<p><i>l_len</i> specifies the number of bytes to be locked. If <i>l_len</i> is positive, then the range to be locked covers bytes <i>l_start</i> up to and including <i>l_start</i>+<i>l_len</i>-<i>1</i>. Specifying 0 for <i>l_len</i> has the special meaning: lock all bytes starting at the location specified by <i>l_whence</i> and <i>l_start</i> through to the end of file, no matter how large the file grows.</p>
+<p>POSIX.1-2001 allows (but does not require) an implementation to support a negative <i>l_len</i> value; if <i>l_len</i> is negative, the interval described by <i>lock</i> covers bytes <i>l_start</i>+<i>l_len</i> up to and including <i>l_start</i>-1. This is supported by Linux since kernel versions 2.4.21 and 2.5.49.</p>
+<p>The <i>l_type</i> field can be used to place a read (<b>F_RDLCK</b>) or a write (<b>F_WRLCK</b>) lock on a file. Any number of processes may hold a read lock (shared lock) on a file region, but only one process may hold a write lock (exclusive lock). An exclusive lock excludes all other locks, both shared and exclusive. A single process can hold only one type of lock on a file region; if a new lock is applied to an already-locked region, then the existing lock is converted to the new lock type. (Such conversions may involve splitting, shrinking, or coalescing with an existing lock if the byte range specified by the new lock does not precisely coincide with the range of the existing lock.)</p>
+<dl compact="compact">
+<dt><b>F_SETLK</b> (<i>struct flock *</i>)</dt>
+<dd>Acquire a lock (when <i>l_type</i> is <b>F_RDLCK</b> or <b>F_WRLCK</b>) or release a lock (when <i>l_type</i> is <b>F_UNLCK</b>) on the bytes specified by the <i>l_whence</i>, <i>l_start</i>, and <i>l_len</i> fields of <i>lock</i>. If a conflicting lock is held by another process, this call returns -1 and sets <i>errno</i> to <b>EACCES</b> or <b>EAGAIN</b>.</dd>
+<dt><b>F_SETLKW</b> (<i>struct flock *</i>)</dt>
+<dd>As for <b>F_SETLK</b>, but if a conflicting lock is held on the file, then wait for that lock to be released. If a signal is caught while waiting, then the call is interrupted and (after the signal handler has returned) returns immediately (with return value -1 and <i>errno</i> set to <b>EINTR</b>; see <b><a href="../man7/signal.7.html">signal</a></b>(7)).</dd>
+<dt><b>F_GETLK</b> (<i>struct flock *</i>)</dt>
+<dd>On input to this call, <i>lock</i> describes a lock we would like to place on the file. If the lock could be placed, <b>fcntl</b>() does not actually place it, but returns <b>F_UNLCK</b> in the <i>l_type</i> field of <i>lock</i> and leaves the other fields of the structure unchanged. If one or more incompatible locks would prevent this lock being placed, then <b>fcntl</b>() returns details about one of these locks in the <i>l_type</i>, <i>l_whence</i>, <i>l_start</i>, and <i>l_len</i> fields of <i>lock</i> and sets <i>l_pid</i> to be the PID of the process holding that lock.</dd>
+</dl>
+<p>In order to place a read lock, <i>fd</i> must be open for reading. In order to place a write lock, <i>fd</i> must be open for writing. To place both types of lock, open a file read-write.</p>
+<p>As well as being removed by an explicit <b>F_UNLCK</b>, record locks are automatically released when the process terminates or if it closes <i>any</i> file descriptor referring to a file on which locks are held. This is bad: it means that a process can lose the locks on a file like <i>/etc/passwd</i> or <i>/etc/mtab</i> when for some reason a library function decides to open, read and close it.</p>
+<p>Record locks are not inherited by a child created via <b><a href="../man2/fork.2.html">fork</a></b>(2), but are preserved across an <b><a href="../man2/execve.2.html">execve</a></b>(2).</p>
+<p>Because of the buffering performed by the <b><a href="../man3/stdio.3.html">stdio</a></b>(3) library, the use of record locking with routines in that package should be avoided; use <b><a href="../man2/read.2.html">read</a></b>(2) and <b><a href="../man2/write.2.html">write</a></b>(2) instead. <a id="lbAI">&nbsp;</a></p>
+<h3>Mandatory locking</h3>
+(Non-POSIX.) The above record locks may be either advisory or mandatory, and are advisory by default.
+<p>Advisory locks are not enforced and are useful only between cooperating processes.</p>
+<p>Mandatory locks are enforced for all processes. If a process tries to perform an incompatible access (e.g., <b><a href="../man2/read.2.html">read</a></b>(2) or <b><a href="../man2/write.2.html">write</a></b>(2)) on a file region that has an incompatible mandatory lock, then the result depends upon whether the <b>O_NONBLOCK</b> flag is enabled for its open file description. If the <b>O_NONBLOCK</b> flag is not enabled, then system call is blocked until the lock is removed or converted to a mode that is compatible with the access. If the <b>O_NONBLOCK</b> flag is enabled, then the system call fails with the error <b>EAGAIN</b>.</p>
+<p>To make use of mandatory locks, mandatory locking must be enabled both on the file system that contains the file to be locked, and on the file itself. Mandatory locking is enabled on a file system using the &quot;-o mand&quot; option to <b>mount</b>(8), or the <b>MS_MANDLOCK</b> flag for <b><a href="../man2/mount.2.html">mount</a></b>(2). Mandatory locking is enabled on a file by disabling group execute permission on the file and enabling the set-group-ID permission bit (see <b>chmod</b>(1) and <b><a href="../man2/chmod.2.html">chmod</a></b>(2)).</p>
+<p>The Linux implementation of mandatory locking is unreliable. See BUGS below. <a id="lbAJ">&nbsp;</a></p>
+<h3>Managing signals</h3>
+<b>F_GETOWN</b>, <b>F_SETOWN</b>, <b>F_GETOWN_EX</b>, <b>F_SETOWN_EX</b>, <b>F_GETSIG</b> and <b>F_SETSIG</b> are used to manage I/O availability signals:
+<dl compact="compact">
+<dt><b>F_GETOWN</b> (<i>void</i>)</dt>
+<dd>Return (as the function result) the process ID or process group currently receiving <b>SIGIO</b> and <b>SIGURG</b> signals for events on file descriptor <i>fd</i>. Process IDs are returned as positive values; process group IDs are returned as negative values (but see BUGS below). <i>arg</i> is ignored.</dd>
+<dt><b>F_SETOWN</b> (<i>long</i>)</dt>
+<dd>Set the process ID or process group ID that will receive <b>SIGIO</b> and <b>SIGURG</b> signals for events on file descriptor <i>fd</i> to the ID given in <i>arg</i>. A process ID is specified as a positive value; a process group ID is specified as a negative value. Most commonly, the calling process specifies itself as the owner (that is, <i>arg</i> is specified as <b><a href="../man2/getpid.2.html">getpid</a></b>(2)).
+<p>If you set the <b>O_ASYNC</b> status flag on a file descriptor by using the <b>F_SETFL</b> command of <b>fcntl</b>(), a <b>SIGIO</b> signal is sent whenever input or output becomes possible on that file descriptor. <b>F_SETSIG</b> can be used to obtain delivery of a signal other than <b>SIGIO</b>. If this permission check fails, then the signal is silently discarded.</p>
+<p>Sending a signal to the owner process (group) specified by <b>F_SETOWN</b> is subject to the same permissions checks as are described for <b><a href="../man2/kill.2.html">kill</a></b>(2), where the sending process is the one that employs <b>F_SETOWN</b> (but see BUGS below).</p>
+<p>If the file descriptor <i>fd</i> refers to a socket, <b>F_SETOWN</b> also selects the recipient of <b>SIGURG</b> signals that are delivered when out-of-band data arrives on that socket. (<b>SIGURG</b> is sent in any situation where <b><a href="../man2/select.2.html">select</a></b>(2) would report the socket as having an &quot;exceptional condition&quot;.)</p>
+<p>The following was true in 2.6.x kernels up to and including kernel 2.6.11:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dd>If a nonzero value is given to <b>F_SETSIG</b> in a multithreaded process running with a threading library that supports thread groups (e.g., NPTL), then a positive value given to <b>F_SETOWN</b> has a different meaning: instead of being a process ID identifying a whole process, it is a thread ID identifying a specific thread within a process. Consequently, it may be necessary to pass <b>F_SETOWN</b> the result of <b><a href="../man2/gettid.2.html">gettid</a></b>(2) instead of <b><a href="../man2/getpid.2.html">getpid</a></b>(2) to get sensible results when <b>F_SETSIG</b> is used. (In current Linux threading implementations, a main thread's thread ID is the same as its process ID. This means that a single-threaded program can equally use <b><a href="../man2/gettid.2.html">gettid</a></b>(2) or <b><a href="../man2/getpid.2.html">getpid</a></b>(2) in this scenario.) Note, however, that the statements in this paragraph do not apply to the <b>SIGURG</b> signal generated for out-of-band data on a socket: this signal is always sent to either a process or a process group, depending on the value given to <b>F_SETOWN</b>.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dd>The above behavior was accidentally dropped in Linux 2.6.12, and won't be restored. From Linux 2.6.32 onwards, use <b>F_SETOWN_EX</b> to target <b>SIGIO</b> and <b>SIGURG</b> signals at a particular thread.</dd>
+<dt><b>F_GETOWN_EX</b> (struct f_owner_ex *) (since Linux 2.6.32)</dt>
+<dd>Return the current file descriptor owner settings as defined by a previous <b>F_SETOWN_EX</b> operation. The information is returned in the structure pointed to by <i>arg</i>, which has the following form:
+<pre>
+
+struct f_owner_ex {
+    int   type;
+    pid_t pid;
+};
+
+</pre>
+The <i>type</i> field will have one of the values <b>F_OWNER_TID</b>, <b>F_OWNER_PID</b>, or <b>F_OWNER_PGRP</b>. The <i>pid</i> field is a positive integer representing a thread ID, process ID, or process group ID. See <b>F_SETOWN_EX</b> for more details.</dd>
+<dt><b>F_SETOWN_EX</b> (struct f_owner_ex *) (since Linux 2.6.32)</dt>
+<dd>This operation performs a similar task to <b>F_SETOWN</b>. It allows the caller to direct I/O availability signals to a specific thread, process, or process group. The caller specifies the target of signals via <i>arg</i>, which is a pointer to a <i>f_owner_ex</i> structure. The <i>type</i> field has one of the following values, which define how <i>pid</i> is interpreted:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>F_OWNER_TID</b></dt>
+<dd>Send the signal to the thread whose thread ID (the value returned by a call to <b><a href="../man2/clone.2.html">clone</a></b>(2) or <b><a href="../man2/gettid.2.html">gettid</a></b>(2)) is specified in <i>pid</i>.</dd>
+<dt><b>F_OWNER_PID</b></dt>
+<dd>Send the signal to the process whose ID is specified in <i>pid</i>.</dd>
+<dt><b>F_OWNER_PGRP</b></dt>
+<dd>Send the signal to the process group whose ID is specified in <i>pid</i>. (Note that, unlike with <b>F_SETOWN</b>, a process group ID is specified as a positive value here.)</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><b>F_GETSIG</b> (<i>void</i>)</dt>
+<dd>Return (as the function result) the signal sent when input or output becomes possible. A value of zero means <b>SIGIO</b> is sent. Any other value (including <b>SIGIO</b>) is the signal sent instead, and in this case additional info is available to the signal handler if installed with <b>SA_SIGINFO</b>. <i>arg</i> is ignored.</dd>
+<dt><b>F_SETSIG</b> (<i>long</i>)</dt>
+<dd>Set the signal sent when input or output becomes possible to the value given in <i>arg</i>. A value of zero means to send the default <b>SIGIO</b> signal. Any other value (including <b>SIGIO</b>) is the signal to send instead, and in this case additional info is available to the signal handler if installed with <b>SA_SIGINFO</b>.
+<p>By using <b>F_SETSIG</b> with a nonzero value, and setting <b>SA_SIGINFO</b> for the signal handler (see <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2)), extra information about I/O events is passed to the handler in a <i>siginfo_t</i> structure. If the <i>si_code</i> field indicates the source is <b>SI_SIGIO</b>, the <i>si_fd</i> field gives the file descriptor associated with the event. Otherwise, there is no indication which file descriptors are pending, and you should use the usual mechanisms (<b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2) with <b>O_NONBLOCK</b> set etc.) to determine which file descriptors are available for I/O.</p>
+<p>By selecting a real time signal (value &gt;= <b>SIGRTMIN</b>), multiple I/O events may be queued using the same signal numbers. (Queuing is dependent on available memory). Extra information is available if <b>SA_SIGINFO</b> is set for the signal handler, as above.</p>
+<p>Note that Linux imposes a limit on the number of real-time signals that may be queued to a process (see <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2) and <b><a href="../man7/signal.7.html">signal</a></b>(7)) and if this limit is reached, then the kernel reverts to delivering <b>SIGIO</b>, and this signal is delivered to the entire process rather than to a specific thread.</p>
+</dd>
+</dl>
+<p>Using these mechanisms, a program can implement fully asynchronous I/O without using <b><a href="../man2/select.2.html">select</a></b>(2) or <b><a href="../man2/poll.2.html">poll</a></b>(2) most of the time.</p>
+<p>The use of <b>O_ASYNC</b>, <b>F_GETOWN</b>, <b>F_SETOWN</b> is specific to BSD and Linux. <b>F_GETOWN_EX</b>, <b>F_SETOWN_EX</b>, <b>F_GETSIG</b>, and <b>F_SETSIG</b> are Linux-specific. POSIX has asynchronous I/O and the <i>aio_sigevent</i> structure to achieve similar things; these are also available in Linux as part of the GNU C Library (Glibc). <a id="lbAK">&nbsp;</a></p>
+<h3>Leases</h3>
+<b>F_SETLEASE</b> and <b>F_GETLEASE</b> (Linux 2.4 onwards) are used (respectively) to establish a new lease, and retrieve the current lease, on the open file description referred to by the file descriptor <i>fd</i>. A file lease provides a mechanism whereby the process holding the lease (the &quot;lease holder&quot;) is notified (via delivery of a signal) when a process (the &quot;lease breaker&quot;) tries to <b><a href="../man2/open.2.html">open</a></b>(2) or <b><a href="../man2/truncate.2.html">truncate</a></b>(2) the file referred to by that file descriptor.
+<dl compact="compact">
+<dt><b>F_SETLEASE</b> (<i>long</i>)</dt>
+<dd>Set or remove a file lease according to which of the following values is specified in the integer <i>arg</i>:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>F_RDLCK</b></dt>
+<dd>Take out a read lease. This will cause the calling process to be notified when the file is opened for writing or is truncated. A read lease can only be placed on a file descriptor that is opened read-only.</dd>
+<dt><b>F_WRLCK</b></dt>
+<dd>Take out a write lease. This will cause the caller to be notified when the file is opened for reading or writing or is truncated. A write lease may be placed on a file only if there are no other open file descriptors for the file.</dd>
+<dt><b>F_UNLCK</b></dt>
+<dd>Remove our lease from the file.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>Leases are associated with an open file description (see <b><a href="../man2/open.2.html">open</a></b>(2)). This means that duplicate file descriptors (created by, for example, <b><a href="../man2/fork.2.html">fork</a></b>(2) or <b><a href="../man2/dup.2.html">dup</a></b>(2)) refer to the same lease, and this lease may be modified or released using any of these descriptors. Furthermore, the lease is released by either an explicit <b>F_UNLCK</b> operation on any of these duplicate descriptors, or when all such descriptors have been closed.</p>
+<p>Leases may only be taken out on regular files. An unprivileged process may only take out a lease on a file whose UID (owner) matches the file system UID of the process. A process with the <b>CAP_LEASE</b> capability may take out leases on arbitrary files.</p>
+<dl compact="compact">
+<dt><b>F_GETLEASE</b> (<i>void</i>)</dt>
+<dd>Indicates what type of lease is associated with the file descriptor <i>fd</i> by returning either <b>F_RDLCK</b>, <b>F_WRLCK</b>, or <b>F_UNLCK</b>, indicating, respectively, a read lease , a write lease, or no lease. <i>arg</i> is ignored.</dd>
+</dl>
+<p>When a process (the &quot;lease breaker&quot;) performs an <b><a href="../man2/open.2.html">open</a></b>(2) or <b><a href="../man2/truncate.2.html">truncate</a></b>(2) that conflicts with a lease established via <b>F_SETLEASE</b>, the system call is blocked by the kernel and the kernel notifies the lease holder by sending it a signal (<b>SIGIO</b> by default). The lease holder should respond to receipt of this signal by doing whatever cleanup is required in preparation for the file to be accessed by another process (e.g., flushing cached buffers) and then either remove or downgrade its lease. A lease is removed by performing an <b>F_SETLEASE</b> command specifying <i>arg</i> as <b>F_UNLCK</b>. If the lease holder currently holds a write lease on the file, and the lease breaker is opening the file for reading, then it is sufficient for the lease holder to downgrade the lease to a read lease. This is done by performing an <b>F_SETLEASE</b> command specifying <i>arg</i> as <b>F_RDLCK</b>.</p>
+<p>If the lease holder fails to downgrade or remove the lease within the number of seconds specified in <i>/proc/sys/fs/lease-break-time</i> then the kernel forcibly removes or downgrades the lease holder's lease.</p>
+<p>Once the lease has been voluntarily or forcibly removed or downgraded, and assuming the lease breaker has not unblocked its system call, the kernel permits the lease breaker's system call to proceed.</p>
+<p>If the lease breaker's blocked <b><a href="../man2/open.2.html">open</a></b>(2) or <b><a href="../man2/truncate.2.html">truncate</a></b>(2) is interrupted by a signal handler, then the system call fails with the error <b>EINTR</b>, but the other steps still occur as described above. If the lease breaker is killed by a signal while blocked in <b><a href="../man2/open.2.html">open</a></b>(2) or <b><a href="../man2/truncate.2.html">truncate</a></b>(2), then the other steps still occur as described above. If the lease breaker specifies the <b>O_NONBLOCK</b> flag when calling <b><a href="../man2/open.2.html">open</a></b>(2), then the call immediately fails with the error <b>EWOULDBLOCK</b>, but the other steps still occur as described above.</p>
+<p>The default signal used to notify the lease holder is <b>SIGIO</b>, but this can be changed using the <b>F_SETSIG</b> command to <b>fcntl</b>(). If a <b>F_SETSIG</b> command is performed (even one specifying <b>SIGIO</b>), and the signal handler is established using <b>SA_SIGINFO</b>, then the handler will receive a <i>siginfo_t</i> structure as its second argument, and the <i>si_fd</i> field of this argument will hold the descriptor of the leased file that has been accessed by another process. (This is useful if the caller holds leases against multiple files). <a id="lbAL">&nbsp;</a></p>
+<h3>File and directory change notification (dnotify)</h3>
+<dl compact="compact">
+<dt><b>F_NOTIFY</b> (<i>long</i>)</dt>
+<dd>(Linux 2.4 onwards) Provide notification when the directory referred to by <i>fd</i> or any of the files that it contains is changed. The events to be notified are specified in <i>arg</i>, which is a bit mask specified by ORing together zero or more of the following bits:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>DN_ACCESS</b></dt>
+<dd>A file was accessed (read, pread, readv)</dd>
+<dt><b>DN_MODIFY</b></dt>
+<dd>A file was modified (write, pwrite, writev, truncate, ftruncate).</dd>
+<dt><b>DN_CREATE</b></dt>
+<dd>A file was created (open, creat, mknod, mkdir, link, symlink, rename).</dd>
+<dt><b>DN_DELETE</b></dt>
+<dd>A file was unlinked (unlink, rename to another directory, rmdir).</dd>
+<dt><b>DN_RENAME</b></dt>
+<dd>A file was renamed within this directory (rename).</dd>
+<dt><b>DN_ATTRIB</b></dt>
+<dd>The attributes of a file were changed (chown, chmod, utime[s]).</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dd>(In order to obtain these definitions, the <b>_GNU_SOURCE</b> feature test macro must be defined before including <i>any</i> header files.)
+<p>Directory notifications are normally &quot;one-shot&quot;, and the application must reregister to receive further notifications. Alternatively, if <b>DN_MULTISHOT</b> is included in <i>arg</i>, then notification will remain in effect until explicitly removed.</p>
+<p>A series of <b>F_NOTIFY</b> requests is cumulative, with the events in <i>arg</i> being added to the set already monitored. To disable notification of all events, make an <b>F_NOTIFY</b> call specifying <i>arg</i> as 0.</p>
+<p>Notification occurs via delivery of a signal. The default signal is <b>SIGIO</b>, but this can be changed using the <b>F_SETSIG</b> command to <b>fcntl</b>(). In the latter case, the signal handler receives a <i>siginfo_t</i> structure as its second argument (if the handler was established using <b>SA_SIGINFO</b>) and the <i>si_fd</i> field of this structure contains the file descriptor which generated the notification (useful when establishing notification on multiple directories).</p>
+<p>Especially when using <b>DN_MULTISHOT</b>, a real time signal should be used for notification, so that multiple notifications can be queued.</p>
+<p><b>NOTE:</b> New applications should use the <i>inotify</i> interface (available since kernel 2.6.13), which provides a much superior interface for obtaining notifications of file system events. See <b><a href="../man7/inotify.7.html">inotify</a></b>(7).</p>
+</dd>
+</dl>
+proc(5)). Attempts to set the pipe capacity below the page size are silently rounded up to the page size. Attempts by an unprivileged process to set the pipe capacity above the limit in <i>/proc/sys/fs/pipe-size-max</i> yield the error <b>EPERM</b>; a privileged process (<b>CAP_SYS_RESOURCE</b>) can override the limit. When allocating the buffer for the pipe, the kernel may use a capacity larger than <i>arg</i>, if that is convenient for the implementation. The <b>F_GETPIPE_SZ</b> operation returns the actual size used. Attempting to set the pipe capacity smaller than the amount of buffer space currently used to store data produces the error <b>EBUSY</b>.
+<dl>
+<dt><b>F_GETPIPE_SZ</b> (<i>void</i>; since Linux 2.6.35)</dt>
+<dd>Return (as the function result) the capacity of the pipe referred to by <i>fd</i>.</dd>
+</dl>
+<a id="lbAN">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+For a successful call, the return value depends on the operation:
+<dl compact="compact">
+<dt><b>F_DUPFD</b></dt>
+<dd>The new descriptor.</dd>
+<dt><b>F_GETFD</b></dt>
+<dd>Value of flags.</dd>
+<dt><b>F_GETFL</b></dt>
+<dd>Value of flags.</dd>
+<dt><b>F_GETLEASE</b></dt>
+<dd>Type of lease held on file descriptor.</dd>
+<dt><b>F_GETOWN</b></dt>
+<dd>Value of descriptor owner.</dd>
+<dt><b>F_GETSIG</b></dt>
+<dd>Value of signal sent when read or write becomes possible, or zero for traditional <b>SIGIO</b> behavior.</dd>
+<dt><b>F_GETPIPE_SZ</b></dt>
+<dd>The pipe capacity.</dd>
+<dt>All other commands</dt>
+<dd>Zero.</dd>
+</dl>
+<p>On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAO">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b> or <b>EAGAIN</b></dt>
+<dd>Operation is prohibited by locks held by other processes.</dd>
+<dt><b>EAGAIN</b></dt>
+<dd>The operation is prohibited because the file has been memory-mapped by another process.</dd>
+<dt><b>EBADF</b></dt>
+<dd><i>fd</i> is not an open file descriptor, or the command was <b>F_SETLK</b> or <b>F_SETLKW</b> and the file descriptor open mode doesn't match with the type of lock requested.</dd>
+<dt><b>EDEADLK</b></dt>
+<dd>It was detected that the specified <b>F_SETLKW</b> command would cause a deadlock.</dd>
+<dt><b>EFAULT</b></dt>
+<dd><i>lock</i> is outside your accessible address space.</dd>
+<dt><b>EINTR</b></dt>
+<dd>For <b>F_SETLKW</b>, the command was interrupted by a signal; see <b><a href="../man7/signal.7.html">signal</a></b>(7). For <b>F_GETLK</b> and <b>F_SETLK</b>, the command was interrupted by a signal before the lock was checked or acquired. Most likely when locking a remote file (e.g., locking over NFS), but can sometimes happen locally.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>For <b>F_DUPFD</b>, <i>arg</i> is negative or is greater than the maximum allowable value. For <b>F_SETSIG</b>, <i>arg</i> is not an allowable signal number.</dd>
+<dt><b>EMFILE</b></dt>
+<dd>For <b>F_DUPFD</b>, the process already has the maximum number of file descriptors open.</dd>
+<dt><b>ENOLCK</b></dt>
+<dd>Too many segment locks open, lock table is full, or a remote locking protocol failed (e.g., locking over NFS).</dd>
+<dt><b>EPERM</b></dt>
+<dd>Attempted to clear the <b>O_APPEND</b> flag on a file that has the append-only attribute set.</dd>
+</dl>
+<a id="lbAP">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.3BSD, POSIX.1-2001. Only the operations <b>F_DUPFD</b>, <b>F_GETFD</b>, <b>F_SETFD</b>, <b>F_GETFL</b>, <b>F_SETFL</b>, <b>F_GETLK</b>, <b>F_SETLK</b> and <b>F_SETLKW</b>, are specified in POSIX.1-2001.
+<p><b>F_GETOWN</b> and <b>F_SETOWN</b> are specified in POSIX.1-2001. (To get their definitions, define <b>BSD_SOURCE</b>, or <b>_XOPEN_SOURCE</b> with the value 500 or greater, or define <b>_POSIX_C_SOURCE</b> with the value 200809L or greater.)</p>
+<p><b>F_DUPFD_CLOEXEC</b> is specified in POSIX.1-2008. (To get this definition, define <b>_POSIX_C_SOURCE</b> with the value 200809L or greater, or <b>_XOPEN_SOURCE</b> with the value 700 or greater.)</p>
+<p><b>F_GETOWN_EX</b>, <b>F_SETOWN_EX</b>, <b>F_SETPIPE_SZ</b>, <b>F_GETPIPE_SZ</b>, <b>F_GETSIG</b>, <b>F_SETSIG</b>, <b>F_NOTIFY</b>, <b>F_GETLEASE</b>, and <b>F_SETLEASE</b> are Linux-specific. (Define the <b>_GNU_SOURCE</b> macro to obtain these definitions.) <a id="lbAQ">&nbsp;</a></p>
+<h2>NOTES</h2>
+The errors returned by <b><a href="../man2/dup2.2.html">dup2</a></b>(2) are different from those returned by <b>F_DUPFD</b>.
+<p>Since kernel 2.0, there is no interaction between the types of lock placed by <b><a href="../man2/flock.2.html">flock</a></b>(2) and <b>fcntl</b>().</p>
+<p>Several systems have more fields in <i>struct flock</i> such as, for example, <i>l_sysid</i>. Clearly, <i>l_pid</i> alone is not going to be very useful if the process holding the lock may live on a different machine. <a id="lbAR">&nbsp;</a></p>
+<h2>BUGS</h2>
+A limitation of the Linux system call conventions on some architectures (notably i386) means that if a (negative) process group ID to be returned by <b>F_GETOWN</b> falls in the range -1 to -4095, then the return value is wrongly interpreted by glibc as an error in the system call; that is, the return value of <b>fcntl</b>() will be -1, and <i>errno</i> will contain the (positive) process group ID. The Linux-specific <b>F_GETOWN_EX</b> operation avoids this problem. Since glibc version 2.11, glibc makes the kernel <b>F_GETOWN</b> problem invisible by implementing <b>F_GETOWN</b> using <b>F_GETOWN_EX</b>.
+<p>In Linux 2.4 and earlier, there is bug that can occur when an unprivileged process uses <b>F_SETOWN</b> to specify the owner of a socket file descriptor as a process (group) other than the caller. In this case, <b>fcntl</b>() can return -1 with <i>errno</i> set to <b>EPERM</b>, even when the owner process (group) is one that the caller has permission to send signals to. Despite this error return, the file descriptor owner is set, and signals will be sent to the owner.</p>
+<p>The implementation of mandatory locking in all known versions of Linux is subject to race conditions which render it unreliable: a <b><a href="../man2/write.2.html">write</a></b>(2) call that overlaps with a lock may modify data after the mandatory lock is acquired; a <b><a href="../man2/read.2.html">read</a></b>(2) call that overlaps with a lock may detect changes to data that were made only after a write lock was acquired. Similar races exist between mandatory locks and <b><a href="../man2/mmap.2.html">mmap</a></b>(2). It is therefore inadvisable to rely on mandatory locking. <a id="lbAS">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/dup2.2.html">dup2</a></b>(2), <b><a href="../man2/flock.2.html">flock</a></b>(2), <b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man2/socket.2.html">socket</a></b>(2), <b><a href="../man3/lockf.3.html">lockf</a></b>(3), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)
+<p>See also <i>locks.txt</i>, <i>mandatory-locking.txt</i>, and <i>dnotify.txt</i> in the kernel source directory <i>Documentation/filesystems/</i>. (On older kernels, these files are directly under the <i>Documentation/</i> directory, and <i>mandatory-locking.txt</i> is called <i>mandatory.txt</i>.) <a id="lbAT">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Duplicating a file descriptor</a></dt>
+<dt><a href="#lbAF">File descriptor flags</a></dt>
+<dt><a href="#lbAG">File status flags</a></dt>
+<dt><a href="#lbAH">Advisory locking</a></dt>
+<dt><a href="#lbAI">Mandatory locking</a></dt>
+<dt><a href="#lbAJ">Managing signals</a></dt>
+<dt><a href="#lbAK">Leases</a></dt>
+<dt><a href="#lbAL">File and directory change notification (dnotify)</a></dt>
+<dt><a href="#lbAM">Changing the capacity of a pipe</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAN">RETURN VALUE</a></dt>
+<dt><a href="#lbAO">ERRORS</a></dt>
+<dt><a href="#lbAP">CONFORMING TO</a></dt>
+<dt><a href="#lbAQ">NOTES</a></dt>
+<dt><a href="#lbAR">BUGS</a></dt>
+<dt><a href="#lbAS">SEE ALSO</a></dt>
+<dt><a href="#lbAT">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

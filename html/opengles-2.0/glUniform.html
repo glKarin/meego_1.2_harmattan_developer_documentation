@@ -1,0 +1,717 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glUniform</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.74.0" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 2, 103], [0, 0, 3, 103], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" lang="en" xml:lang="en"><a id="glUniform" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glUniform — specify the value of a uniform variable for the current program object</p>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform1f</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v0</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform2f</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v1</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform3f</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v1</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v2</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform4f</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v1</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v2</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">v3</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform1i</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v0</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform2i</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v1</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform3i</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v1</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v2</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform4i</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v0</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v1</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v2</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">v3</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>location</code></em></span></dt>
+<dd>
+<p>Specifies the location of the uniform variable to be modified.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>v0</code></em>, <em class="parameter"><code>v1</code></em>, <em class="parameter"><code>v2</code></em>, <em class="parameter"><code>v3</code></em></span></dt>
+<dd>
+<p>Specifies the new values to be used for the specified uniform variable.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform1fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform2fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform3fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform4fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform1iv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLint *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform2iv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLint *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform3iv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLint *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniform4iv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLint *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters2" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>location</code></em></span></dt>
+<dd>
+<p>Specifies the location of the uniform value to be modified.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>count</code></em></span></dt>
+<dd>
+<p>Specifies the number of elements that are to be modified. This should be 1 if the targeted uniform variable is not an array, and 1 or more if it is an array.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>value</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to an array of <em class="parameter"><code>count</code></em> values that will be used to update the specified uniform variable.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniformMatrix2fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLboolean <var class="pdparam">transpose</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniformMatrix3fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLboolean <var class="pdparam">transpose</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glUniformMatrix4fv</b>(</code></td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">location</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLsizei <var class="pdparam">count</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLboolean <var class="pdparam">transpose</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat *<var class="pdparam">value</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters3" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>location</code></em></span></dt>
+<dd>
+<p>Specifies the location of the uniform value to be modified.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>count</code></em></span></dt>
+<dd>
+<p>Specifies the number of matrices that are to be modified. This should be 1 if the targeted uniform variable is not an array of matrices, and 1 or more if it is an array of matrices.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>transpose</code></em></span></dt>
+<dd>
+<p>Specifies whether to transpose the matrix as the values are loaded into the uniform variable. Must be <code class="constant">GL_FALSE</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>value</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to an array of <em class="parameter"><code>count</code></em> values that will be used to update the specified uniform variable.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glUniform</code> modifies the value of a uniform variable or a uniform variable array. The location of the uniform variable to be modified is specified by <em class="parameter"><code>location</code></em>, which should be a value returned by <a class="citerefentry" href="glGetUniformLocation.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetUniformLocation</span></span></a>. <code class="function">glUniform</code> operates on the program object that was made part of current state by calling <a class="citerefentry" href="glUseProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glUseProgram</span></span></a>.</p>
+<p>The commands <code class="function">glUniform{1|2|3|4}{f|i}</code> are used to change the value of the uniform variable specified by <em class="parameter"><code>location</code></em> using the values passed as arguments. The number specified in the command should match the number of components in the data type of the specified uniform variable (e.g., <code class="function">1</code> for float, int, bool; <code class="function">2</code> for vec2, ivec2, bvec2, etc.). The suffix <code class="function">f</code> indicates that floating-point values are being passed; the suffix <code class="function">i</code> indicates that integer values are being passed, and this type should also match the data type of the specified uniform variable. The <code class="function">i</code> variants of this function should be used to provide values for uniform variables defined as int, ivec2, ivec3, ivec4, or arrays of these. The <code class="function">f</code> variants should be used to provide values for uniform variables of type float, vec2, vec3, vec4, or arrays of these. Either the <code class="function">i</code> or the <code class="function">f</code> variants may be used to provide values for uniform variables of type bool, bvec2, bvec3, bvec4, or arrays of these. The uniform variable will be set to false if the input value is 0 or 0.0f, and it will be set to true otherwise.</p>
+<p>All active uniform variables defined in a program object are initialized to 0 when the program object is linked successfully. They retain the values assigned to them by a call to <code class="function">glUniform</code> until the next successful link operation occurs on the program object, when they are once again initialized to 0.</p>
+<p>The commands <code class="function">glUniform{1|2|3|4}{f|i}v</code> can be used to modify a single uniform variable or a uniform variable array. These commands pass a count and a pointer to the values to be loaded into a uniform variable or a uniform variable array. A count of 1 should be used if modifying the value of a single uniform variable, and a count of 1 or greater can be used to modify an entire array or part of an array. When loading <span class="emphasis"><em>n</em></span> elements starting at an arbitrary position <span class="emphasis"><em>m</em></span> in a uniform variable array, elements <span class="emphasis"><em>m</em></span> + <span class="emphasis"><em>n</em></span> - 1 in the array will be replaced with the new values. If <em class="parameter"><code>m</code></em> + <em class="parameter"><code>n</code></em> - 1 is larger than the size of the uniform variable array, values for all array elements beyond the end of the array will be ignored. The number specified in the name of the command indicates the number of components for each element in <em class="parameter"><code>value</code></em>, and it should match the number of components in the data type of the specified uniform variable (e.g., <code class="function">1</code> for float, int, bool; <code class="function">2</code> for vec2, ivec2, bvec2, etc.). The data type specified in the name of the command must match the data type for the specified uniform variable as described previously for <code class="function">glUniform{1|2|3|4}{f|i}</code>.</p>
+<p>For uniform variable arrays, each element of the array is considered to be of the type indicated in the name of the command (e.g., <code class="function">glUniform3f</code> or <code class="function">glUniform3fv</code> can be used to load a uniform variable array of type vec3). The number of elements of the uniform variable array to be modified is specified by <em class="parameter"><code>count</code></em></p>
+<p>The commands <code class="function">glUniformMatrix{2|3|4}fv</code> are used to modify a matrix or an array of matrices. The numbers in the command name are interpreted as the dimensionality of the matrix. The number <code class="function">2</code> indicates a 2 × 2 matrix (i.e., 4 values), the number <code class="function">3</code> indicates a 3 × 3 matrix (i.e., 9 values), and the number <code class="function">4</code> indicates a 4 × 4 matrix (i.e., 16 values). Each matrix is assumed to be supplied in column major order. The <em class="parameter"><code>count</code></em> argument indicates the number of matrices to be passed. A count of 1 should be used if modifying the value of a single matrix, and a count greater than 1 can be used to modify an array of matrices.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p><code class="function">glUniform1i</code> and <code class="function">glUniform1iv</code> are the only two functions that may be used to load uniform variables defined as sampler types. Loading samplers with any other function will result in a <code class="constant">GL_INVALID_OPERATION</code> error.</p>
+<p>If <em class="parameter"><code>count</code></em> is greater than 1 and the indicated uniform variable is not an array, a <code class="constant">GL_INVALID_OPERATION</code> error is generated and the specified uniform variable will remain unchanged.</p>
+<p>Other than the preceding exceptions, if the type and size of the uniform variable as defined in the shader do not match the type and size specified in the name of the command used to load its value, a <code class="constant">GL_INVALID_OPERATION</code> error will be generated and the specified uniform variable will remain unchanged.</p>
+<p>If <em class="parameter"><code>location</code></em> is a value other than -1 and it does not represent a valid uniform variable location in the current program object, an error will be generated, and no changes will be made to the uniform variable storage of the current program object. If <em class="parameter"><code>location</code></em> is equal to -1, the data passed in will be silently ignored and the specified uniform variable will not be changed.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if there is no current program object.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if the size of the uniform variable declared in the shader does not match the size indicated by the <code class="function">glUniform</code> command.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if one of the integer variants of this function is used to load a uniform variable of type float, vec2, vec3, vec4, or an array of these, or if one of the floating-point variants of this function is used to load a uniform variable of type int, ivec2, ivec3, or ivec4, or an array of these.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>location</code></em> is an invalid uniform location for the current program object and <em class="parameter"><code>location</code></em> is not equal to -1.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>count</code></em> is less than 0.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>transpose</code></em> is not <code class="constant">GL_FALSE</code>.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>count</code></em> is greater than 1 and the indicated uniform variable is not an array variable.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if a sampler is loaded using a command other than <code class="function">glUniform1i</code> and <code class="function">glUniform1iv</code>.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with the argument <code class="constant">GL_CURRENT_PROGRAM</code></p>
+<p><a class="citerefentry" href="glGetActiveUniform.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetActiveUniform</span></span></a> with the handle of a program object and the index of an active uniform variable</p>
+<p><a class="citerefentry" href="glGetUniform.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetUniform</span></span></a> with the handle of a program object and the location of a uniform variable</p>
+<p><a class="citerefentry" href="glGetUniformLocation.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetUniformLocation</span></span></a> with the handle of a program object and the name of a uniform variable</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glLinkProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLinkProgram</span></span></a>, <a class="citerefentry" href="glUseProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glUseProgram</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2005 3Dlabs Inc. Ltd. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. <a class="ulink" href="http://opencontent.org/openpub/" shape="rect" target="_blank">http://opencontent.org/openpub/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

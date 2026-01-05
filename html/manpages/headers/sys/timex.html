@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>timex.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1995-1997, 1999, 2007, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_TIMEX_H</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_TIMEX_H    1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/time.h&gt;</font></strong></font>
+
+<font color="#444444">/* These definitions from linux/timex.h as of 2.6.30.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">ntptimeval</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">time</font><font color="#4444FF">;</font>   <font color="#444444">/* current time (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">maxerror</font><font color="#4444FF">;</font> <font color="#444444">/* maximum error (us) (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">esterror</font><font color="#4444FF">;</font> <font color="#444444">/* estimated error (us) (ro) */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">timex</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">modes</font><font color="#4444FF">;</font>        <font color="#444444">/* mode selector */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">offset</font><font color="#4444FF">;</font>   <font color="#444444">/* time offset (usec) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">freq</font><font color="#4444FF">;</font>     <font color="#444444">/* frequency offset (scaled ppm) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">maxerror</font><font color="#4444FF">;</font> <font color="#444444">/* maximum error (usec) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">esterror</font><font color="#4444FF">;</font> <font color="#444444">/* estimated error (usec) */</font>
+  <strong>int</strong> <font color="#2040A0">status</font><font color="#4444FF">;</font>         <font color="#444444">/* clock command/status */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">constant</font><font color="#4444FF">;</font> <font color="#444444">/* pll time constant */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">precision</font><font color="#4444FF">;</font>        <font color="#444444">/* clock precision (usec) (read only) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">tolerance</font><font color="#4444FF">;</font>        <font color="#444444">/* clock frequency tolerance (ppm) (read only) */</font>
+  <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">time</font><font color="#4444FF">;</font>   <font color="#444444">/* (read only) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">tick</font><font color="#4444FF">;</font>     <font color="#444444">/* (modified) usecs between clock ticks */</font>
+
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">ppsfreq</font><font color="#4444FF">;</font>  <font color="#444444">/* pps frequency (scaled ppm) (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">jitter</font><font color="#4444FF">;</font>   <font color="#444444">/* pps jitter (us) (ro) */</font>
+  <strong>int</strong> <font color="#2040A0">shift</font><font color="#4444FF">;</font>          <font color="#444444">/* interval duration (s) (shift) (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">stabil</font><font color="#4444FF">;</font>   <font color="#444444">/* pps stability (scaled ppm) (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">jitcnt</font><font color="#4444FF">;</font>   <font color="#444444">/* jitter limit exceeded (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">calcnt</font><font color="#4444FF">;</font>   <font color="#444444">/* calibration intervals (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">errcnt</font><font color="#4444FF">;</font>   <font color="#444444">/* calibration errors (ro) */</font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">stbcnt</font><font color="#4444FF">;</font>   <font color="#444444">/* stability limit exceeded (ro) */</font>
+
+  <strong>int</strong> <font color="#2040A0">tai</font><font color="#4444FF">;</font>            <font color="#444444">/* TAI offset (ro) */</font>
+
+  <font color="#444444">/* ??? */</font>
+  <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font>
+  <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font>
+  <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font> <strong>int</strong>  <font color="#4444FF">:</font><font color="#FF0000">32</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Mode codes (timex.mode) */</font>
+<font color="#0000FF"><strong>#define ADJ_OFFSET         0x0001<font color="#444444">    /* time offset */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_FREQUENCY              0x0002<font color="#444444">    /* frequency offset */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_MAXERROR               0x0004<font color="#444444">    /* maximum time error */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_ESTERROR               0x0008<font color="#444444">    /* estimated time error */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_STATUS         0x0010<font color="#444444">    /* clock status */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_TIMECONST              0x0020<font color="#444444">    /* pll time constant */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_TAI                    0x0080<font color="#444444">    /* set TAI offset */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_MICRO          0x1000<font color="#444444">    /* select microsecond resolution */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_NANO           0x2000<font color="#444444">    /* select nanosecond resolution */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_TICK           0x4000<font color="#444444">    /* tick value */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_OFFSET_SINGLESHOT      0x8001<font color="#444444">    /* old-fashioned adjtime */</font></strong></font>
+<font color="#0000FF"><strong>#define ADJ_OFFSET_SS_READ 0xa001<font color="#444444">    /* read-only adjtime */</font></strong></font>
+
+<font color="#444444">/* xntp 3.4 compatibility names */</font>
+<font color="#0000FF"><strong>#define MOD_OFFSET ADJ_OFFSET</strong></font>
+<font color="#0000FF"><strong>#define MOD_FREQUENCY      ADJ_FREQUENCY</strong></font>
+<font color="#0000FF"><strong>#define MOD_MAXERROR       ADJ_MAXERROR</strong></font>
+<font color="#0000FF"><strong>#define MOD_ESTERROR       ADJ_ESTERROR</strong></font>
+<font color="#0000FF"><strong>#define MOD_STATUS ADJ_STATUS</strong></font>
+<font color="#0000FF"><strong>#define MOD_TIMECONST      ADJ_TIMECONST</strong></font>
+<font color="#0000FF"><strong>#define MOD_CLKB   ADJ_TICK</strong></font>
+<font color="#0000FF"><strong>#define MOD_CLKA   ADJ_OFFSET_SINGLESHOT<font color="#444444"> /* 0x8000 in original */</font></strong></font>
+
+
+<font color="#444444">/* Status codes (timex.status) */</font>
+<font color="#0000FF"><strong>#define STA_PLL            0x0001<font color="#444444">    /* enable PLL updates (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_PPSFREQ        0x0002<font color="#444444">    /* enable PPS freq discipline (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_PPSTIME        0x0004<font color="#444444">    /* enable PPS time discipline (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_FLL            0x0008<font color="#444444">    /* select frequency-lock mode (rw) */</font></strong></font>
+
+<font color="#0000FF"><strong>#define STA_INS            0x0010<font color="#444444">    /* insert leap (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_DEL            0x0020<font color="#444444">    /* delete leap (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_UNSYNC 0x0040<font color="#444444">    /* clock unsynchronized (rw) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_FREQHOLD       0x0080<font color="#444444">    /* hold frequency (rw) */</font></strong></font>
+
+<font color="#0000FF"><strong>#define STA_PPSSIGNAL      0x0100<font color="#444444">    /* PPS signal present (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_PPSJITTER      0x0200<font color="#444444">    /* PPS signal jitter exceeded (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_PPSWANDER      0x0400<font color="#444444">    /* PPS signal wander exceeded (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_PPSERROR       0x0800<font color="#444444">    /* PPS signal calibration error (ro) */</font></strong></font>
+
+<font color="#0000FF"><strong>#define STA_CLOCKERR       0x1000<font color="#444444">    /* clock hardware fault (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_NANO   0x2000<font color="#444444">    /* resolution (0 = us, 1 = ns) (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_MODE   0x4000<font color="#444444">    /* mode (0 = PLL, 1 = FLL) (ro) */</font></strong></font>
+<font color="#0000FF"><strong>#define STA_CLK            0x8000<font color="#444444">    /* clock source (0 = A, 1 = B) (ro) */</font></strong></font>
+
+<font color="#0000FF"><strong>#define STA_RONLY (STA_PPSSIGNAL | STA_PPSJITTER | STA_PPSWANDER | \</strong></font>
+    <font color="#2040A0">STA_PPSERROR</font> <font color="#4444FF">|</font> <font color="#2040A0">STA_CLOCKERR</font><font color="#4444FF">)</font> <font color="#444444">/* read-only bits */</font>
+
+<font color="#444444">/* Clock states (time_state) */</font>
+<font color="#0000FF"><strong>#define TIME_OK            0<font color="#444444"> /* clock synchronized, no leap second */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_INS   1<font color="#444444"> /* insert leap second */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_DEL   2<font color="#444444"> /* delete leap second */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_OOP   3<font color="#444444"> /* leap second in progress */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_WAIT  4<font color="#444444"> /* leap second has occurred */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_ERROR 5<font color="#444444"> /* clock not synchronized */</font></strong></font>
+<font color="#0000FF"><strong>#define TIME_BAD   TIME_ERROR<font color="#444444"> /* bw compat */</font></strong></font>
+
+<font color="#444444">/* Maximum time constant of the PLL.  */</font>
+<font color="#0000FF"><strong>#define MAXTC              6</strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__adjtimex</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">timex</font> <font color="#4444FF">*</font><font color="#2040A0">__ntx</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">adjtimex</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">timex</font> <font color="#4444FF">*</font><font color="#2040A0">__ntx</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ntp_gettime</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">ntptimeval</font> <font color="#4444FF">*</font><font color="#2040A0">__ntv</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ntp_adjtime</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">timex</font> <font color="#4444FF">*</font><font color="#2040A0">__tntx</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/timex.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

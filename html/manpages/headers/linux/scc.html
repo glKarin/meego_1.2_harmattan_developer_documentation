@@ -1,0 +1,247 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>scc.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* $Id: scc.h,v 1.29 1997/04/02 14:56:45 jreuter Exp jreuter $ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SCC_H</strong></font>
+<font color="#0000FF"><strong>#define    _SCC_H</strong></font>
+
+
+<font color="#444444">/* selection of hardware types */</font>
+
+<font color="#0000FF"><strong>#define PA0HZP             0x00<font color="#444444">      /* hardware type for PA0HZP SCC card and compatible */</font></strong></font>
+<font color="#0000FF"><strong>#define EAGLE              0x01   <font color="#444444"> /* hardware type for EAGLE card */</font></strong></font>
+<font color="#0000FF"><strong>#define PC100              0x02<font color="#444444">      /* hardware type for PC100 card */</font></strong></font>
+<font color="#0000FF"><strong>#define PRIMUS             0x04<font color="#444444">      /* hardware type for PRIMUS-PC (DG9BL) card */</font></strong></font>
+<font color="#0000FF"><strong>#define DRSI               0x08<font color="#444444">      /* hardware type for DRSI PC*Packet card */</font></strong></font>
+<font color="#0000FF"><strong>#define BAYCOM             0x10<font color="#444444">      /* hardware type for BayCom (U)SCC */</font></strong></font>
+
+<font color="#444444">/* DEV ioctl() commands */</font>
+
+<strong>enum</strong> <font color="#2040A0">SCC_ioctl_cmds</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">SIOCSCCRESERVED</font> <font color="#4444FF">=</font> <font color="#2040A0">SIOCDEVPRIVATE</font>,
+        <font color="#2040A0">SIOCSCCCFG</font>,
+        <font color="#2040A0">SIOCSCCINI</font>,
+        <font color="#2040A0">SIOCSCCCHANINI</font>,
+        <font color="#2040A0">SIOCSCCSMEM</font>,
+        <font color="#2040A0">SIOCSCCGKISS</font>,
+        <font color="#2040A0">SIOCSCCSKISS</font>,
+        <font color="#2040A0">SIOCSCCGSTAT</font>,
+        <font color="#2040A0">SIOCSCCCAL</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Device parameter control (from WAMPES) */</font>
+
+<strong>enum</strong> <font color="#2040A0">L1_params</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">PARAM_DATA</font>,
+        <font color="#2040A0">PARAM_TXDELAY</font>,
+        <font color="#2040A0">PARAM_PERSIST</font>,
+        <font color="#2040A0">PARAM_SLOTTIME</font>,
+        <font color="#2040A0">PARAM_TXTAIL</font>,
+        <font color="#2040A0">PARAM_FULLDUP</font>,
+        <font color="#2040A0">PARAM_SOFTDCD</font>,             <font color="#444444">/* was: PARAM_HW */</font>
+        <font color="#2040A0">PARAM_MUTE</font>,                <font color="#444444">/* ??? */</font>
+        <font color="#2040A0">PARAM_DTR</font>,
+        <font color="#2040A0">PARAM_RTS</font>,
+        <font color="#2040A0">PARAM_SPEED</font>,
+        <font color="#2040A0">PARAM_ENDDELAY</font>,            <font color="#444444">/* ??? */</font>
+        <font color="#2040A0">PARAM_GROUP</font>,
+        <font color="#2040A0">PARAM_IDLE</font>,
+        <font color="#2040A0">PARAM_MIN</font>,
+        <font color="#2040A0">PARAM_MAXKEY</font>,
+        <font color="#2040A0">PARAM_WAIT</font>,
+        <font color="#2040A0">PARAM_MAXDEFER</font>,
+        <font color="#2040A0">PARAM_TX</font>,
+        <font color="#2040A0">PARAM_HWEVENT</font> <font color="#4444FF">=</font> <font color="#FF0000">31</font>,
+        <font color="#2040A0">PARAM_RETURN</font> <font color="#4444FF">=</font> <font color="#FF0000">255</font>        <font color="#444444">/* reset kiss mode */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* fulldup parameter */</font>
+
+<strong>enum</strong> <font color="#2040A0">FULLDUP_modes</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">KISS_DUPLEX_HALF</font>,  <font color="#444444">/* normal CSMA operation */</font>
+        <font color="#2040A0">KISS_DUPLEX_FULL</font>,  <font color="#444444">/* fullduplex, key down trx after transmission */</font>
+        <font color="#2040A0">KISS_DUPLEX_LINK</font>,  <font color="#444444">/* fullduplex, key down trx after 'idletime' sec */</font>
+        <font color="#2040A0">KISS_DUPLEX_OPTIMA</font> <font color="#444444">/* fullduplex, let the protocol layer control the hw */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* misc. parameters */</font>
+
+<font color="#0000FF"><strong>#define TIMER_OFF  65535U<font color="#444444">    /* to switch off timers */</font></strong></font>
+<font color="#0000FF"><strong>#define NO_SUCH_PARAM      65534U<font color="#444444">    /* param not implemented */</font></strong></font>
+
+<font color="#444444">/* HWEVENT parameter */</font>
+
+<strong>enum</strong> <font color="#2040A0">HWEVENT_opts</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">HWEV_DCD_ON</font>,
+        <font color="#2040A0">HWEV_DCD_OFF</font>,
+        <font color="#2040A0">HWEV_ALL_SENT</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* channel grouping */</font>
+
+<font color="#0000FF"><strong>#define RXGROUP            0100<font color="#444444">      /* if set, only tx when all channels clear */</font></strong></font>
+<font color="#0000FF"><strong>#define TXGROUP            0200<font color="#444444">      /* if set, don't transmit simultaneously */</font></strong></font>
+
+<font color="#444444">/* Tx/Rx clock sources */</font>
+
+<strong>enum</strong> <font color="#2040A0">CLOCK_sources</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">CLK_DPLL</font>,  <font color="#444444">/* normal halfduplex operation */</font>
+        <font color="#2040A0">CLK_EXTERNAL</font>,      <font color="#444444">/* external clocking (G3RUH/DF9IC modems) */</font>
+        <font color="#2040A0">CLK_DIVIDER</font>,       <font color="#444444">/* Rx = DPLL, Tx = divider (fullduplex with */</font>
+                        <font color="#444444">/* modems without clock regeneration */</font>
+        <font color="#2040A0">CLK_BRG</font>            <font color="#444444">/* experimental fullduplex mode with DPLL/BRG for */</font>
+                        <font color="#444444">/* MODEMs without clock recovery */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Tx state */</font>
+
+<strong>enum</strong> <font color="#2040A0">TX_state</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">TXS_IDLE</font>,  <font color="#444444">/* Transmitter off, no data pending */</font>
+        <font color="#2040A0">TXS_BUSY</font>,  <font color="#444444">/* waiting for permission to send / tailtime */</font>
+        <font color="#2040A0">TXS_ACTIVE</font>,        <font color="#444444">/* Transmitter on, sending data */</font>
+        <font color="#2040A0">TXS_NEWFRAME</font>,      <font color="#444444">/* reset CRC and send (next) frame */</font>
+        <font color="#2040A0">TXS_IDLE2</font>, <font color="#444444">/* Transmitter on, no data pending */</font>
+        <font color="#2040A0">TXS_WAIT</font>,  <font color="#444444">/* Waiting for Mintime to expire */</font>
+        <font color="#2040A0">TXS_TIMEOUT</font>        <font color="#444444">/* We had a transmission timeout */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">io_port</font><font color="#4444FF">;</font>      <font color="#444444">/* type definition for an 'io port address' */</font>
+
+<font color="#444444">/* SCC statistical information */</font>
+
+<strong>struct</strong> <font color="#2040A0">scc_stat</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>long</strong> <font color="#2040A0">rxints</font><font color="#4444FF">;</font>            <font color="#444444">/* Receiver interrupts */</font>
+        <strong>long</strong> <font color="#2040A0">txints</font><font color="#4444FF">;</font>            <font color="#444444">/* Transmitter interrupts */</font>
+        <strong>long</strong> <font color="#2040A0">exints</font><font color="#4444FF">;</font>            <font color="#444444">/* External/status interrupts */</font>
+        <strong>long</strong> <font color="#2040A0">spints</font><font color="#4444FF">;</font>            <font color="#444444">/* Special receiver interrupts */</font>
+
+        <strong>long</strong> <font color="#2040A0">txframes</font><font color="#4444FF">;</font>          <font color="#444444">/* Packets sent */</font>
+        <strong>long</strong> <font color="#2040A0">rxframes</font><font color="#4444FF">;</font>          <font color="#444444">/* Number of Frames Actually Received */</font>
+        <strong>long</strong> <font color="#2040A0">rxerrs</font><font color="#4444FF">;</font>            <font color="#444444">/* CRC Errors */</font>
+        <strong>long</strong> <font color="#2040A0">txerrs</font><font color="#4444FF">;</font>          <font color="#444444">/* KISS errors */</font>
+        
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">nospace</font><font color="#4444FF">;</font>        <font color="#444444">/* &quot;Out of buffers&quot; */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">rx_over</font><font color="#4444FF">;</font>        <font color="#444444">/* Receiver Overruns */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">tx_under</font><font color="#4444FF">;</font>       <font color="#444444">/* Transmitter Underruns */</font>
+
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">tx_state</font><font color="#4444FF">;</font>       <font color="#444444">/* Transmitter state */</font>
+        <strong>int</strong> <font color="#2040A0">tx_queued</font><font color="#4444FF">;</font>                <font color="#444444">/* tx frames enqueued */</font>
+
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">maxqueue</font><font color="#4444FF">;</font>       <font color="#444444">/* allocated tx_buffers */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">bufsize</font><font color="#4444FF">;</font>        <font color="#444444">/* used buffersize */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">scc_modem</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>long</strong> <font color="#2040A0">speed</font><font color="#4444FF">;</font>           <font color="#444444">/* Line speed, bps */</font>
+        <strong>char</strong> <font color="#2040A0">clocksrc</font><font color="#4444FF">;</font>                <font color="#444444">/* 0 = DPLL, 1 = external, 2 = divider */</font>
+        <strong>char</strong> <font color="#2040A0">nrz</font><font color="#4444FF">;</font>             <font color="#444444">/* NRZ instead of NRZI */</font>  
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">scc_kiss_cmd</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>     <font color="#2040A0">command</font><font color="#4444FF">;</font>      <font color="#444444">/* one of the KISS-Commands defined above */</font>
+        <strong>unsigned</strong> <font color="#2040A0">param</font><font color="#4444FF">;</font>               <font color="#444444">/* KISS-Param */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">scc_hw_config</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">io_port</font> <font color="#2040A0">data_a</font><font color="#4444FF">;</font>           <font color="#444444">/* data port channel A */</font>
+        <font color="#2040A0">io_port</font> <font color="#2040A0">ctrl_a</font><font color="#4444FF">;</font>           <font color="#444444">/* control port channel A */</font>
+        <font color="#2040A0">io_port</font> <font color="#2040A0">data_b</font><font color="#4444FF">;</font>           <font color="#444444">/* data port channel B */</font>
+        <font color="#2040A0">io_port</font> <font color="#2040A0">ctrl_b</font><font color="#4444FF">;</font>           <font color="#444444">/* control port channel B */</font>
+        <font color="#2040A0">io_port</font> <font color="#2040A0">vector_latch</font><font color="#4444FF">;</font>     <font color="#444444">/* INTACK-Latch (#) */</font>
+        <font color="#2040A0">io_port</font>    <font color="#2040A0">special</font><font color="#4444FF">;</font>       <font color="#444444">/* special function port */</font>
+
+        <strong>int</strong>    <font color="#2040A0">irq</font><font color="#4444FF">;</font>           <font color="#444444">/* irq */</font>
+        <strong>long</strong>   <font color="#2040A0">clock</font><font color="#4444FF">;</font>         <font color="#444444">/* clock */</font>
+        <strong>char</strong>   <font color="#2040A0">option</font><font color="#4444FF">;</font>                <font color="#444444">/* command for function port */</font>
+
+        <strong>char</strong> <font color="#2040A0">brand</font><font color="#4444FF">;</font>           <font color="#444444">/* hardware type */</font>
+        <strong>char</strong> <font color="#2040A0">escc</font><font color="#4444FF">;</font>            <font color="#444444">/* use ext. features of a 8580/85180/85280 */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* (#) only one INTACK latch allowed. */</font>
+
+
+<strong>struct</strong> <font color="#2040A0">scc_mem_config</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">dummy</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">bufsize</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">scc_calibrate</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">time</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">pattern</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* defined(_SCC_H) */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

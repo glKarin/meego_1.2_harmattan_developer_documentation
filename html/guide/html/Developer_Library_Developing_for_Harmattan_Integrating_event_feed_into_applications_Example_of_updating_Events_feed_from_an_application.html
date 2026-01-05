@@ -1,0 +1,473 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Example of updating Events feed from an application</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 7, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Example of updating Events feed from an application</h1>
+<div id="bodyContent">
+<p>This section describes an example version of event feed implementation using Synchronization Framework. Since the SyncFW plugin and the actual UI application have separate operational areas, they are created as subprojects inside a parent project.</p>
+<p>To create the parent project:</p>
+<ol>
+<li>Create a New Project in Qt Creator.</li>
+<li>Select the project type as <b>Other Project</b> --&gt; <b>Subdirs Project</b>.</li>
+<li>Enter the name of the project.</li>
+<li>Select at least the <b>Harmattan</b> target.</li>
+<li>Finish.</li>
+</ol>
+<p>To create the shared library project:</p>
+<ol>
+<li>Right-click the parent project created above, and select <b>New Subproject...</b>.</li>
+<li>Select the project type as <b>Other Project</b> --&gt; <b>C++ Project</b>.</li>
+<li>Verify that the type is <b>Shared Library</b>.</li>
+<li>Select QtDBus and QtNetwork as additional modules.</li>
+<li>Finish.</li>
+</ol>
+<p>This example only describes how the SyncFW plugin is created, creating the UI part of the application is up to you.</p>
+<a id="Project_file"></a>
+<h2><span class="mw-headline">Project file</span></h2>
+<p>The project file (<tt>.pro</tt>) looks roughly similar as this, but you need to add the missing fields from the below project file example. Pay careful attention that the <tt>CONFIG += meegotouchevents</tt> string and the install paths are correct.</p>
+<pre>
+TEMPLATE = lib
+TARGET = example-client
+DEPENDPATH += . 
+INCLUDEPATH += .  \
+                 /usr/include/libsynccommon \
+                 /usr/include/libsyncprofile 
+
+LIBS += -lsyncpluginmgr -lsyncprofile
+
+CONFIG += debug plugin meegotouchevents  
+
+QT += dbus network
+QT -= gui
+
+#input
+HEADERS += \
+           EventsExample.h 
+SOURCES += \
+           EventsExample.cpp 
+
+QMAKE_CXXFLAGS = -Wall \
+    -g \
+    -Wno-cast-align \
+    -O2 -finline-functions 
+
+#install
+target.path = /usr/lib/sync/ 
+
+client.path = /etc/sync/profiles/client 
+client.files = xml/example.xml
+
+sync.path = /etc/sync/profiles/sync
+sync.files = xml/sync/*
+
+service.path = /etc/sync/profiles/service
+service.files = xml/service/*
+
+settingsdesktop.path = /usr/share/duicontrolpanel/desktops
+settingsdesktop.files = settings/feedexample.desktop
+
+settingsxml.path = /usr/share/duicontrolpanel/uidescriptions
+settingsxml.files = settings/feedexample.xml
+
+INSTALLS += target client sync service settingsdesktop settingsxml
+</pre>
+<a id="XML_files_for_Synchronization_Framework"></a>
+<h2><span class="mw-headline">XML files for Synchronization Framework</span></h2>
+<p>The example implementation has three XML files for setting up the SyncFW. Since all the files need to have an identical name, they are placed into different directories within the <tt>xml</tt> subdirectory of the main project. The name used for the files in this example is <tt>example</tt>.</p>
+<p>The file paths in the development environment and on the device after installation are defined in the project file. See the <tt>#install</tt> section in the project file source above.</p>
+<a id="xml.2Fexample.xml"></a>
+<h3><span class="mw-headline">xml/example.xml</span></h3>
+<p>This file informs the SyncFW what library it needs to load. The name of the client library follows the convention <tt>lib[profilename]-client.so</tt>, which in this case is <tt>libexample-client.so</tt>.</p>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;profile name="example" type="client" &gt; 
+&lt;/profile&gt;
+</pre>
+<a id="xml.2Fservice.2Fexample.xml"></a>
+<h3><span class="mw-headline">xml/service/example.xml</span></h3>
+<p>This file loads the client plugin for the SyncFW service and activates it with the <tt>online</tt> key attribute.</p>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;profile  name="example" type="service"&gt;
+   &lt;key name="destinationtype" value="online"/&gt;
+   &lt;profile name="example" type="client" &gt;
+   &lt;/profile&gt;
+&lt;/profile&gt;
+</pre>
+<a id="xml.2Fsync.2Fexample.xml"></a>
+<h3><span class="mw-headline">xml/sync/example.xml</span></h3>
+<p>This file sets the synchronization parameters and profile name. Detailed descriptions are entered as XML comments in the snippet below:</p>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;profile name="example" type="sync" &gt;
+   &lt;!--This key is used for display name of the  profile in UI --&gt;        
+    &lt;key name=&quot;displayname&quot; value=&quot;Example&quot;/&gt;
+    &lt;!--This key is used to tell sync-fw if the profile is enabled or not --&gt;     
+    &lt;key name=&quot;enabled&quot; value=&quot;true&quot; /&gt;
+    &lt;!--This key is used if accounts fw is used --&gt;       
+    &lt;key name=&quot;use_accounts&quot; value=&quot;false&quot; /&gt;
+    &lt;!--This key is used if profile needs to be hidden in UI --&gt;  
+    &lt;key name=&quot;hidden&quot; value=&quot;true&quot; /&gt;
+    &lt;!--This key is used to tell the sync-fw which service to use --&gt;     
+    &lt;profile type=&quot;service&quot; name=&quot;example&quot; &gt;
+    &lt;/profile&gt;
+    &lt;!--This is used by sync-fw to set customized scheduling information for the profile --&gt;
+   &lt;schedule enabled="true" interval="15" days="1,2,3,4,5,6,7" syncconfiguredtime="" time=""&gt;
+       &lt;rush begin="00:00:00" enabled="true" interval="15" end="17:00:00" days="1,2,3,4,5,6,7"/&gt;
+   &lt;/schedule&gt;
+&lt;/profile&gt;
+</pre>
+<a id="Header_file"></a>
+<h2><span class="mw-headline">Header file</span></h2>
+<p>The header file defines a constructor for the event feed updater.</p>
+<pre>
+#include &lt;libsyncpluginmgr/ClientPlugin.h&gt;
+#include &lt;libsyncprofile/SyncResults.h&gt;
+
+class EventsExample&nbsp;: public Buteo::ClientPlugin
+{
+    Q_OBJECT;
+public:
+    EventsExample( const QString&amp; aPluginName,
+                   const Buteo::SyncProfile&amp; aProfile,
+                   Buteo::PluginCbInterface *aCbInterface );
+
+    virtual ~EventsExample();
+    virtual bool init();
+    virtual bool uninit();
+    virtual bool startSync();
+    virtual void abortSync(Sync::SyncStatus aStatus = Sync::SYNC_ABORTED);
+    virtual Buteo::SyncResults getSyncResults() const;
+    virtual bool cleanUp();
+
+public slots:
+    virtual void connectivityStateChanged( Sync::ConnectivityType aType,
+                                          bool aState );
+
+protected slots:      
+    void syncSuccess();
+    void syncFailed();
+    void updateFeed();
+private:
+    void updateResults(const Buteo::SyncResults &amp;aResults);
+private:
+    QMap&lt;QString, QString&gt;      iProperties;
+    Buteo::SyncResults          iResults;
+};
+
+extern "C" EventsExample* createPlugin( const QString&amp; aPluginName,
+                                       const Buteo::SyncProfile&amp; aProfile,
+                                       Buteo::PluginCbInterface *aCbInterface );
+
+extern "C" void destroyPlugin( EventsExample *aClient ); 
+
+#endif  //  EVENTSEXAMPLE_H
+</pre>
+<a id="Source_file"></a>
+<h2><span class="mw-headline">Source file</span></h2>
+<p>The source file contains all the implementations of the event feed item handling and interaction with Synchronization Framework.</p>
+<pre>
+#include "EventsExample.h"
+#include &lt;libsyncpluginmgr/PluginCbInterface.h&gt;
+#include &lt;LogMacros.h&gt;
+#include &lt;QTimer&gt;
+#include &lt;QDateTime&gt;
+#include &lt;QMap&gt;
+#include &lt;QUrl&gt;
+#include &lt;meventfeed.h&gt; 
+
+extern "C" EventsExample* createPlugin(const QString&amp; aPluginName, 
+                                       const Buteo::SyncProfile&amp; aProfile,
+                                       Buteo::PluginCbInterface *aCbInterface) 
+{
+    return new EventsExample(aPluginName, aProfile, aCbInterface);
+}
+
+extern "C" void destroyPlugin(EventsExample*aClient) 
+{
+    delete aClient;
+}
+
+EventsExample::EventsExample(const QString&amp; aPluginName, 
+                const Buteo::SyncProfile&amp; aProfile,
+                Buteo::PluginCbInterface *aCbInterface)&nbsp;:
+                ClientPlugin(aPluginName, aProfile, aCbInterface)
+{
+   FUNCTION_CALL_TRACE;
+}
+
+EventsExample::~EventsExample() 
+{
+        FUNCTION_CALL_TRACE;
+}
+
+bool EventsExample::init() 
+{
+    FUNCTION_CALL_TRACE;
+
+   //The sync profiles can have some specific key/value pairs this info
+   //can be accessed by this method.
+   iProperties = iProfile.allNonStorageKeys();
+
+   //return false - if error 
+   //syncfw will call this method first if the plugin is able to initialize properly 
+   //and its ready for sync it should return 'true' in case of any error return false.
+   return true;
+}
+
+bool EventsExample::uninit()
+{
+   FUNCTION_CALL_TRACE;
+   // called before unloading the plugin , the plugin should clean up 
+   return true;
+}
+
+bool EventsExample::startSync()
+{
+   FUNCTION_CALL_TRACE;
+
+   // This method is called after init(), the plugin is expected to return 
+   // either true or false based on if the sync was started successfully or 
+   // it failed for some reason
+   //call appropriate slots based on the status of operation success/failed...
+   //updateFeed Its just a helper function. 
+   QTimer::singleShot(60000, this, SLOT(updateFeed()));
+   
+   return true;
+}
+
+void EventsExample::abortSync(Sync::SyncStatus aStatus)
+{
+   FUNCTION_CALL_TRACE;
+   Q_UNUSED(aStatus);
+   // This method is called if used cancels the 
+   // sync in between , with the applet use case 
+   // it should not ideally happen as there is no UI
+   // in case of device sync and accounts sync we have 
+   // a cancel button 
+}
+
+bool EventsExample::cleanUp() 
+{
+   FUNCTION_CALL_TRACE;
+
+   // this method is called in case of account being deleted
+   // or the profile being deleted from UI in case of applet
+   // it will not be called ....need to check as if there 
+   // can be any use case for this
+   return true;
+}
+
+Buteo::SyncResults EventsExample::getSyncResults() const 
+{
+        FUNCTION_CALL_TRACE;
+        return iResults;
+}
+
+void EventsExample::connectivityStateChanged(Sync::ConnectivityType aType,
+                bool aState) 
+{
+   FUNCTION_CALL_TRACE;
+   // This function notifies of the plugin of any connectivity related state changes
+   LOG_DEBUG("Received connectivity change event:" &lt;&lt; aType &lt;&lt; " changed to " &lt;&lt; aState);
+   if ((aType == Sync::CONNECTIVITY_INTERNET) &amp;&amp; (aState == false)) {
+       // Network disconnect!!
+   }
+}
+
+void EventsExample::syncSuccess()
+{
+   FUNCTION_CALL_TRACE;
+   updateResults(Buteo::SyncResults(QDateTime::currentDateTime(), Buteo::SyncResults::SYNC_RESULT_SUCCESS, Buteo::SyncResults::NO_ERROR));
+   //Notify Sync FW of result - Now sync fw will call uninit and then will unload plugin
+   emit success(getProfileName(), "Success!!");
+}
+
+void EventsExample::syncFailed()
+{
+   FUNCTION_CALL_TRACE;
+   //Notify Sync FW of result - Now sync fw will call uninit and then will unload plugin
+   updateResults(Buteo::SyncResults(QDateTime::currentDateTime(),
+                 Buteo::SyncResults::SYNC_RESULT_FAILED, Buteo::SyncResults::ABORTED));
+   emit error(getProfileName(), "Error!!", Buteo::SyncResults::SYNC_RESULT_FAILED);
+}
+
+void EventsExample::updateResults(const Buteo::SyncResults &amp;aResults)
+{
+   FUNCTION_CALL_TRACE;
+   iResults = aResults;
+   iResults.setScheduled(true);
+}
+
+void EventsExample::updateFeed()
+{
+   FUNCTION_CALL_TRACE;
+   QMap &lt;QString, QVariant&gt; parameters;
+   //Test parameters
+
+   bool success = false;
+   //Ok assuming that we now have the data that needs to be updated to event feed
+   qlonglong id  = MEventFeed::instance()-&gt;addItem(QString("icon-m-transfer-sync"),
+                           QString("EventsExample"),
+                           QString("Event Feed updated"),
+                           QStringList(),
+                           QDateTime::currentDateTime(),
+                           QString(),
+                           false,
+                           QUrl(),
+                           QString("SyncFW-event-example"),
+                           QString("SyncFW and event feed example app"));
+   if (id&nbsp;!= -1) {
+            success = true;     
+   }
+   if(success)
+       syncSuccess();
+   else
+        syncFailed();    
+}
+</pre>
+<a id="Additional_files"></a>
+<h2><span class="mw-headline">Additional files</span></h2>
+<p>In addition to the basic application functionality, consider adding more features such as a Control Panel Applet for setting up event feed behaviour in the application and some additional installation scripts to register the application's SyncFW plugin immediately after installing the application.</p>
+<a id="Setting_up_Control_Panel_Applet"></a>
+<h3><span class="mw-headline">Setting up Control Panel Applet</span></h3>
+<p>To allow the user to customize the event feed behaviour in the application, create an Applet in the device Control Panel. The Control Panel contains a separate category for setting up event feed updates in all applications that use the event feed feature.</p>
+<p>The Control Panel Applet is created with two files, a <tt>.desktop</tt> file and an XML file. They have been included in the <a href="#Project_file" title="">example project file</a> as attributes <tt>settingsxml</tt> and <tt>settingsdesktop</tt>.</p>
+<a id=".desktop_file"></a>
+<h4><span class="mw-headline">.desktop file</span></h4>
+<pre>
+[Desktop Entry]
+Type=ControlPanelApplet
+Name=Event feed example
+X-logical-id=feedexample
+X-translation-catalog=feedexamplecatalog
+Icon=
+X-Maemo-Service=com.nokia.DuiControlPanel
+X-Maemo-Method=com.nokia.DuiControlPanelIf.appletPage
+X-Maemo-Object-Path=/
+# this has to be identical to the value in Name
+X-Maemo-Fixed-Args=Event feed Example
+
+[DUI]
+X-DUIApplet-Applet=libdeclarative.so
+
+[DCP]
+Category=Events Feed 
+Order=100
+Part=feedexample.xml
+</pre>
+<p>The important definitions in this file are in the <tt>[DCP]</tt> section. <tt>Category=Events Feed</tt> is required to place the settings applet in the correct location within the Control Panel and the <tt>Part</tt> refers to the name of the XML file that contains the settings that can be set within the Settings Applet.</p>
+<a id="XML_file"></a>
+<h4><span class="mw-headline">XML file</span></h4>
+<p>The available settings that affect the application event feed's behaviour are defined in the XML file. It contains a list of elements such as sliders and boolean toggles that are then displayed in the Applet for the user to interact with. The example file is named <tt>feedexample.xml</tt> and it only contains a single boolean toggle that enables and disables the feed.</p>
+<pre>
+&lt;settings&gt;
+&lt;boolean key="/apps/ControlPanel/FeedExample/EnableFeed" title="Publish to Feed"&gt;&lt;/boolean&gt;
+&lt;/settings&gt;
+</pre>
+<a id="Installation_scripts"></a>
+<h3><span class="mw-headline">Installation scripts</span></h3>
+<p>The basic installation of this example creates a completely functional application, but the SyncFW plugin is loaded and the synchronization feature enabled only after the device has been restarted. You can skip restarting the device by adding two installation scripts in the packaged file, <tt>postinst</tt> and <tt>prerm</tt>. The first script is run in the post-installation phase, and the second one in the pre-uninstall phase.</p>
+<a id="postinst"></a>
+<h4><span class="mw-headline">postinst</span></h4>
+<pre>
+#!/bin/sh
+
+/usr/bin/aegis-exec -s -u user dbus-send --dest=com.meego.msyncd --print-reply /synchronizer com.meego.msyncd.installPlugin string:'example'
+
+# Make sure the installation is always considered successful
+exit 0
+</pre>
+<a id="prerm"></a>
+<h4><span class="mw-headline">prerm</span></h4>
+<pre>
+#!/bin/sh
+
+/usr/bin/aegis-exec -s -u user dbus-send --dest=com.meego.msyncd --print-reply /synchronizer com.meego.msyncd.uninstallPlugin string:'example'
+
+# Clean up the feed items published by this application
+/usr/bin/aegis-exec -s -u user dbus-send --dest=com.nokia.home.EventFeed --print-reply /eventfeed com.nokia.home.EventFeed.removeItemsBySourceName string:'SyncFW-event-example'
+
+# Make sure the uninstallation is always considered successful
+exit 0
+</pre>
+<p>The scripts launch a D-Bus call for the <tt>msyncd</tt> daemon during install and uninstall that notify the Synchronization Framework immediately about the new plugin or its removal. The <tt>prerm</tt> script also handles the necessary cleanup and removes all the feed items published by the application.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

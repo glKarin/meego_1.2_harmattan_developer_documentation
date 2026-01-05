@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of GETGROUPLIST</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 6, 32], [0, 1, 1, 1, 6, 32], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>GETGROUPLIST</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+getgrouplist - get list of groups to which a user belongs <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/grp.html">grp.h</a>&gt;</b>
+<p><b>int getgrouplist(const char *</b><i>user</i><b>, gid_t</b> <i>group</i><b>,</b><br />
+<b>gid_t *</b><i>groups</i><b>, int *</b><i>ngroups</i><b>);</b></p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>getgrouplist</b>(): _BSD_SOURCE group(5)) to obtain the list of groups that <i>user</i> belongs to. Up to <i>*ngroups</i> of these groups are returned in the array <i>groups</i>.</p>
+<p>If it was not among the groups defined for <i>user</i> in the group database, then <i>group</i> is included in the list of groups returned by <b>getgrouplist</b>(); typically this argument is specified as the group ID from the password record for <i>user</i>.</p>
+<p>The <i>ngroups</i> argument is a value-result argument: on return it always contains the number of groups found for <i>user</i>, including <i>group</i>; this value may be greater than the number of groups stored in <i>groups</i>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+If the number of groups of which <i>user</i> is a member is less than or equal to <i>*ngroups</i>, then the value <i>*ngroups</i> is returned.
+<p>If the user is a member of more than <i>*ngroups</i> groups, then <b>getgrouplist</b>() returns -1. In this case the value returned in <i>*ngroups</i> can be used to resize the buffer passed to a further call <b>getgrouplist</b>(). <a id="lbAF">&nbsp;</a></p>
+<h2>VERSIONS</h2>
+This function is present since glibc 2.2.4. <a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This function is nonstandard; it appears on most BSDs. <a id="lbAH">&nbsp;</a>
+<h2>BUGS</h2>
+In glibc versions before 2.3.3, the implementation of this function contains a buffer-overrun bug: it returns the complete list of groups for <i>user</i> in the array <i>groups</i>, even when the number of groups exceeds <i>*ngroups</i>. <a id="lbAI">&nbsp;</a>
+<h2>EXAMPLE</h2>
+<p>The program below displays the group list for the user named in its first command-line argument. The second command-line argument specifies the <i>ngroups</i> value to be supplied to <b>getgrouplist</b>(). The following shell session shows examples of the use of this program:</p>
+<pre>
+
+$<b> ./a.out cecilia 0</b>
+getgrouplist() returned -1; ngroups = 3
+$<b> ./a.out cecilia 3</b>
+ngroups = 3
+16 (dialout)
+33 (video)
+100 (users)
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/grp.html">grp.h</a>&gt;
+#include &lt;<a href="../headers/pwd.html">pwd.h</a>&gt;
+
+int
+main(int argc, char *argv[])
+{
+    int j, ngroups;
+    gid_t *groups;
+    struct passwd *pw;
+    struct group *gr;
+
+    if (argc != 3) {
+        fprintf(stderr, &quot;Usage: %s &lt;user&gt; &lt;ngroups&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    ngroups = atoi(argv[2]);
+
+    groups = malloc(ngroups * sizeof (gid_t));
+    if (groups == NULL) {
+        perror(&quot;malloc&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    /* Fetch passwd structure (contains first group ID for user) */
+
+    pw = getpwnam(argv[1]);
+    if (pw == NULL) {
+        perror(&quot;getpwnam&quot;);
+        exit(EXIT_SUCCESS);
+    }
+
+    /* Retrieve group list */
+
+    if (getgrouplist(argv[1], pw-&gt;pw_gid, groups, &amp;ngroups) == -1) {
+        fprintf(stderr, &quot;getgrouplist() returned -1; ngroups = %d\n&quot;,
+                ngroups);
+        exit(EXIT_FAILURE);
+    }
+
+    /* Display list of retrieved groups, along with group names */
+
+    fprintf(stderr, &quot;ngroups = %d\n&quot;, ngroups);
+    for (j = 0; j &lt; ngroups; j++) {
+        printf(&quot;%d&quot;, groups[j]);
+        gr = getgrgid(groups[j]);
+        if (gr != NULL)
+            printf(&quot; (%s)&quot;, gr-&gt;gr_name);
+        printf(&quot;\n&quot;);
+    }
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/getgroups.2.html">getgroups</a></b>(2), <b><a href="../man2/setgroups.2.html">setgroups</a></b>(2), <b><a href="../man3/getgrent.3.html">getgrent</a></b>(3), <b>group</b>(5), <b>passwd</b>(5) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">VERSIONS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">BUGS</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAJ">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

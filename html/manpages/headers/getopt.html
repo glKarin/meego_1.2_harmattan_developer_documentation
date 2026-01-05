@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>getopt.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Declarations for getopt.
+   Copyright (C) 1989-1994,1996-1999,2001,2003,2004,2009
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _GETOPT_H</strong></font>
+
+<font color="#0000FF"><strong>#ifndef __need_getopt</strong></font>
+<font color="#0000FF"><strong># define _GETOPT_H 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* If __GNU_LIBRARY__ is not already defined, either we are being used
+   standalone, or this is the first header included in the source file.
+   If we are being used with glibc, we need to include &lt;features.h&gt;, but
+   that does not exist if we are standalone.  So: if __GNU_LIBRARY__ is
+   not defined, include &lt;ctype.h&gt;, which will pull in &lt;features.h&gt; for us
+   if it's from glibc.  (Why ctype.h?  It's guaranteed to exist and it
+   doesn't flood the namespace with stuff the way some other headers do.)  */</font>
+<font color="#0000FF"><strong>#if !defined __GNU_LIBRARY__</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;ctype.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef __THROW</strong></font>
+<font color="#0000FF"><strong># ifndef __GNUC_PREREQ</strong></font>
+<font color="#0000FF"><strong>#  define __GNUC_PREREQ(maj, min) (0)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># if defined __cplusplus &amp;&amp; __GNUC_PREREQ (2,8)</strong></font>
+<font color="#0000FF"><strong>#  define __THROW  throw ()</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define __THROW</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __cplusplus</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C&quot;</font> <font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* For communication from `getopt' to the caller.
+   When `getopt' finds an option that takes an argument,
+   the argument value is returned here.
+   Also, when `ordering' is RETURN_IN_ORDER,
+   each non-option ARGV-element is returned here.  */</font>
+
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">optarg</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Index in ARGV of the next element to be scanned.
+   This is used for communication to and from the caller
+   and for communication between successive calls to `getopt'.
+
+   On entry to `getopt', zero means this is the first call; initialize.
+
+   When `getopt' returns -1, this is the index of the first of the
+   non-option elements that the caller should itself scan.
+
+   Otherwise, `optind' communicates from one call to the next
+   how much of ARGV has been scanned so far.  */</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">optind</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Callers store zero here to inhibit the error message `getopt' prints
+   for unrecognized options.  */</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">opterr</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set to an option character which was unrecognized.  */</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">optopt</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifndef __need_getopt</strong></font>
+<font color="#444444">/* Describe the long-named options requested by the application.
+   The LONG_OPTIONS argument to getopt_long or getopt_long_only is a vector
+   of `struct option' terminated by an element containing a name which is
+   zero.
+
+   The field `has_arg' is:
+   no_argument          (or 0) if the option does not take an argument,
+   required_argument    (or 1) if the option requires an argument,
+   optional_argument    (or 2) if the option takes an optional argument.
+
+   If the field `flag' is not NULL, it points to a variable that is set
+   to the value given in the field `val' when the option is found, but
+   left unchanged if the option is not found.
+
+   To have a long-named option do something other than set an `int' to
+   a compiled-in constant, such as set a value from `optarg', set the
+   option's `flag' field to zero and its `val' field to a nonzero
+   value (the equivalent single-letter option character, if there is
+   one).  For long options that have a zero `flag' field, `getopt'
+   returns the contents of the `val' field.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">option</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">name</font><font color="#4444FF">;</font>
+  <font color="#444444">/* has_arg can't be an enum because some compilers complain about
+     type mismatches in all the code that assumes it is an int.  */</font>
+  <strong>int</strong> <font color="#2040A0">has_arg</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">flag</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">val</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Names for the values of the `has_arg' field of `struct option'.  */</font>
+
+<font color="#0000FF"><strong># define no_argument               0</strong></font>
+<font color="#0000FF"><strong># define required_argument 1</strong></font>
+<font color="#0000FF"><strong># define optional_argument 2</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* need getopt */</font></strong></font>
+
+
+<font color="#444444">/* Get definitions and prototypes for functions to process the
+   arguments in ARGV (ARGC of them, minus the program name) for
+   options given in OPTS.
+
+   Return the option character from OPTS just read.  Return -1 when
+   there are no more options.  For unrecognized options, or options
+   missing arguments, `optopt' is set to the option letter, and '?' is
+   returned.
+
+   The OPTS string is a list of characters which are recognized option
+   letters, optionally followed by colons, specifying that that letter
+   takes an argument, to be placed in `optarg'.
+
+   If a letter in OPTS is followed by two colons, its argument is
+   optional.  This behavior is specific to the GNU `getopt'.
+
+   The argument `--' causes premature termination of argument
+   scanning, explicitly telling `getopt' that there are no more
+   options.
+
+   If OPTS begins with `--', then non-option arguments are treated as
+   arguments to the option '\0'.  This behavior is specific to the GNU
+   `getopt'.  */</font>
+
+<font color="#0000FF"><strong>#ifdef __GNU_LIBRARY__</strong></font>
+<font color="#444444">/* Many other libraries have conflicting prototypes for getopt, with
+   differences in the consts, in stdlib.h.  To avoid compilation
+   errors, only prototype getopt for the GNU C library.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getopt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">___argc</font>, <strong>char</strong> <font color="#4444FF">*</font><strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">___argv</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__shortopts</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if defined __need_getopt &amp;&amp; defined __USE_POSIX2 \</strong></font>
+  <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_POSIX_IMPLICITLY</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_GNU</font>
+<font color="#444444">/* The GNU getopt has more functionality than the standard version.  The
+   additional functionality can be disable at runtime.  This redirection
+   helps to also do this at runtime.  */</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+  <strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">getopt</font>, <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">___argc</font>, <strong>char</strong> <font color="#4444FF">*</font><strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">___argv</font>,
+                                  <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__shortopts</font><font color="#4444FF">)</font>,
+                         <font color="#2040A0">__posix_getopt</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__posix_getopt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">___argc</font>, <strong>char</strong> <font color="#4444FF">*</font><strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">___argv</font>,
+                           <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__shortopts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define getopt __posix_getopt</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#else<font color="#444444"> /* not __GNU_LIBRARY__ */</font></strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getopt</font> <font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* __GNU_LIBRARY__ */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __need_getopt</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getopt_long</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">___argc</font>, <strong>char</strong> <font color="#4444FF">*</font><strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">___argv</font>,
+                        <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__shortopts</font>,
+                        <strong>const</strong> <strong>struct</strong> <font color="#2040A0">option</font> <font color="#4444FF">*</font><font color="#2040A0">__longopts</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__longind</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getopt_long_only</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">___argc</font>, <strong>char</strong> <font color="#4444FF">*</font><strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">___argv</font>,
+                             <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__shortopts</font>,
+                             <strong>const</strong> <strong>struct</strong> <font color="#2040A0">option</font> <font color="#4444FF">*</font><font color="#2040A0">__longopts</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__longind</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __cplusplus</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Make sure we later can get all the definitions and declarations.  */</font>
+<font color="#0000FF"><strong>#undef __need_getopt</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* getopt.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RENAME</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 4, 12], [0, 1, 1, 0, 4, 12], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RENAME</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+rename - change the name or location of a file <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;</b>
+<p><b>int rename(const char *</b><i>oldpath</i><b>, const char *</b><i>newpath</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>rename</b>() renames a file, moving it between directories if required. Any other hard links to the file (as created using <b><a href="../man2/link.2.html">link</a></b>(2)) are unaffected. Open file descriptors for <i>oldpath</i> are also unaffected.
+<p>If <i>newpath</i> already exists it will be atomically replaced (subject to a few conditions; see ERRORS below), so that there is no point at which another process attempting to access <i>newpath</i> will find it missing.</p>
+<p>If <i>oldpath</i> and <i>newpath</i> are existing hard links referring to the same file, then <b>rename</b>() does nothing, and returns a success status.</p>
+<p>If <i>newpath</i> exists but the operation fails for some reason <b>rename</b>() guarantees to leave an instance of <i>newpath</i> in place.</p>
+<p><i>oldpath</i> can specify a directory. In this case, <i>newpath</i> must either not exist, or it must specify an empty directory.</p>
+<p>However, when overwriting there will probably be a window in which both <i>oldpath</i> and <i>newpath</i> refer to the file being renamed.</p>
+<p>If <i>oldpath</i> refers to a symbolic link the link is renamed; if <i>newpath</i> refers to a symbolic link the link will be overwritten. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>Write permission is denied for the directory containing <i>oldpath</i> or <i>newpath</i>, or, search permission is denied for one of the directories in the path prefix of <i>oldpath</i> or <i>newpath</i>, or <i>oldpath</i> is a directory and does not allow write permission (needed to update the <i>..</i> entry). (See also <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7).)</dd>
+<dt><b>EBUSY</b></dt>
+<dd>The rename fails because <i>oldpath</i> or <i>newpath</i> is a directory that is in use by some process (perhaps as current working directory, or as root directory, or because it was open for reading) or is in use by the system (for example as mount point), while the system considers this an error. (Note that there is no requirement to return <b>EBUSY</b> in such cases --- there is nothing wrong with doing the rename anyway --- but it is allowed to return <b>EBUSY</b> if the system cannot otherwise handle such situations.)</dd>
+<dt><b>EFAULT</b></dt>
+<dd><i>oldpath</i> or <i>newpath</i> points outside your accessible address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>The new pathname contained a path prefix of the old, or, more generally, an attempt was made to make a directory a subdirectory of itself.</dd>
+<dt><b>EISDIR</b></dt>
+<dd><i>newpath</i> is an existing directory, but <i>oldpath</i> is not a directory.</dd>
+<dt><b>ELOOP</b></dt>
+<dd>Too many symbolic links were encountered in resolving <i>oldpath</i> or <i>newpath</i>.</dd>
+<dt><b>EMLINK</b></dt>
+<dd><i>oldpath</i> already has the maximum number of links to it, or it was a directory and the directory containing <i>newpath</i> has the maximum number of links.</dd>
+<dt><b>ENAMETOOLONG</b></dt>
+<dd><i>oldpath</i> or <i>newpath</i> was too long.</dd>
+<dt><b>ENOENT</b></dt>
+<dd>The link named by <i>oldpath</i> does not exist; or, a directory component in <i>newpath</i> does not exist; or, <i>oldpath</i> or <i>newpath</i> is an empty string.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Insufficient kernel memory was available.</dd>
+<dt><b>ENOSPC</b></dt>
+<dd>The device containing the file has no room for the new directory entry.</dd>
+<dt><b>ENOTDIR</b></dt>
+<dd>A component used as a directory in <i>oldpath</i> or <i>newpath</i> is not, in fact, a directory. Or, <i>oldpath</i> is a directory, and <i>newpath</i> exists but is not a directory.</dd>
+<dt><b>ENOTEMPTY</b> or <b>EEXIST</b></dt>
+<dd><i>newpath</i> is a nonempty directory, that is, contains entries other than &quot;.&quot; and &quot;..&quot;.</dd>
+<dt><b>EPERM</b> or <b>EACCES</b></dt>
+<dd>The directory containing <i>oldpath</i> has the sticky bit (<b>S_ISVTX</b>) set and the process's effective user ID is neither the user ID of the file to be deleted nor that of the directory containing it, and the process is not privileged (Linux: does not have the <b>CAP_FOWNER</b> capability); or <i>newpath</i> is an existing file and the directory containing it has the sticky bit set and the process's effective user ID is neither the user ID of the file to be replaced nor that of the directory containing it, and the process is not privileged (Linux: does not have the <b>CAP_FOWNER</b> capability); or the file system containing <i>pathname</i> does not support renaming of the type requested.</dd>
+<dt><b>EROFS</b></dt>
+<dd>The file is on a read-only file system.</dd>
+<dt><b>EXDEV</b></dt>
+<dd><i>oldpath</i> and <i>newpath</i> are not on the same mounted file system. (Linux permits a file system to be mounted at multiple points, but <b>rename</b>() does not work across different mount points, even if the same file system is mounted on both.)</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+4.3BSD, C89, C99, POSIX.1-2001. <a id="lbAH">&nbsp;</a>
+<h2>BUGS</h2>
+On NFS file systems, you can not assume that if the operation failed the file was not renamed. If the server does the rename operation and then crashes, the retransmitted RPC which will be processed when the server is up again causes a failure. The application is expected to deal with this. See <b><a href="../man2/link.2.html">link</a></b>(2) for a similar problem. mv(1), <b><a href="../man2/chmod.2.html">chmod</a></b>(2), <b><a href="../man2/link.2.html">link</a></b>(2), <b><a href="../man2/renameat.2.html">renameat</a></b>(2), <b><a href="../man2/symlink.2.html">symlink</a></b>(2), <b><a href="../man2/unlink.2.html">unlink</a></b>(2), <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7), <b><a href="../man7/symlink.7.html">symlink</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">BUGS</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

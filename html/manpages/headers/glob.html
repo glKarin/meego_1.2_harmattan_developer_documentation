@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>glob.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991,92,95-98,2000,2001,2004 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _GLOB_H</strong></font>
+<font color="#0000FF"><strong>#define    _GLOB_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/cdefs.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* We need `size_t' for the following definitions.  */</font>
+<font color="#0000FF"><strong>#ifndef __size_t</strong></font>
+<font color="#0000FF"><strong># if defined __GNUC__ &amp;&amp; __GNUC__ &gt;= 2</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__SIZE_TYPE__</font> <font color="#2040A0">__size_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  ifdef __USE_XOPEN</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__SIZE_TYPE__</font> <font color="#2040A0">size_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#  ifndef __size_t</strong></font>
+<font color="#0000FF"><strong>#   define __size_t size_t</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#444444">/* The GNU CC stddef.h version defines __size_t as empty.  We need a real
+   definition.  */</font>
+<font color="#0000FF"><strong># undef __size_t</strong></font>
+<font color="#0000FF"><strong># define __size_t size_t</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Bits set in the FLAGS argument to `glob'.  */</font>
+<font color="#0000FF"><strong>#define    GLOB_ERR        (1 &lt;&lt; 0<font color="#444444">)/* Return on read errors.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_MARK       (1 &lt;&lt; 1<font color="#444444">)/* Append a slash to each name.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_NOSORT     (1 &lt;&lt; 2<font color="#444444">)/* Don't sort the names.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_DOOFFS     (1 <font color="#008000">&lt;&lt; 3)/* Insert PGLOB-&gt;</font>gl_offs NULLs.  */</strong></font>
+<font color="#0000FF"><strong>#define    GLOB_NOCHECK    (1 &lt;&lt; 4<font color="#444444">)/* If nothing matches, return the pattern.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_APPEND     (1 &lt;&lt; 5<font color="#444444">)/* Append to results of a previous call.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_NOESCAPE   (1 &lt;&lt; 6<font color="#444444">)/* Backslashes don't quote metacharacters.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_PERIOD     (1 &lt;&lt; 7<font color="#444444">)/* Leading `.' can be matched by metachars.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if !defined __USE_POSIX2 || defined __USE_BSD || defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define GLOB_MAGCHAR       (1 &lt;&lt; 8<font color="#444444">)/* Set in gl_flags if any metachars seen.  */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_ALTDIRFUNC (1 &lt;&lt; 9<font color="#444444">)/* Use gl_opendir et al functions.  */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_BRACE         (1 &lt;&lt; 10<font color="#444444">)/* Expand &quot;{a,b}&quot; to &quot;a&quot; &quot;b&quot;.  */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_NOMAGIC       (1 &lt;&lt; 11<font color="#444444">)/* If no magic chars, return the pattern.  */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_TILDE         (1 &lt;&lt; 12<font color="#444444">)/* Expand ~user and ~ to home directories. */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_ONLYDIR       (1 &lt;&lt; 13<font color="#444444">)/* Match only directories.  */</font></strong></font>
+<font color="#0000FF"><strong># define GLOB_TILDE_CHECK (1 &lt;&lt; 14)/* Like GLOB_TILDE but return an error</strong></font>
+                                      <strong>if</strong> <font color="#2040A0">the</font> <font color="#2040A0">user</font> <font color="#2040A0">name</font> <font color="#2040A0">is</font> <font color="#2040A0">not</font> <font color="#2040A0">available</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong># define __GLOB_FLAGS      (GLOB_ERR|GLOB_MARK|GLOB_NOSORT|GLOB_DOOFFS| \</strong></font>
+                         <font color="#2040A0">GLOB_NOESCAPE</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_NOCHECK</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_APPEND</font><font color="#4444FF">|</font>     \
+                         <font color="#2040A0">GLOB_PERIOD</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_ALTDIRFUNC</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_BRACE</font><font color="#4444FF">|</font>     \
+                         <font color="#2040A0">GLOB_NOMAGIC</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_TILDE</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_ONLYDIR</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_TILDE_CHECK</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define __GLOB_FLAGS      (GLOB_ERR|GLOB_MARK|GLOB_NOSORT|GLOB_DOOFFS| \</strong></font>
+                         <font color="#2040A0">GLOB_NOESCAPE</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_NOCHECK</font><font color="#4444FF">|</font><font color="#2040A0">GLOB_APPEND</font><font color="#4444FF">|</font>     \
+                         <font color="#2040A0">GLOB_PERIOD</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Error returns from `glob'.  */</font>
+<font color="#0000FF"><strong>#define    GLOB_NOSPACE    1<font color="#444444"> /* Ran out of memory.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_ABORTED    2<font color="#444444"> /* Read error.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    GLOB_NOMATCH    3<font color="#444444"> /* No matches found.  */</font></strong></font>
+<font color="#0000FF"><strong>#define GLOB_NOSYS 4<font color="#444444"> /* Not implemented.  */</font></strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Previous versions of this file defined GLOB_ABEND instead of
+   GLOB_ABORTED.  Provide a compatibility definition here.  */</font>
+<font color="#0000FF"><strong># define GLOB_ABEND GLOB_ABORTED</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Structure describing a globbing run.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>struct</strong> <font color="#2040A0">stat</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__size_t</font> <font color="#2040A0">gl_pathc</font><font color="#4444FF">;</font>            <font color="#444444">/* Count of paths matched by the pattern.  */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">gl_pathv</font><font color="#4444FF">;</font>          <font color="#444444">/* List of matched pathnames.  */</font>
+    <font color="#2040A0">__size_t</font> <font color="#2040A0">gl_offs</font><font color="#4444FF">;</font>             <font color="#444444">/* Slots to reserve in `gl_pathv'.  */</font>
+    <strong>int</strong> <font color="#2040A0">gl_flags</font><font color="#4444FF">;</font>             <font color="#444444">/* Set to FLAGS, maybe | GLOB_MAGCHAR.  */</font>
+
+    <font color="#444444">/* If the GLOB_ALTDIRFUNC flag is set, the following functions
+       are used instead of the normal file access functions.  */</font>
+    <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_closedir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+    <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_readdir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_readdir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_opendir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_lstat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>struct</strong> <font color="#2040A0">stat</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_stat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>struct</strong> <font color="#2040A0">stat</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_lstat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_stat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">glob_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<strong>struct</strong> <font color="#2040A0">stat64</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__size_t</font> <font color="#2040A0">gl_pathc</font><font color="#4444FF">;</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">gl_pathv</font><font color="#4444FF">;</font>
+    <font color="#2040A0">__size_t</font> <font color="#2040A0">gl_offs</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#2040A0">gl_flags</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* If the GLOB_ALTDIRFUNC flag is set, the following functions
+       are used instead of the normal file access functions.  */</font>
+    <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_closedir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+    <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_readdir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_readdir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_opendir</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_lstat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>struct</strong> <font color="#2040A0">stat64</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_stat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>struct</strong> <font color="#2040A0">stat64</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_lstat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">gl_stat</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">glob64_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if __USE_FILE_OFFSET64 &amp;&amp; __GNUC__ &lt; 2</strong></font>
+<font color="#0000FF"><strong># define glob glob64</strong></font>
+<font color="#0000FF"><strong># define globfree globfree64</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Do glob searching for PATTERN, placing results in PGLOB.
+   The bits defined above may be set in FLAGS.
+   If a directory cannot be opened or read and ERRFUNC is not nil,
+   it is called with the pathname that caused the error, and the
+   `errno' value from the failing call; if it returns non-zero
+   `glob' returns GLOB_ABEND; if it returns zero, the error is ignored.
+   If memory cannot be allocated for PGLOB, GLOB_NOSPACE is returned.
+   Otherwise, `glob' returns zero.  */</font>
+<font color="#0000FF"><strong>#if !defined __USE_FILE_OFFSET64 || __GNUC__ &lt; 2</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">glob</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pattern</font>, <strong>int</strong> <font color="#2040A0">__flags</font>,
+                 <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__errfunc</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>,
+                 <font color="#2040A0">glob_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pglob</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free storage allocated in PGLOB by a previous `glob' call.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">globfree</font> <font color="#4444FF">(</font><font color="#2040A0">glob_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pglob</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">glob</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pattern</font>,
+                                  <strong>int</strong> <font color="#2040A0">__flags</font>,
+                                  <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__errfunc</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>,
+                                  <font color="#2040A0">glob_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pglob</font><font color="#4444FF">)</font>, <font color="#2040A0">glob64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">globfree</font>, <font color="#4444FF">(</font><font color="#2040A0">glob_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pglob</font><font color="#4444FF">)</font>, <font color="#2040A0">globfree64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">glob64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pattern</font>, <strong>int</strong> <font color="#2040A0">__flags</font>,
+                   <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__errfunc</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>,
+                   <font color="#2040A0">glob64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pglob</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">globfree64</font> <font color="#4444FF">(</font><font color="#2040A0">glob64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pglob</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Return nonzero if PATTERN contains any metacharacters.
+   Metacharacters can be quoted with backslashes if QUOTE is nonzero.
+
+   This function is not part of the interface specified by POSIX.2
+   but several programs want to use it.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">glob_pattern_p</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__pattern</font>, <strong>int</strong> <font color="#2040A0">__quote</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* glob.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

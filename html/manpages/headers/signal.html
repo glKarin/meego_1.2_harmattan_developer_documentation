@@ -1,0 +1,485 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>signal.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2003, 2004, 2007, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.14 Signal handling &lt;signal.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SIGNAL_H</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __need_sig_atomic_t &amp;&amp; !defined __need_sigset_t</strong></font>
+<font color="#0000FF"><strong># define _SIGNAL_H</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/sigset.h&gt;</font>        <font color="#444444">  /* __sigset_t, __sig_atomic_t.  */</font></strong></font>
+
+<font color="#444444">/* An integral type that can be modified atomically, without the
+   possibility of a signal arriving in the middle of the operation.  */</font>
+<font color="#0000FF"><strong>#if defined __need_sig_atomic_t || defined _SIGNAL_H</strong></font>
+<font color="#0000FF"><strong># ifndef __sig_atomic_t_defined</strong></font>
+<font color="#0000FF"><strong>#  define __sig_atomic_t_defined</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<strong>typedef</strong> <font color="#2040A0">__sig_atomic_t</font> <font color="#2040A0">sig_atomic_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># undef __need_sig_atomic_t</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __need_sigset_t || (defined _SIGNAL_H &amp;&amp; defined __USE_POSIX)</strong></font>
+<font color="#0000FF"><strong># ifndef __sigset_t_defined</strong></font>
+<font color="#0000FF"><strong>#  define __sigset_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__sigset_t</font> <font color="#2040A0">sigset_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># undef __need_sigset_t</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef _SIGNAL_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/signum.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_XOPEN || defined __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong># ifndef __pid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">pid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __pid_t_defined</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifndef __uid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__uid_t</font> <font color="#2040A0">uid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __uid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Unix98 */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_POSIX199309</strong></font>
+<font color="#444444">/* We need `struct timespec' later on.  */</font>
+<font color="#0000FF"><strong># define __need_timespec</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get the `siginfo_t' type plus the needed symbols.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/siginfo.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Type of a signal handler.  */</font>
+<strong>typedef</strong> <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__sighandler_t</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The X/Open definition of `signal' specifies the SVID semantic.  Use
+   the additional function `sysv_signal' when X/Open compatibility is
+   requested.  */</font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__sysv_signal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">sysv_signal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Set the handler for the signal SIG to HANDLER, returning the old
+   handler, or SIG_ERR on error.
+   By default `signal' has the BSD semantic.  */</font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">signal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#444444">/* Make sure the used `signal' implementation is the SVID version. */</font>
+<font color="#0000FF"><strong># ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">signal</font>,
+                                      <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>,
+                                      <font color="#2040A0">__sysv_signal</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define signal __sysv_signal</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* The X/Open definition of `signal' conflicts with the BSD version.
+   So they defined another function `bsd_signal'.  */</font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">bsd_signal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Send signal SIG to process number PID.  If PID is zero,
+   send SIG to all processes in the current process's process group.
+   If PID is &lt; -1, send SIG to all processes in process group - PID.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_POSIX</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">kill</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Send SIG to all processes in process group PGRP.
+   If PGRP is zero, send SIG to all processes in
+   the current process's process group.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">killpg</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pgrp</font>, <strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open Unix.  */</font></strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Raise signal SIG, i.e., send SIG to yourself.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">raise</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_SVID</strong></font>
+<font color="#444444">/* SVID names for the same things.  */</font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">ssignal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__handler</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gsignal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use SVID.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Print a message describing the meaning of the given signal number.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">psignal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use misc or POSIX 2008.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Print a message describing the meaning of the given signal information.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">psiginfo</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">siginfo_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pinfo</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* POSIX 2008.  */</font></strong></font>
+
+
+
+<font color="#444444">/* The `sigpause' function has two different interfaces.  The original
+   BSD definition defines the argument as a mask of the signal, while
+   the more modern interface in X/Open defines it as the signal
+   number.  We go with the BSD version unless the user explicitly
+   selects the X/Open version.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__sigpause</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig_or_mask</font>, <strong>int</strong> <font color="#2040A0">__is_sig</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __FAVOR_BSD</strong></font>
+<font color="#444444">/* Set the mask of blocked signals to MASK,
+   wait for a signal to arrive, and then restore the mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigpause</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mask</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong>#  ifdef __GNUC__</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigpause</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__asm__</font> <font color="#4444FF">(</font><font color="#008000">&quot;__xpg_sigpause&quot;</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#444444">/* Remove a signal from the signal mask and suspend the process.  */</font>
+<font color="#0000FF"><strong>#   define sigpause(sig) __sigpause ((sig), 1)</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* None of the following functions should be used anymore.  They are here
+   only for compatibility.  A single word (`int') is not guaranteed to be
+   enough to hold a complete signal mask and therefore these functions
+   simply do not work in many situations.  Use `sigprocmask' instead.  */</font>
+
+<font color="#444444">/* Compute mask for signal SIG.  */</font>
+<font color="#0000FF"><strong># define sigmask(sig)      __sigmask(sig)</strong></font>
+
+<font color="#444444">/* Block signals in MASK, returning the old mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigblock</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mask</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the mask of blocked signals to MASK, returning the old mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigsetmask</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mask</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return currently selected signal mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">siggetmask</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#0000FF"><strong># define NSIG      _NSIG</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">sighandler_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* 4.4 BSD uses the name `sig_t' for this.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">sig_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_POSIX</strong></font>
+
+<font color="#444444">/* Clear all signals from SET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigemptyset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set all signals in SET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigfillset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Add SIGNO to SET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigaddset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font>, <strong>int</strong> <font color="#2040A0">__signo</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove SIGNO from SET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigdelset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font>, <strong>int</strong> <font color="#2040A0">__signo</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return 1 if SIGNO is in SET, 0 if not.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigismember</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font>, <strong>int</strong> <font color="#2040A0">__signo</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Return non-empty value is SET is not empty.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigisemptyset</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Build new signal set by combining the two inputs set using logical AND.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigandset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font>, <font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__left</font>,
+                      <font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__right</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Build new signal set by combining the two inputs set using logical OR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigorset</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font>, <font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__left</font>,
+                     <font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__right</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444"> /* GNU */</font></strong></font>
+
+<font color="#444444">/* Get the system-specific definitions of `struct sigaction'
+   and the `SA_*' and `SIG_*'. constants.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/sigaction.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get and/or change the set of blocked signals.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigprocmask</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__how</font>, <font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__set</font>,
+                        <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__oset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Change the set of blocked signals to SET,
+   wait until a signal arrives, and restore the set of blocked signals.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigsuspend</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get and/or set the action for signal SIG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigaction</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sigaction</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__act</font>,
+                      <strong>struct</strong> <font color="#2040A0">sigaction</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__oact</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Put in SET all signals that are blocked and waiting to be delivered.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigpending</font> <font color="#4444FF">(</font><font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__set</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Select any of pending signals from SET or wait for any to arrive.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigwait</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__set</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sig</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_POSIX199309</strong></font>
+<font color="#444444">/* Select any of pending signals from SET and place information in INFO.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigwaitinfo</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__set</font>,
+                        <font color="#2040A0">siginfo_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__info</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Select any of pending signals from SET and place information in INFO.
+   Wait the time specified by TIMEOUT if no signal is pending.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigtimedwait</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__set</font>,
+                         <font color="#2040A0">siginfo_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__info</font>,
+                         <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timeout</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Send signal SIG to the process PID.  Associate data in VAL with the
+   signal.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigqueue</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__const</font> <strong>union</strong> <font color="#2040A0">sigval</font> <font color="#2040A0">__val</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* Use POSIX 199306.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+
+<font color="#444444">/* Names of the signals.  This variable exists only for compatibility.
+   Use `strsignal' instead (see &lt;string.h&gt;).  */</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">_sys_siglist</font><font color="#4444FF">[</font><font color="#2040A0">_NSIG</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">sys_siglist</font><font color="#4444FF">[</font><font color="#2040A0">_NSIG</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Structure passed to `sigvec'.  */</font>
+<strong>struct</strong> <font color="#2040A0">sigvec</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">sv_handler</font><font color="#4444FF">;</font>    <font color="#444444">/* Signal handler.  */</font>
+    <strong>int</strong> <font color="#2040A0">sv_mask</font><font color="#4444FF">;</font>              <font color="#444444">/* Mask of signals to be blocked.  */</font>
+
+    <strong>int</strong> <font color="#2040A0">sv_flags</font><font color="#4444FF">;</font>             <font color="#444444">/* Flags (see below).  */</font>
+<font color="#0000FF"><strong># define sv_onstack        sv_flags<font color="#444444"> /* 4.2 BSD compatibility.  */</font></strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Bits in `sv_flags'.  */</font>
+<font color="#0000FF"><strong># define SV_ONSTACK        (1 &lt;&lt; 0<font color="#444444">)/* Take the signal on the signal stack.  */</font></strong></font>
+<font color="#0000FF"><strong># define SV_INTERRUPT      (1 &lt;&lt; 1<font color="#444444">)/* Do not restart system calls.  */</font></strong></font>
+<font color="#0000FF"><strong># define SV_RESETHAND      (1 &lt;&lt; 2<font color="#444444">)/* Reset handler to SIG_DFL on receipt.  */</font></strong></font>
+
+
+<font color="#444444">/* If VEC is non-NULL, set the handler for SIG to the `sv_handler' member
+   of VEC.  The signals in `sv_mask' will be blocked while the handler runs.
+   If the SV_RESETHAND bit is set in `sv_flags', the handler for SIG will be
+   reset to SIG_DFL before `sv_handler' is entered.  If OVEC is non-NULL,
+   it is filled in with the old information for SIG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigvec</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sigvec</font> <font color="#4444FF">*</font><font color="#2040A0">__vec</font>,
+                   <strong>struct</strong> <font color="#2040A0">sigvec</font> <font color="#4444FF">*</font><font color="#2040A0">__ovec</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get machine-dependent `struct sigcontext' and signal subcodes.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/sigcontext.h&gt;</font></strong></font>
+
+<font color="#444444">/* Restore the state saved in SCP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigreturn</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sigcontext</font> <font color="#4444FF">*</font><font color="#2040A0">__scp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /*  use BSD.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#0000FF"><strong># define __need_size_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* If INTERRUPT is nonzero, make signal SIG interrupt system calls
+   (causing them to fail with EINTR); if INTERRUPT is zero, make system
+   calls be restarted after signal SIG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">siginterrupt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <strong>int</strong> <font color="#2040A0">__interrupt</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/sigstack.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* This will define `ucontext_t' and `mcontext_t'.  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;sys/ucontext.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Run signals handlers on the stack specified by SS (if not NULL).
+   If OSS is not NULL, it is filled in with the old signal stack status.
+   This interface is obsolete and on many platform not implemented.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigstack</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sigstack</font> <font color="#4444FF">*</font><font color="#2040A0">__ss</font>, <strong>struct</strong> <font color="#2040A0">sigstack</font> <font color="#4444FF">*</font><font color="#2040A0">__oss</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Alternate signal handler stack interface.
+   This interface should always be preferred over `sigstack'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigaltstack</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sigaltstack</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ss</font>,
+                        <strong>struct</strong> <font color="#2040A0">sigaltstack</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__oss</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* use BSD or X/Open Unix.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Simplified interface for signal management.  */</font>
+
+<font color="#444444">/* Add SIG to the calling process' signal mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sighold</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove SIG from the calling process' signal mask.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigrelse</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the disposition of SIG to SIG_IGN.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sigignore</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the disposition of SIG.  */</font>
+<strong>extern</strong> <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">sigset</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font>, <font color="#2040A0">__sighandler_t</font> <font color="#2040A0">__disp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX199506 || defined __USE_UNIX98</strong></font>
+<font color="#444444">/* Some of the functions for handling signals in threaded programs must
+   be defined here.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/pthreadtypes.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/sigthread.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* use Unix98 */</font></strong></font>
+
+<font color="#444444">/* The following functions are used internally in the C library and in
+   other code which need deep insights.  */</font>
+
+<font color="#444444">/* Return number of available real-time signal with highest priority.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__libc_current_sigrtmin</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return number of available real-time signal with lowest priority.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__libc_current_sigrtmax</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* signal.h  */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* not signal.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

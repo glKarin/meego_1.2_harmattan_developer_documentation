@@ -1,0 +1,512 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using Energy Profiler</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using Energy Profiler</h1>
+<div id="bodyContent">
+<p><br />
+Energy Profiler is used to monitor power consumption, cumulative energy consumption, CPU processing activities, memory use, and network IP traffic activities on your Harmattan device. Based on the information produced by the tool, you can identify and improve the application use cases that consume excessive amounts of power or other resources - allowing you to provide software that performs optimally on Harmattan devices and delivers a great user experience.</p>
+<p>To associate power consumption events with application activity, you can take screenshots as part of the profile data. You can use Energy Profiler to view your results on the device or export them as a CSV, PNG, or SVG file for analysis on your workstation.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>binary</b>: energy-profiler</p>
+<a id="Measurement_data_views"></a>
+<h2><span class="mw-headline">Measurement data views</span></h2>
+<p>The Energy Profiler data views are provided by the installed measurement plug-ins. The following table presents the plug-ins and data views that are available by default:</p>
+<p><b>Note</b>: The power plug-in is always enabled. The other installed plug-ins are enabled by default but can also be disabled, if necessary.</p>
+<table class="maintable">
+<caption><b>Energy Profiler plug-ins and data views</b></caption>
+<tr>
+<th class="coltitle">Plug-in</th>
+<th class="coltitle">Data view</th>
+<th class="coltitle">Description</th>
+<th class="coltitle">Example view</th>
+</tr>
+<tr>
+<td rowspan="3">Power plug-in</td>
+<td>Power (default view)</td>
+<td>Shows power consumption over a measurement period.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-power-running-4.png" class="image" title="Plugin-power-running-4.png"><img alt="" src="../figures/Plugin-power-running-4.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Current</td>
+<td>Shows current consumption, which is the measured current draw from the battery. As the battery discharges, voltage drops and current increases so that power consumption stays roughly constant. Current consumption for the same use case varies according to battery-charge level.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-current.png" class="image" title="Plugin-current.png"><img alt="" src="../figures/Plugin-current.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Voltage</td>
+<td>Shows the battery-voltage levels. As the battery discharges, its voltage level decreases from roughly 4.2 V to 3 V until the device switches itself off.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-voltage.png" class="image" title="Plugin-voltage.png"><img alt="" src="../figures/Plugin-voltage.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Processor plug-in</td>
+<td>CPU load</td>
+<td>Shows main processor CPU load percentage. Dynamic CPU frequency changes are taken into account in the measured values, which is why the highest reported value (100 per cent) is only achieved when the CPU frequency is the highest possible. For this reason the measured CPU load percentage may be different compared to those reported by other tools.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-transmission-cpu.png" class="image" title="Plugin-transmission-cpu.png"><img alt="" src="../figures/Plugin-transmission-cpu.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Wake-up plug-in</td>
+<td>Wake-up</td>
+<td>Shows how often the CPU is woken up from sleep state.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-wakeup.png" class="image" title="Plugin-wakeup.png"><img alt="" src="../figures/Plugin-wakeup.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Memory plug-in</td>
+<td>Memory</td>
+<td>Shows the amount of used RAM and swap. In this view, one megabyte (MB) is 1024<sup>2</sup> = 1048576 bytes.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-transmission-rate-memory.png" class="image" title="Plugin-transmission-rate-memory.png"><img alt="" src="../figures/Plugin-transmission-rate-memory.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>Network traffic plug-in</td>
+<td>Transmission rate (in or out)</td>
+<td>Shows the IP (Internet Protocol) packet transmission rate in either kB/s or packets/s (shown in separate views). The monitored network interfaces are GPRS and WLAN. In this view, one kilobyte (kB) is 1000 bytes.</td>
+<td>
+<div class="thumb tright">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Plugin-transmission-rate-in-kbs.png" class="image" title="Plugin-transmission-rate-in-kbs.png"><img alt="" src="../figures/Plugin-transmission-rate-in-kbs.png" width="400" height="224" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<a id="User_interface_elements_and_layout"></a>
+<h3><span class="mw-headline">User interface elements and layout</span></h3>
+<p>The following figure illustrates the displayed elements in the Energy Profiler user interface in the power view (shown by default).</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:802px;"><a href="../figures/Example_UI_Energy_Profiler.png" class="image" title="User interface elements and layout"><img alt="" src="../figures/Example_UI_Energy_Profiler.png" width="800" height="449" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">User interface elements and layout</div>
+</div>
+</div>
+<p>The following table presents the elements shown in the example figure.</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Element in the example figure</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Data_view_Energy_Profiler.png" class="image" title="Data view Energy Profiler.png"><img alt="" src="../figures/Data_view_Energy_Profiler.png" width="70" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>Displayed data view.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Energy_Indicator_Energy_Profiler.png" class="image" title="Energy Indicator Energy Profiler.png"><img alt="" src="../figures/Energy_Indicator_Energy_Profiler.png" width="70" height="34" border="0" /></a></div>
+</div>
+</td>
+<td>Energy indicator: shows the total energy consumed in milli-Ampere-hour (mAh). The value is shown for the area between two markers.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Started_state_Energy_Profiler.png" class="image" title="Started state Energy Profiler.png"><img alt="" src="../figures/Started_state_Energy_Profiler.png" width="35" height="33" border="0" /></a></div>
+</div>
+</td>
+<td>Measurement state: A red circle shows that measurement is started. A white square indicates that measurement is stopped.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Zoom_Level_Time_Energy_Profiler.png" class="image" title="Zoom Level Time Energy Profiler.png"><img alt="" src="../figures/Zoom_Level_Time_Energy_Profiler.png" width="35" height="26" border="0" /></a></div>
+</div>
+</td>
+<td>Zoom level for the time axis.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Measurement_Unit_Time_Energy_Profiler.png" class="image" title="Measurement Unit Time Energy Profiler.png"><img alt="" src="../figures/Measurement_Unit_Time_Energy_Profiler.png" width="35" height="47" border="0" /></a></div>
+</div>
+</td>
+<td>Measurement unit for the time axis.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Previous_Next_Views_Energy_Profiler.png" class="image" title="Previous Next Views Energy Profiler.png"><img alt="" src="../figures/Previous_Next_Views_Energy_Profiler.png" width="200" height="29" border="0" /></a></div>
+</div>
+</td>
+<td>Previous and next data views.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Switching_Next_Previous_Energy_Profiler.png" class="image" title="Switching Next Previous Energy Profiler.png"><img alt="" src="../figures/Switching_Next_Previous_Energy_Profiler.png" width="200" height="32" border="0" /></a></div>
+</div>
+</td>
+<td>Buttons for switching to previous and next data views.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Application_Menu_Energy_Profiler.png" class="image" title="Application Menu Energy Profiler.png"><img alt="" src="../figures/Application_Menu_Energy_Profiler.png" width="60" height="56" border="0" /></a></div>
+</div>
+</td>
+<td>Application Menu button: when you tap the button the <a href="#Available_options_in_Application_Menu" title="">available menu options</a> are displayed.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Dual_Energy_Profiler.png" class="image" title="Dual Energy Profiler.png"><img alt="" src="../figures/Dual_Energy_Profiler.png" width="102" height="32" border="0" /></a></div>
+</div>
+</td>
+<td><b>Dual</b> button. If you tap the button, two views are overlaid and the text changes to <b>Single</b>.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Stop_Energy_Profiler.png" class="image" title="Stop Energy Profiler.png"><img alt="" src="../figures/Stop_Energy_Profiler.png" width="99" height="32" border="0" /></a></div>
+</div>
+</td>
+<td><b>Stop</b> button. If you tap the button, tracing is stopped and the text changes to <b>Start</b>.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Zoom_Level_Value_Energy_Profiler.png" class="image" title="Zoom Level Value Energy Profiler.png"><img alt="" src="../figures/Zoom_Level_Value_Energy_Profiler.png" width="40" height="32" border="0" /></a></div>
+</div>
+</td>
+<td>Zoom level for the value axis.</td>
+</tr>
+<tr>
+<td>x axis (grey horizontal line)</td>
+<td>Time axis.</td>
+</tr>
+<tr>
+<td>y axis (grey vertical line)</td>
+<td>Value axis. If <b>Vertical Instant Value Line</b> has been enabled, you can see the exact measurement value next to the vertical line when measurement has been stopped. For examples, see <a href="#Measurement_data_views" title="">Energy Profiler plug-ins and data views</a> table.</td>
+</tr>
+</table>
+<a id="Background_colours"></a>
+<h4><span class="mw-headline">Background colours</span></h4>
+<p>The state of the backlight is indicated in the views as follows:</p>
+<ul>
+<li>Very faint grey background colour indicates that the backlight is on.</li>
+<li>Black background colour indicates that the backlight is off.</li>
+</ul>
+<p>Blue background colour indicates that the charger is connected.</p>
+<a id="Available_options_in_Application_Menu"></a>
+<h2><span class="mw-headline">Available options in Application Menu</span></h2>
+<p>The following table presents the options available in the Application Menu.</p>
+<table class="maintable">
+<caption><b>Options in Application Menu</b></caption>
+<tr>
+<th class="coltitle">Option</th>
+<th class="coltitle">Description</th>
+<th class="coltitle">State in which visible</th>
+</tr>
+<tr>
+<td><b>Reset Zoom</b></td>
+<td>Reverts the view to default state if the graph's value axis has been zoomed in or out.</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><b>Auto Zoom</b>/<b>Manual Zoom</b></td>
+<td><b>Auto Zoom</b>: Automatically scales the graph's value axis to fit the measurement data on the display.
+<p><b>Manual Zoom</b>: Disables Auto Zoom.</p>
+</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><b>Save</b></td>
+<td>Saves measurement data on the device in the <code>EnergyProfiler</code> directory of the user's home folder.</td>
+<td>When measurement is stopped (and data is available).</td>
+</tr>
+<tr>
+<td><b>Load</b></td>
+<td>Accesses the saved measurement data in the <code>EnergyProfiler</code> directory of the user's home folder. <b>Note</b>: The loaded data replaces the current measurement data.</td>
+<td>When measurement is stopped.</td>
+</tr>
+<tr>
+<td><b>Export</b></td>
+<td>Exports the saved measurement data to SVG, PNG, or CSV format and saves the data on the device in the <code>EnergyProfiler</code> directory of the user's home folder.</td>
+<td>When measurement is stopped (and data is available).</td>
+</tr>
+<tr>
+<td><b>Settings</b></td>
+<td>The following settings are available:
+<ul>
+<li><b>General</b>: You can select 0.25, 1 (default), or 5 seconds as the sampling period. You can also enable and disable the <b>Vertical Instant Value Line</b> and <b>Average Value</b> (counted for each measurement period, that is, the area between two markers or the area between the last marker and the latest sample).</li>
+<li><b>Plugins</b>: You can enable or disable the installed plug-ins. Power plug-in is always enabled, and cannot be disabled. <b>Note</b>: You cannot change the selected plug-ins when measurement data is displayed.</li>
+<li><b>Screenshots</b>: You can enable or disable <b>Sound</b> for audio feedback and tap <b>Trigger</b> to select the screenshot mode:
+<ul>
+<li><b>Off</b> (default): Screenshot feature is disabled.</li>
+<li><b>Manual only</b>: With keyboard, you can take UI screenshots of the device using Ctrl + Enter.</li>
+<li><b>Periodic</b>: Takes UI screenshots of the device at selected intervals.</li>
+<li><b>Automatic</b>: Takes a UI screenshot of the device when the power consumption suddenly rises.</li>
+</ul>
+</li>
+</ul>
+</td>
+<td>When measurement is stopped.</td>
+</tr>
+<tr>
+<td><b>Statistics</b></td>
+<td>Shows statistics for the displayed measurement data.</td>
+<td>When measurement is stopped (and data is available).</td>
+</tr>
+<tr>
+<td><b>Start htop</b></td>
+<td>Provides access to the <i>htop</i> tool for further analysis of the current system state.</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><b>Clear</b></td>
+<td>Clears the displayed measurement data.</td>
+<td>When measurement is stopped (and data is available).</td>
+</tr>
+<tr>
+<td><b>Help</b></td>
+<td>Shows the help documentation of the Energy Profiler tool.</td>
+<td>Always</td>
+</tr>
+</table>
+<a id="Installing_Energy_Profiler_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing Energy Profiler on the Harmattan device</span></h2>
+<p>Install Energy Profiler through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Power analysis</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_tool"></a>
+<h2><span class="mw-headline">Using the tool</span></h2>
+<p>When an application is launched, you can run Energy Profiler in the background to analyse its power consumption. When the measurement has been stopped, you can zoom in or out of the view with a pinch gesture. You can also scroll the view on the device by dragging it horizontally or vertically.</p>
+<p><b>Note</b>: If the charger is connected, the power and current measurement values can be negative.</p>
+<a id="Getting_started"></a>
+<h3><span class="mw-headline">Getting started</span></h3>
+<p>To launch Energy Profiler, tap the following icon.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:67px;"><a href="../figures/Energy-profiler-icon.png" class="image" title="Energy Profiler icon"><img alt="" src="../figures/Energy-profiler-icon.png" width="65" height="71" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Energy Profiler icon</div>
+</div>
+</div>
+<p>The following view is displayed.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:602px;"><a href="../figures/Energy-Profiler-main_view.png" class="image" title="Energy Profiler main view"><img alt="" src="../figures/Energy-Profiler-main_view.png" width="600" height="337" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Energy Profiler main view</div>
+</div>
+</div>
+<a id="Starting_and_stopping_measurement"></a>
+<h3><span class="mw-headline">Starting and stopping measurement</span></h3>
+<p>To start the measurement, tap the <b>Start</b> button on the toolbar.</p>
+<p>The button changes to <b>Stop</b>, and Energy Profiler starts to create a graph. By default, the tool displays measured power consumption. To display other views, tap &lt;&lt; or &gt;&gt;.</p>
+<p>To stop the measurement, tap the <b>Stop</b> button on the toolbar.</p>
+<a id="Switching_between_measurement_views"></a>
+<h3><span class="mw-headline">Switching between measurement views</span></h3>
+<p>To switch between views:</p>
+<ul>
+<li>Tap &lt;&lt; or &gt;&gt; on the toolbar until you reach the required measurement view.</li>
+</ul>
+<a id="Switching_between_dual_and_single_views"></a>
+<h3><span class="mw-headline">Switching between dual and single views</span></h3>
+<p>You can view the measurement data in one of the following:</p>
+<ul>
+<li>single view mode (one of the available measurement views is displayed on the screen)</li>
+<li>in dual view mode (two views are displayed simultaneously on the screen)</li>
+</ul>
+<p>To switch to dual view:</p>
+<p>1. To select the first view displayed by Energy Profiler, tap &lt;&lt; or &gt;&gt; on the toolbar until you reach the required view.</p>
+<p>2. To select the second view displayed by Energy Profiler, tap <b>Dual</b> and tap &lt;&lt; or &gt;&gt; on the toolbar until you reach the required view.</p>
+The following figure illustrates how the dual view is displayed by Energy Profiler. In the example figure, power consumption is shown with a yellow line and CPU load with a purple line.
+<div class="thumb tnone">
+<div class="thumbinner" style="width:602px;"><a href="../figures/Energy-profiler-landscape-dual-view.png" class="image" title="Dual view in Energy Profiler"><img alt="" src="../figures/Energy-profiler-landscape-dual-view.png" width="600" height="337" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Dual view in Energy Profiler</div>
+</div>
+</div>
+<p>To switch back to the single view, tap <b>Single</b> on the toolbar.</p>
+<a id="Managing_measurement_data"></a>
+<h3><span class="mw-headline">Managing measurement data</span></h3>
+<a id="Exporting_measurement_data"></a>
+<h4><span class="mw-headline">Exporting measurement data</span></h4>
+<p>Energy Profiler stores the measurement in .jce format used by the Energy Profiler on Symbian devices.</p>
+<p>To export the data into other formats:</p>
+<p>1. Select Application Menu button &gt; <b>Export</b>.</p>
+<p>2. Tap <b>Choose data type</b> and select one of the following:</p>
+<ul>
+<li><b>SVG</b>: Creates an SVG drawing for the currently displayed view containing all the measurement data.</li>
+<li><b>PNG</b>: Creates a screenshot of the current view.</li>
+<li><b>CSV</b>: Creates a Microsoft Excel compatible CSV text file containing all the measurement data.</li>
+</ul>
+<p>Energy Profiler stores its data to the <code>EnergyProfiler</code> directory of the user's home folder.</p>
+<p><b>Note</b>: Energy Profiler has an emergency save feature, which saves the data from the current measurement if the battery runs out or the device is switched off. The data can be recovered the next time the application is started.</p>
+<a id="Saving_measurement_data"></a>
+<h4><span class="mw-headline">Saving measurement data</span></h4>
+<p>To save measurement data on the device in .jce format:</p>
+<ul>
+<li>Tap Application Menu button &gt; <b>Save</b> and name the file.</li>
+</ul>
+<p>The .jce measurement data files are saved in the <code>EnergyProfiler</code> directory of the user's home folder.</p>
+<a id="Accessing_stored_measurement_data"></a>
+<h4><span class="mw-headline">Accessing stored measurement data</span></h4>
+<p>To access measurement data that has been stored on the device:</p>
+<p>1. Tap Application Menu button &gt; <b>Load</b>.</p>
+<p>2. Select the required measurement data file, and tap the <b>Load</b> button from the toolbar.</p>
+<p>The .jce measurement data files in the <code>EnergyProfiler</code> directory of the user's home folder are displayed.</p>
+<a id="Clearing_measurement_data"></a>
+<h4><span class="mw-headline">Clearing measurement data</span></h4>
+<p>To clear the displayed measurement data, tap Application Menu button &gt; <b>Clear</b>.</p>
+<a id="Taking_screenshots_of_the_application_UI"></a>
+<h3><span class="mw-headline">Taking screenshots of the application UI</span></h3>
+<p>Screenshots show the topmost application and its current content, which can help you analyse energy consumption. When you have switched on the feature, Energy Profiler creates a screenshot of the user interface according to the selected mode.</p>
+<p>To switch on the screenshot feature, tap Application Menu button &gt; <b>Settings</b> &gt; <b>Screenshots</b> and select <b>Trigger</b>. You can then select one of the following modes:</p>
+<ul>
+<li><b>Periodic</b>: Energy Profiler takes a screenshot at defined intervals.</li>
+<li><b>Automatic</b>: Energy Profiler takes a screenshot when the power consumption rises suddenly.</li>
+</ul>
+<p>To switch off the screenshot feature, tap Application Menu button &gt; <b>Settings</b> and select <b>Off</b> mode for <b>Screenshots</b>.</p>
+<p>When you have taken a screenshot, a vertical red line is drawn at that position in the measurement.</p>
+<p>To view the screenshot, tap the line. The screenshot is shown at the top of the screen.</p>
+<a id="Modifying_screenshot_settings"></a>
+<h4><span class="mw-headline">Modifying screenshot settings</span></h4>
+<p>To modify the screenshot settings, tap Application Menu button &gt; <b>Settings</b> &gt; <b>Screenshots</b>:</p>
+<ul>
+<li><b>Interval</b>: You can select the interval for taking screenshots when periodic mode has been selected.</li>
+<li><b>Sound</b>: You can switch on or off a sound that indicates when Energy Profiler has taken a screenshot.</li>
+</ul>
+<a id="Analysing_applications_with_the_htop_tool"></a>
+<h2><span class="mw-headline">Analysing applications with the htop tool</span></h2>
+<p>Energy Profiler provides easy access to <i>htop</i> for further analysis of individual applications.</p>
+<p>To start htop:</p>
+<ul>
+<li>Tap Application menu button &gt; <b>Start htop</b>. For more information on the tool, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_htop.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using htop">Using htop</a>.</li>
+</ul>
+<a id="Hints_and_tips"></a>
+<h2><span class="mw-headline">Hints and tips</span></h2>
+<p>Keep the following information in mind when using the Energy Profiler:</p>
+<ul>
+<li>You can configure the sampling period for the tool as 0.25, 1, or 5 seconds. To minimise overhead from measurement activity in long stand-by cases, select 5 seconds as the sampling period.</li>
+</ul>
+<ul>
+<li>Do not keep unnecessary applications running during testing. Applications in the background may affect the measurements, because the Energy Profiler measures total power consumption.</li>
+</ul>
+<ul>
+<li>Do not keep the device’s charger connected during measurements to avoid getting erroneous results.</li>
+</ul>
+<ul>
+<li>For best practices on reducing power consumption, see <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption.html" title="Developer Library/Best practices for application development/Optimising power consumption">Optimising power consumption</a>.</li>
+</ul>
+<ul>
+<li>To access the Energy Profiler help file, tap Application Menu button &gt; <b>Help</b>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

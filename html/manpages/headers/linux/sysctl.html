@@ -1,0 +1,1015 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>sysctl.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * sysctl.h: General linux system control interface
+ *
+ * Begun 24 March 1995, Stephen Tweedie
+ *
+ ****************************************************************
+ ****************************************************************
+ **
+ **  WARNING:
+ **  The values in this file are exported to user space via 
+ **  the sysctl() binary interface.  Do *NOT* change the
+ **  numbering of any existing values here, and do not change
+ **  any numbers within any one set of values.  If you have to
+ **  redefine an existing interface, use a new number for it.
+ **  The kernel will then return -ENOTDIR to any application using
+ **  the old binary interface.
+ **
+ **  For new interfaces unless you really need a binary number
+ **  please use CTL_UNNUMBERED.
+ **
+ ****************************************************************
+ ****************************************************************
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LINUX_SYSCTL_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_SYSCTL_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/kernel.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+
+<strong>struct</strong> <font color="#2040A0">completion</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define CTL_MAXNAME 10             /* how many path components do we allow in a</strong></font>
+                                   <font color="#2040A0">call</font> <font color="#2040A0">to</font> <font color="#2040A0">sysctl</font>?   <font color="#2040A0">In</font> <font color="#2040A0">other</font> <font color="#2040A0">words</font>, <font color="#2040A0">what</font> <font color="#2040A0">is</font>
+                                   <font color="#2040A0">the</font> <font color="#2040A0">largest</font> <font color="#2040A0">acceptable</font> <font color="#2040A0">value</font> <strong>for</strong> <font color="#2040A0">the</font> <font color="#2040A0">nlen</font>
+                                   <font color="#2040A0">member</font> <font color="#2040A0">of</font> <font color="#2040A0">a</font> <strong>struct</strong> <font color="#2040A0">__sysctl_args</font> <font color="#2040A0">to</font> <font color="#2040A0">have</font>? <font color="#4444FF">*</font>/
+
+<strong>struct</strong> <font color="#2040A0">__sysctl_args</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">name</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">nlen</font><font color="#4444FF">;</font>
+        <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">oldval</font><font color="#4444FF">;</font>
+        <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">oldlenp</font><font color="#4444FF">;</font>
+        <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">newval</font><font color="#4444FF">;</font>
+        <font color="#2040A0">size_t</font> <font color="#2040A0">newlen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">__unused</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Define sysctl names first */</font>
+
+<font color="#444444">/* Top-level names: */</font>
+
+<font color="#444444">/* For internal pattern-matching use only: */</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">CTL_KERN</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,               <font color="#444444">/* General kernel info and control */</font>
+        <font color="#2040A0">CTL_VM</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,         <font color="#444444">/* VM management */</font>
+        <font color="#2040A0">CTL_NET</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,                <font color="#444444">/* Networking */</font>
+        <font color="#2040A0">CTL_PROC</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,               <font color="#444444">/* removal breaks strace(1) compilation */</font>
+        <font color="#2040A0">CTL_FS</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,         <font color="#444444">/* Filesystems */</font>
+        <font color="#2040A0">CTL_DEBUG</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,              <font color="#444444">/* Debugging */</font>
+        <font color="#2040A0">CTL_DEV</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,                <font color="#444444">/* Devices */</font>
+        <font color="#2040A0">CTL_BUS</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,                <font color="#444444">/* Busses */</font>
+        <font color="#2040A0">CTL_ABI</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,                <font color="#444444">/* Binary emulation */</font>
+        <font color="#2040A0">CTL_CPU</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,               <font color="#444444">/* CPU stuff (speed scaling, etc) */</font>
+        <font color="#2040A0">CTL_ARLAN</font><font color="#4444FF">=</font><font color="#FF0000">254</font>,            <font color="#444444">/* arlan wireless driver */</font>
+        <font color="#2040A0">CTL_S390DBF</font><font color="#4444FF">=</font><font color="#FF0000">5677</font>, <font color="#444444">/* s390 debug */</font>
+        <font color="#2040A0">CTL_SUNRPC</font><font color="#4444FF">=</font><font color="#FF0000">7249</font>,  <font color="#444444">/* sunrpc debug */</font>
+        <font color="#2040A0">CTL_PM</font><font color="#4444FF">=</font><font color="#FF0000">9899</font>,              <font color="#444444">/* frv power management */</font>
+        <font color="#2040A0">CTL_FRV</font><font color="#4444FF">=</font><font color="#FF0000">9898</font>,             <font color="#444444">/* frv specific sysctls */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* CTL_BUS names: */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">CTL_BUS_ISA</font><font color="#4444FF">=</font><font color="#FF0000">1</font>             <font color="#444444">/* ISA */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/fs/inotify/ */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">INOTIFY_MAX_USER_INSTANCES</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,     <font color="#444444">/* max instances per user */</font>
+        <font color="#2040A0">INOTIFY_MAX_USER_WATCHES</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,       <font color="#444444">/* max watches per user */</font>
+        <font color="#2040A0">INOTIFY_MAX_QUEUED_EVENTS</font><font color="#4444FF">=</font><font color="#FF0000">3</font>       <font color="#444444">/* max queued events per instance */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* CTL_KERN names: */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">KERN_OSTYPE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,            <font color="#444444">/* string: system version */</font>
+        <font color="#2040A0">KERN_OSRELEASE</font><font color="#4444FF">=</font><font color="#FF0000">2</font>, <font color="#444444">/* string: system release */</font>
+        <font color="#2040A0">KERN_OSREV</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,             <font color="#444444">/* int: system revision */</font>
+        <font color="#2040A0">KERN_VERSION</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,           <font color="#444444">/* string: compile time info */</font>
+        <font color="#2040A0">KERN_SECUREMASK</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,        <font color="#444444">/* struct: maximum rights mask */</font>
+        <font color="#2040A0">KERN_PROF</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,              <font color="#444444">/* table: profiling information */</font>
+        <font color="#2040A0">KERN_NODENAME</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">KERN_DOMAINNAME</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+
+        <font color="#2040A0">KERN_PANIC</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,            <font color="#444444">/* int: panic timeout */</font>
+        <font color="#2040A0">KERN_REALROOTDEV</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,      <font color="#444444">/* real root device to mount after initrd */</font>
+
+        <font color="#2040A0">KERN_SPARC_REBOOT</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,     <font color="#444444">/* reboot command on Sparc */</font>
+        <font color="#2040A0">KERN_CTLALTDEL</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,        <font color="#444444">/* int: allow ctl-alt-del to reboot */</font>
+        <font color="#2040A0">KERN_PRINTK</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,           <font color="#444444">/* struct: control printk logging parameters */</font>
+        <font color="#2040A0">KERN_NAMETRANS</font><font color="#4444FF">=</font><font color="#FF0000">24</font>,        <font color="#444444">/* Name translation */</font>
+        <font color="#2040A0">KERN_PPC_HTABRECLAIM</font><font color="#4444FF">=</font><font color="#FF0000">25</font>, <font color="#444444">/* turn htab reclaimation on/off on PPC */</font>
+        <font color="#2040A0">KERN_PPC_ZEROPAGED</font><font color="#4444FF">=</font><font color="#FF0000">26</font>,    <font color="#444444">/* turn idle page zeroing on/off on PPC */</font>
+        <font color="#2040A0">KERN_PPC_POWERSAVE_NAP</font><font color="#4444FF">=</font><font color="#FF0000">27</font>, <font color="#444444">/* use nap mode for power saving */</font>
+        <font color="#2040A0">KERN_MODPROBE</font><font color="#4444FF">=</font><font color="#FF0000">28</font>,
+        <font color="#2040A0">KERN_SG_BIG_BUFF</font><font color="#4444FF">=</font><font color="#FF0000">29</font>,
+        <font color="#2040A0">KERN_ACCT</font><font color="#4444FF">=</font><font color="#FF0000">30</font>,             <font color="#444444">/* BSD process accounting parameters */</font>
+        <font color="#2040A0">KERN_PPC_L2CR</font><font color="#4444FF">=</font><font color="#FF0000">31</font>, <font color="#444444">/* l2cr register on PPC */</font>
+
+        <font color="#2040A0">KERN_RTSIGNR</font><font color="#4444FF">=</font><font color="#FF0000">32</font>,  <font color="#444444">/* Number of rt sigs queued */</font>
+        <font color="#2040A0">KERN_RTSIGMAX</font><font color="#4444FF">=</font><font color="#FF0000">33</font>, <font color="#444444">/* Max queuable */</font>
+        
+        <font color="#2040A0">KERN_SHMMAX</font><font color="#4444FF">=</font><font color="#FF0000">34</font>,         <font color="#444444">/* long: Maximum shared memory segment */</font>
+        <font color="#2040A0">KERN_MSGMAX</font><font color="#4444FF">=</font><font color="#FF0000">35</font>,         <font color="#444444">/* int: Maximum size of a messege */</font>
+        <font color="#2040A0">KERN_MSGMNB</font><font color="#4444FF">=</font><font color="#FF0000">36</font>,         <font color="#444444">/* int: Maximum message queue size */</font>
+        <font color="#2040A0">KERN_MSGPOOL</font><font color="#4444FF">=</font><font color="#FF0000">37</font>,        <font color="#444444">/* int: Maximum system message pool size */</font>
+        <font color="#2040A0">KERN_SYSRQ</font><font color="#4444FF">=</font><font color="#FF0000">38</font>,            <font color="#444444">/* int: Sysreq enable */</font>
+        <font color="#2040A0">KERN_MAX_THREADS</font><font color="#4444FF">=</font><font color="#FF0000">39</font>,      <font color="#444444">/* int: Maximum nr of threads in the system */</font>
+        <font color="#2040A0">KERN_RANDOM</font><font color="#4444FF">=</font><font color="#FF0000">40</font>,           <font color="#444444">/* Random driver */</font>
+        <font color="#2040A0">KERN_SHMALL</font><font color="#4444FF">=</font><font color="#FF0000">41</font>,           <font color="#444444">/* int: Maximum size of shared memory */</font>
+        <font color="#2040A0">KERN_MSGMNI</font><font color="#4444FF">=</font><font color="#FF0000">42</font>,           <font color="#444444">/* int: msg queue identifiers */</font>
+        <font color="#2040A0">KERN_SEM</font><font color="#4444FF">=</font><font color="#FF0000">43</font>,              <font color="#444444">/* struct: sysv semaphore limits */</font>
+        <font color="#2040A0">KERN_SPARC_STOP_A</font><font color="#4444FF">=</font><font color="#FF0000">44</font>,     <font color="#444444">/* int: Sparc Stop-A enable */</font>
+        <font color="#2040A0">KERN_SHMMNI</font><font color="#4444FF">=</font><font color="#FF0000">45</font>,           <font color="#444444">/* int: shm array identifiers */</font>
+        <font color="#2040A0">KERN_OVERFLOWUID</font><font color="#4444FF">=</font><font color="#FF0000">46</font>,      <font color="#444444">/* int: overflow UID */</font>
+        <font color="#2040A0">KERN_OVERFLOWGID</font><font color="#4444FF">=</font><font color="#FF0000">47</font>,      <font color="#444444">/* int: overflow GID */</font>
+        <font color="#2040A0">KERN_SHMPATH</font><font color="#4444FF">=</font><font color="#FF0000">48</font>,  <font color="#444444">/* string: path to shm fs */</font>
+        <font color="#2040A0">KERN_HOTPLUG</font><font color="#4444FF">=</font><font color="#FF0000">49</font>,  <font color="#444444">/* string: path to uevent helper (deprecated) */</font>
+        <font color="#2040A0">KERN_IEEE_EMULATION_WARNINGS</font><font color="#4444FF">=</font><font color="#FF0000">50</font>, <font color="#444444">/* int: unimplemented ieee instructions */</font>
+        <font color="#2040A0">KERN_S390_USER_DEBUG_LOGGING</font><font color="#4444FF">=</font><font color="#FF0000">51</font>,  <font color="#444444">/* int: dumps of user faults */</font>
+        <font color="#2040A0">KERN_CORE_USES_PID</font><font color="#4444FF">=</font><font color="#FF0000">52</font>,            <font color="#444444">/* int: use core or core.%pid */</font>
+        <font color="#2040A0">KERN_TAINTED</font><font color="#4444FF">=</font><font color="#FF0000">53</font>,  <font color="#444444">/* int: various kernel tainted flags */</font>
+        <font color="#2040A0">KERN_CADPID</font><font color="#4444FF">=</font><font color="#FF0000">54</font>,           <font color="#444444">/* int: PID of the process to notify on CAD */</font>
+        <font color="#2040A0">KERN_PIDMAX</font><font color="#4444FF">=</font><font color="#FF0000">55</font>,           <font color="#444444">/* int: PID # limit */</font>
+        <font color="#2040A0">KERN_CORE_PATTERN</font><font color="#4444FF">=</font><font color="#FF0000">56</font>,     <font color="#444444">/* string: pattern for core-file names */</font>
+        <font color="#2040A0">KERN_PANIC_ON_OOPS</font><font color="#4444FF">=</font><font color="#FF0000">57</font>,  <font color="#444444">/* int: whether we will panic on an oops */</font>
+        <font color="#2040A0">KERN_HPPA_PWRSW</font><font color="#4444FF">=</font><font color="#FF0000">58</font>,       <font color="#444444">/* int: hppa soft-power enable */</font>
+        <font color="#2040A0">KERN_HPPA_UNALIGNED</font><font color="#4444FF">=</font><font color="#FF0000">59</font>,   <font color="#444444">/* int: hppa unaligned-trap enable */</font>
+        <font color="#2040A0">KERN_PRINTK_RATELIMIT</font><font color="#4444FF">=</font><font color="#FF0000">60</font>, <font color="#444444">/* int: tune printk ratelimiting */</font>
+        <font color="#2040A0">KERN_PRINTK_RATELIMIT_BURST</font><font color="#4444FF">=</font><font color="#FF0000">61</font>,   <font color="#444444">/* int: tune printk ratelimiting */</font>
+        <font color="#2040A0">KERN_PTY</font><font color="#4444FF">=</font><font color="#FF0000">62</font>,              <font color="#444444">/* dir: pty driver */</font>
+        <font color="#2040A0">KERN_NGROUPS_MAX</font><font color="#4444FF">=</font><font color="#FF0000">63</font>,      <font color="#444444">/* int: NGROUPS_MAX */</font>
+        <font color="#2040A0">KERN_SPARC_SCONS_PWROFF</font><font color="#4444FF">=</font><font color="#FF0000">64</font>, <font color="#444444">/* int: serial console power-off halt */</font>
+        <font color="#2040A0">KERN_HZ_TIMER</font><font color="#4444FF">=</font><font color="#FF0000">65</font>, <font color="#444444">/* int: hz timer on or off */</font>
+        <font color="#2040A0">KERN_UNKNOWN_NMI_PANIC</font><font color="#4444FF">=</font><font color="#FF0000">66</font>, <font color="#444444">/* int: unknown nmi panic flag */</font>
+        <font color="#2040A0">KERN_BOOTLOADER_TYPE</font><font color="#4444FF">=</font><font color="#FF0000">67</font>, <font color="#444444">/* int: boot loader type */</font>
+        <font color="#2040A0">KERN_RANDOMIZE</font><font color="#4444FF">=</font><font color="#FF0000">68</font>, <font color="#444444">/* int: randomize virtual address space */</font>
+        <font color="#2040A0">KERN_SETUID_DUMPABLE</font><font color="#4444FF">=</font><font color="#FF0000">69</font>, <font color="#444444">/* int: behaviour of dumps for setuid core */</font>
+        <font color="#2040A0">KERN_SPIN_RETRY</font><font color="#4444FF">=</font><font color="#FF0000">70</font>,       <font color="#444444">/* int: number of spinlock retries */</font>
+        <font color="#2040A0">KERN_ACPI_VIDEO_FLAGS</font><font color="#4444FF">=</font><font color="#FF0000">71</font>, <font color="#444444">/* int: flags for setting up video after ACPI sleep */</font>
+        <font color="#2040A0">KERN_IA64_UNALIGNED</font><font color="#4444FF">=</font><font color="#FF0000">72</font>, <font color="#444444">/* int: ia64 unaligned userland trap enable */</font>
+        <font color="#2040A0">KERN_COMPAT_LOG</font><font color="#4444FF">=</font><font color="#FF0000">73</font>,       <font color="#444444">/* int: print compat layer  messages */</font>
+        <font color="#2040A0">KERN_MAX_LOCK_DEPTH</font><font color="#4444FF">=</font><font color="#FF0000">74</font>,
+        <font color="#2040A0">KERN_NMI_WATCHDOG</font><font color="#4444FF">=</font><font color="#FF0000">75</font>, <font color="#444444">/* int: enable/disable nmi watchdog */</font>
+        <font color="#2040A0">KERN_PANIC_ON_NMI</font><font color="#4444FF">=</font><font color="#FF0000">76</font>, <font color="#444444">/* int: whether we will panic on an unrecovered */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+
+<font color="#444444">/* CTL_VM names: */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">VM_UNUSED1</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,             <font color="#444444">/* was: struct: Set vm swapping control */</font>
+        <font color="#2040A0">VM_UNUSED2</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,             <font color="#444444">/* was; int: Linear or sqrt() swapout for hogs */</font>
+        <font color="#2040A0">VM_UNUSED3</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,             <font color="#444444">/* was: struct: Set free page thresholds */</font>
+        <font color="#2040A0">VM_UNUSED4</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,             <font color="#444444">/* Spare */</font>
+        <font color="#2040A0">VM_OVERCOMMIT_MEMORY</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,   <font color="#444444">/* Turn off the virtual memory safety limit */</font>
+        <font color="#2040A0">VM_UNUSED5</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,             <font color="#444444">/* was: struct: Set buffer memory thresholds */</font>
+        <font color="#2040A0">VM_UNUSED7</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,             <font color="#444444">/* was: struct: Set cache memory thresholds */</font>
+        <font color="#2040A0">VM_UNUSED8</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,             <font color="#444444">/* was: struct: Control kswapd behaviour */</font>
+        <font color="#2040A0">VM_UNUSED9</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,             <font color="#444444">/* was: struct: Set page table cache parameters */</font>
+        <font color="#2040A0">VM_PAGE_CLUSTER</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,       <font color="#444444">/* int: set number of pages to swap together */</font>
+        <font color="#2040A0">VM_DIRTY_BACKGROUND</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,   <font color="#444444">/* dirty_background_ratio */</font>
+        <font color="#2040A0">VM_DIRTY_RATIO</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,        <font color="#444444">/* dirty_ratio */</font>
+        <font color="#2040A0">VM_DIRTY_WB_CS</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,        <font color="#444444">/* dirty_writeback_centisecs */</font>
+        <font color="#2040A0">VM_DIRTY_EXPIRE_CS</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,    <font color="#444444">/* dirty_expire_centisecs */</font>
+        <font color="#2040A0">VM_NR_PDFLUSH_THREADS</font><font color="#4444FF">=</font><font color="#FF0000">15</font>, <font color="#444444">/* nr_pdflush_threads */</font>
+        <font color="#2040A0">VM_OVERCOMMIT_RATIO</font><font color="#4444FF">=</font><font color="#FF0000">16</font>, <font color="#444444">/* percent of RAM to allow overcommit in */</font>
+        <font color="#2040A0">VM_PAGEBUF</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,            <font color="#444444">/* struct: Control pagebuf parameters */</font>
+        <font color="#2040A0">VM_HUGETLB_PAGES</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,      <font color="#444444">/* int: Number of available Huge Pages */</font>
+        <font color="#2040A0">VM_SWAPPINESS</font><font color="#4444FF">=</font><font color="#FF0000">19</font>, <font color="#444444">/* Tendency to steal mapped memory */</font>
+        <font color="#2040A0">VM_LOWMEM_RESERVE_RATIO</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,<font color="#444444">/* reservation ratio for lower memory zones */</font>
+        <font color="#2040A0">VM_MIN_FREE_KBYTES</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,    <font color="#444444">/* Minimum free kilobytes to maintain */</font>
+        <font color="#2040A0">VM_MAX_MAP_COUNT</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,      <font color="#444444">/* int: Maximum number of mmaps/address-space */</font>
+        <font color="#2040A0">VM_LAPTOP_MODE</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,        <font color="#444444">/* vm laptop mode */</font>
+        <font color="#2040A0">VM_BLOCK_DUMP</font><font color="#4444FF">=</font><font color="#FF0000">24</font>, <font color="#444444">/* block dump mode */</font>
+        <font color="#2040A0">VM_HUGETLB_GROUP</font><font color="#4444FF">=</font><font color="#FF0000">25</font>,      <font color="#444444">/* permitted hugetlb group */</font>
+        <font color="#2040A0">VM_VFS_CACHE_PRESSURE</font><font color="#4444FF">=</font><font color="#FF0000">26</font>, <font color="#444444">/* dcache/icache reclaim pressure */</font>
+        <font color="#2040A0">VM_LEGACY_VA_LAYOUT</font><font color="#4444FF">=</font><font color="#FF0000">27</font>, <font color="#444444">/* legacy/compatibility virtual address space layout */</font>
+        <font color="#2040A0">VM_SWAP_TOKEN_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">28</font>, <font color="#444444">/* default time for token time out */</font>
+        <font color="#2040A0">VM_DROP_PAGECACHE</font><font color="#4444FF">=</font><font color="#FF0000">29</font>,     <font color="#444444">/* int: nuke lots of pagecache */</font>
+        <font color="#2040A0">VM_PERCPU_PAGELIST_FRACTION</font><font color="#4444FF">=</font><font color="#FF0000">30</font>,<font color="#444444">/* int: fraction of pages in each percpu_pagelist */</font>
+        <font color="#2040A0">VM_ZONE_RECLAIM_MODE</font><font color="#4444FF">=</font><font color="#FF0000">31</font>, <font color="#444444">/* reclaim local zone memory before going off node */</font>
+        <font color="#2040A0">VM_MIN_UNMAPPED</font><font color="#4444FF">=</font><font color="#FF0000">32</font>,       <font color="#444444">/* Set min percent of unmapped pages */</font>
+        <font color="#2040A0">VM_PANIC_ON_OOM</font><font color="#4444FF">=</font><font color="#FF0000">33</font>,       <font color="#444444">/* panic at out-of-memory */</font>
+        <font color="#2040A0">VM_VDSO_ENABLED</font><font color="#4444FF">=</font><font color="#FF0000">34</font>,       <font color="#444444">/* map VDSO into new processes? */</font>
+        <font color="#2040A0">VM_MIN_SLAB</font><font color="#4444FF">=</font><font color="#FF0000">35</font>,            <font color="#444444">/* Percent pages ignored by zone reclaim */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* CTL_NET names: */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_CORE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_ETHER</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_802</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_UNIX</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV4</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPX</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_ATALK</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_NETROM</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_AX25</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_BRIDGE</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_ROSE</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IPV6</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_X25</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_TR</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_DECNET</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_ECONET</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_SCTP</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_LLC</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_NETFILTER</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_DCCP</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_IRDA</font><font color="#4444FF">=</font><font color="#FF0000">412</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/kernel/random */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">RANDOM_POOLSIZE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">RANDOM_ENTROPY_COUNT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">RANDOM_READ_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">RANDOM_WRITE_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">RANDOM_BOOT_ID</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">RANDOM_UUID</font><font color="#4444FF">=</font><font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/kernel/pty */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">PTY_MAX</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">PTY_NR</font><font color="#4444FF">=</font><font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/bus/isa */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">BUS_ISA_MEM_BASE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">BUS_ISA_PORT_BASE</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">BUS_ISA_PORT_SHIFT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/core */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_CORE_WMEM_MAX</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_CORE_RMEM_MAX</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_CORE_WMEM_DEFAULT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_CORE_RMEM_DEFAULT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+<font color="#444444">/* was    NET_CORE_DESTROY_DELAY */</font>
+        <font color="#2040A0">NET_CORE_MAX_BACKLOG</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_CORE_FASTROUTE</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_CORE_MSG_COST</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_CORE_MSG_BURST</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_CORE_OPTMEM_MAX</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_CORE_HOT_LIST_LENGTH</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_CORE_DIVERT_VERSION</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_CORE_NO_CONG_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_CORE_NO_CONG</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_CORE_LO_CONG</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_CORE_MOD_CONG</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_CORE_DEV_WEIGHT</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_CORE_SOMAXCONN</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_CORE_BUDGET</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_CORE_AEVENT_ETIME</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_CORE_AEVENT_RSEQTH</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_CORE_WARNINGS</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ethernet */</font>
+
+<font color="#444444">/* /proc/sys/net/802 */</font>
+
+<font color="#444444">/* /proc/sys/net/unix */</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_UNIX_DESTROY_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_UNIX_DELETE_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_UNIX_MAX_DGRAM_QLEN</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/netfilter */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_NF_CONNTRACK_MAX</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_SYN_SENT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_SYN_RECV</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_ESTABLISHED</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_FIN_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_CLOSE_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_LAST_ACK</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_TIME_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_CLOSE</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_UDP_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_UDP_TIMEOUT_STREAM</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_ICMP_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_GENERIC_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_BUCKETS</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_LOG_INVALID</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_TIMEOUT_MAX_RETRANS</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_LOOSE</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_BE_LIBERAL</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_TCP_MAX_RETRANS</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_CLOSED</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_COOKIE_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_COOKIE_ECHOED</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_ESTABLISHED</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_SENT</font><font color="#4444FF">=</font><font color="#FF0000">24</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_RECD</font><font color="#4444FF">=</font><font color="#FF0000">25</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_ACK_SENT</font><font color="#4444FF">=</font><font color="#FF0000">26</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_COUNT</font><font color="#4444FF">=</font><font color="#FF0000">27</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_ICMPV6_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">28</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_FRAG6_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">29</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_FRAG6_LOW_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">30</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_FRAG6_HIGH_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">31</font>,
+        <font color="#2040A0">NET_NF_CONNTRACK_CHECKSUM</font><font color="#4444FF">=</font><font color="#FF0000">32</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ipv4 */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#444444">/* v2.0 compatibile variables */</font>
+        <font color="#2040A0">NET_IPV4_FORWARD</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV4_DYNADDR</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+
+        <font color="#2040A0">NET_IPV4_CONF</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV4_NEIGH</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV4_FIB_HASH</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_IPV4_NETFILTER</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+
+        <font color="#2040A0">NET_IPV4_TCP_TIMESTAMPS</font><font color="#4444FF">=</font><font color="#FF0000">33</font>,
+        <font color="#2040A0">NET_IPV4_TCP_WINDOW_SCALING</font><font color="#4444FF">=</font><font color="#FF0000">34</font>,
+        <font color="#2040A0">NET_IPV4_TCP_SACK</font><font color="#4444FF">=</font><font color="#FF0000">35</font>,
+        <font color="#2040A0">NET_IPV4_TCP_RETRANS_COLLAPSE</font><font color="#4444FF">=</font><font color="#FF0000">36</font>,
+        <font color="#2040A0">NET_IPV4_DEFAULT_TTL</font><font color="#4444FF">=</font><font color="#FF0000">37</font>,
+        <font color="#2040A0">NET_IPV4_AUTOCONFIG</font><font color="#4444FF">=</font><font color="#FF0000">38</font>,
+        <font color="#2040A0">NET_IPV4_NO_PMTU_DISC</font><font color="#4444FF">=</font><font color="#FF0000">39</font>,
+        <font color="#2040A0">NET_IPV4_TCP_SYN_RETRIES</font><font color="#4444FF">=</font><font color="#FF0000">40</font>,
+        <font color="#2040A0">NET_IPV4_IPFRAG_HIGH_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">41</font>,
+        <font color="#2040A0">NET_IPV4_IPFRAG_LOW_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">42</font>,
+        <font color="#2040A0">NET_IPV4_IPFRAG_TIME</font><font color="#4444FF">=</font><font color="#FF0000">43</font>,
+        <font color="#2040A0">NET_IPV4_TCP_MAX_KA_PROBES</font><font color="#4444FF">=</font><font color="#FF0000">44</font>,
+        <font color="#2040A0">NET_IPV4_TCP_KEEPALIVE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">45</font>,
+        <font color="#2040A0">NET_IPV4_TCP_KEEPALIVE_PROBES</font><font color="#4444FF">=</font><font color="#FF0000">46</font>,
+        <font color="#2040A0">NET_IPV4_TCP_RETRIES1</font><font color="#4444FF">=</font><font color="#FF0000">47</font>,
+        <font color="#2040A0">NET_IPV4_TCP_RETRIES2</font><font color="#4444FF">=</font><font color="#FF0000">48</font>,
+        <font color="#2040A0">NET_IPV4_TCP_FIN_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">49</font>,
+        <font color="#2040A0">NET_IPV4_IP_MASQ_DEBUG</font><font color="#4444FF">=</font><font color="#FF0000">50</font>,
+        <font color="#2040A0">NET_TCP_SYNCOOKIES</font><font color="#4444FF">=</font><font color="#FF0000">51</font>,
+        <font color="#2040A0">NET_TCP_STDURG</font><font color="#4444FF">=</font><font color="#FF0000">52</font>,
+        <font color="#2040A0">NET_TCP_RFC1337</font><font color="#4444FF">=</font><font color="#FF0000">53</font>,
+        <font color="#2040A0">NET_TCP_SYN_TAILDROP</font><font color="#4444FF">=</font><font color="#FF0000">54</font>,
+        <font color="#2040A0">NET_TCP_MAX_SYN_BACKLOG</font><font color="#4444FF">=</font><font color="#FF0000">55</font>,
+        <font color="#2040A0">NET_IPV4_LOCAL_PORT_RANGE</font><font color="#4444FF">=</font><font color="#FF0000">56</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_ECHO_IGNORE_ALL</font><font color="#4444FF">=</font><font color="#FF0000">57</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_ECHO_IGNORE_BROADCASTS</font><font color="#4444FF">=</font><font color="#FF0000">58</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_SOURCEQUENCH_RATE</font><font color="#4444FF">=</font><font color="#FF0000">59</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_DESTUNREACH_RATE</font><font color="#4444FF">=</font><font color="#FF0000">60</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_TIMEEXCEED_RATE</font><font color="#4444FF">=</font><font color="#FF0000">61</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_PARAMPROB_RATE</font><font color="#4444FF">=</font><font color="#FF0000">62</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_ECHOREPLY_RATE</font><font color="#4444FF">=</font><font color="#FF0000">63</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_IGNORE_BOGUS_ERROR_RESPONSES</font><font color="#4444FF">=</font><font color="#FF0000">64</font>,
+        <font color="#2040A0">NET_IPV4_IGMP_MAX_MEMBERSHIPS</font><font color="#4444FF">=</font><font color="#FF0000">65</font>,
+        <font color="#2040A0">NET_TCP_TW_RECYCLE</font><font color="#4444FF">=</font><font color="#FF0000">66</font>,
+        <font color="#2040A0">NET_IPV4_ALWAYS_DEFRAG</font><font color="#4444FF">=</font><font color="#FF0000">67</font>,
+        <font color="#2040A0">NET_IPV4_TCP_KEEPALIVE_INTVL</font><font color="#4444FF">=</font><font color="#FF0000">68</font>,
+        <font color="#2040A0">NET_IPV4_INET_PEER_THRESHOLD</font><font color="#4444FF">=</font><font color="#FF0000">69</font>,
+        <font color="#2040A0">NET_IPV4_INET_PEER_MINTTL</font><font color="#4444FF">=</font><font color="#FF0000">70</font>,
+        <font color="#2040A0">NET_IPV4_INET_PEER_MAXTTL</font><font color="#4444FF">=</font><font color="#FF0000">71</font>,
+        <font color="#2040A0">NET_IPV4_INET_PEER_GC_MINTIME</font><font color="#4444FF">=</font><font color="#FF0000">72</font>,
+        <font color="#2040A0">NET_IPV4_INET_PEER_GC_MAXTIME</font><font color="#4444FF">=</font><font color="#FF0000">73</font>,
+        <font color="#2040A0">NET_TCP_ORPHAN_RETRIES</font><font color="#4444FF">=</font><font color="#FF0000">74</font>,
+        <font color="#2040A0">NET_TCP_ABORT_ON_OVERFLOW</font><font color="#4444FF">=</font><font color="#FF0000">75</font>,
+        <font color="#2040A0">NET_TCP_SYNACK_RETRIES</font><font color="#4444FF">=</font><font color="#FF0000">76</font>,
+        <font color="#2040A0">NET_TCP_MAX_ORPHANS</font><font color="#4444FF">=</font><font color="#FF0000">77</font>,
+        <font color="#2040A0">NET_TCP_MAX_TW_BUCKETS</font><font color="#4444FF">=</font><font color="#FF0000">78</font>,
+        <font color="#2040A0">NET_TCP_FACK</font><font color="#4444FF">=</font><font color="#FF0000">79</font>,
+        <font color="#2040A0">NET_TCP_REORDERING</font><font color="#4444FF">=</font><font color="#FF0000">80</font>,
+        <font color="#2040A0">NET_TCP_ECN</font><font color="#4444FF">=</font><font color="#FF0000">81</font>,
+        <font color="#2040A0">NET_TCP_DSACK</font><font color="#4444FF">=</font><font color="#FF0000">82</font>,
+        <font color="#2040A0">NET_TCP_MEM</font><font color="#4444FF">=</font><font color="#FF0000">83</font>,
+        <font color="#2040A0">NET_TCP_WMEM</font><font color="#4444FF">=</font><font color="#FF0000">84</font>,
+        <font color="#2040A0">NET_TCP_RMEM</font><font color="#4444FF">=</font><font color="#FF0000">85</font>,
+        <font color="#2040A0">NET_TCP_APP_WIN</font><font color="#4444FF">=</font><font color="#FF0000">86</font>,
+        <font color="#2040A0">NET_TCP_ADV_WIN_SCALE</font><font color="#4444FF">=</font><font color="#FF0000">87</font>,
+        <font color="#2040A0">NET_IPV4_NONLOCAL_BIND</font><font color="#4444FF">=</font><font color="#FF0000">88</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_RATELIMIT</font><font color="#4444FF">=</font><font color="#FF0000">89</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_RATEMASK</font><font color="#4444FF">=</font><font color="#FF0000">90</font>,
+        <font color="#2040A0">NET_TCP_TW_REUSE</font><font color="#4444FF">=</font><font color="#FF0000">91</font>,
+        <font color="#2040A0">NET_TCP_FRTO</font><font color="#4444FF">=</font><font color="#FF0000">92</font>,
+        <font color="#2040A0">NET_TCP_LOW_LATENCY</font><font color="#4444FF">=</font><font color="#FF0000">93</font>,
+        <font color="#2040A0">NET_IPV4_IPFRAG_SECRET_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">94</font>,
+        <font color="#2040A0">NET_IPV4_IGMP_MAX_MSF</font><font color="#4444FF">=</font><font color="#FF0000">96</font>,
+        <font color="#2040A0">NET_TCP_NO_METRICS_SAVE</font><font color="#4444FF">=</font><font color="#FF0000">97</font>,
+        <font color="#2040A0">NET_TCP_DEFAULT_WIN_SCALE</font><font color="#4444FF">=</font><font color="#FF0000">105</font>,
+        <font color="#2040A0">NET_TCP_MODERATE_RCVBUF</font><font color="#4444FF">=</font><font color="#FF0000">106</font>,
+        <font color="#2040A0">NET_TCP_TSO_WIN_DIVISOR</font><font color="#4444FF">=</font><font color="#FF0000">107</font>,
+        <font color="#2040A0">NET_TCP_BIC_BETA</font><font color="#4444FF">=</font><font color="#FF0000">108</font>,
+        <font color="#2040A0">NET_IPV4_ICMP_ERRORS_USE_INBOUND_IFADDR</font><font color="#4444FF">=</font><font color="#FF0000">109</font>,
+        <font color="#2040A0">NET_TCP_CONG_CONTROL</font><font color="#4444FF">=</font><font color="#FF0000">110</font>,
+        <font color="#2040A0">NET_TCP_ABC</font><font color="#4444FF">=</font><font color="#FF0000">111</font>,
+        <font color="#2040A0">NET_IPV4_IPFRAG_MAX_DIST</font><font color="#4444FF">=</font><font color="#FF0000">112</font>,
+        <font color="#2040A0">NET_TCP_MTU_PROBING</font><font color="#4444FF">=</font><font color="#FF0000">113</font>,
+        <font color="#2040A0">NET_TCP_BASE_MSS</font><font color="#4444FF">=</font><font color="#FF0000">114</font>,
+        <font color="#2040A0">NET_IPV4_TCP_WORKAROUND_SIGNED_WINDOWS</font><font color="#4444FF">=</font><font color="#FF0000">115</font>,
+        <font color="#2040A0">NET_TCP_DMA_COPYBREAK</font><font color="#4444FF">=</font><font color="#FF0000">116</font>,
+        <font color="#2040A0">NET_TCP_SLOW_START_AFTER_IDLE</font><font color="#4444FF">=</font><font color="#FF0000">117</font>,
+        <font color="#2040A0">NET_CIPSOV4_CACHE_ENABLE</font><font color="#4444FF">=</font><font color="#FF0000">118</font>,
+        <font color="#2040A0">NET_CIPSOV4_CACHE_BUCKET_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">119</font>,
+        <font color="#2040A0">NET_CIPSOV4_RBM_OPTFMT</font><font color="#4444FF">=</font><font color="#FF0000">120</font>,
+        <font color="#2040A0">NET_CIPSOV4_RBM_STRICTVALID</font><font color="#4444FF">=</font><font color="#FF0000">121</font>,
+        <font color="#2040A0">NET_TCP_AVAIL_CONG_CONTROL</font><font color="#4444FF">=</font><font color="#FF0000">122</font>,
+        <font color="#2040A0">NET_TCP_ALLOWED_CONG_CONTROL</font><font color="#4444FF">=</font><font color="#FF0000">123</font>,
+        <font color="#2040A0">NET_TCP_MAX_SSTHRESH</font><font color="#4444FF">=</font><font color="#FF0000">124</font>,
+        <font color="#2040A0">NET_TCP_FRTO_RESPONSE</font><font color="#4444FF">=</font><font color="#FF0000">125</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV4_ROUTE_FLUSH</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_MIN_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">2</font>, <font color="#444444">/* obsolete since 2.6.25 */</font>
+        <font color="#2040A0">NET_IPV4_ROUTE_MAX_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">3</font>, <font color="#444444">/* obsolete since 2.6.25 */</font>
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_MAX_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_MIN_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_REDIRECT_LOAD</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_REDIRECT_NUMBER</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_REDIRECT_SILENCE</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_ERROR_COST</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_ERROR_BURST</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_ELASTICITY</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_MTU_EXPIRES</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_MIN_PMTU</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_MIN_ADVMSS</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_SECRET_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV4_ROUTE_GC_MIN_INTERVAL_MS</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_PROTO_CONF_ALL</font><font color="#4444FF">=</font><font color="#4444FF">-</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_PROTO_CONF_DEFAULT</font><font color="#4444FF">=</font><font color="#4444FF">-</font><font color="#FF0000">3</font>
+
+        <font color="#444444">/* And device ifindices ... */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV4_CONF_FORWARDING</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPV4_CONF_MC_FORWARDING</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_IPV4_CONF_PROXY_ARP</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ACCEPT_REDIRECTS</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV4_CONF_SECURE_REDIRECTS</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPV4_CONF_SEND_REDIRECTS</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IPV4_CONF_SHARED_MEDIA</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IPV4_CONF_RP_FILTER</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ACCEPT_SOURCE_ROUTE</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IPV4_CONF_BOOTP_RELAY</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_IPV4_CONF_LOG_MARTIANS</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IPV4_CONF_TAG</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ARPFILTER</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_IPV4_CONF_MEDIUM_ID</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_IPV4_CONF_NOXFRM</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_IPV4_CONF_NOPOLICY</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV4_CONF_FORCE_IGMP_VERSION</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ARP_ANNOUNCE</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ARP_IGNORE</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_IPV4_CONF_PROMOTE_SECONDARIES</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ARP_ACCEPT</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_IPV4_CONF_ARP_NOTIFY</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+        <font color="#2040A0">NET_IPV4_CONF_SRC_VMARK</font><font color="#4444FF">=</font><font color="#FF0000">24</font>,
+        <font color="#2040A0">__NET_IPV4_CONF_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ipv4/netfilter */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_MAX</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_SYN_SENT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_SYN_RECV</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_ESTABLISHED</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_FIN_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_CLOSE_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_LAST_ACK</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_TIME_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_CLOSE</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_UDP_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_UDP_TIMEOUT_STREAM</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_ICMP_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_GENERIC_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_BUCKETS</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_LOG_INVALID</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_TIMEOUT_MAX_RETRANS</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_LOOSE</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_BE_LIBERAL</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_TCP_MAX_RETRANS</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_CLOSED</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_COOKIE_WAIT</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_COOKIE_ECHOED</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_ESTABLISHED</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_SENT</font><font color="#4444FF">=</font><font color="#FF0000">24</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_RECD</font><font color="#4444FF">=</font><font color="#FF0000">25</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_SCTP_TIMEOUT_SHUTDOWN_ACK_SENT</font><font color="#4444FF">=</font><font color="#FF0000">26</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_COUNT</font><font color="#4444FF">=</font><font color="#FF0000">27</font>,
+        <font color="#2040A0">NET_IPV4_NF_CONNTRACK_CHECKSUM</font><font color="#4444FF">=</font><font color="#FF0000">28</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+ 
+<font color="#444444">/* /proc/sys/net/ipv6 */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV6_CONF</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV6_NEIGH</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV6_ICMP</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_IPV6_BINDV6ONLY</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_IPV6_IP6FRAG_HIGH_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_IPV6_IP6FRAG_LOW_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+        <font color="#2040A0">NET_IPV6_IP6FRAG_TIME</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,
+        <font color="#2040A0">NET_IPV6_IP6FRAG_SECRET_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">24</font>,
+        <font color="#2040A0">NET_IPV6_MLD_MAX_MSF</font><font color="#4444FF">=</font><font color="#FF0000">25</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV6_ROUTE_FLUSH</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_THRESH</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_MAX_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_MIN_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_ELASTICITY</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_MTU_EXPIRES</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_MIN_ADVMSS</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IPV6_ROUTE_GC_MIN_INTERVAL_MS</font><font color="#4444FF">=</font><font color="#FF0000">10</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV6_FORWARDING</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPV6_HOP_LIMIT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_IPV6_MTU</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_RA</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_REDIRECTS</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IPV6_AUTOCONF</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IPV6_DAD_TRANSMITS</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IPV6_RTR_SOLICITS</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IPV6_RTR_SOLICIT_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IPV6_RTR_SOLICIT_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_IPV6_USE_TEMPADDR</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IPV6_TEMP_VALID_LFT</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_IPV6_TEMP_PREFERED_LFT</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_IPV6_REGEN_MAX_RETRY</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_IPV6_MAX_DESYNC_FACTOR</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_IPV6_MAX_ADDRESSES</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_IPV6_FORCE_MLD_VERSION</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_RA_DEFRTR</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_RA_PINFO</font><font color="#4444FF">=</font><font color="#FF0000">19</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_RA_RTR_PREF</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,
+        <font color="#2040A0">NET_IPV6_RTR_PROBE_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">21</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_RA_RT_INFO_MAX_PLEN</font><font color="#4444FF">=</font><font color="#FF0000">22</font>,
+        <font color="#2040A0">NET_IPV6_PROXY_NDP</font><font color="#4444FF">=</font><font color="#FF0000">23</font>,
+        <font color="#2040A0">NET_IPV6_ACCEPT_SOURCE_ROUTE</font><font color="#4444FF">=</font><font color="#FF0000">25</font>,
+        <font color="#2040A0">__NET_IPV6_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ipv6/icmp */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPV6_ICMP_RATELIMIT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/&lt;protocol&gt;/neigh/&lt;dev&gt; */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_NEIGH_MCAST_SOLICIT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_NEIGH_UCAST_SOLICIT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_NEIGH_APP_SOLICIT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_NEIGH_RETRANS_TIME</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_NEIGH_REACHABLE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_NEIGH_DELAY_PROBE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_NEIGH_GC_STALE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_NEIGH_UNRES_QLEN</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_NEIGH_PROXY_QLEN</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_NEIGH_ANYCAST_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_NEIGH_PROXY_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_NEIGH_LOCKTIME</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_NEIGH_GC_INTERVAL</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_NEIGH_GC_THRESH1</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_NEIGH_GC_THRESH2</font><font color="#4444FF">=</font><font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_NEIGH_GC_THRESH3</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_NEIGH_RETRANS_TIME_MS</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,
+        <font color="#2040A0">NET_NEIGH_REACHABLE_TIME_MS</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,
+        <font color="#2040A0">__NET_NEIGH_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/dccp */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_DCCP_DEFAULT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ipx */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IPX_PPROP_BROADCASTING</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IPX_FORWARDING</font><font color="#4444FF">=</font><font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/llc */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_LLC2</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_LLC_STATION</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/llc/llc2 */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_LLC2_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/llc/station */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_LLC_STATION_ACK_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/llc/llc2/timeout */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_LLC2_ACK_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_LLC2_P_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_LLC2_REJ_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_LLC2_BUSY_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/appletalk */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_ATALK_AARP_EXPIRY_TIME</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_ATALK_AARP_TICK_TIME</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_ATALK_AARP_RETRANSMIT_LIMIT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_ATALK_AARP_RESOLVE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">4</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* /proc/sys/net/netrom */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_NETROM_DEFAULT_PATH_QUALITY</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_NETROM_OBSOLESCENCE_COUNT_INITIALISER</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_NETROM_NETWORK_TTL_INITIALISER</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_MAXIMUM_TRIES</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_ACKNOWLEDGE_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_BUSY_DELAY</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_REQUESTED_WINDOW_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_NETROM_TRANSPORT_NO_ACTIVITY_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_NETROM_ROUTING_CONTROL</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_NETROM_LINK_FAILS_COUNT</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_NETROM_RESET</font><font color="#4444FF">=</font><font color="#FF0000">12</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/ax25 */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_AX25_IP_DEFAULT_MODE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_AX25_DEFAULT_MODE</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_AX25_BACKOFF_TYPE</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_AX25_CONNECT_MODE</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_AX25_STANDARD_WINDOW</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_AX25_EXTENDED_WINDOW</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_AX25_T1_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_AX25_T2_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_AX25_T3_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_AX25_IDLE_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_AX25_N2</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_AX25_PACLEN</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_AX25_PROTOCOL</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_AX25_DAMA_SLAVE_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">14</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/rose */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_ROSE_RESTART_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_ROSE_CALL_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_ROSE_RESET_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_ROSE_CLEAR_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_ROSE_ACK_HOLD_BACK_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_ROSE_ROUTING_CONTROL</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_ROSE_LINK_FAIL_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_ROSE_MAX_VCS</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_ROSE_WINDOW_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_ROSE_NO_ACTIVITY_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">10</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/x25 */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_X25_RESTART_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_X25_CALL_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_X25_RESET_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_X25_CLEAR_REQUEST_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_X25_ACK_HOLD_BACK_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_X25_FORWARD</font><font color="#4444FF">=</font><font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/token-ring */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_TR_RIF_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">1</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/decnet/ */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_DECNET_NODE_TYPE</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_DECNET_NODE_ADDRESS</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_DECNET_NODE_NAME</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_DECNET_DEFAULT_DEVICE</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_DECNET_TIME_WAIT</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_DECNET_DN_COUNT</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_DECNET_DI_COUNT</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_DECNET_DR_COUNT</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_DECNET_DST_GC_INTERVAL</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_DECNET_CONF</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_DECNET_NO_FC_MAX_CWND</font> <font color="#4444FF">=</font> <font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_DECNET_MEM</font> <font color="#4444FF">=</font> <font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_DECNET_RMEM</font> <font color="#4444FF">=</font> <font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_DECNET_WMEM</font> <font color="#4444FF">=</font> <font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_DECNET_DEBUG_LEVEL</font> <font color="#4444FF">=</font> <font color="#FF0000">255</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/decnet/conf/&lt;dev&gt; */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_DECNET_CONF_LOOPBACK</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DDCMP</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_DECNET_CONF_PPP</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_DECNET_CONF_X25</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_DECNET_CONF_GRE</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_DECNET_CONF_ETHER</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">7</font>
+
+        <font color="#444444">/* ... and ifindex of devices */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/decnet/conf/&lt;dev&gt;/ */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_DECNET_CONF_DEV_PRIORITY</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_T1</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_T2</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_T3</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_FORWARDING</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_BLKSIZE</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_DECNET_CONF_DEV_STATE</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/sctp */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_SCTP_RTO_INITIAL</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_SCTP_RTO_MIN</font>     <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_SCTP_RTO_MAX</font>     <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_SCTP_RTO_ALPHA</font>   <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_SCTP_RTO_BETA</font>    <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_SCTP_VALID_COOKIE_LIFE</font>       <font color="#4444FF">=</font>  <font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_SCTP_ASSOCIATION_MAX_RETRANS</font> <font color="#4444FF">=</font>  <font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_SCTP_PATH_MAX_RETRANS</font>        <font color="#4444FF">=</font>  <font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_SCTP_MAX_INIT_RETRANSMITS</font>    <font color="#4444FF">=</font>  <font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_SCTP_HB_INTERVAL</font>             <font color="#4444FF">=</font> <font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_SCTP_PRESERVE_ENABLE</font>         <font color="#4444FF">=</font> <font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_SCTP_MAX_BURST</font>               <font color="#4444FF">=</font> <font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_SCTP_ADDIP_ENABLE</font>               <font color="#4444FF">=</font> <font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_SCTP_PRSCTP_ENABLE</font>              <font color="#4444FF">=</font> <font color="#FF0000">14</font>,
+        <font color="#2040A0">NET_SCTP_SNDBUF_POLICY</font>              <font color="#4444FF">=</font> <font color="#FF0000">15</font>,
+        <font color="#2040A0">NET_SCTP_SACK_TIMEOUT</font>               <font color="#4444FF">=</font> <font color="#FF0000">16</font>,
+        <font color="#2040A0">NET_SCTP_RCVBUF_POLICY</font>              <font color="#4444FF">=</font> <font color="#FF0000">17</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/net/bridge */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_BRIDGE_NF_CALL_ARPTABLES</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_BRIDGE_NF_CALL_IPTABLES</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_BRIDGE_NF_CALL_IP6TABLES</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_BRIDGE_NF_FILTER_VLAN_TAGGED</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_BRIDGE_NF_FILTER_PPPOE_TAGGED</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* proc/sys/net/irda */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NET_IRDA_DISCOVERY</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">NET_IRDA_DEVNAME</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">NET_IRDA_DEBUG</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">NET_IRDA_FAST_POLL</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">NET_IRDA_DISCOVERY_SLOTS</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">NET_IRDA_DISCOVERY_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">NET_IRDA_SLOT_TIMEOUT</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+        <font color="#2040A0">NET_IRDA_MAX_BAUD_RATE</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">NET_IRDA_MIN_TX_TURN_TIME</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,
+        <font color="#2040A0">NET_IRDA_MAX_TX_DATA_SIZE</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,
+        <font color="#2040A0">NET_IRDA_MAX_TX_WINDOW</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,
+        <font color="#2040A0">NET_IRDA_MAX_NOREPLY_TIME</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,
+        <font color="#2040A0">NET_IRDA_WARN_NOREPLY_TIME</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,
+        <font color="#2040A0">NET_IRDA_LAP_KEEPALIVE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">14</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* CTL_FS names: */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">FS_NRINODE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,     <font color="#444444">/* int:current number of allocated inodes */</font>
+        <font color="#2040A0">FS_STATINODE</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">FS_MAXINODE</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,    <font color="#444444">/* int:maximum number of inodes that can be allocated */</font>
+        <font color="#2040A0">FS_NRDQUOT</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,     <font color="#444444">/* int:current number of allocated dquots */</font>
+        <font color="#2040A0">FS_MAXDQUOT</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,    <font color="#444444">/* int:maximum number of dquots that can be allocated */</font>
+        <font color="#2040A0">FS_NRFILE</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,      <font color="#444444">/* int:current number of allocated filedescriptors */</font>
+        <font color="#2040A0">FS_MAXFILE</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,     <font color="#444444">/* int:maximum number of filedescriptors that can be allocated */</font>
+        <font color="#2040A0">FS_DENTRY</font><font color="#4444FF">=</font><font color="#FF0000">8</font>,
+        <font color="#2040A0">FS_NRSUPER</font><font color="#4444FF">=</font><font color="#FF0000">9</font>,     <font color="#444444">/* int:current number of allocated super_blocks */</font>
+        <font color="#2040A0">FS_MAXSUPER</font><font color="#4444FF">=</font><font color="#FF0000">10</font>,   <font color="#444444">/* int:maximum number of super_blocks that can be allocated */</font>
+        <font color="#2040A0">FS_OVERFLOWUID</font><font color="#4444FF">=</font><font color="#FF0000">11</font>,        <font color="#444444">/* int: overflow UID */</font>
+        <font color="#2040A0">FS_OVERFLOWGID</font><font color="#4444FF">=</font><font color="#FF0000">12</font>,        <font color="#444444">/* int: overflow GID */</font>
+        <font color="#2040A0">FS_LEASES</font><font color="#4444FF">=</font><font color="#FF0000">13</font>,     <font color="#444444">/* int: leases enabled */</font>
+        <font color="#2040A0">FS_DIR_NOTIFY</font><font color="#4444FF">=</font><font color="#FF0000">14</font>, <font color="#444444">/* int: directory notification enabled */</font>
+        <font color="#2040A0">FS_LEASE_TIME</font><font color="#4444FF">=</font><font color="#FF0000">15</font>, <font color="#444444">/* int: maximum time to wait for a lease break */</font>
+        <font color="#2040A0">FS_DQSTATS</font><font color="#4444FF">=</font><font color="#FF0000">16</font>,    <font color="#444444">/* disc quota usage statistics and control */</font>
+        <font color="#2040A0">FS_XFS</font><font color="#4444FF">=</font><font color="#FF0000">17</font>,        <font color="#444444">/* struct: control xfs parameters */</font>
+        <font color="#2040A0">FS_AIO_NR</font><font color="#4444FF">=</font><font color="#FF0000">18</font>,     <font color="#444444">/* current system-wide number of aio requests */</font>
+        <font color="#2040A0">FS_AIO_MAX_NR</font><font color="#4444FF">=</font><font color="#FF0000">19</font>, <font color="#444444">/* system-wide maximum number of aio requests */</font>
+        <font color="#2040A0">FS_INOTIFY</font><font color="#4444FF">=</font><font color="#FF0000">20</font>,    <font color="#444444">/* inotify submenu */</font>
+        <font color="#2040A0">FS_OCFS2</font><font color="#4444FF">=</font><font color="#FF0000">988</font>,     <font color="#444444">/* ocfs2 */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/fs/quota/ */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">FS_DQ_LOOKUPS</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+        <font color="#2040A0">FS_DQ_DROPS</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+        <font color="#2040A0">FS_DQ_READS</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+        <font color="#2040A0">FS_DQ_WRITES</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+        <font color="#2040A0">FS_DQ_CACHE_HITS</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+        <font color="#2040A0">FS_DQ_ALLOCATED</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+        <font color="#2040A0">FS_DQ_FREE</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,
+        <font color="#2040A0">FS_DQ_SYNCS</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,
+        <font color="#2040A0">FS_DQ_WARNINGS</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* CTL_DEBUG names: */</font>
+
+<font color="#444444">/* CTL_DEV names: */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_CDROM</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_HWMON</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">DEV_PARPORT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">DEV_RAID</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">DEV_MAC_HID</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">DEV_SCSI</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">DEV_IPMI</font><font color="#4444FF">=</font><font color="#FF0000">7</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/cdrom */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_CDROM_INFO</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_CDROM_AUTOCLOSE</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">DEV_CDROM_AUTOEJECT</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">DEV_CDROM_DEBUG</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">DEV_CDROM_LOCK</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">DEV_CDROM_CHECK_MEDIA</font><font color="#4444FF">=</font><font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/parport */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_PARPORT_DEFAULT</font><font color="#4444FF">=</font><font color="#4444FF">-</font><font color="#FF0000">3</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/raid */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_RAID_SPEED_LIMIT_MIN</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_RAID_SPEED_LIMIT_MAX</font><font color="#4444FF">=</font><font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/parport/default */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_PARPORT_DEFAULT_TIMESLICE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_PARPORT_DEFAULT_SPINTIME</font><font color="#4444FF">=</font><font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/parport/parport n */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_PARPORT_SPINTIME</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_PARPORT_BASE_ADDR</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">DEV_PARPORT_IRQ</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">DEV_PARPORT_DMA</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">DEV_PARPORT_MODES</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">DEV_PARPORT_DEVICES</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,
+        <font color="#2040A0">DEV_PARPORT_AUTOPROBE</font><font color="#4444FF">=</font><font color="#FF0000">16</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/parport/parport n/devices/ */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_PARPORT_DEVICES_ACTIVE</font><font color="#4444FF">=</font><font color="#4444FF">-</font><font color="#FF0000">3</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/parport/parport n/devices/device n */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_PARPORT_DEVICE_TIMESLICE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/mac_hid */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_MAC_HID_KEYBOARD_SENDS_LINUX_KEYCODES</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+        <font color="#2040A0">DEV_MAC_HID_KEYBOARD_LOCK_KEYCODES</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,
+        <font color="#2040A0">DEV_MAC_HID_MOUSE_BUTTON_EMULATION</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,
+        <font color="#2040A0">DEV_MAC_HID_MOUSE_BUTTON2_KEYCODE</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,
+        <font color="#2040A0">DEV_MAC_HID_MOUSE_BUTTON3_KEYCODE</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,
+        <font color="#2040A0">DEV_MAC_HID_ADB_MOUSE_SENDS_KEYCODES</font><font color="#4444FF">=</font><font color="#FF0000">6</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/scsi */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_SCSI_LOGGING_LEVEL</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/dev/ipmi */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">DEV_IPMI_POWEROFF_POWERCYCLE</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* /proc/sys/abi */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ABI_DEFHANDLER_COFF</font><font color="#4444FF">=</font><font color="#FF0000">1</font>,    <font color="#444444">/* default handler for coff binaries */</font>
+        <font color="#2040A0">ABI_DEFHANDLER_ELF</font><font color="#4444FF">=</font><font color="#FF0000">2</font>,     <font color="#444444">/* default handler for ELF binaries */</font>
+        <font color="#2040A0">ABI_DEFHANDLER_LCALL7</font><font color="#4444FF">=</font><font color="#FF0000">3</font>,<font color="#444444">/* default handler for procs using lcall7 */</font>
+        <font color="#2040A0">ABI_DEFHANDLER_LIBCSO</font><font color="#4444FF">=</font><font color="#FF0000">4</font>,<font color="#444444">/* default handler for an libc.so ELF interp */</font>
+        <font color="#2040A0">ABI_TRACE</font><font color="#4444FF">=</font><font color="#FF0000">5</font>,              <font color="#444444">/* tracing flags */</font>
+        <font color="#2040A0">ABI_FAKE_UTSNAME</font><font color="#4444FF">=</font><font color="#FF0000">6</font>,       <font color="#444444">/* fake target utsname information */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _LINUX_SYSCTL_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

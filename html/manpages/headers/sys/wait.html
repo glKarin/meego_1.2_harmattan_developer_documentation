@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>wait.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-1994,1996-2001,2003,2004,2005,2007
+        Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      POSIX Standard: 3.2.1 Wait for Process Termination      &lt;sys/wait.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_WAIT_H</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_WAIT_H     1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;signal.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/resource.h&gt;</font></strong></font>
+
+<font color="#444444">/* These macros could also be defined in &lt;stdlib.h&gt;.  */</font>
+<font color="#0000FF"><strong>#if !defined _STDLIB_H || !defined __USE_XOPEN</strong></font>
+<font color="#444444">/* This will define the `W*' macros for the flag
+   bits to `waitpid', `wait3', and `wait4'.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/waitflags.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># ifdef    __USE_BSD</strong></font>
+
+<font color="#444444">/* Lots of hair to allow traditional BSD use of `union wait'
+   as well as POSIX.1 use of `int' for the status word.  */</font>
+
+<font color="#0000FF"><strong>#  if defined __GNUC__ &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_INT(status) \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>union</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">__typeof</font><font color="#4444FF">(</font><font color="#2040A0">status</font><font color="#4444FF">)</font> <font color="#2040A0">__in</font><font color="#4444FF">;</font> <strong>int</strong> <font color="#2040A0">__i</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font> \
+                   <font color="#4444FF"><strong>{</strong></font> .<font color="#2040A0">__in</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">status</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font>.<font color="#2040A0">__i</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_INT(status)      (*(__const int *) &amp;(status))</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#444444">/* This is the type of the argument to `wait'.  The funky union
+   causes redeclarations with ether `int *' or `union wait *' to be
+   allowed without complaint.  __WAIT_STATUS_DEFN is the type used in
+   the actual function definitions.  */</font>
+
+<font color="#0000FF"><strong>#  if !defined __GNUC__ || __GNUC__ &lt; 2 || defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS   void *</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS_DEFN      void *</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#444444">/* This works in GCC 2.6.1 and later.  */</font>
+<strong>typedef</strong> <strong>union</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>union</strong> <font color="#2040A0">wait</font> <font color="#4444FF">*</font><font color="#2040A0">__uptr</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__iptr</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__WAIT_STATUS</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__transparent_union__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS_DEFN      int *</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong># else<font color="#444444"> /* Don't use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#  define __WAIT_INT(status)       (status)</strong></font>
+<font color="#0000FF"><strong>#  define __WAIT_STATUS            int *</strong></font>
+<font color="#0000FF"><strong>#  define __WAIT_STATUS_DEFN       int *</strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#444444">/* This will define all the `__W*' macros.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/waitstatus.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># define WEXITSTATUS(status)       __WEXITSTATUS(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WTERMSIG(status)  __WTERMSIG(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WSTOPSIG(status)  __WSTOPSIG(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFEXITED(status) __WIFEXITED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFSIGNALED(status)       __WIFSIGNALED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFSTOPPED(status)        __WIFSTOPPED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># ifdef __WIFCONTINUED</strong></font>
+<font color="#0000FF"><strong>#  define WIFCONTINUED(status)     __WIFCONTINUED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* &lt;stdlib.h&gt; not included.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#0000FF"><strong># define WCOREFLAG         __WCOREFLAG</strong></font>
+<font color="#0000FF"><strong># define WCOREDUMP(status) __WCOREDUMP(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define W_EXITCODE(ret, sig)      __W_EXITCODE(ret, sig)</strong></font>
+<font color="#0000FF"><strong># define W_STOPCODE(sig)   __W_STOPCODE(sig)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The following values are used by the `waitid' function.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<strong>typedef</strong> <strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">P_ALL</font>,           <font color="#444444">/* Wait for any child.  */</font>
+  <font color="#2040A0">P_PID</font>,           <font color="#444444">/* Wait for specified process.  */</font>
+  <font color="#2040A0">P_PGID</font>           <font color="#444444">/* Wait for members of process group.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">idtype_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Wait for a child to die.  When one does, put its status in *STAT_LOC
+   and return its process ID.  For errors, return (pid_t) -1.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">wait</font> <font color="#4444FF">(</font><font color="#2040A0">__WAIT_STATUS</font> <font color="#2040A0">__stat_loc</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* Special values for the PID argument to `waitpid' and `wait4'.  */</font>
+<font color="#0000FF"><strong># define WAIT_ANY  (-1)<font color="#444444">      /* Any process.  */</font></strong></font>
+<font color="#0000FF"><strong># define WAIT_MYPGRP       0<font color="#444444"> /* Any process in my process group.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Wait for a child matching PID to die.
+   If PID is greater than 0, match any process whose process ID is PID.
+   If PID is (pid_t) -1, match any process.
+   If PID is (pid_t) 0, match any process with the
+   same process group as the current process.
+   If PID is less than -1, match any process whose
+   process group is the absolute value of PID.
+   If the WNOHANG bit is set in OPTIONS, and that child
+   is not already dead, return (pid_t) 0.  If successful,
+   return PID and store the dead child's status in STAT_LOC.
+   Return (pid_t) -1 for errors.  If the WUNTRACED bit is
+   set in OPTIONS, return status for stopped children; otherwise don't.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">waitpid</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__stat_loc</font>, <strong>int</strong> <font color="#2040A0">__options</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># define __need_siginfo_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/siginfo.h&gt;</font></strong></font>
+<font color="#444444">/* Wait for a childing matching IDTYPE and ID to change the status and
+   place appropriate information in *INFOP.
+   If IDTYPE is P_PID, match any process whose process ID is ID.
+   If IDTYPE is P_PGID, match any process whose process group is ID.
+   If IDTYPE is P_ALL, match any process.
+   If the WNOHANG bit is set in OPTIONS, and that child
+   is not already dead, clear *INFOP and return 0.  If successful, store
+   exit code and status in *INFOP.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">waitid</font> <font color="#4444FF">(</font><font color="#2040A0">idtype_t</font> <font color="#2040A0">__idtype</font>, <font color="#2040A0">__id_t</font> <font color="#2040A0">__id</font>, <font color="#2040A0">siginfo_t</font> <font color="#4444FF">*</font><font color="#2040A0">__infop</font>,
+                   <strong>int</strong> <font color="#2040A0">__options</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* This being here makes the prototypes valid whether or not
+   we have already included &lt;sys/resource.h&gt; to define `struct rusage'.  */</font>
+<strong>struct</strong> <font color="#2040A0">rusage</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait for a child to exit.  When one does, put its status in *STAT_LOC and
+   return its process ID.  For errors return (pid_t) -1.  If USAGE is not
+   nil, store information about the child's resource usage there.  If the
+   WUNTRACED bit is set in OPTIONS, return status for stopped children;
+   otherwise don't.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">wait3</font> <font color="#4444FF">(</font><font color="#2040A0">__WAIT_STATUS</font> <font color="#2040A0">__stat_loc</font>, <strong>int</strong> <font color="#2040A0">__options</font>,
+                      <strong>struct</strong> <font color="#2040A0">rusage</font> <font color="#4444FF">*</font> <font color="#2040A0">__usage</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* PID is like waitpid.  Other args are like wait3.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">wait4</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">__WAIT_STATUS</font> <font color="#2040A0">__stat_loc</font>, <strong>int</strong> <font color="#2040A0">__options</font>,
+                      <strong>struct</strong> <font color="#2040A0">rusage</font> <font color="#4444FF">*</font><font color="#2040A0">__usage</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/wait.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

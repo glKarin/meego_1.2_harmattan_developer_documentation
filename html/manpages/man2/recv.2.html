@@ -1,0 +1,251 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RECV</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 4, 7], [0, 1, 1, 0, 4, 7], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RECV</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+recv, recvfrom, recvmsg - receive a message from a socket <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;</b>
+<br /><b>#include &lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</b>
+
+<b>ssize_t recv(int </b><i>sockfd</i><b>, void *</b><i>buf</i><b>, size_t </b><i>len</i><b>, int </b><i>flags</i><b>);</b>
+
+<b>ssize_t recvfrom(int </b><i>sockfd</i><b>, void *</b><i>buf</i><b>, size_t </b><i>len</i><b>, int </b><i>flags</i><b>,</b>
+<b>                 struct sockaddr *</b><i>src_addr</i><b>, socklen_t *</b><i>addrlen</i><b>);</b>
+
+<b>ssize_t recvmsg(int </b><i>sockfd</i><b>, struct msghdr *</b><i>msg</i><b>, int </b><i>flags</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>recvfrom</b>() and <b>recvmsg</b>() calls are used to receive messages from a socket, and may be used to receive data on a socket whether or not it is connection-oriented.
+<p>If <i>src_addr</i> is not NULL, and the underlying protocol provides the source address, this source address is filled in. When <i>src_addr</i> is NULL, nothing is filled in; in this case, <i>addrlen</i> is not used, and should also be NULL. The argument <i>addrlen</i> is a value-result argument, which the caller should initialize before the call to the size of the buffer associated with <i>src_addr</i>, and modified on return to indicate the actual size of the source address. The returned address is truncated if the buffer provided is too small; in this case, <i>addrlen</i> will return a value greater than was supplied to the call.</p>
+<p>The <b>recv</b>() call is normally used only on a <i>connected</i> socket (see <b><a href="../man2/connect.2.html">connect</a></b>(2)) and is identical to <b>recvfrom</b>() with a NULL <i>src_addr</i> argument.</p>
+<p>All three routines return the length of the message on successful completion. If a message is too long to fit in the supplied buffer, excess bytes may be discarded depending on the type of socket the message is received from.</p>
+<p>If no messages are available at the socket, the receive calls wait for a message to arrive, unless the socket is nonblocking (see <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2)), in which case the value -1 is returned and the external variable <i>errno</i> is set to <b>EAGAIN</b> or <b>EWOULDBLOCK</b>. The receive calls normally return any data available, up to the requested amount, rather than waiting for receipt of the full amount requested.</p>
+<p>The <b><a href="../man2/select.2.html">select</a></b>(2) or <b><a href="../man2/poll.2.html">poll</a></b>(2) call may be used to determine when more data arrives.</p>
+<p>The <i>flags</i> argument to a <b>recv</b>() call is formed by <i>OR</i>'ing one or more of the following values:</p>
+<dl compact="compact">
+<dt><b>MSG_CMSG_CLOEXEC</b> (<b>recvmsg</b>() only; since Linux 2.6.23)</dt>
+<dd>Set the close-on-exec flag for the file descriptor received via a Unix domain file descriptor using the <b>SCM_RIGHTS</b> operation (described in <b><a href="../man7/unix.7.html">unix</a></b>(7)). This flag is useful for the same reasons as the <b>O_CLOEXEC</b> flag of <b><a href="../man2/open.2.html">open</a></b>(2).</dd>
+<dt><b>MSG_DONTWAIT</b> (since Linux 2.2)</dt>
+<dd>Enables nonblocking operation; if the operation would block, the call fails with the error <b>EAGAIN</b> or <b>EWOULDBLOCK</b> (this can also be enabled using the <b>O_NONBLOCK</b> flag with the <b>F_SETFL</b> <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2)).</dd>
+<dt><b>MSG_ERRQUEUE</b> (since Linux 2.2)</dt>
+<dd>This flag specifies that queued errors should be received from the socket error queue. The error is passed in an ancillary message with a type dependent on the protocol (for IPv4 <b>IP_RECVERR</b>). The user should supply a buffer of sufficient size. See <b><a href="../man3/cmsg.3.html">cmsg</a></b>(3) and <b><a href="../man7/ip.7.html">ip</a></b>(7) for more information. The payload of the original packet that caused the error is passed as normal data via <i>msg_iovec</i>. The original destination address of the datagram that caused the error is supplied via <i>msg_name</i>.</dd>
+<dd>For local errors, no address is passed (this can be checked with the <i>cmsg_len</i> member of the <i>cmsghdr</i>). For error receives, the <b>MSG_ERRQUEUE</b> is set in the <i>msghdr</i>. After an error has been passed, the pending socket error is regenerated based on the next queued error and will be passed on the next socket operation.
+<p>The error is supplied in a <i>sock_extended_err</i> structure:</p>
+<pre>
+
+#define SO_EE_ORIGIN_NONE    0
+#define SO_EE_ORIGIN_LOCAL   1
+#define SO_EE_ORIGIN_ICMP    2
+#define SO_EE_ORIGIN_ICMP6   3
+
+struct sock_extended_err
+{
+    uint32_t ee_errno;   /* error number */
+    uint8_t  ee_origin;  /* where the error originated */
+    uint8_t  ee_type;    /* type */
+    uint8_t  ee_code;    /* code */
+    uint8_t  ee_pad;     /* padding */
+    uint32_t ee_info;    /* additional information */
+    uint32_t ee_data;    /* other data */
+    /* More data may follow */
+};
+
+struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *);
+</pre></dd>
+<dd><i>ee_errno</i> contains the <i>errno</i> number of the queued error. <i>ee_origin</i> is the origin code of where the error originated. The other fields are protocol-specific. The macro <b>SOCK_EE_OFFENDER</b> returns a pointer to the address of the network object where the error originated from given a pointer to the ancillary message. If this address is not known, the <i>sa_family</i> member of the <i>sockaddr</i> contains <b>AF_UNSPEC</b> and the other fields of the <i>sockaddr</i> are undefined. The payload of the packet that caused the error is passed as normal data.</dd>
+<dd>For local errors, no address is passed (this can be checked with the <i>cmsg_len</i> member of the <i>cmsghdr</i>). For error receives, the <b>MSG_ERRQUEUE</b> is set in the <i>msghdr</i>. After an error has been passed, the pending socket error is regenerated based on the next queued error and will be passed on the next socket operation.</dd>
+<dt><b>MSG_OOB</b></dt>
+<dd>This flag requests receipt of out-of-band data that would not be received in the normal data stream. Some protocols place expedited data at the head of the normal data queue, and thus this flag cannot be used with such protocols.</dd>
+<dt><b>MSG_PEEK</b></dt>
+<dd>This flag causes the receive operation to return data from the beginning of the receive queue without removing that data from the queue. Thus, a subsequent receive call will return the same data.</dd>
+<dt><b>MSG_TRUNC</b> (since Linux 2.2)</dt>
+<dd>For raw (<b>AF_PACKET</b>), Internet datagram (since Linux 2.4.27/2.6.8), and netlink (since Linux 2.6.22) sockets: return the real length of the packet or datagram, even when it was longer than the passed buffer. Not implemented for Unix domain (<b><a href="../man7/unix.7.html">unix</a></b>(7)) sockets.
+<p>For use with Internet stream sockets, see <b><a href="../man7/tcp.7.html">tcp</a></b>(7).</p>
+</dd>
+<dt><b>MSG_WAITALL</b> (since Linux 2.2)</dt>
+<dd>This flag requests that the operation block until the full request is satisfied. However, the call may still return less data than requested if a signal is caught, an error or disconnect occurs, or the next data to be received is of a different type than that returned.</dd>
+</dl>
+<p>The <b>recvmsg</b>() call uses a <i>msghdr</i> structure to minimize the number of directly supplied arguments. This structure is defined as follows in <i>&lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</i>:</p>
+<pre>
+
+struct iovec {                    /* Scatter/gather array items */
+    void  *iov_base;              /* Starting address */
+    size_t iov_len;               /* Number of bytes to transfer */
+};
+
+struct msghdr {
+    void         *msg_name;       /* optional address */
+    socklen_t     msg_namelen;    /* size of address */
+    struct iovec *msg_iov;        /* scatter/gather array */
+    size_t        msg_iovlen;     /* # elements in msg_iov */
+    void         *msg_control;    /* ancillary data, see below */
+    size_t        msg_controllen; /* ancillary data buffer len */
+    int           msg_flags;      /* flags on received message */
+};
+</pre>
+<p>Here <i>msg_name</i> and <i>msg_namelen</i> specify the source address if the socket is unconnected; <i>msg_name</i> may be given as a null pointer if no names are desired or required. The fields <i>msg_iov</i> and <i>msg_iovlen</i> describe scatter-gather locations, as discussed in <b><a href="../man2/readv.2.html">readv</a></b>(2). The field <i>msg_control</i>, which has length <i>msg_controllen</i>, points to a buffer for other protocol control-related messages or miscellaneous ancillary data. When <b>recvmsg</b>() is called, <i>msg_controllen</i> should contain the length of the available buffer in <i>msg_control</i>; upon return from a successful call it will contain the length of the control message sequence.</p>
+<p>The messages are of the form:</p>
+<pre>
+
+struct cmsghdr {
+    socklen_t     cmsg_len;     /* data byte count, including hdr */
+    int           cmsg_level;   /* originating protocol */
+    int           cmsg_type;    /* protocol-specific type */
+/* followed by
+    unsigned char cmsg_data[]; */
+};
+</pre>
+<p>Ancillary data should only be accessed by the macros defined in <b><a href="../man3/cmsg.3.html">cmsg</a></b>(3).</p>
+<p>As an example, Linux uses this ancillary data mechanism to pass extended errors, IP options, or file descriptors over Unix sockets.</p>
+<p>The <i>msg_flags</i> field in the msghdr is set on return of <b>recvmsg</b>(). It can contain several flags:</p>
+<dl compact="compact">
+<dt><b>MSG_EOR</b></dt>
+<dd>indicates end-of-record; the data returned completed a record (generally used with sockets of type <b>SOCK_SEQPACKET</b>).</dd>
+<dt><b>MSG_TRUNC</b></dt>
+<dd>indicates that the trailing portion of a datagram was discarded because the datagram was larger than the buffer supplied.</dd>
+<dt><b>MSG_CTRUNC</b></dt>
+<dd>indicates that some control data were discarded due to lack of space in the buffer for ancillary data.</dd>
+<dt><b>MSG_OOB</b></dt>
+<dd>is returned to indicate that expedited or out-of-band data were received.</dd>
+<dt><b>MSG_ERRQUEUE</b></dt>
+<dd>indicates that no data was received but an extended error from the socket error queue.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+These calls return the number of bytes received, or -1 if an error occurred. The return value will be 0 when the peer has performed an orderly shutdown. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+These are some standard errors generated by the socket layer. Additional errors may be generated and returned from the underlying protocol modules; see their manual pages.
+<dl compact="compact">
+<dt><b>EAGAIN</b> or <b>EWOULDBLOCK</b></dt>
+<dd>The socket is marked nonblocking and the receive operation would block, or a receive timeout had been set and the timeout expired before data was received. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.</dd>
+<dt><b>EBADF</b></dt>
+<dd>The argument <i>sockfd</i> is an invalid descriptor.</dd>
+<dt><b>ECONNREFUSED</b></dt>
+<dd>A remote host refused to allow the network connection (typically because it is not running the requested service).</dd>
+<dt><b>EFAULT</b></dt>
+<dd>The receive buffer pointer(s) point outside the process's address space.</dd>
+<dt><b>EINTR</b></dt>
+<dd>The receive was interrupted by delivery of a signal before any data were available; see <b><a href="../man7/signal.7.html">signal</a></b>(7).</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Invalid argument passed.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Could not allocate memory for <b>recvmsg</b>().</dd>
+<dt><b>ENOTCONN</b></dt>
+<dd>The socket is associated with a connection-oriented protocol and has not been connected (see <b><a href="../man2/connect.2.html">connect</a></b>(2) and <b><a href="../man2/accept.2.html">accept</a></b>(2)).</dd>
+<dt><b>ENOTSOCK</b></dt>
+<dd>The argument <i>sockfd</i> does not refer to a socket.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+4.4BSD (these function calls first appeared in 4.2BSD), POSIX.1-2001.
+<p>POSIX.1-2001 only describes the <b>MSG_OOB</b>, <b>MSG_PEEK</b>, and <b>MSG_WAITALL</b> flags. <a id="lbAH">&nbsp;</a></p>
+<h2>NOTES</h2>
+The prototypes given above follow glibc2. The Single Unix Specification agrees, except that it has return values of type <i>ssize_t</i> (while 4.x BSD and libc4 and libc5 all have <i>int</i>). The <i>flags</i> argument is <i>int</i> in 4.x BSD, but <i>unsigned int</i> in libc4 and libc5. The <i>len</i> argument is <i>int</i> in 4.x BSD, but <i>size_t</i> in libc4 and libc5. The <i>addrlen</i> argument is <i>int&nbsp;*</i> in 4.x BSD, libc4 and libc5. The present <i>socklen_t&nbsp;*</i> was invented by POSIX. See also <b><a href="../man2/accept.2.html">accept</a></b>(2).
+<p>According to POSIX.1-2001, the <i>msg_controllen</i> field of the <i>msghdr</i> structure should be typed as <i>socklen_t</i>, but glibc currently types it as <i>size_t</i>. <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+An example of the use of <b>recvfrom</b>() is shown in <b><a href="../man3/getaddrinfo.3.html">getaddrinfo</a></b>(3). <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/fcntl.2.html">fcntl</a></b>(2), <b><a href="../man2/getsockopt.2.html">getsockopt</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/shutdown.2.html">shutdown</a></b>(2), <b><a href="../man2/socket.2.html">socket</a></b>(2), <b><a href="../man3/cmsg.3.html">cmsg</a></b>(3), <b><a href="../man3/sockatmark.3.html">sockatmark</a></b>(3), <b><a href="../man7/socket.7.html">socket</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

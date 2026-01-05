@@ -1,0 +1,229 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of INOTIFY</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>INOTIFY</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+inotify - monitoring file system events <a id="lbAC">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <i>inotify</i> API provides a mechanism for monitoring file system events. Inotify can be used to monitor individual files, or to monitor directories. When a directory is monitored, inotify will return events for the directory itself, and for files inside the directory.
+<p>The following system calls are used with this API: <b><a href="../man2/inotify_init.2.html">inotify_init</a></b>(2) (or <b><a href="../man2/inotify_init1.2.html">inotify_init1</a></b>(2)), <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2), <b><a href="../man2/inotify_rm_watch.2.html">inotify_rm_watch</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), and <b><a href="../man2/close.2.html">close</a></b>(2).</p>
+<p><b><a href="../man2/inotify_init.2.html">inotify_init</a></b>(2) creates an inotify instance and returns a file descriptor referring to the inotify instance. The more recent <b><a href="../man2/inotify_init1.2.html">inotify_init1</a></b>(2) is like <b><a href="../man2/inotify_init.2.html">inotify_init</a></b>(2), but provides some extra functionality.</p>
+<p><b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2) manipulates the &quot;watch list&quot; associated with an inotify instance. Each item (&quot;watch&quot;) in the watch list specifies the pathname of a file or directory, along with some set of events that the kernel should monitor for the file referred to by that pathname. <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2) either creates a new watch item, or modifies an existing watch. Each watch has a unique &quot;watch descriptor&quot;, an integer returned by <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2) when the watch is created.</p>
+<p><b><a href="../man2/inotify_rm_watch.2.html">inotify_rm_watch</a></b>(2) removes an item from an inotify watch list.</p>
+<p>When all file descriptors referring to an inotify instance have been closed, the underlying object and its resources are freed for reuse by the kernel; all associated watches are automatically freed.</p>
+<p>To determine what events have occurred, an application <b><a href="../man2/read.2.html">read</a></b>(2)s from the inotify file descriptor. If no events have so far occurred, then, assuming a blocking file descriptor, <b><a href="../man2/read.2.html">read</a></b>(2) will block until at least one event occurs (unless interrupted by a signal, in which case the call fails with the error <b>EINTR</b>; see <b><a href="../man7/signal.7.html">signal</a></b>(7)).</p>
+<p>Each successful <b><a href="../man2/read.2.html">read</a></b>(2) returns a buffer containing one or more of the following structures:</p>
+<pre>
+
+struct inotify_event {
+    int      wd;       /* Watch descriptor */
+    uint32_t mask;     /* Mask of events */
+    uint32_t cookie;   /* Unique cookie associating related
+                          events (for <a href="../man2/rename.2.html">rename</a>(2)) */
+    uint32_t len;      /* Size of <i>name</i> field */
+    char     name[];   /* Optional null-terminated name */
+};
+</pre>
+<p><i>wd</i> identifies the watch for which this event occurs. It is one of the watch descriptors returned by a previous call to <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2).</p>
+<p><i>mask</i> contains bits that describe the event that occurred (see below).</p>
+<p><i>cookie</i> is a unique integer that connects related events. Currently this is only used for rename events, and allows the resulting pair of <b>IN_MOVE_FROM</b> and <b>IN_MOVE_TO</b> events to be connected by the application.</p>
+<p>The <i>name</i> field is only present when an event is returned for a file inside a watched directory; it identifies the file pathname relative to the watched directory. This pathname is null-terminated, and may include further null bytes to align subsequent reads to a suitable address boundary.</p>
+<p>The <i>len</i> field counts all of the bytes in <i>name</i>, including the null bytes; the length of each <i>inotify_event</i> structure is thus <i>sizeof(inotify_event)+len</i>.</p>
+<p>The behavior when the buffer given to <b><a href="../man2/read.2.html">read</a></b>(2) is too small to return information about the next event depends on the kernel version: in kernels before 2.6.21, <b><a href="../man2/read.2.html">read</a></b>(2) returns 0; since kernel 2.6.21, <b><a href="../man2/read.2.html">read</a></b>(2) fails with the error <b>EINVAL</b>. <a id="lbAD">&nbsp;</a></p>
+<h3>inotify events</h3>
+The <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2) <i>mask</i> argument and the <i>mask</i> field of the <i>inotify_event</i> structure returned when <b><a href="../man2/read.2.html">read</a></b>(2)ing an inotify file descriptor are both bit masks identifying inotify events. The following bits can be specified in <i>mask</i> when calling <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2) and may be returned in the <i>mask</i> field returned by <b><a href="../man2/read.2.html">read</a></b>(2):
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>IN_ACCESS</b></dt>
+<dd>File was accessed (read) (*).</dd>
+<dt><b>IN_ATTRIB</b></dt>
+<dd>Metadata changed, e.g., permissions, timestamps, extended attributes, link count (since Linux 2.6.25), UID, GID, etc. (*).</dd>
+<dt><b>IN_CLOSE_WRITE</b></dt>
+<dd>File opened for writing was closed (*).</dd>
+<dt><b>IN_CLOSE_NOWRITE</b></dt>
+<dd>File not opened for writing was closed (*).</dd>
+<dt><b>IN_CREATE</b></dt>
+<dd>File/directory created in watched directory (*).</dd>
+<dt><b>IN_DELETE</b></dt>
+<dd>File/directory deleted from watched directory (*).</dd>
+<dt><b>IN_DELETE_SELF</b></dt>
+<dd>Watched file/directory was itself deleted.</dd>
+<dt><b>IN_MODIFY</b></dt>
+<dd>File was modified (*).</dd>
+<dt><b>IN_MOVE_SELF</b></dt>
+<dd>Watched file/directory was itself moved.</dd>
+<dt><b>IN_MOVED_FROM</b></dt>
+<dd>File moved out of watched directory (*).</dd>
+<dt><b>IN_MOVED_TO</b></dt>
+<dd>File moved into watched directory (*).</dd>
+<dt><b>IN_OPEN</b></dt>
+<dd>File was opened (*).</dd>
+</dl>
+</dd>
+</dl>
+<p>When monitoring a directory, the events marked with an asterisk (*) above can occur for files in the directory, in which case the <i>name</i> field in the returned <i>inotify_event</i> structure identifies the name of the file within the directory.</p>
+<p>The <b>IN_ALL_EVENTS</b> macro is defined as a bit mask of all of the above events. This macro can be used as the <i>mask</i> argument when calling <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2).</p>
+<p>Two additional convenience macros are <b>IN_MOVE</b>, which equates to IN_MOVED_FROM|IN_MOVED_TO, and <b>IN_CLOSE</b> which equates to IN_CLOSE_WRITE|IN_CLOSE_NOWRITE.</p>
+<p>The following further bits can be specified in <i>mask</i> when calling <b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2):</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>IN_DONT_FOLLOW</b> (since Linux 2.6.15)</dt>
+<dd>Don't dereference <i>pathname</i> if it is a symbolic link.</dd>
+<dt><b>IN_MASK_ADD</b></dt>
+<dd>Add (OR) events to watch mask for this pathname if it already exists (instead of replacing mask).</dd>
+<dt><b>IN_ONESHOT</b></dt>
+<dd>Monitor <i>pathname</i> for one event, then remove from watch list.</dd>
+<dt><b>IN_ONLYDIR</b> (since Linux 2.6.15)</dt>
+<dd>Only watch <i>pathname</i> if it is a directory.</dd>
+</dl>
+</dd>
+</dl>
+<p>The following bits may be set in the <i>mask</i> field returned by <b><a href="../man2/read.2.html">read</a></b>(2):</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>IN_IGNORED</b></dt>
+<dd>Watch was removed explicitly (<b><a href="../man2/inotify_rm_watch.2.html">inotify_rm_watch</a></b>(2)) or automatically (file was deleted, or file system was unmounted).</dd>
+<dt><b>IN_ISDIR</b></dt>
+<dd>Subject of this event is a directory.</dd>
+<dt><b>IN_Q_OVERFLOW</b></dt>
+<dd>Event queue overflowed (<i>wd</i> is -1 for this event).</dd>
+<dt><b>IN_UNMOUNT</b></dt>
+<dd>File system containing watched object was unmounted.</dd>
+</dl>
+</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h3>/proc interfaces</h3>
+The following interfaces can be used to limit the amount of kernel memory consumed by inotify:
+<dl compact="compact">
+<dt><i>/proc/sys/fs/inotify/max_queued_events</i></dt>
+<dd>The value in this file is used when an application calls <b><a href="../man2/inotify_init.2.html">inotify_init</a></b>(2) to set an upper limit on the number of events that can be queued to the corresponding inotify instance. Events in excess of this limit are dropped, but an <b>IN_Q_OVERFLOW</b> event is always generated.</dd>
+<dt><i>/proc/sys/fs/inotify/max_user_instances</i></dt>
+<dd>This specifies an upper limit on the number of inotify instances that can be created per real user ID.</dd>
+<dt><i>/proc/sys/fs/inotify/max_user_watches</i></dt>
+<dd>This specifies an upper limit on the number of watches that can be created per real user ID.</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h2>VERSIONS</h2>
+Inotify was merged into the 2.6.13 Linux kernel. The required library interfaces were added to glibc in version 2.4. (<b>IN_DONT_FOLLOW</b>, <b>IN_MASK_ADD</b>, and <b>IN_ONLYDIR</b> were only added in version 2.5.) <a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+The inotify API is Linux-specific. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+Inotify file descriptors can be monitored using <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), and <b><a href="../man7/epoll.7.html">epoll</a></b>(7). When an event is available, the file descriptor indicates as readable.
+<p>Since Linux 2.6.25, signal-driven I/O notification is available for inotify file descriptors; see the discussion of <b>F_SETFL</b> (for setting the <b>O_ASYNC</b> flag), <b>F_SETOWN</b>, and <b>F_SETSIG</b> in <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2). The <i>siginfo_t</i> structure (described in <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2)) that is passed to the signal handler has the following fields set: <i>si_fd</i> is set to the inotify file descriptor number; <i>si_signo</i> is set to the signal number; <i>si_code</i> is set to <b>POLL_IN</b>; and <b>POLLIN</b> is set in <i>si_band</i>.</p>
+<p>If successive output inotify events produced on the inotify file descriptor are identical (same <i>wd</i>, <i>mask</i>, <i>cookie</i>, and <i>name</i>) then they are coalesced into a single event if the older event has not yet been read (but see BUGS).</p>
+<p>The events returned by reading from an inotify file descriptor form an ordered queue. Thus, for example, it is guaranteed that when renaming from one directory to another, events will be produced in the correct order on the inotify file descriptor.</p>
+<p>The <b>FIONREAD</b> <b><a href="../man2/ioctl.2.html">ioctl</a></b>(2) returns the number of bytes available to read from an inotify file descriptor.</p>
+<p>Inotify monitoring of directories is not recursive: to monitor subdirectories under a directory, additional watches must be created. <a id="lbAI">&nbsp;</a></p>
+<h2>BUGS</h2>
+In kernels before 2.6.16, the <b>IN_ONESHOT</b> <i>mask</i> flag does not work.
+<p>Before kernel 2.6.25, the kernel code that was intended to coalesce successive identical events (i.e., the two most recent events could potentially be coalesced if the older had not yet been read) instead checked if the most recent event could be coalesced with the <i>oldest</i> unread event. <a id="lbAJ">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/inotify_add_watch.2.html">inotify_add_watch</a></b>(2), <b><a href="../man2/inotify_init.2.html">inotify_init</a></b>(2), <b><a href="../man2/inotify_init1.2.html">inotify_init1</a></b>(2), <b><a href="../man2/inotify_rm_watch.2.html">inotify_rm_watch</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/stat.2.html">stat</a></b>(2), <i>Documentation/filesystems/inotify.txt</i>. <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">inotify events</a></dt>
+<dt><a href="#lbAE">/proc interfaces</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAF">VERSIONS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">BUGS</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

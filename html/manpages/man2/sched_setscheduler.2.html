@@ -1,0 +1,239 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SCHED_SETSCHEDULER</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 9], [0, 1, 1, 0, 5, 9], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SCHED_SETSCHEDULER</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sched_setscheduler, sched_getscheduler - set and get scheduling policy/parameters <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sched.html">sched.h</a>&gt;</b>
+
+<b>int sched_setscheduler(pid_t </b><i>pid</i><b>, int </b><i>policy</i><b>,</b>
+<br /><b>                       const struct sched_param *</b><i>param</i><b>);</b>
+
+<b>int sched_getscheduler(pid_t </b><i>pid</i><b>);</b>
+
+<b>struct sched_param {
+    ...
+    int </b><i>sched_priority</i><b>;
+    ...
+};
+</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>sched_setscheduler</b>() sets both the scheduling policy and the associated parameters for the process whose ID is specified in <i>pid</i>. If <i>pid</i> equals zero, the scheduling policy and parameters of the calling process will be set. The interpretation of the argument <i>param</i> depends on the selected policy. Currently, Linux supports the following &quot;normal&quot; (i.e., non-real-time) scheduling policies:
+<dl compact="compact">
+<dt><b>SCHED_OTHER</b></dt>
+<dd>the standard round-robin time-sharing policy;</dd>
+<dt><b>SCHED_BATCH</b></dt>
+<dd>for &quot;batch&quot; style execution of processes; and</dd>
+<dt><b>SCHED_IDLE</b></dt>
+<dd>for running <i>very</i> low priority background jobs.</dd>
+</dl>
+<p>The following &quot;real-time&quot; policies are also supported, for special time-critical applications that need precise control over the way in which runnable processes are selected for execution:</p>
+<dl compact="compact">
+<dt><b>SCHED_FIFO</b></dt>
+<dd>a first-in, first-out policy; and</dd>
+<dt><b>SCHED_RR</b></dt>
+<dd>a round-robin policy.</dd>
+</dl>
+<p>The semantics of each of these policies are detailed below.</p>
+<p><b>sched_getscheduler</b>() queries the scheduling policy currently applied to the process identified by <i>pid</i>. If <i>pid</i> equals zero, the policy of the calling process will be retrieved. <a id="lbAE">&nbsp;</a></p>
+<h3>Scheduling Policies</h3>
+The scheduler is the kernel component that decides which runnable process will be executed by the CPU next. Each process has an associated scheduling policy and a <i>static</i> scheduling priority, <i>sched_priority</i>; these are the settings that are modified by <b>sched_setscheduler</b>(). The scheduler makes it decisions based on knowledge of the scheduling policy and static priority of all processes on the system.
+<p>For processes scheduled under one of the normal scheduling policies (<b>SCHED_OTHER</b>, <b>SCHED_IDLE</b>, <b>SCHED_BATCH</b>), <i>sched_priority</i> is not used in scheduling decisions (it must be specified as 0).</p>
+<p>Processes scheduled under one of the real-time policies (<b>SCHED_FIFO</b>, <b>SCHED_RR</b>) have a <i>sched_priority</i> value in the range 1 (low) to 99 (high). (As the numbers imply, real-time processes always have higher priority than normal processes.) Note well: POSIX.1-2001 only requires an implementation to support a minimum 32 distinct priority levels for the real-time policies, and some systems supply just this minimum. Portable programs should use <b><a href="../man2/sched_get_priority_min.2.html">sched_get_priority_min</a></b>(2) and <b><a href="../man2/sched_get_priority_max.2.html">sched_get_priority_max</a></b>(2) to find the range of priorities supported for a particular policy.</p>
+<p>Conceptually, the scheduler maintains a list of runnable processes for each possible <i>sched_priority</i> value. In order to determine which process runs next, the scheduler looks for the nonempty list with the highest static priority and selects the process at the head of this list.</p>
+<p>A process's scheduling policy determines where it will be inserted into the list of processes with equal static priority and how it will move inside this list.</p>
+<p>All scheduling is preemptive: if a process with a higher static priority becomes ready to run, the currently running process will be preempted and returned to the wait list for its static priority level. The scheduling policy only determines the ordering within the list of runnable processes with equal static priority. <a id="lbAF">&nbsp;</a></p>
+<h3>SCHED_FIFO: First In-First Out scheduling</h3>
+<b>SCHED_FIFO</b> can only be used with static priorities higher than 0, which means that when a <b>SCHED_FIFO</b> processes becomes runnable, it will always immediately preempt any currently running <b>SCHED_OTHER</b>, <b>SCHED_BATCH</b>, or <b>SCHED_IDLE</b> process. <b>SCHED_FIFO</b> is a simple scheduling algorithm without time slicing. For processes scheduled under the <b>SCHED_FIFO</b> policy, the following rules apply:
+<dl compact="compact">
+<dt>*</dt>
+<dd>A <b>SCHED_FIFO</b> process that has been preempted by another process of higher priority will stay at the head of the list for its priority and will resume execution as soon as all processes of higher priority are blocked again.</dd>
+<dt>*</dt>
+<dd>When a <b>SCHED_FIFO</b> process becomes runnable, it will be inserted at the end of the list for its priority.</dd>
+<dt>*</dt>
+<dd>A call to <b>sched_setscheduler</b>() or <b><a href="../man2/sched_setparam.2.html">sched_setparam</a></b>(2) will put the <b>SCHED_FIFO</b> (or <b>SCHED_RR</b>) process identified by <i>pid</i> at the start of the list if it was runnable. As a consequence, it may preempt the currently running process if it has the same priority. (POSIX.1-2001 specifies that the process should go to the end of the list.)</dd>
+<dt>*</dt>
+<dd>A process calling <b><a href="../man2/sched_yield.2.html">sched_yield</a></b>(2) will be put at the end of the list.</dd>
+</dl>
+<p>No other events will move a process scheduled under the <b>SCHED_FIFO</b> policy in the wait list of runnable processes with equal static priority.</p>
+<p>A <b>SCHED_FIFO</b> process runs until either it is blocked by an I/O request, it is preempted by a higher priority process, or it calls <b><a href="../man2/sched_yield.2.html">sched_yield</a></b>(2). <a id="lbAG">&nbsp;</a></p>
+<h3>SCHED_RR: Round Robin scheduling</h3>
+<b>SCHED_RR</b> is a simple enhancement of <b>SCHED_FIFO</b>. Everything described above for <b>SCHED_FIFO</b> also applies to <b>SCHED_RR</b>, except that each process is only allowed to run for a maximum time quantum. If a <b>SCHED_RR</b> process has been running for a time period equal to or longer than the time quantum, it will be put at the end of the list for its priority. A <b>SCHED_RR</b> process that has been preempted by a higher priority process and subsequently resumes execution as a running process will complete the unexpired portion of its round robin time quantum. The length of the time quantum can be retrieved using <b><a href="../man2/sched_rr_get_interval.2.html">sched_rr_get_interval</a></b>(2). <a id="lbAH">&nbsp;</a>
+<h3>SCHED_OTHER: Default Linux time-sharing scheduling</h3>
+<b>SCHED_OTHER</b> can only be used at static priority 0. <b>SCHED_OTHER</b> is the standard Linux time-sharing scheduler that is intended for all processes that do not require the special real-time mechanisms. The process to run is chosen from the static priority 0 list based on a <i>dynamic</i> priority that is determined only inside this list. The dynamic priority is based on the nice value (set by <b><a href="../man2/nice.2.html">nice</a></b>(2) or <b><a href="../man2/setpriority.2.html">setpriority</a></b>(2)) and increased for each time quantum the process is ready to run, but denied to run by the scheduler. This ensures fair progress among all <b>SCHED_OTHER</b> processes. <a id="lbAI">&nbsp;</a>
+<h3>SCHED_BATCH: Scheduling batch processes</h3>
+(Since Linux 2.6.16.) <b>SCHED_BATCH</b> can only be used at static priority 0. This policy is similar to <b>SCHED_OTHER</b> in that it schedules the process according to its dynamic priority (based on the nice value). The difference is that this policy will cause the scheduler to always assume that the process is CPU-intensive. Consequently, the scheduler will apply a small scheduling penalty with respect to wakeup behaviour, so that this process is mildly disfavored in scheduling decisions.
+<p>This policy is useful for workloads that are noninteractive, but do not want to lower their nice value, and for workloads that want a deterministic scheduling policy without interactivity causing extra preemptions (between the workload's tasks). <a id="lbAJ">&nbsp;</a></p>
+<h3>SCHED_IDLE: Scheduling very low priority jobs</h3>
+(Since Linux 2.6.23.) <b>SCHED_IDLE</b> can only be used at static priority 0; the process nice value has no influence for this policy.
+<p>This policy is intended for running jobs at extremely low priority (lower even than a +19 nice value with the <b>SCHED_OTHER</b> or <b>SCHED_BATCH</b> policies). <a id="lbAK">&nbsp;</a></p>
+<h3>Resetting scheduling policy for child processes</h3>
+Since Linux 2.6.32, the <b>SCHED_RESET_ON_FORK</b> flag can be ORed in <i>policy</i> when calling <b>sched_setscheduler</b>(). As a result of including this flag, children created by <b><a href="../man2/fork.2.html">fork</a></b>(2) do not inherit privileged scheduling policies. This feature is intended for media-playback applications, and can be used to prevent applications evading the <b>RLIMIT_RTTIME</b> resource limit (see <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2)) by creating multiple child processes.
+<p>More precisely, if the <b>SCHED_RESET_ON_FORK</b> flag is specified, the following rules apply for subsequently created children:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>If the calling process has a scheduling policy of <b>SCHED_FIFO</b> or <b>SCHED_RR</b>, the policy is reset to <b>SCHED_OTHER</b> in child processes.</dd>
+<dt>*</dt>
+<dd>If the calling process has a negative nice value, the nice value is reset to zero in child processes.</dd>
+</dl>
+<p>After the <b>SCHED_RESET_ON_FORK</b> flag has been enabled, it can only be reset if the process has the <b>CAP_SYS_NICE</b> capability. This flag is disabled in child processes created by <b><a href="../man2/fork.2.html">fork</a></b>(2).</p>
+<p>The <b>SCHED_RESET_ON_FORK</b> flag is visible in the policy value returned by <b>sched_getscheduler</b>() <a id="lbAL">&nbsp;</a></p>
+<h3>Privileges and resource limits</h3>
+In Linux kernels before 2.6.12, only privileged (<b>CAP_SYS_NICE</b>) processes can set a nonzero static priority (i.e., set a real-time scheduling policy). The only change that an unprivileged process can make is to set the <b>SCHED_OTHER</b> policy, and this can only be done if the effective user ID of the caller of <b>sched_setscheduler</b>() matches the real or effective user ID of the target process (i.e., the process specified by <i>pid</i>) whose policy is being changed.
+<p>Since Linux 2.6.12, the <b>RLIMIT_RTPRIO</b> resource limit defines a ceiling on an unprivileged process's static priority for the <b>SCHED_RR</b> and <b>SCHED_FIFO</b> policies. The rules for changing scheduling policy and priority are as follows:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>If an unprivileged process has a nonzero <b>RLIMIT_RTPRIO</b> soft limit, then it can change its scheduling policy and priority, subject to the restriction that the priority cannot be set to a value higher than the maximum of its current priority and its <b>RLIMIT_RTPRIO</b> soft limit.</dd>
+<dt>*</dt>
+<dd>If the <b>RLIMIT_RTPRIO</b> soft limit is 0, then the only permitted changes are to lower the priority, or to switch to a non-real-time policy.</dd>
+<dt>*</dt>
+<dd>Subject to the same rules, another unprivileged process can also make these changes, as long as the effective user ID of the process making the change matches the real or effective user ID of the target process.</dd>
+<dt>*</dt>
+<dd>Special rules apply for the <b>SCHED_IDLE</b>: an unprivileged process operating under this policy cannot change its policy, regardless of the value of its <b>RLIMIT_RTPRIO</b> resource limit.</dd>
+</dl>
+<p>Privileged (<b>CAP_SYS_NICE</b>) processes ignore the <b>RLIMIT_RTPRIO</b> limit; as with older kernels, they can make arbitrary changes to scheduling policy and priority. See <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2) for further information on <b>RLIMIT_RTPRIO</b>. <a id="lbAM">&nbsp;</a></p>
+<h3>Response time</h3>
+A blocked high priority process waiting for the I/O has a certain response time before it is scheduled again. The device driver writer can greatly reduce this response time by using a &quot;slow interrupt&quot; interrupt handler. <a id="lbAN">&nbsp;</a>
+<h3>Miscellaneous</h3>
+Child processes inherit the scheduling policy and parameters across a <b><a href="../man2/fork.2.html">fork</a></b>(2). The scheduling policy and parameters are preserved across <b><a href="../man2/execve.2.html">execve</a></b>(2).
+<p>Memory locking is usually needed for real-time processes to avoid paging delays; this can be done with <b><a href="../man2/mlock.2.html">mlock</a></b>(2) or <b><a href="../man2/mlockall.2.html">mlockall</a></b>(2).</p>
+<p>Since a nonblocking infinite loop in a process scheduled under <b>SCHED_FIFO</b> or <b>SCHED_RR</b> will block all processes with lower priority forever, a software developer should always keep available on the console a shell scheduled under a higher static priority than the tested application. This will allow an emergency kill of tested real-time applications that do not block or terminate as expected. See also the description of the <b>RLIMIT_RTTIME</b> resource limit in <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2).</p>
+<p>POSIX systems on which <b>sched_setscheduler</b>() and <b>sched_getscheduler</b>() are available define <b>_POSIX_PRIORITY_SCHEDULING</b> in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i>. O(1) scheduler ensures that the time needed to schedule is fixed and deterministic irrespective of the number of active tasks, true real-time computing was not possible up to kernel version 2.6.17. <a id="lbAS">&nbsp;</a></p>
+<h3>Real-time features in the mainline Linux kernel</h3>
+From kernel version 2.6.18 onwards, however, Linux is gradually becoming equipped with real-time capabilities, most of which are derived from the former <i>realtime-preempt</i> patches developed by Ingo Molnar, Thomas Gleixner, Steven Rostedt, and others. Until the patches have been completely merged into the mainline kernel (this is expected to be around kernel version 2.6.30), they must be installed to achieve the best real-time performance. These patches are named:
+<pre>
+
+patch-<i>kernelversion</i>-rt<i>patchversion</i>
+</pre>
+<p>and can be downloaded from <i><a href="http://www.kernel.org/pub/linux/kernel/projects/rt/" target="_blank">http://www.kernel.org/pub/linux/kernel/projects/rt/</a></i>.</p>
+<p>Without the patches and prior to their full inclusion into the mainline kernel, the kernel configuration offers only the three preemption classes <b>CONFIG_PREEMPT_NONE</b>, <b>CONFIG_PREEMPT_VOLUNTARY</b>, and <b>CONFIG_PREEMPT_DESKTOP</b> which respectively provide no, some, and considerable reduction of the worst-case scheduling latency.</p>
+<p>With the patches applied or after their full inclusion into the mainline kernel, the additional configuration item <b>CONFIG_PREEMPT_RT</b> becomes available. If this is selected, Linux is transformed into a regular real-time operating system. The FIFO and RR scheduling policies that can be selected using <b>sched_setscheduler</b>() are then used to run a process with true real-time priority and a minimum worst-case scheduling latency. <a id="lbAT">&nbsp;</a></p>
+<h2>BUGS</h2>
+POSIX says that on success, <b>sched_setscheduler</b>() should return the previous scheduling policy. Linux <b>sched_setscheduler</b>() does not conform to this requirement, since it always returns 0 on success. <a id="lbAU">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/getpriority.2.html">getpriority</a></b>(2), <b><a href="../man2/mlock.2.html">mlock</a></b>(2), <b><a href="../man2/mlockall.2.html">mlockall</a></b>(2), <b><a href="../man2/munlock.2.html">munlock</a></b>(2), <b><a href="../man2/munlockall.2.html">munlockall</a></b>(2), <b><a href="../man2/nice.2.html">nice</a></b>(2), <b><a href="../man2/sched_get_priority_max.2.html">sched_get_priority_max</a></b>(2), <b><a href="../man2/sched_get_priority_min.2.html">sched_get_priority_min</a></b>(2), <b><a href="../man2/sched_getaffinity.2.html">sched_getaffinity</a></b>(2), <b><a href="../man2/sched_getparam.2.html">sched_getparam</a></b>(2), <b><a href="../man2/sched_rr_get_interval.2.html">sched_rr_get_interval</a></b>(2), <b><a href="../man2/sched_setaffinity.2.html">sched_setaffinity</a></b>(2), <b><a href="../man2/sched_setparam.2.html">sched_setparam</a></b>(2), <b><a href="../man2/sched_yield.2.html">sched_yield</a></b>(2), <b><a href="../man2/setpriority.2.html">setpriority</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/cpuset.7.html">cpuset</a></b>(7)
+<p><i>Programming for the real world - POSIX.4</i> by Bill O. Gallmeister, O'Reilly &amp; Associates, Inc., ISBN 1-56592-074-0</p>
+<p>The kernel source file <i>Documentation/scheduler/sched-rt-group.txt</i> (since kernel 2.6.25). <a id="lbAV">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Scheduling Policies</a></dt>
+<dt><a href="#lbAF">SCHED_FIFO: First In-First Out scheduling</a></dt>
+<dt><a href="#lbAG">SCHED_RR: Round Robin scheduling</a></dt>
+<dt><a href="#lbAH">SCHED_OTHER: Default Linux time-sharing scheduling</a></dt>
+<dt><a href="#lbAI">SCHED_BATCH: Scheduling batch processes</a></dt>
+<dt><a href="#lbAJ">SCHED_IDLE: Scheduling very low priority jobs</a></dt>
+<dt><a href="#lbAK">Resetting scheduling policy for child processes</a></dt>
+<dt><a href="#lbAL">Privileges and resource limits</a></dt>
+<dt><a href="#lbAM">Response time</a></dt>
+<dt><a href="#lbAN">Miscellaneous</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAO">RETURN VALUE</a></dt>
+<dt><a href="#lbAP">ERRORS</a></dt>
+<dt><a href="#lbAQ">CONFORMING TO</a></dt>
+<dt><a href="#lbAR">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAS">Real-time features in the mainline Linux kernel</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAT">BUGS</a></dt>
+<dt><a href="#lbAU">SEE ALSO</a></dt>
+<dt><a href="#lbAV">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

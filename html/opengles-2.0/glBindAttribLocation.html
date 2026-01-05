@@ -1,0 +1,367 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glBindAttribLocation</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.74.0" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 2, 2], [0, 0, 3, 2], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" lang="en" xml:lang="en"><a id="glBindAttribLocation" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glBindAttribLocation — associate a generic vertex attribute index with a named attribute variable</p>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glBindAttribLocation</b>(</code></td>
+<td rowspan="1" colspan="1">GLuint <var class="pdparam">program</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLuint <var class="pdparam">index</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLchar *<var class="pdparam">name</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>program</code></em></span></dt>
+<dd>
+<p>Specifies the handle of the program object in which the association is to be made.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>index</code></em></span></dt>
+<dd>
+<p>Specifies the index of the generic vertex attribute to be bound.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>name</code></em></span></dt>
+<dd>
+<p>Specifies a null terminated string containing the name of the vertex shader attribute variable to which <em class="parameter"><code>index</code></em> is to be bound.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glBindAttribLocation</code> is used to associate a user-defined attribute variable in the program object specified by <em class="parameter"><code>program</code></em> with a generic vertex attribute index. The name of the user-defined attribute variable is passed as a null terminated string in <em class="parameter"><code>name</code></em>. The generic vertex attribute index to be bound to this variable is specified by <em class="parameter"><code>index</code></em>. When <em class="parameter"><code>program</code></em> is made part of current state, values provided via the generic vertex attribute <em class="parameter"><code>index</code></em> will modify the value of the user-defined attribute variable specified by <em class="parameter"><code>name</code></em>.</p>
+<p>If <em class="parameter"><code>name</code></em> refers to a matrix attribute variable, <em class="parameter"><code>index</code></em> refers to the first column of the matrix. Other matrix columns are then automatically bound to locations <em class="parameter"><code>index+1</code></em> for a matrix of type mat2; <em class="parameter"><code>index+1</code></em> and <em class="parameter"><code>index+2</code></em> for a matrix of type mat3; and <em class="parameter"><code>index+1</code></em>, <em class="parameter"><code>index+2</code></em>, and <em class="parameter"><code>index+3</code></em> for a matrix of type mat4.</p>
+<p>This command makes it possible for vertex shaders to use descriptive names for attribute variables rather than generic variables that are numbered from 0 to <code class="constant">GL_MAX_VERTEX_ATTRIBS</code> -1. The values sent to each generic attribute index are part of current state, just like standard vertex attributes such as color, normal, and vertex position. If a different program object is made current by calling <a class="citerefentry" href="glUseProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glUseProgram</span></span></a>, the generic vertex attributes are tracked in such a way that the same values will be observed by attributes in the new program object that are also bound to <em class="parameter"><code>index</code></em>.</p>
+<p>Attribute variable name-to-generic attribute index bindings for a program object can be explicitly assigned at any time by calling <code class="function">glBindAttribLocation</code>. Attribute bindings do not go into effect until <a class="citerefentry" href="glLinkProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLinkProgram</span></span></a> is called. After a program object has been linked successfully, the index values for generic attributes remain fixed (and their values can be queried) until the next link command occurs.</p>
+<p>Applications are not allowed to bind any of the standard OpenGL vertex attributes using this command, as they are bound automatically when needed. Any attribute binding that occurs after the program object has been linked will not take effect until the next time the program object is linked.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p><code class="function">glBindAttribLocation</code> can be called before any vertex shader objects are bound to the specified program object. It is also permissible to bind a generic attribute index to an attribute variable name that is never used in a vertex shader.</p>
+<p>If <em class="parameter"><code>name</code></em> was bound previously, that information is lost. Thus you cannot bind one user-defined attribute variable to multiple indices, but you can bind multiple user-defined attribute variables to the same index.</p>
+<p>Applications are allowed to bind more than one user-defined attribute variable to the same generic vertex attribute index. This is called <span class="emphasis"><em>aliasing</em></span>, and it is allowed only if just one of the aliased attributes is active in the executable program, or if no path through the shader consumes more than one attribute of a set of attributes aliased to the same location. The compiler and linker are allowed to assume that no aliasing is done and are free to employ optimizations that work only in the absence of aliasing. OpenGL implementations are not required to do error checking to detect aliasing. Because there is no way to bind standard attributes, it is not possible to alias generic attributes with conventional ones (except for generic attribute 0).</p>
+<p>Active attributes that are not explicitly bound will be bound by the linker when <a class="citerefentry" href="glLinkProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLinkProgram</span></span></a> is called. The locations assigned can be queried by calling <a class="citerefentry" href="glGetAttribLocation.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetAttribLocation</span></span></a>.</p>
+<p>OpenGL copies the <em class="parameter"><code>name</code></em> string when <code class="function">glBindAttribLocation</code> is called, so an application may free its copy of the <em class="parameter"><code>name</code></em> string immediately after the function returns.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>index</code></em> is greater than or equal to <code class="constant">GL_MAX_VERTEX_ATTRIBS</code>.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>name</code></em> starts with the reserved prefix "gl_".</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>program</code></em> is not a value generated by OpenGL.</p>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if <em class="parameter"><code>program</code></em> is not a program object.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_MAX_VERTEX_ATTRIBS</code></p>
+<p><a class="citerefentry" href="glGetActiveAttrib.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetActiveAttrib</span></span></a> with argument <em class="parameter"><code>program</code></em></p>
+<p><a class="citerefentry" href="glGetAttribLocation.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetAttribLocation</span></span></a> with arguments <em class="parameter"><code>program</code></em> and <em class="parameter"><code>name</code></em></p>
+<p><a class="citerefentry" href="glIsProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glIsProgram</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glDisableVertexAttribArray.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDisableVertexAttribArray</span></span></a>, <a class="citerefentry" href="glEnableVertexAttribArray.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnableVertexAttribArray</span></span></a>, <a class="citerefentry" href="glUseProgram.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glUseProgram</span></span></a>, <a class="citerefentry" href="glVertexAttrib.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glVertexAttrib</span></span></a>, <a class="citerefentry" href="glVertexAttribPointer.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glVertexAttribPointer</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2005 3Dlabs Inc. Ltd. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. <a class="ulink" href="http://opencontent.org/openpub/" shape="rect" target="_blank">http://opencontent.org/openpub/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of POPEN</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 12, 9], [0, 1, 1, 1, 12, 9], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>POPEN</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+popen, pclose - pipe stream to or from a process <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;</b>
+
+<b>FILE *popen(const char *</b><i>command</i><b>, const char *</b><i>type</i><b>);</b>
+
+<b>int pclose(FILE *</b><i>stream</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>popen</b>(), <b>pclose</b>():</p>
+<dl compact="compact">
+<dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;2 || _XOPEN_SOURCE || _BSD_SOURCE || _SVID_SOURCE</dd>
+</dl>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>popen</b>() function opens a process by creating a pipe, forking, and invoking the shell. Since a pipe is by definition unidirectional, the <i>type</i> argument may specify only reading or writing, not both; the resulting stream is correspondingly read-only or write-only.
+<p>The <i>command</i> argument is a pointer to a null-terminated string containing a shell command line. This command is passed to <i>/bin/sh</i> using the <b>-c</b> flag; interpretation, if any, is performed by the shell. The <i>type</i> argument is a pointer to a null-terminated string which must contain either the letter 'r' for reading or the letter 'w' for writing. Since glibc 2.9, this argument can additionally include the letter 'e', which causes the close-on-exec flag (<b>FD_CLOEXEC</b>) to be set on the underlying file descriptor; see the description of the <b>O_CLOEXEC</b> flag in <b><a href="../man2/open.2.html">open</a></b>(2) for reasons why this may be useful.</p>
+<p>The return value from <b>popen</b>() is a normal standard I/O stream in all respects save that it must be closed with <b>pclose</b>() rather than <b><a href="../man3/fclose.3.html">fclose</a></b>(3). Writing to such a stream writes to the standard input of the command; the command's standard output is the same as that of the process that called <b>popen</b>(), unless this is altered by the command itself. Conversely, reading from a &quot;popened&quot; stream reads the command's standard output, and the command's standard input is the same as that of the process that called <b>popen</b>().</p>
+<p>Note that output <b>popen</b>() streams are fully buffered by default.</p>
+<p>The <b>pclose</b>() function waits for the associated process to terminate and returns the exit status of the command as returned by <b><a href="../man2/wait4.2.html">wait4</a></b>(2). <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+The <b>popen</b>() function returns NULL if the <b><a href="../man2/fork.2.html">fork</a></b>(2) or <b><a href="../man2/pipe.2.html">pipe</a></b>(2) calls fail, or if it cannot allocate memory.
+<p>The <b>pclose</b>() function returns -1 if <b><a href="../man2/wait4.2.html">wait4</a></b>(2) returns an error, or some other error is detected. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+The <b>popen</b>() function does not set <i>errno</i> if memory allocation fails. If the underlying <b><a href="../man2/fork.2.html">fork</a></b>(2) or <b><a href="../man2/pipe.2.html">pipe</a></b>(2) fails, <i>errno</i> is set appropriately. If the <i>type</i> argument is invalid, and this condition is detected, <i>errno</i> is set to <b>EINVAL</b>.
+<p>If <b>pclose</b>() cannot obtain the child status, <i>errno</i> is set to <b>ECHILD</b>. <a id="lbAG">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001.
+<p>The 'e' value for <i>type</i> is a Linux extension. <a id="lbAH">&nbsp;</a></p>
+<h2>BUGS</h2>
+Since the standard input of a command opened for reading shares its seek offset with the process that called <b>popen</b>(), if the original process has done a buffered read, the command's input position may not be as expected. Similarly, the output from a command opened for writing may become intermingled with that of the original process. The latter can be avoided by calling <b><a href="../man3/fflush.3.html">fflush</a></b>(3) before <b>popen</b>().
+<p>Failure to execute the shell is indistinguishable from the shell's failure to execute command, or an immediate exit of the command. The only hint is an exit status of 127. sh(1), <b><a href="../man2/fork.2.html">fork</a></b>(2), <b><a href="../man2/pipe.2.html">pipe</a></b>(2), <b><a href="../man2/wait4.2.html">wait4</a></b>(2), <b><a href="../man3/fclose.3.html">fclose</a></b>(3), <b><a href="../man3/fflush.3.html">fflush</a></b>(3), <b><a href="../man3/fopen.3.html">fopen</a></b>(3), <b><a href="../man3/stdio.3.html">stdio</a></b>(3), <b><a href="../man3/system.3.html">system</a></b>(3) <a id="lbAJ">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">BUGS</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

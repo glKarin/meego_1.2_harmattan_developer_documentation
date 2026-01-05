@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>mntent.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Utilities for reading/writing fstab, mtab, etc.
+   Copyright (C) 1995, 1996, 1997, 1998, 1999 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _MNTENT_H</strong></font>
+<font color="#0000FF"><strong>#define    _MNTENT_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define __need_FILE</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;paths.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* File listing canonical interesting mount points.  */</font>
+<font color="#0000FF"><strong>#define    MNTTAB          _PATH_MNTTAB<font color="#444444">      /* Deprecated alias.  */</font></strong></font>
+
+<font color="#444444">/* File listing currently active mount points.  */</font>
+<font color="#0000FF"><strong>#define    MOUNTED         _PATH_MOUNTED<font color="#444444">     /* Deprecated alias.  */</font></strong></font>
+
+
+<font color="#444444">/* General filesystem types.  */</font>
+<font color="#0000FF"><strong>#define MNTTYPE_IGNORE     <font color="#008000">&quot;ignore&quot;</font><font color="#444444">   /* Ignore this entry.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTTYPE_NFS        <font color="#008000">&quot;nfs&quot;</font>    <font color="#444444">  /* Network file system.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTTYPE_SWAP       <font color="#008000">&quot;swap&quot;</font>   <font color="#444444">  /* Swap device.  */</font></strong></font>
+
+
+<font color="#444444">/* Generic mount options.  */</font>
+<font color="#0000FF"><strong>#define MNTOPT_DEFAULTS    <font color="#008000">&quot;defaults&quot;</font><font color="#444444"> /* Use all default options.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTOPT_RO  <font color="#008000">&quot;ro&quot;</font>     <font color="#444444">  /* Read only.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTOPT_RW  <font color="#008000">&quot;rw&quot;</font>     <font color="#444444">  /* Read/write.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTOPT_SUID        <font color="#008000">&quot;suid&quot;</font>   <font color="#444444">  /* Set uid allowed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTOPT_NOSUID      <font color="#008000">&quot;nosuid&quot;</font><font color="#444444">   /* No set uid allowed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define MNTOPT_NOAUTO      <font color="#008000">&quot;noauto&quot;</font><font color="#444444">   /* Do not auto mount.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Structure describing a mount table entry.  */</font>
+<strong>struct</strong> <font color="#2040A0">mntent</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mnt_fsname</font><font color="#4444FF">;</font>             <font color="#444444">/* Device or server for filesystem.  */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mnt_dir</font><font color="#4444FF">;</font>                <font color="#444444">/* Directory mounted on.  */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mnt_type</font><font color="#4444FF">;</font>               <font color="#444444">/* Type of filesystem: ufs, nfs, etc.  */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mnt_opts</font><font color="#4444FF">;</font>               <font color="#444444">/* Comma-separated options for fs.  */</font>
+    <strong>int</strong> <font color="#2040A0">mnt_freq</font><font color="#4444FF">;</font>             <font color="#444444">/* Dump frequency (in days).  */</font>
+    <strong>int</strong> <font color="#2040A0">mnt_passno</font><font color="#4444FF">;</font>           <font color="#444444">/* Pass number for `fsck'.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Prepare to begin reading and/or writing mount table entries from the
+   beginning of FILE.  MODE is as for `fopen'.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">setmntent</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__mode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read one mount table entry from STREAM.  Returns a pointer to storage
+   reused on the next call, or null for EOF or error (use feof/ferror to
+   check).  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">mntent</font> <font color="#4444FF">*</font><font color="#2040A0">getmntent</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant version of the above function.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">mntent</font> <font color="#4444FF">*</font><font color="#2040A0">getmntent_r</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                                   <strong>struct</strong> <font color="#2040A0">mntent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                                   <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                                   <strong>int</strong> <font color="#2040A0">__bufsize</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Write the mount table entry described by MNT to STREAM.
+   Return zero on success, nonzero on failure.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">addmntent</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">mntent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__mnt</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close a stream opened with `setmntent'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">endmntent</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Search MNT-&gt;mnt_opts for an option matching OPT.
+   Returns the address of the substring, or null if none found.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">hasmntopt</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">mntent</font> <font color="#4444FF">*</font><font color="#2040A0">__mnt</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__opt</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* mntent.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

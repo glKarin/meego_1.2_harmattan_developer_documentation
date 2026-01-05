@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using heartbeat</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 0, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using heartbeat</h1>
+<div id="bodyContent">
+<p>Applications that perform periodic activities after periods in sleep mode use system heartbeat to synchronise their activities, that is, applications that need periodic wake-up calls. Usually the activities they perform involve network operations, for example, sending "alive" messages to the network, retrieving emails automatically or updating location data. The purpose of synchronisation is to reduce power consumption by giving all applications their wake-up calls simultaneously, instead of one application at a time. This way the device can, for example, switch off WLAN radios and reduce the CPU clock frequency for longer periods.</p>
+<p>The MeeGo 1.2 Harmattan API library provides two possible classes to use the heartbeat feature:</p>
+<ul>
+<li><a href="../../qtmobility/qsystemalignedtimer.html?tab=1" class="external text" target="_top" title="../../qtmobility/qsystemalignedtimer.html?tab=1" rel="nofollow">QSystemAlignedTimer</a> (in Qt Mobility API)</li>
+<li><a href="../../qmsystem2/classMeeGo_1_1QmHeartbeat.html?tab=1" class="external text" target="_top" title="../../qmsystem2/classMeeGo_1_1QmHeartbeat.html?tab=1" rel="nofollow">QmHeartBeat</a> (in QmSystem API).</li>
+</ul>
+<p>If you are only targetting Harmattan, you can use either. If you are also targetting the Symbian platform, use QSystemAlignedTmer as QmSystem API is Harmattan-specific.</p>
+<p>Regardless of whether you use the Qt Mobility API or the QmSystem API, specify a time window that defines the following:</p>
+<ul>
+<li>Minimum interval between wake-ups</li>
+<li>Maximum interval between wake-ups</li>
+</ul>
+<p>Now you have a time window that tells the heartbeat to occur, for example, every 10-30 minutes. The time window can range between some seconds and several hours, depending on the application. It is recommended to use as long a time window as possible so that the heartbeat feature can reach its full effectiveness in power saving.</p>
+<p>Qt 4.7 API contains also a <a href="../../qt4/qtimer.html?tab=1" class="external text" target="_top" title="../../qt4/qtimer.html?tab=1" rel="nofollow">QtTimer class</a> which provides a timer feature for applications. The difference between the timer and the heartbeat is that the heartbeat uses a time window (defined in seconds) for scheduling the wake-ups of different applications, whereas the timer triggers the action at exact intervals (defined in milliseconds), regardless of other applications. Use the timer for wake-ups at fixed or very short intervals, for example, animations triggered in every 50 milliseconds, and the heartbeat when it is not crucial to do the wake-up in very short or in strictly fixed intervals, for example, checking emails in the server approximately once in 10 to 20 minutes.</p>
+<a id="Example_application"></a>
+<h2><span class="mw-headline">Example application</span></h2>
+<p>This is a simple example QML application which shows how the heartbeat feature can be used. The application shows the time of two latest heartbeats on the device screen.</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+import QtMobility.systeminfo 1.2
+
+Page {
+
+    AlignedTimer {
+        id: heartbeat
+        maximumInterval: 15
+        minimumInterval: 5
+        onTimeout: {
+            var timestamp = Qt.formatDateTime(new Date(), &quot;hh:mm:ss&quot;) + qsTr(&quot; - heartbeat!&quot;)
+            console.log(timestamp)
+            prevLabel.text = lastLabel.text
+            lastLabel.text = timestamp
+        }
+    }
+
+    Label {
+        id: prevLabel
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 100
+        text: qsTr(&quot;no heartbeat&quot;)
+    }
+    Label {
+        id: lastLabel
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: prevLabel.bottom
+        text: qsTr(&quot;no heartbeat&quot;)
+    }
+
+    Button {
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 300
+        text: qsTr(&quot;Heartbeat on/off&quot;)
+        checkable: true
+        checked: false
+        onClicked: {
+            if (checked) {
+                var timestamp = Qt.formatDateTime(new Date(), &quot;hh:mm:ss&quot;) + qsTr(&quot; - start&quot;)
+                console.log(timestamp)
+                lastLabel.text = timestamp
+                heartbeat.start()
+            }
+            else {
+                heartbeat.stop()
+            }
+        }
+    }
+}
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

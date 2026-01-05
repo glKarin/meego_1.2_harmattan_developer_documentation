@@ -1,0 +1,568 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>cyclades.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* $Revision: 3.0 $$Date: 1998/11/02 14:20:59 $
+ * linux/include/linux/cyclades.h
+ *
+ * This file was initially written by
+ * Randolph Bentson &lt;bentson@grieg.seaslug.org&gt; and is maintained by
+ * Ivan Passos &lt;ivan@cyclades.com&gt;.
+ *
+ * This file contains the general definitions for the cyclades.c driver
+ *$Log: cyclades.h,v $
+ *Revision 3.1  2002/01/29 11:36:16  henrique
+ *added throttle field on struct cyclades_port to indicate whether the
+ *port is throttled or not
+ *
+ *Revision 3.1  2000/04/19 18:52:52  ivan
+ *converted address fields to unsigned long and added fields for physical
+ *addresses on cyclades_card structure;
+ *
+ *Revision 3.0  1998/11/02 14:20:59  ivan
+ *added nports field on cyclades_card structure;
+ *
+ *Revision 2.5  1998/08/03 16:57:01  ivan
+ *added cyclades_idle_stats structure;
+ * 
+ *Revision 2.4  1998/06/01 12:09:53  ivan
+ *removed closing_wait2 from cyclades_port structure;
+ *
+ *Revision 2.3  1998/03/16 18:01:12  ivan
+ *changes in the cyclades_port structure to get it closer to the 
+ *standard serial port structure;
+ *added constants for new ioctls;
+ *
+ *Revision 2.2  1998/02/17 16:50:00  ivan
+ *changes in the cyclades_port structure (addition of shutdown_wait and 
+ *chip_rev variables);
+ *added constants for new ioctls and for CD1400 rev. numbers.
+ *
+ *Revision 2.1  1997/10/24 16:03:00  ivan
+ *added rflow (which allows enabling the CD1400 special flow control 
+ *feature) and rtsdtr_inv (which allows DTR/RTS pin inversion) to 
+ *cyclades_port structure;
+ *added Alpha support
+ *
+ *Revision 2.0  1997/06/30 10:30:00  ivan
+ *added some new doorbell command constants related to IOCTLW and
+ *UART error signaling
+ *
+ *Revision 1.8  1997/06/03 15:30:00  ivan
+ *added constant ZFIRM_HLT
+ *added constant CyPCI_Ze_win ( = 2 * Cy_PCI_Zwin)
+ *
+ *Revision 1.7  1997/03/26 10:30:00  daniel
+ *new entries at the end of cyclades_port struct to reallocate
+ *variables illegally allocated within card memory.
+ *
+ *Revision 1.6  1996/09/09 18:35:30  bentson
+ *fold in changes for Cyclom-Z -- including structures for
+ *communicating with board as well modest changes to original
+ *structures to support new features.
+ *
+ *Revision 1.5  1995/11/13 21:13:31  bentson
+ *changes suggested by Michael Chastain &lt;mec@duracef.shout.net&gt;
+ *to support use of this file in non-kernel applications
+ *
+ *
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LINUX_CYCLADES_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_CYCLADES_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">cyclades_monitor</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong>           <font color="#2040A0">int_count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>           <font color="#2040A0">char_count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>           <font color="#2040A0">char_max</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>           <font color="#2040A0">char_last</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * These stats all reflect activity since the device was last initialized.
+ * (i.e., since the port was opened with no other processes already having it
+ * open)
+ */</font>
+<strong>struct</strong> <font color="#2040A0">cyclades_idle_stats</font> <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__kernel_time_t</font> <font color="#2040A0">in_use</font><font color="#4444FF">;</font>       <font color="#444444">/* Time device has been in use (secs) */</font>
+    <font color="#2040A0">__kernel_time_t</font> <font color="#2040A0">recv_idle</font><font color="#4444FF">;</font>    <font color="#444444">/* Time since last char received (secs) */</font>
+    <font color="#2040A0">__kernel_time_t</font> <font color="#2040A0">xmit_idle</font><font color="#4444FF">;</font>    <font color="#444444">/* Time since last char transmitted (secs) */</font>
+    <strong>unsigned</strong> <strong>long</strong>  <font color="#2040A0">recv_bytes</font><font color="#4444FF">;</font>       <font color="#444444">/* Bytes received */</font>
+    <strong>unsigned</strong> <strong>long</strong>  <font color="#2040A0">xmit_bytes</font><font color="#4444FF">;</font>       <font color="#444444">/* Bytes transmitted */</font>
+    <strong>unsigned</strong> <strong>long</strong>  <font color="#2040A0">overruns</font><font color="#4444FF">;</font> <font color="#444444">/* Input overruns */</font>
+    <strong>unsigned</strong> <strong>long</strong>  <font color="#2040A0">frame_errs</font><font color="#4444FF">;</font>       <font color="#444444">/* Input framing errors */</font>
+    <strong>unsigned</strong> <strong>long</strong>  <font color="#2040A0">parity_errs</font><font color="#4444FF">;</font>      <font color="#444444">/* Input parity errors */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define CYCLADES_MAGIC  0x4359</strong></font>
+
+<font color="#0000FF"><strong>#define CYGETMON                0x435901</strong></font>
+<font color="#0000FF"><strong>#define CYGETTHRESH             0x435902</strong></font>
+<font color="#0000FF"><strong>#define CYSETTHRESH             0x435903</strong></font>
+<font color="#0000FF"><strong>#define CYGETDEFTHRESH          0x435904</strong></font>
+<font color="#0000FF"><strong>#define CYSETDEFTHRESH          0x435905</strong></font>
+<font color="#0000FF"><strong>#define CYGETTIMEOUT            0x435906</strong></font>
+<font color="#0000FF"><strong>#define CYSETTIMEOUT            0x435907</strong></font>
+<font color="#0000FF"><strong>#define CYGETDEFTIMEOUT         0x435908</strong></font>
+<font color="#0000FF"><strong>#define CYSETDEFTIMEOUT         0x435909</strong></font>
+<font color="#0000FF"><strong>#define CYSETRFLOW         0x43590a</strong></font>
+<font color="#0000FF"><strong>#define CYGETRFLOW         0x43590b</strong></font>
+<font color="#0000FF"><strong>#define CYSETRTSDTR_INV            0x43590c</strong></font>
+<font color="#0000FF"><strong>#define CYGETRTSDTR_INV            0x43590d</strong></font>
+<font color="#0000FF"><strong>#define CYZSETPOLLCYCLE            0x43590e</strong></font>
+<font color="#0000FF"><strong>#define CYZGETPOLLCYCLE            0x43590f</strong></font>
+<font color="#0000FF"><strong>#define CYGETCD1400VER             0x435910</strong></font>
+<font color="#0000FF"><strong>#define    CYSETWAIT               0x435912</strong></font>
+<font color="#0000FF"><strong>#define    CYGETWAIT               0x435913</strong></font>
+
+<font color="#444444"><i>/*************** CYCLOM-Z ADDITIONS ***************/</i></font>
+
+<font color="#0000FF"><strong>#define CZIOC           ('M' &lt;&lt; 8)</strong></font>
+<font color="#0000FF"><strong>#define CZ_NBOARDS      (CZIOC|0xfa)</strong></font>
+<font color="#0000FF"><strong>#define CZ_BOOT_START   (CZIOC|0xfb)</strong></font>
+<font color="#0000FF"><strong>#define CZ_BOOT_DATA    (CZIOC|0xfc)</strong></font>
+<font color="#0000FF"><strong>#define CZ_BOOT_END     (CZIOC|0xfd)</strong></font>
+<font color="#0000FF"><strong>#define CZ_TEST         (CZIOC|0xfe)</strong></font>
+
+<font color="#0000FF"><strong>#define CZ_DEF_POLL        (HZ/25)</strong></font>
+
+<font color="#0000FF"><strong>#define MAX_BOARD       4      <font color="#444444"> /* Max number of boards */</font></strong></font>
+<font color="#0000FF"><strong>#define MAX_DEV         256    <font color="#444444"> /* Max number of ports total */</font></strong></font>
+<font color="#0000FF"><strong>#define    CYZ_MAX_SPEED   921600</strong></font>
+
+<font color="#0000FF"><strong>#define    CYZ_FIFO_SIZE   16</strong></font>
+
+<font color="#0000FF"><strong>#define CYZ_BOOT_NWORDS 0x100</strong></font>
+<strong>struct</strong> <font color="#2040A0">CYZ_BOOT_CTRL</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">nboard</font><font color="#4444FF">;</font>
+        <strong>int</strong>             <font color="#2040A0">status</font><font color="#4444FF">[</font><font color="#2040A0">MAX_BOARD</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>             <font color="#2040A0">nchannel</font><font color="#4444FF">[</font><font color="#2040A0">MAX_BOARD</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>             <font color="#2040A0">fw_rev</font><font color="#4444FF">[</font><font color="#2040A0">MAX_BOARD</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>   <font color="#2040A0">offset</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong>   <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#2040A0">CYZ_BOOT_NWORDS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifndef DP_WINDOW_SIZE</strong></font>
+<font color="#444444">/*
+ *      Memory Window Sizes
+ */</font>
+
+<font color="#0000FF"><strong>#define    DP_WINDOW_SIZE          (0x00080000)<font color="#444444">      /* window size 512 Kb */</font></strong></font>
+<font color="#0000FF"><strong>#define    ZE_DP_WINDOW_SIZE       (0x00100000)    /* window size 1 Mb (Ze and</strong></font>
+                                                  8<font color="#2040A0">Zo</font> <font color="#2040A0">V</font><font color="#FF0000">.2</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define    CTRL_WINDOW_SIZE        (0x00000080)<font color="#444444">      /* runtime regs 128 bytes */</font></strong></font>
+
+<font color="#444444">/*
+ *      CUSTOM_REG - Cyclom-Z/PCI Custom Registers Set. The driver
+ *      normally will access only interested on the fpga_id, fpga_version,
+ *      start_cpu and stop_cpu.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">CUSTOM_REG</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">fpga_id</font><font color="#4444FF">;</font>               <font color="#444444">/* FPGA Identification Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">fpga_version</font><font color="#4444FF">;</font>          <font color="#444444">/* FPGA Version Number Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">cpu_start</font><font color="#4444FF">;</font>             <font color="#444444">/* CPU start Register (write) */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">cpu_stop</font><font color="#4444FF">;</font>              <font color="#444444">/* CPU stop Register (write) */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">misc_reg</font><font color="#4444FF">;</font>              <font color="#444444">/* Miscellaneous Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">idt_mode</font><font color="#4444FF">;</font>              <font color="#444444">/* IDT mode Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">uart_irq_status</font><font color="#4444FF">;</font>       <font color="#444444">/* UART IRQ status Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">clear_timer0_irq</font><font color="#4444FF">;</font>      <font color="#444444">/* Clear timer interrupt Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">clear_timer1_irq</font><font color="#4444FF">;</font>      <font color="#444444">/* Clear timer interrupt Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">clear_timer2_irq</font><font color="#4444FF">;</font>      <font color="#444444">/* Clear timer interrupt Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">test_register</font><font color="#4444FF">;</font>         <font color="#444444">/* Test Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">test_count</font><font color="#4444FF">;</font>            <font color="#444444">/* Test Count Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">timer_select</font><font color="#4444FF">;</font>          <font color="#444444">/* Timer select register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">pr_uart_irq_status</font><font color="#4444FF">;</font>    <font color="#444444">/* Prioritized UART IRQ stat Reg */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">ram_wait_state</font><font color="#4444FF">;</font>                <font color="#444444">/* RAM wait-state Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">uart_wait_state</font><font color="#4444FF">;</font>       <font color="#444444">/* UART wait-state Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">timer_wait_state</font><font color="#4444FF">;</font>      <font color="#444444">/* timer wait-state Register */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">ack_wait_state</font><font color="#4444FF">;</font>                <font color="#444444">/* ACK wait State Register */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      RUNTIME_9060 - PLX PCI9060ES local configuration and shared runtime
+ *      registers. This structure can be used to access the 9060 registers
+ *      (memory mapped).
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">RUNTIME_9060</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_addr_range</font><font color="#4444FF">;</font>        <font color="#444444">/* 00h - Local Address Range */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_addr_base</font><font color="#4444FF">;</font> <font color="#444444">/* 04h - Local Address Base */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_arbitr</font><font color="#4444FF">;</font>    <font color="#444444">/* 08h - Local Arbitration */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">endian_descr</font><font color="#4444FF">;</font>  <font color="#444444">/* 0Ch - Big/Little Endian Descriptor */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_rom_range</font><font color="#4444FF">;</font> <font color="#444444">/* 10h - Local ROM Range */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_rom_base</font><font color="#4444FF">;</font>  <font color="#444444">/* 14h - Local ROM Base */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_bus_descr</font><font color="#4444FF">;</font> <font color="#444444">/* 18h - Local Bus descriptor */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_range_mst</font><font color="#4444FF">;</font> <font color="#444444">/* 1Ch - Local Range for Master to PCI */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_base_mst</font><font color="#4444FF">;</font>  <font color="#444444">/* 20h - Local Base for Master PCI */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_range_io</font><font color="#4444FF">;</font>  <font color="#444444">/* 24h - Local Range for Master IO */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">pci_base_mst</font><font color="#4444FF">;</font>  <font color="#444444">/* 28h - PCI Base for Master PCI */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">pci_conf_io</font><font color="#4444FF">;</font>   <font color="#444444">/* 2Ch - PCI configuration for Master IO */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler1</font><font color="#4444FF">;</font>       <font color="#444444">/* 30h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler2</font><font color="#4444FF">;</font>       <font color="#444444">/* 34h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler3</font><font color="#4444FF">;</font>       <font color="#444444">/* 38h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler4</font><font color="#4444FF">;</font>       <font color="#444444">/* 3Ch */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">mail_box_0</font><font color="#4444FF">;</font>    <font color="#444444">/* 40h - Mail Box 0 */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">mail_box_1</font><font color="#4444FF">;</font>    <font color="#444444">/* 44h - Mail Box 1 */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">mail_box_2</font><font color="#4444FF">;</font>    <font color="#444444">/* 48h - Mail Box 2 */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">mail_box_3</font><font color="#4444FF">;</font>    <font color="#444444">/* 4Ch - Mail Box 3 */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler5</font><font color="#4444FF">;</font>       <font color="#444444">/* 50h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler6</font><font color="#4444FF">;</font>       <font color="#444444">/* 54h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler7</font><font color="#4444FF">;</font>       <font color="#444444">/* 58h */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler8</font><font color="#4444FF">;</font>       <font color="#444444">/* 5Ch */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">pci_doorbell</font><font color="#4444FF">;</font>  <font color="#444444">/* 60h - PCI to Local Doorbell */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">loc_doorbell</font><font color="#4444FF">;</font>  <font color="#444444">/* 64h - Local to PCI Doorbell */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">intr_ctrl_stat</font><font color="#4444FF">;</font>        <font color="#444444">/* 68h - Interrupt Control/Status */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">init_ctrl</font><font color="#4444FF">;</font>     <font color="#444444">/* 6Ch - EEPROM control, Init Control, etc */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Values for the Local Base Address re-map register */</font>
+
+<font color="#0000FF"><strong>#define    WIN_RAM         0x00000001L<font color="#444444">       /* set the sliding window to RAM */</font></strong></font>
+<font color="#0000FF"><strong>#define    WIN_CREG        0x14000001L<font color="#444444">       /* set the window to custom Registers */</font></strong></font>
+
+<font color="#444444">/* Values timer select registers */</font>
+
+<font color="#0000FF"><strong>#define    TIMER_BY_1M     0x00    <font color="#444444">  /* clock divided by 1M */</font></strong></font>
+<font color="#0000FF"><strong>#define    TIMER_BY_256K   0x01    <font color="#444444">  /* clock divided by 256k */</font></strong></font>
+<font color="#0000FF"><strong>#define    TIMER_BY_128K   0x02    <font color="#444444">  /* clock divided by 128k */</font></strong></font>
+<font color="#0000FF"><strong>#define    TIMER_BY_32K    0x03    <font color="#444444">  /* clock divided by 32k */</font></strong></font>
+
+<font color="#444444"><i>/****************** ****************** *******************/</i></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef ZFIRM_ID</strong></font>
+<font color="#444444">/* #include &quot;zfwint.h&quot; */</font>
+<font color="#444444"><i>/****************** ****************** *******************/</i></font>
+<font color="#444444">/*
+ *      This file contains the definitions for interfacing with the
+ *      Cyclom-Z ZFIRM Firmware.
+ */</font>
+
+<font color="#444444">/* General Constant definitions */</font>
+
+<font color="#0000FF"><strong>#define    MAX_CHAN        64      <font color="#444444">  /* max number of channels per board */</font></strong></font>
+
+<font color="#444444">/* firmware id structure (set after boot) */</font>
+
+<font color="#0000FF"><strong>#define ID_ADDRESS 0x00000180L<font color="#444444">       /* signature/pointer address */</font></strong></font>
+<font color="#0000FF"><strong>#define    ZFIRM_ID        0x5557465AL<font color="#444444">       /* ZFIRM/U signature */</font></strong></font>
+<font color="#0000FF"><strong>#define    ZFIRM_HLT       0x59505B5CL<font color="#444444">       /* ZFIRM needs external power supply */</font></strong></font>
+<font color="#0000FF"><strong>#define    ZFIRM_RST       0x56040674L<font color="#444444">       /* RST signal (due to FW reset) */</font></strong></font>
+
+<font color="#0000FF"><strong>#define    ZF_TINACT_DEF   1000            /* default inactivity timeout </strong></font>
+                                           <font color="#4444FF">(</font><font color="#FF0000">1000</font> <font color="#2040A0">ms</font><font color="#4444FF">)</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define    ZF_TINACT       ZF_TINACT_DEF</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">FIRM_ID</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">signature</font><font color="#4444FF">;</font>             <font color="#444444">/* ZFIRM/U signature */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">zfwctrl_addr</font><font color="#4444FF">;</font>          <font color="#444444">/* pointer to ZFW_CTRL structure */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Op. System id */</font>
+
+<font color="#0000FF"><strong>#define    C_OS_LINUX      0x00000030<font color="#444444">        /* generic Linux system */</font></strong></font>
+
+<font color="#444444">/* channel op_mode */</font>
+
+<font color="#0000FF"><strong>#define    C_CH_DISABLE    0x00000000<font color="#444444">        /* channel is disabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CH_TXENABLE   0x00000001<font color="#444444">        /* channel Tx enabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CH_RXENABLE   0x00000002<font color="#444444">        /* channel Rx enabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CH_ENABLE     0x00000003<font color="#444444">        /* channel Tx/Rx enabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CH_LOOPBACK   0x00000004<font color="#444444">        /* Loopback mode */</font></strong></font>
+
+<font color="#444444">/* comm_parity - parity */</font>
+
+<font color="#0000FF"><strong>#define    C_PR_NONE       0x00000000<font color="#444444">        /* None */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_PR_ODD        0x00000001<font color="#444444">        /* Odd */</font></strong></font>
+<font color="#0000FF"><strong>#define C_PR_EVEN  0x00000002<font color="#444444">        /* Even */</font></strong></font>
+<font color="#0000FF"><strong>#define C_PR_MARK  0x00000004<font color="#444444">        /* Mark */</font></strong></font>
+<font color="#0000FF"><strong>#define C_PR_SPACE 0x00000008<font color="#444444">        /* Space */</font></strong></font>
+<font color="#0000FF"><strong>#define C_PR_PARITY        0x000000ff</strong></font>
+
+<font color="#0000FF"><strong>#define    C_PR_DISCARD    0x00000100<font color="#444444">        /* discard char with frame/par error */</font></strong></font>
+<font color="#0000FF"><strong>#define C_PR_IGNORE        0x00000200<font color="#444444">        /* ignore frame/par error */</font></strong></font>
+
+<font color="#444444">/* comm_data_l - data length and stop bits */</font>
+
+<font color="#0000FF"><strong>#define C_DL_CS5   0x00000001</strong></font>
+<font color="#0000FF"><strong>#define C_DL_CS6   0x00000002</strong></font>
+<font color="#0000FF"><strong>#define C_DL_CS7   0x00000004</strong></font>
+<font color="#0000FF"><strong>#define C_DL_CS8   0x00000008</strong></font>
+<font color="#0000FF"><strong>#define    C_DL_CS         0x0000000f</strong></font>
+<font color="#0000FF"><strong>#define C_DL_1STOP 0x00000010</strong></font>
+<font color="#0000FF"><strong>#define C_DL_15STOP        0x00000020</strong></font>
+<font color="#0000FF"><strong>#define C_DL_2STOP 0x00000040</strong></font>
+<font color="#0000FF"><strong>#define    C_DL_STOP       0x000000f0</strong></font>
+
+<font color="#444444">/* interrupt enabling/status */</font>
+
+<font color="#0000FF"><strong>#define    C_IN_DISABLE    0x00000000<font color="#444444">        /* zero, disable interrupts */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_TXBEMPTY   0x00000001<font color="#444444">        /* tx buffer empty */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_TXLOWWM    0x00000002<font color="#444444">        /* tx buffer below LWM */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_RXHIWM     0x00000010<font color="#444444">        /* rx buffer above HWM */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_RXNNDT     0x00000020<font color="#444444">        /* rx no new data timeout */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_MDCD       0x00000100<font color="#444444">        /* modem DCD change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_MDSR       0x00000200<font color="#444444">        /* modem DSR change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_MRI        0x00000400<font color="#444444">        /* modem RI change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_MCTS       0x00000800<font color="#444444">        /* modem CTS change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_RXBRK      0x00001000<font color="#444444">        /* Break received */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_PR_ERROR   0x00002000<font color="#444444">        /* parity error */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_IN_FR_ERROR   0x00004000<font color="#444444">        /* frame error */</font></strong></font>
+<font color="#0000FF"><strong>#define C_IN_OVR_ERROR  0x00008000     <font color="#444444"> /* overrun error */</font></strong></font>
+<font color="#0000FF"><strong>#define C_IN_RXOFL 0x00010000     <font color="#444444"> /* RX buffer overflow */</font></strong></font>
+<font color="#0000FF"><strong>#define C_IN_IOCTLW        0x00020000     <font color="#444444"> /* I/O control w/ wait */</font></strong></font>
+<font color="#0000FF"><strong>#define C_IN_MRTS  0x00040000<font color="#444444">        /* modem RTS drop */</font></strong></font>
+<font color="#0000FF"><strong>#define C_IN_ICHAR 0x00080000</strong></font>
+ 
+<font color="#444444">/* flow control */</font>
+
+<font color="#0000FF"><strong>#define    C_FL_OXX        0x00000001<font color="#444444">        /* output Xon/Xoff flow control */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_FL_IXX        0x00000002<font color="#444444">        /* output Xon/Xoff flow control */</font></strong></font>
+<font color="#0000FF"><strong>#define C_FL_OIXANY        0x00000004<font color="#444444">        /* output Xon/Xoff (any xon) */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_FL_SWFLOW     0x0000000f</strong></font>
+
+<font color="#444444">/* flow status */</font>
+
+<font color="#0000FF"><strong>#define    C_FS_TXIDLE     0x00000000<font color="#444444">        /* no Tx data in the buffer or UART */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_FS_SENDING    0x00000001<font color="#444444">        /* UART is sending data */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_FS_SWFLOW     0x00000002<font color="#444444">        /* Tx is stopped by received Xoff */</font></strong></font>
+
+<font color="#444444">/* rs_control/rs_status RS-232 signals */</font>
+
+<font color="#0000FF"><strong>#define C_RS_PARAM 0x80000000      /* Indicates presence of parameter in </strong></font>
+                                           <font color="#2040A0">IOCTLM</font> <font color="#2040A0">command</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define    C_RS_RTS        0x00000001<font color="#444444">        /* RTS */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_RS_DTR        0x00000004<font color="#444444">        /* DTR */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_RS_DCD        0x00000100<font color="#444444">        /* CD */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_RS_DSR        0x00000200<font color="#444444">        /* DSR */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_RS_RI         0x00000400<font color="#444444">        /* RI */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_RS_CTS        0x00000800<font color="#444444">        /* CTS */</font></strong></font>
+
+<font color="#444444">/* commands Host &lt;-&gt; Board */</font>
+
+<font color="#0000FF"><strong>#define    C_CM_RESET      0x01    <font color="#444444">  /* reset/flush buffers */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_IOCTL      0x02    <font color="#444444">  /* re-read CH_CTRL */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_IOCTLW     0x03    <font color="#444444">  /* re-read CH_CTRL, intr when done */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_IOCTLM     0x04    <font color="#444444">  /* RS-232 outputs change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_SENDXOFF   0x10    <font color="#444444">  /* send Xoff */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_SENDXON    0x11    <font color="#444444">  /* send Xon */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_CLFLOW        0x12    <font color="#444444">  /* Clear flow control (resume) */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_SENDBRK    0x41    <font color="#444444">  /* send break */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_INTBACK    0x42    <font color="#444444">  /* Interrupt back */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_SET_BREAK  0x43    <font color="#444444">  /* Tx break on */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_CLR_BREAK  0x44    <font color="#444444">  /* Tx break off */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_CMD_DONE   0x45    <font color="#444444">  /* Previous command done */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_INTBACK2      0x46    <font color="#444444">  /* Alternate Interrupt back */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_TINACT     0x51    <font color="#444444">  /* set inactivity detection */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_IRQ_ENBL   0x52    <font color="#444444">  /* enable generation of interrupts */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_IRQ_DSBL   0x53    <font color="#444444">  /* disable generation of interrupts */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_ACK_ENBL   0x54    <font color="#444444">  /* enable acknowledged interrupt mode */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_ACK_DSBL   0x55    <font color="#444444">  /* disable acknowledged intr mode */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_FLUSH_RX   0x56    <font color="#444444">  /* flushes Rx buffer */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_FLUSH_TX   0x57    <font color="#444444">  /* flushes Tx buffer */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_Q_ENABLE      0x58            /* enables queue access from the </strong></font>
+                                           <font color="#2040A0">driver</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define C_CM_Q_DISABLE  0x59            /* disables queue access from the </strong></font>
+                                           <font color="#2040A0">driver</font> <font color="#4444FF">*</font>/
+
+<font color="#0000FF"><strong>#define    C_CM_TXBEMPTY   0x60    <font color="#444444">  /* Tx buffer is empty */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_TXLOWWM    0x61    <font color="#444444">  /* Tx buffer low water mark */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_RXHIWM     0x62    <font color="#444444">  /* Rx buffer high water mark */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_RXNNDT     0x63    <font color="#444444">  /* rx no new data timeout */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_TXFEMPTY   0x64</strong></font>
+<font color="#0000FF"><strong>#define    C_CM_ICHAR      0x65</strong></font>
+<font color="#0000FF"><strong>#define    C_CM_MDCD       0x70    <font color="#444444">  /* modem DCD change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_MDSR       0x71    <font color="#444444">  /* modem DSR change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_MRI        0x72    <font color="#444444">  /* modem RI change */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_MCTS       0x73    <font color="#444444">  /* modem CTS change */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_MRTS  0x74    <font color="#444444">  /* modem RTS drop */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_RXBRK      0x84    <font color="#444444">  /* Break received */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_PR_ERROR   0x85    <font color="#444444">  /* Parity error */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_FR_ERROR   0x86    <font color="#444444">  /* Frame error */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_OVR_ERROR  0x87           <font color="#444444"> /* Overrun error */</font></strong></font>
+<font color="#0000FF"><strong>#define C_CM_RXOFL 0x88           <font color="#444444"> /* RX buffer overflow */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_CMDERROR   0x90    <font color="#444444">  /* command error */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_FATAL      0x91    <font color="#444444">  /* fatal error */</font></strong></font>
+<font color="#0000FF"><strong>#define    C_CM_HW_RESET   0x92    <font color="#444444">  /* reset board */</font></strong></font>
+
+<font color="#444444">/*
+ *      CH_CTRL - This per port structure contains all parameters
+ *      that control an specific port. It can be seen as the
+ *      configuration registers of a &quot;super-serial-controller&quot;.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">CH_CTRL</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">op_mode</font><font color="#4444FF">;</font>       <font color="#444444">/* operation mode */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">intr_enable</font><font color="#4444FF">;</font>   <font color="#444444">/* interrupt masking */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">sw_flow</font><font color="#4444FF">;</font>       <font color="#444444">/* SW flow control */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">flow_status</font><font color="#4444FF">;</font>   <font color="#444444">/* output flow status */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">comm_baud</font><font color="#4444FF">;</font>     <font color="#444444">/* baud rate  - numerically specified */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">comm_parity</font><font color="#4444FF">;</font>   <font color="#444444">/* parity */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">comm_data_l</font><font color="#4444FF">;</font>   <font color="#444444">/* data length/stop */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">comm_flags</font><font color="#4444FF">;</font>    <font color="#444444">/* other flags */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">hw_flow</font><font color="#4444FF">;</font>       <font color="#444444">/* HW flow control */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rs_control</font><font color="#4444FF">;</font>    <font color="#444444">/* RS-232 outputs */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rs_status</font><font color="#4444FF">;</font>     <font color="#444444">/* RS-232 inputs */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">flow_xon</font><font color="#4444FF">;</font>      <font color="#444444">/* xon char */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">flow_xoff</font><font color="#4444FF">;</font>     <font color="#444444">/* xoff char */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">hw_overflow</font><font color="#4444FF">;</font>   <font color="#444444">/* hw overflow counter */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">sw_overflow</font><font color="#4444FF">;</font>   <font color="#444444">/* sw overflow counter */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">comm_error</font><font color="#4444FF">;</font>    <font color="#444444">/* frame/parity error counter */</font>
+        <font color="#2040A0">__u32</font> <font color="#2040A0">ichar</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font> <font color="#2040A0">filler</font><font color="#4444FF">[</font><font color="#FF0000">7</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/*
+ *      BUF_CTRL - This per channel structure contains
+ *      all Tx and Rx buffer control for a given channel.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">BUF_CTRL</font>   <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">flag_dma</font><font color="#4444FF">;</font>      <font color="#444444">/* buffers are in Host memory */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">tx_bufaddr</font><font color="#4444FF">;</font>    <font color="#444444">/* address of the tx buffer */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">tx_bufsize</font><font color="#4444FF">;</font>    <font color="#444444">/* tx buffer size */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">tx_threshold</font><font color="#4444FF">;</font>  <font color="#444444">/* tx low water mark */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">tx_get</font><font color="#4444FF">;</font>                <font color="#444444">/* tail index tx buf */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">tx_put</font><font color="#4444FF">;</font>                <font color="#444444">/* head index tx buf */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rx_bufaddr</font><font color="#4444FF">;</font>    <font color="#444444">/* address of the rx buffer */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rx_bufsize</font><font color="#4444FF">;</font>    <font color="#444444">/* rx buffer size */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rx_threshold</font><font color="#4444FF">;</font>  <font color="#444444">/* rx high water mark */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rx_get</font><font color="#4444FF">;</font>                <font color="#444444">/* tail index rx buf */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">rx_put</font><font color="#4444FF">;</font>                <font color="#444444">/* head index rx buf */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler</font><font color="#4444FF">[</font><font color="#FF0000">5</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* filler to align structures */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      BOARD_CTRL - This per board structure contains all global 
+ *      control fields related to the board.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">BOARD_CTRL</font> <font color="#4444FF"><strong>{</strong></font>
+
+        <font color="#444444">/* static info provided by the on-board CPU */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">n_channel</font><font color="#4444FF">;</font>     <font color="#444444">/* number of channels */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">fw_version</font><font color="#4444FF">;</font>    <font color="#444444">/* firmware version */</font>
+
+        <font color="#444444">/* static info provided by the driver */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">op_system</font><font color="#4444FF">;</font>     <font color="#444444">/* op_system id */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">dr_version</font><font color="#4444FF">;</font>    <font color="#444444">/* driver version */</font>
+
+        <font color="#444444">/* board control area */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">inactivity</font><font color="#4444FF">;</font>    <font color="#444444">/* inactivity control */</font>
+
+        <font color="#444444">/* host to FW commands */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">hcmd_channel</font><font color="#4444FF">;</font>  <font color="#444444">/* channel number */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">hcmd_param</font><font color="#4444FF">;</font>    <font color="#444444">/* pointer to parameters */</font>
+
+        <font color="#444444">/* FW to Host commands */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">fwcmd_channel</font><font color="#4444FF">;</font> <font color="#444444">/* channel number */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">fwcmd_param</font><font color="#4444FF">;</font>   <font color="#444444">/* pointer to parameters */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">zf_int_queue_addr</font><font color="#4444FF">;</font> <font color="#444444">/* offset for INT_QUEUE structure */</font>
+
+        <font color="#444444">/* filler so the structures are aligned */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">filler</font><font color="#4444FF">[</font><font color="#FF0000">6</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Host Interrupt Queue */</font>
+
+<font color="#0000FF"><strong>#define QUEUE_SIZE (10*MAX_CHAN)</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">INT_QUEUE</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">intr_code</font><font color="#4444FF">[</font><font color="#2040A0">QUEUE_SIZE</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">channel</font><font color="#4444FF">[</font><font color="#2040A0">QUEUE_SIZE</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">param</font><font color="#4444FF">[</font><font color="#2040A0">QUEUE_SIZE</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">put</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">get</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      ZFW_CTRL - This is the data structure that includes all other
+ *      data structures used by the Firmware.
+ */</font>
+ 
+<strong>struct</strong> <font color="#2040A0">ZFW_CTRL</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">BOARD_CTRL</font> <font color="#2040A0">board_ctrl</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">CH_CTRL</font>            <font color="#2040A0">ch_ctrl</font><font color="#4444FF">[</font><font color="#2040A0">MAX_CHAN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">BUF_CTRL</font>           <font color="#2040A0">buf_ctrl</font><font color="#4444FF">[</font><font color="#2040A0">MAX_CHAN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/****************** ****************** *******************/</i></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _LINUX_CYCLADES_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

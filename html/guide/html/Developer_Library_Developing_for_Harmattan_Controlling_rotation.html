@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Controlling rotation</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 12]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Controlling rotation</h1>
+<div id="bodyContent">
+<p>Since the MeeGo 1.2 Harmattan device is used in both portrait and landscape orientations, you must ensure that your application behaves correctly in both modes. When a user physically rotates the device, the application can either change its orientation accordingly or remain locked in the default orientation.</p>
+<p>When an application rotates its UI, the following need to be rotated by 90 degrees:</p>
+<ul>
+<li>Contents of the application window. On the Harmattan platform, window content is not rotated by the system. The rotation needs to be done by code within your application.</li>
+<li>UI components provided by the system, such as dialogs, virtual keyboard, and notifications banners. Since the components come from multiple sources, the system needs to be notified of the current orientation of the application.</li>
+<li>Window decorations, such as the status bar (which shows, for example, the operator name and time) and possibly a toolbar (at the bottom of the screen).</li>
+</ul>
+<p>On the Harmattan platform, Qt Quick Components and MeeGo Touch frameworks handle orientation changes automatically in your application. If you use other frameworks, you must do the required changes in the code of your application. For more information on the available UI frameworks, see <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_development_framework.html" title="Developer Library/Essential concepts for Harmattan developers/Application development framework">Application development framework</a>.</p>
+<p>Consider showing a different UI layout for each orientation to match the shape of the screen. For example, items in a list can be shown in one column in portrait mode. If the orientation changes to landscape, the items can be shown in two columns to enhance visibility.</p>
+<p>The native orientation (of the display hardware and X11) of the Harmattan system is landscape, even if the default of the Harmattan UI is portrait. Take this into account if you lock the UI orientation to the portrait mode.</p>
+<p><b>Note</b>: If you want to lock the UI orientation, consider selecting the portrait mode as the default mode. For most applications, it is the best option. However, for games and other such applications, the landscape orientation can be a more suitable default mode.</p>
+<a id="Controlling_rotation_in_Harmattan"></a>
+<h2><span class="mw-headline">Controlling rotation in Harmattan</span></h2>
+<p>On the Harmattan platform, upper-level UI frameworks are responsible for orientation control. Using Qt Quick Components is the recommended option for creating new Harmattan applications.</p>
+<p>A plain Qt application cannot handle orientation correctly on all platforms if it only uses the standard Qt APIs. If you use Qt Quick Components (QML) and MeeGo Touch (C++), the framework automatically changes the orientation of your application. To easily lock the orientation of your application to portrait or landscape mode, you can use the <a href="#Using_Qt_Quick_Components" title="">Qt Quick Components</a> and <a href="#Using_MeeGo_Touch" title="">MeeGo Touch</a> APIs. For instructions on controlling rotation with other UI frameworks supported by Harmattan, see <a href="#Using_other_UI_frameworks" title="">Using other UI frameworks</a>.</p>
+<a id="Using_Qt_Quick_Components"></a>
+<h3><span class="mw-headline">Using Qt Quick Components</span></h3>
+<p>When you use the recommended Harmattan UI framework, Qt Quick Components, your application automatically switches between portrait and landscape orientations. Use the default behaviour if your application has a very simple UI layout that works for both landscape and portrait modes, such as a pannable vertical list that just fills the screen, whatever the size. For most applications, it is recommended that you <a href="#Creating_portrait_and_landscape_layouts" title="">implement different UI layouts to match the different geometry of the screen</a>.</p>
+<a id="Defining_the_UI_orientation"></a>
+<h4><span class="mw-headline">Defining the UI orientation</span></h4>
+<p>To define the orientation of each page in your application, use the <code>Page</code> component.</p>
+<p><b>Note</b>: Even though the orientation can vary within the application, it is not recommended.</p>
+<p>Select one of the following values for <code>orientationLock</code> property of the <code>Page</code> component:</p>
+<ul>
+<li><code>PageOrientation.Automatic</code> - the page orientation is not locked.</li>
+<li><code>PageOrientation.LockPortrait</code> - the page orientation is locked in portrait.</li>
+<li><code>PageOrientation.LockLandscape</code> - the page orientation is locked in landscape.</li>
+<li><code>PageOrientation.LockPrevious</code> - the page orientation remains as in previous page.</li>
+</ul>
+<p>The default value of the property is <code>PageOrientation.Automatic</code>.</p>
+<p><b>Example</b></p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+PageStackWindow {
+    ...
+    initialPage: mainPage
+    ...
+}
+ 
+Page {
+    id: mainPage
+    ...
+    // Lock the screen orientation to portrait.
+    orientationLock: PageOrientation.LockPortrait
+    ...
+}
+</pre>
+<p>For more information, see <a href="../../qt-components/qt-components.html?tab=0" class="external text" target="_top" title="../../qt-components/qt-components.html?tab=0" rel="nofollow">Qt Quick Components</a> in MeeGo 1.2 Harmattan API documentation.</p>
+<a id="Creating_portrait_and_landscape_layouts"></a>
+<h4><span class="mw-headline">Creating portrait and landscape layouts</span></h4>
+<p>The following example shows how to create different layouts for portrait and landscape orientations of your application with the QML <tt>States</tt>. To create the example layouts:</p>
+<ol>
+<li>Select the <b>Qt Quick Application</b> template in Qt Creator.</li>
+<li>Replace the code in <tt>MainPage.qml</tt> with the code sample below:</li>
+</ol>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+Page {
+    id: mainPage
+
+    state: (screen.currentOrientation == Screen.Portrait)&nbsp;? &quot;portrait&quot;&nbsp;: &quot;landscape&quot;
+
+    states: [
+        State {
+            name: &quot;landscape&quot;
+            PropertyChanges { target: label1; text: qsTr(&quot;Landscape orientation&quot;) }
+            PropertyChanges { target: label1; x: 20; y: 50}
+            PropertyChanges { target: label2; x: 400; y: 50}
+        },
+        State {
+            name: &quot;portrait&quot;
+            PropertyChanges { target: label1; text: qsTr(&quot;Portrait orientation&quot;) }
+            PropertyChanges { target: label1; x: 20; y: 200}
+            PropertyChanges { target: label2; x: 20; y: 400}
+        }
+    ]
+
+    transitions: Transition {
+        PropertyAnimation { properties: &quot;x,y&quot;; duration: 1000 }
+    }
+
+    Label {
+        id: label1
+    }
+    Label {
+        id: label2
+        text: qsTr(&quot;Another label&quot;)
+
+    }
+}
+</pre>
+<p>Declaring the properties of the components in different states using the QML <tt>States</tt> gives the application a nice declarative structure which is easy to maintain. For more information on <tt>States</tt> and <tt>Transitions</tt>, see <a href="../../qt4/qdeclarativeelements.html?tab=1" class="external text" target="_top" title="../../qt4/qdeclarativeelements.html?tab=1" rel="nofollow">QML Elements</a> in MeeGo 1.2 Harmattan API reference.</p>
+<p><b>Note</b>: Even if this example uses the absolute positioning of the elements (that is, setting the <tt>x</tt> and <tt>y</tt> properties), this is not the only option for implementing layouts and it may not be the best choice for your application. You can also consider the following alternatives:</p>
+<ul>
+<li>Use <tt>Anchors</tt> and Anchor Layouts and the related <tt>AnchorChanges</tt> along with the <tt>States</tt>.</li>
+<li>Place your elements into <tt>Column</tt> and <tt>Row</tt> containers and re-parenting them when the state change occurs.</li>
+</ul>
+<p>For more information and examples, see <a href="../../qt4/qdeclarativeelements.html?tab=1" class="external text" target="_top" title="../../qt4/qdeclarativeelements.html?tab=1" rel="nofollow">QML Elements</a> in MeeGo 1.2 Harmattan API reference.</p>
+<a id="Using_MeeGo_Touch"></a>
+<h3><span class="mw-headline">Using MeeGo Touch</span></h3>
+<p>When you use MeeGo Touch, your application automatically switches between portrait and landscape orientations. Thus, you do not need to take care of rotating your application yourself. Use the default behaviour if your application has a very simple UI layout that works for both landscape and portrait modes, such as a pannable vertical list that just fills the screen, whatever the size. For most applications, it is recommended that you implement different UI layouts and optimise the UI for the different geometry of the screen.</p>
+<p>To lock the orientation of the application to portrait or landscape mode, use the <tt>MWindow</tt> and <tt>MWidget</tt> classes. For more information, see <i>libmeegotouch</i> library in the <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a>.</p>
+<a id="Using_other_UI_frameworks"></a>
+<h3><span class="mw-headline">Using other UI frameworks</span></h3>
+<p>If you are using other UI frameworks in your Harmattan application (such as OpenGL ES, QGraphicsView, Plain QML, or QtWebKit), it is recommended that you create a Qt Quick Components or MeeGo Touch wrapper for your code. Using QWidget in Harmattan applications is generally not recommended, because the UI elements are too small and not suitable for touch-screen interaction. Additionally, QWidgets are quite heavy to paint compared to other graphical Qt objects. Even if it is technically possible to wrap QWidgets as <tt>QtGraphicsProxyWidgets</tt> and then into MeeGo Touch or QML, this causes performance issues. In most cases, rotating the QWidgets is just too slow and heavy.</p>
+<p>For more information on these frameworks and their limitations, see <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_development_framework.html#QWidget.2C_QGraphicsView.2C_and_plain_Qt_Quick" title="Developer Library/Essential concepts for Harmattan developers/Application development framework">QWidget, QGraphicsView, and plain Qt Quick</a> in the <i>Application development framework</i> section.</p>
+<p>The following table presents instructions for controlling rotation with the non-recommended UI frameworks.</p>
+<table class="maintable">
+<caption><b>Controlling rotation in other UI frameworks</b></caption>
+<tr>
+<th class="coltitle">UI framework</th>
+<th class="coltitle">Recommended option</th>
+<th class="coltitle">Other alternatives</th>
+</tr>
+<tr>
+<td>Web applications / Qt WebKit</td>
+<td>Make a Qt Quick Components or MeeGo Touch wrapper around your application.
+<ul>
+<li>In Qt Quick Components: use the <tt>QML WebView</tt> element</li>
+<li>In MeeGo Touch, use the <tt>QGraphicsWebView</tt> class.</li>
+</ul>
+<p>For an example, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_wrapping_a_web_application_into_QML.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of wrapping a web application into QML">Example of wrapping a web application into QML</a>.</p>
+</td>
+<td>Rotate the content yourself.
+<ul>
+<li>Manually set the X11 orientation property.</li>
+<li>Show in full-screen, no status bar.</li>
+</ul>
+<p>For an example, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_rotating_a_web_application_manually.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of rotating a web application manually">Example of rotating a web application manually</a>.</p>
+</td>
+</tr>
+<tr>
+<td>QGraphicsView</td>
+<td>Make a Qt Quick Components or MeeGo Touch wrapper around your application. Both MeeGo Touch and QML are based on QGraphicsView, so showing such content is easy.
+<p>For an example, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_wrapping_a_web_application_into_QML.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of wrapping a web application into QML">Example of wrapping a web application into QML</a>.</p>
+</td>
+<td>Rotate the content yourself, it is easy in QGraphicsView.
+<ul>
+<li>Manually set the X11 orientation property.</li>
+<li>Show in full-screen, no status bar.</li>
+</ul>
+<p>For an example, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_rotating_a_web_application_manually.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of rotating a web application manually">Example of rotating a web application manually</a>.</p>
+</td>
+</tr>
+<tr>
+<td>OpenGL ES</td>
+<td>Consider making a MeeGo Touch wrapper around your application.</td>
+<td>If you lock to one orientation only (as, for example, games typically do):
+<ul>
+<li>Rotate content by 90 degrees if needed.</li>
+<li>Set the X11 properties if you show the application in the portrait mode (not needed for the landscape mode).</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Plain QML</td>
+<td>Make a small Qt Quick Components wrapper and show your original QML code within a Qt Quick Components <tt>Page</tt>.</td>
+<td></td>
+</tr>
+<tr>
+<td>Small to moderate use of QWidgets</td>
+<td>Consider porting to MeeGo Touch, if you only have a few QWidgets in your UI and the layouts are relatively simple. For many widget types, the MeeGo Touch API is very similar to QWidget and in many cases, a simple search-and-replace does 90 per cent of the job.</td>
+<td></td>
+</tr>
+<tr>
+<td>Heavy usage of QWidgets</td>
+<td>Completely rewrite the UI of the application.</td>
+<td></td>
+</tr>
+</table>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on rotation control, see the following links:</p>
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_wrapping_a_web_application_into_QML.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of wrapping a web application into QML">Example of wrapping a web application into QML</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_rotating_a_web_application_manually.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of rotating a web application manually">Example of rotating a web application manually</a></li>
+<li><a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a></li>
+<li><a href="http://www.developer.nokia.com/Community/Blogs/blog/aleksandr-trufanovs-forum-nokia-blog/2011/08/13/harmattan-orientation" class="external text" title="http://www.developer.nokia.com/Community/Blogs/blog/aleksandr-trufanovs-forum-nokia-blog/2011/08/13/harmattan-orientation" rel="nofollow" target="_blank">How to let the system know the current application orientation</a></li>
+<li><a href="http://labs.qt.nokia.com/2009/12/16/qt-graphics-and-performance-an-overview/" class="external text" title="http://labs.qt.nokia.com/2009/12/16/qt-graphics-and-performance-an-overview/" rel="nofollow" target="_blank">Qt Graphics and Performance – An Overview</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glClear</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.74.0" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 2, 15], [0, 0, 3, 15], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" lang="en" xml:lang="en"><a id="glClear" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glClear — clear buffers to preset values</p>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glClear</b>(</code></td>
+<td rowspan="1" colspan="1">GLbitfield <var class="pdparam">mask</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>mask</code></em></span></dt>
+<dd>
+<p>Bitwise OR of masks that indicate the buffers to be cleared. The three masks are <code class="constant">GL_COLOR_BUFFER_BIT</code>, <code class="constant">GL_DEPTH_BUFFER_BIT</code>, and <code class="constant">GL_STENCIL_BUFFER_BIT</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glClear</code> sets the bitplane area of the window to values previously selected by <a class="citerefentry" href="glClearColor.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearColor</span></span></a>, <a class="citerefentry" href="glClearDepthf.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearDepthf</span></span></a>, and <a class="citerefentry" href="glClearStencil.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearStencil</span></span></a>.</p>
+<p>The pixel ownership test, the scissor test, dithering, and the buffer writemasks affect the operation of <code class="function">glClear</code>. The scissor box bounds the cleared region. Blend function, stenciling, fragment shading, and depth-buffering are ignored by <code class="function">glClear</code>.</p>
+<p><code class="function">glClear</code> takes a single argument that is the bitwise OR of several values indicating which buffer is to be cleared.</p>
+<p>The values are as follows:</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_COLOR_BUFFER_BIT</code></span></dt>
+<dd>
+<p>Indicates the buffers currently enabled for color writing.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_DEPTH_BUFFER_BIT</code></span></dt>
+<dd>
+<p>Indicates the depth buffer.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_STENCIL_BUFFER_BIT</code></span></dt>
+<dd>
+<p>Indicates the stencil buffer.</p>
+</dd>
+</dl>
+</div>
+<p>The value to which each buffer is cleared depends on the setting of the clear value for that buffer.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>If a buffer is not present, then a <code class="function">glClear</code> directed at that buffer has no effect.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if any bit other than the three defined bits is set in <em class="parameter"><code>mask</code></em>.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_DEPTH_CLEAR_VALUE</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_COLOR_CLEAR_VALUE</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_STENCIL_CLEAR_VALUE</code></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glClearColor.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearColor</span></span></a>, <a class="citerefentry" href="glClearDepthf.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearDepthf</span></span></a>, <a class="citerefentry" href="glClearStencil.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glClearStencil</span></span></a>, <a class="citerefentry" href="glColorMask.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glColorMask</span></span></a>, <a class="citerefentry" href="glDepthMask.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDepthMask</span></span></a>, <a class="citerefentry" href="glScissor.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glScissor</span></span></a>, <a class="citerefentry" href="glStencilMask.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glStencilMask</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 1991-2006 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

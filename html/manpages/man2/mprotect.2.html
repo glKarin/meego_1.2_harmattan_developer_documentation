@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MPROTECT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 16], [0, 1, 1, 0, 3, 16], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MPROTECT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+mprotect - set protection on a region of memory <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/mman.html">sys/mman.h</a>&gt;</b>
+
+<b>int mprotect(const void *</b><i>addr</i><b>, size_t </b><i>len</i><b>, int </b><i>prot</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>mprotect</b>() changes protection for the calling process's memory page(s) containing any part of the address range in the interval [<i>addr</i>,&nbsp;<i>addr</i>+<i>len</i>-1]. <i>addr</i> must be aligned to a page boundary.
+<p>If the calling process tries to access memory in a manner that violates the protection, then the kernel generates a <b>SIGSEGV</b> signal for the process.</p>
+<p><i>prot</i> is either <b>PROT_NONE</b> or a bitwise-or of the other values in the following list:</p>
+<dl compact="compact">
+<dt><b>PROT_NONE</b></dt>
+<dd>The memory cannot be accessed at all.</dd>
+<dt><b>PROT_READ</b></dt>
+<dd>The memory can be read.</dd>
+<dt><b>PROT_WRITE</b></dt>
+<dd>The memory can be modified.</dd>
+<dt><b>PROT_EXEC</b></dt>
+<dd>The memory can be executed.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, <b>mprotect</b>() returns zero. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>The memory cannot be given the specified access. This can happen, for example, if you <b><a href="../man2/mmap.2.html">mmap</a></b>(2) a file to which you have read-only access, then ask <b>mprotect</b>() to mark it <b>PROT_WRITE</b>.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>addr</i> is not a valid pointer, or not a multiple of the system page size.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Internal kernel structures could not be allocated.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Addresses in the range [<i>addr</i>, <i>addr</i>+<i>len</i>] are invalid for the address space of the process, or specify one or more pages that are not mapped. (Before kernel 2.4.19, the error <b>EFAULT</b> was incorrectly produced for these cases.)</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, POSIX.1-2001. POSIX says that the behavior of <b>mprotect</b>() is unspecified if it is applied to a region of memory that was not obtained via <b><a href="../man2/mmap.2.html">mmap</a></b>(2). <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+On Linux it is always permissible to call <b>mprotect</b>() on any address in a process's address space (except for the kernel vsyscall area). In particular it can be used to change existing code mappings to be writable.
+<p>Whether <b>PROT_EXEC</b> has any effect different from <b>PROT_READ</b> is architecture- and kernel version-dependent. On some hardware architectures (e.g., i386), <b>PROT_WRITE</b> implies <b>PROT_READ</b>.</p>
+<p>POSIX.1-2001 says that an implementation may permit access other than that specified in <i>prot</i>, but at a minimum can only allow write access if <b>PROT_WRITE</b> has been set, and must not allow any access if <b>PROT_NONE</b> has been set. <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+<p>The program below allocates four pages of memory, makes the third of these pages read-only, and then executes a loop that walks upwards through the allocated region modifying bytes.</p>
+<p>An example of what we might see when running the program is the following:</p>
+<pre>
+$<b> ./a.out</b>
+Start of region:        0x804c000
+Got SIGSEGV at address: 0x804e000
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/malloc.html">malloc.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/errno.html">errno.h</a>&gt;
+#include &lt;<a href="../headers/sys/mman.html">sys/mman.h</a>&gt;
+
+#define handle_error(msg) \
+    do { perror(msg); exit(EXIT_FAILURE); } while (0)
+
+char *buffer;
+
+static void
+handler(int sig, siginfo_t *si, void *unused)
+{
+    printf(&quot;Got SIGSEGV at address: 0x%lx\n&quot;,
+            (long) si-&gt;si_addr);
+    exit(EXIT_FAILURE);
+}
+
+int
+main(int argc, char *argv[])
+{
+    char *p;
+    int pagesize;
+    struct sigaction sa;
+
+    sa.sa_flags = SA_SIGINFO;
+    sigemptyset(&amp;sa.sa_mask);
+    sa.sa_sigaction = handler;
+    if (sigaction(SIGSEGV, &amp;sa, NULL) == -1)
+        handle_error(&quot;sigaction&quot;);
+
+    pagesize = sysconf(_SC_PAGE_SIZE);
+    if (pagesize == -1)
+        handle_error(&quot;sysconf&quot;);
+
+    /* Allocate a buffer aligned on a page boundary;
+       initial protection is PROT_READ | PROT_WRITE */
+
+    buffer = memalign(pagesize, 4 * pagesize);
+    if (buffer == NULL)
+        handle_error(&quot;memalign&quot;);
+
+    printf(&quot;Start of region:        0x%lx\n&quot;, (long) buffer);
+
+    if (mprotect(buffer + pagesize * 2, pagesize,
+                PROT_NONE) == -1)
+        handle_error(&quot;mprotect&quot;);
+
+    for (p = buffer ; ; )
+        *(p++) = 'a';
+
+    printf(&quot;Loop completed\n&quot;);     /* Should never happen */
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man3/sysconf.3.html">sysconf</a></b>(3) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAJ">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>netdevice.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * INET         An implementation of the TCP/IP protocol suite for the LINUX
+ *              operating system.  INET is implemented using the  BSD Socket
+ *              interface as the means of communication with the user level.
+ *
+ *              Definitions for the Interfaces handler.
+ *
+ * Version:     @(#)dev.h       1.0.10  08/12/93
+ *
+ * Authors:     Ross Biro
+ *              Fred N. van Kempen, &lt;waltje@uWalt.NL.Mugnet.ORG&gt;
+ *              Corey Minyard &lt;wf-rch!minyard@relay.EU.net&gt;
+ *              Donald J. Becker, &lt;becker@cesdis.gsfc.nasa.gov&gt;
+ *              Alan Cox, &lt;alan@lxorguk.ukuu.org.uk&gt;
+ *              Bjorn Ekwall. &lt;bj0rn@blox.se&gt;
+ *              Pekka Riikonen &lt;priikone@poseidon.pspt.fi&gt;
+ *
+ *              This program is free software; you can redistribute it and/or
+ *              modify it under the terms of the GNU General Public License
+ *              as published by the Free Software Foundation; either version
+ *              2 of the License, or (at your option) any later version.
+ *
+ *              Moved to /usr/include/linux for NET3
+ */</font>
+<font color="#0000FF"><strong>#ifndef _LINUX_NETDEVICE_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_NETDEVICE_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/if.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/if_ether.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/if_packet.h&gt;</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define MAX_ADDR_LEN       32      <font color="#444444">  /* Largest hardware address length */</font></strong></font>
+
+
+<font color="#444444">/*
+ *      Network device statistics. Akin to the 2.0 ether stats but
+ *      with byte counters.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">net_device_stats</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_packets</font><font color="#4444FF">;</font>            <font color="#444444">/* total packets received */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_packets</font><font color="#4444FF">;</font>            <font color="#444444">/* total packets transmitted      */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_bytes</font><font color="#4444FF">;</font>              <font color="#444444">/* total bytes received   */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_bytes</font><font color="#4444FF">;</font>              <font color="#444444">/* total bytes transmitted        */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_errors</font><font color="#4444FF">;</font>             <font color="#444444">/* bad packets received           */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_errors</font><font color="#4444FF">;</font>             <font color="#444444">/* packet transmit problems       */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_dropped</font><font color="#4444FF">;</font>            <font color="#444444">/* no space in linux buffers      */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_dropped</font><font color="#4444FF">;</font>            <font color="#444444">/* no space available in linux    */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">multicast</font><font color="#4444FF">;</font>             <font color="#444444">/* multicast packets received     */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">collisions</font><font color="#4444FF">;</font>
+
+        <font color="#444444">/* detailed rx_errors: */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_length_errors</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_over_errors</font><font color="#4444FF">;</font>                <font color="#444444">/* receiver ring buff overflow    */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_crc_errors</font><font color="#4444FF">;</font>         <font color="#444444">/* recved pkt with crc error      */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_frame_errors</font><font color="#4444FF">;</font>       <font color="#444444">/* recv'd frame alignment error */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_fifo_errors</font><font color="#4444FF">;</font>                <font color="#444444">/* recv'r fifo overrun            */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_missed_errors</font><font color="#4444FF">;</font>      <font color="#444444">/* receiver missed packet */</font>
+
+        <font color="#444444">/* detailed tx_errors */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_aborted_errors</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_carrier_errors</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_fifo_errors</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_heartbeat_errors</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_window_errors</font><font color="#4444FF">;</font>
+        
+        <font color="#444444">/* for cslip etc */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">rx_compressed</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tx_compressed</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Media selection options. */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">IF_PORT_UNKNOWN</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+        <font color="#2040A0">IF_PORT_10BASE2</font>,
+        <font color="#2040A0">IF_PORT_10BASET</font>,
+        <font color="#2040A0">IF_PORT_AUI</font>,
+        <font color="#2040A0">IF_PORT_100BASET</font>,
+        <font color="#2040A0">IF_PORT_100BASETX</font>,
+        <font color="#2040A0">IF_PORT_100BASEFX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_NETDEVICE_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

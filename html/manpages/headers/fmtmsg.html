@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>fmtmsg.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Message display handling.
+   Copyright (C) 1997, 1999, 2000, 2003 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef __FMTMSG_H</strong></font>
+<font color="#0000FF"><strong>#define __FMTMSG_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Values to control `fmtmsg' function.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">MM_HARD</font> <font color="#4444FF">=</font> <font color="#FF0000">0x001</font>,        <font color="#444444">/* Source of the condition is hardware.  */</font>
+<font color="#0000FF"><strong>#define MM_HARD MM_HARD</strong></font>
+  <font color="#2040A0">MM_SOFT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x002</font>,        <font color="#444444">/* Source of the condition is software.  */</font>
+<font color="#0000FF"><strong>#define MM_SOFT MM_SOFT</strong></font>
+  <font color="#2040A0">MM_FIRM</font> <font color="#4444FF">=</font> <font color="#FF0000">0x004</font>,        <font color="#444444">/* Source of the condition is firmware.  */</font>
+<font color="#0000FF"><strong>#define MM_FIRM MM_FIRM</strong></font>
+  <font color="#2040A0">MM_APPL</font> <font color="#4444FF">=</font> <font color="#FF0000">0x008</font>,        <font color="#444444">/* Condition detected by application.  */</font>
+<font color="#0000FF"><strong>#define MM_APPL MM_APPL</strong></font>
+  <font color="#2040A0">MM_UTIL</font> <font color="#4444FF">=</font> <font color="#FF0000">0x010</font>,        <font color="#444444">/* Condition detected by utility.  */</font>
+<font color="#0000FF"><strong>#define MM_UTIL MM_UTIL</strong></font>
+  <font color="#2040A0">MM_OPSYS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x020</font>,       <font color="#444444">/* Condition detected by operating system.  */</font>
+<font color="#0000FF"><strong>#define MM_OPSYS MM_OPSYS</strong></font>
+  <font color="#2040A0">MM_RECOVER</font> <font color="#4444FF">=</font> <font color="#FF0000">0x040</font>,     <font color="#444444">/* Recoverable error.  */</font>
+<font color="#0000FF"><strong>#define MM_RECOVER MM_RECOVER</strong></font>
+  <font color="#2040A0">MM_NRECOV</font> <font color="#4444FF">=</font> <font color="#FF0000">0x080</font>,      <font color="#444444">/* Non-recoverable error.  */</font>
+<font color="#0000FF"><strong>#define MM_NRECOV MM_NRECOV</strong></font>
+  <font color="#2040A0">MM_PRINT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x100</font>,       <font color="#444444">/* Display message in standard error.  */</font>
+<font color="#0000FF"><strong>#define MM_PRINT MM_PRINT</strong></font>
+  <font color="#2040A0">MM_CONSOLE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x200</font>      <font color="#444444">/* Display message on system console.  */</font>
+<font color="#0000FF"><strong>#define MM_CONSOLE MM_CONSOLE</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Values to be for SEVERITY parameter of `fmtmsg'.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">MM_NOSEV</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,           <font color="#444444">/* No severity level provided for the message.  */</font>
+<font color="#0000FF"><strong>#define MM_NOSEV MM_NOSEV</strong></font>
+  <font color="#2040A0">MM_HALT</font>,         <font color="#444444">/* Error causing application to halt.  */</font>
+<font color="#0000FF"><strong>#define MM_HALT MM_HALT</strong></font>
+  <font color="#2040A0">MM_ERROR</font>,                <font color="#444444">/* Application has encountered a non-fatal fault.  */</font>
+<font color="#0000FF"><strong>#define MM_ERROR MM_ERROR</strong></font>
+  <font color="#2040A0">MM_WARNING</font>,              <font color="#444444">/* Application has detected unusual non-error
+                           condition.  */</font>
+<font color="#0000FF"><strong>#define MM_WARNING MM_WARNING</strong></font>
+  <font color="#2040A0">MM_INFO</font>          <font color="#444444">/* Informative message.  */</font>
+<font color="#0000FF"><strong>#define MM_INFO MM_INFO</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Macros which can be used as null values for the arguments of `fmtmsg'.  */</font>
+<font color="#0000FF"><strong>#define MM_NULLLBL ((char *) 0)</strong></font>
+<font color="#0000FF"><strong>#define MM_NULLSEV 0</strong></font>
+<font color="#0000FF"><strong>#define MM_NULLMC  ((long int) 0)</strong></font>
+<font color="#0000FF"><strong>#define MM_NULLTXT ((char *) 0)</strong></font>
+<font color="#0000FF"><strong>#define MM_NULLACT ((char *) 0)</strong></font>
+<font color="#0000FF"><strong>#define MM_NULLTAG ((char *) 0)</strong></font>
+
+
+<font color="#444444">/* Possible return values of `fmtmsg'.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">MM_NOTOK</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">1</font>,
+<font color="#0000FF"><strong>#define MM_NOTOK MM_NOTOK</strong></font>
+  <font color="#2040A0">MM_OK</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+<font color="#0000FF"><strong>#define MM_OK MM_OK</strong></font>
+  <font color="#2040A0">MM_NOMSG</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+<font color="#0000FF"><strong>#define MM_NOMSG MM_NOMSG</strong></font>
+  <font color="#2040A0">MM_NOCON</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>
+<font color="#0000FF"><strong>#define MM_NOCON MM_NOCON</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Print message with given CLASSIFICATION, LABEL, SEVERITY, TEXT, ACTION
+   and TAG to console or standard error.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fmtmsg</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__classification</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__label</font>,
+                   <strong>int</strong> <font color="#2040A0">__severity</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__text</font>,
+                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__action</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__tag</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_SVID</strong></font>
+<font color="#444444">/* Add or remove severity level.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">addseverity</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__severity</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* fmtmsg.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

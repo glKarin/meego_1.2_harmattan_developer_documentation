@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Selecting the resource application class</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Selecting the resource application class</h1>
+<div id="bodyContent">
+<p>The MeeGo 1.2 Harmattan platform uses a concept called Resource Policy Framework to handle the different roles and modes that a modern smartphone is used in. It functions by allowing the developer to assign applications in different categories, for which the device determines sufficient permissions and behaviours.</p>
+<p>For example, when running an application that is identified as belonging to the camera group, an incoming SMS does not trigger the vibration function. The vibration can distract users who are currently recording video or taking pictures.</p>
+<p><b>Note</b>: Applications rarely have to take Resource Policies into account. Such resource-unaware applications are classified into the media player class or group by default, which is suitable for most applications. An example of the design considerations taken into account when designing a policy-aware application can be seen in the <a href="#Using_Resource_Policy_to_enhance_games" title="">Using Resource Policy to enhance games</a> section below.</p>
+<a id="Resource_Policy_Framework_components"></a>
+<h2><span class="mw-headline">Resource Policy Framework components</span></h2>
+<p>There are four levels in the Resource Policy Framework:</p>
+<ul>
+<li>Device modes define the general role of the application. An application can only belong to one device mode.</li>
+<li><a href="Developer_Library_Reference_documentation_Glossary.html#R" title="Developer Library/Reference documentation/Glossary">Resources</a> are used to coordinate access and synchronization of the device resources and features, such as audio playback capability or backlight. These are grouped into <a href="Developer_Library_Reference_documentation_Glossary.html#R" title="Developer Library/Reference documentation/Glossary">resource classes</a>.</li>
+<li><a href="Developer_Library_Reference_documentation_Glossary.html#M" title="Developer Library/Reference documentation/Glossary">Media groups</a> define the resource classes for audio and video handling purposes.</li>
+<li><a href="Developer_Library_Reference_documentation_Glossary.html#C" title="Developer Library/Reference documentation/Glossary">Control groups</a> define the priority and memory allowance properties of an application.</li>
+</ul>
+<p>For a list of supported device mode, resource class, media group and control group attributes, see <a href="http://wiki.meego.com/images/Meego-policy-framework-developer-guide.pdf" class="external text" title="http://wiki.meego.com/images/Meego-policy-framework-developer-guide.pdf" rel="nofollow" target="_blank">MeeGo Policy Framework Developer Guide</a> (pdf).</p>
+<a id="Using_the_Resource_Policy_Framework"></a>
+<h2><span class="mw-headline">Using the Resource Policy Framework</span></h2>
+<p>To to make an application you are designing policy-aware:</p>
+<ul>
+<li>Identify the role or class your application belongs to.</li>
+<li>Manage the resources your application may require.</li>
+</ul>
+<p>The above tasks are done with the Qt Resource Management APIs of the Policy Framework in runtime. Additionally, you can add policy configuration files for individual applications. In cases where application roles not are explicitly set, the application is assigned to the default group, media player.</p>
+<p>On runtime, resources are used by first creating a new <code>ResourceSet</code> object and then adding further resources to it with the <code>addResource()</code> function. The following snippet creates a new resource set based on the player resource class and reserves audio and video playback capabilities for the application:</p>
+<pre>
+<code>ResourcePolicy::ResourceSet *resources = new ResourcePolicy::ResourceSet("player");
+resources-&gt;addResource(AudioPlaybackType);
+resources-&gt;addResource(VideoPlaybackType);</code>
+</pre>
+<p>For more information, see the <a href="../../libresourceqt/main.html" class="external text" target="_top" title="../../libresourceqt/main.html" rel="nofollow">Resource Policy API</a>.</p>
+<p>The complete workflow to making applications policy-aware goes as follows:</p>
+<ul>
+<li>Identify the resources your application needs.</li>
+<li>Define the <a href="Developer_Library_Reference_documentation_Glossary.html#R" title="Developer Library/Reference documentation/Glossary">resource sets</a> to be used (using APIs).</li>
+<li>Define resources as mandatory or optional (using APIs).</li>
+<li>Determine resource class for the resource sets (using APIs).</li>
+<li>Specify operational mode for the resource sets (using APIs).</li>
+<li>Specify media groups for your application's media objects:
+<ul>
+<li>If your application handles audio: tag audio streams and link the stream to the appropriate <a href="Developer_Library_Reference_documentation_Glossary.html#A" title="Developer Library/Reference documentation/Glossary">audio group</a> either by providing an audio configuration file (and post-install script), or using the resource management API to provide the process ID (PID) of the process that plays back the stream, if the process is not the same as the one requesting the resource. The stream name needs to be set to match the tagged audio stream.</li>
+<li>If your application handles video: include all necessary video resources in the same resource set (using APIs).</li>
+</ul>
+</li>
+<li>Declare which control group your application belongs to by providing a control group configuration file.</li>
+</ul>
+<p>For a more detailed description of the Resource Policy Framework, a list of supported device mode, resource class, media group and control group attributes, and examples on using configuration files, see <a href="http://wiki.meego.com/images/Meego-policy-framework-developer-guide.pdf" class="external text" title="http://wiki.meego.com/images/Meego-policy-framework-developer-guide.pdf" rel="nofollow" target="_blank">MeeGo Policy Framework Developer Guide</a>.</p>
+<a id="Using_Resource_Policy_to_enhance_games"></a>
+<h2><span class="mw-headline">Using Resource Policy to enhance games</span></h2>
+<p>The first question is, do you want to enable your game to run together with several other applications, or games in the background?</p>
+<p>Here is a quick check list:</p>
+<ul>
+<li>Do you want your game volume to be controlled along with device volume (using the volume hardware buttons)?</li>
+<li>Do you want to use the XV port, and get signaled when the XV port needs to be closed because another application needs it?</li>
+<li>Do you want your game audio not to be muted when an incoming notification sound is played?</li>
+</ul>
+<p>If your answer is YES to any of the questions above, follow the instructions in the sections below.</p>
+<a id="Classifying_a_game_with_Policy"></a>
+<h3><span class="mw-headline">Classifying a game with Policy</span></h3>
+<p>For the Resource Policy Framework to detect that your application is actually a game, you need to package a small dynamic configuration file on your game's Debian package.</p>
+<p>The file is added to the directory <code>/usr/share/policy/etc/syspart.conf.d</code>.</p>
+<p>Use the game binary name as the configuration file name. For example, if your game's binary is <code>/usr/bin/games/myexcellentgame</code>, then you must package the configuration file to <code>/usr/share/policy/etc/syspart.conf.d/myexcellentgame.conf</code> with the following content:</p>
+<pre>
+[classify gaming]
+/path/to/binary/of/my/excellent/game
+</pre>
+<p>This classifies your binary to the gaming class. This makes the game the topmost running application. Also, the volume control for the game works by default, unless there are some other applications producing sound. This means that if you, for example, receive an SMS, the volume control for the game does not work while the SMS tone is being played, but it resumes after the tone playback. Make sure that you use the correct path, otherwise the classification rule does not match and apply to your game.</p>
+<a id="Using_resources"></a>
+<h3><span class="mw-headline">Using resources</span></h3>
+<p>By making your game policy-aware has the following benefits:</p>
+<ul>
+<li>Before using an audio or video resource, your game application is signaled if the resource is available.</li>
+<li>Your game application is signaled if some other application is going to use the resources used by your application.</li>
+</ul>
+<p>Making your application policy-aware basically means that you need to use one of the Resource Policy Framework libraries: <a href="../../libresourceqt/main.html" class="external text" target="_top" title="../../libresourceqt/main.html" rel="nofollow">The Meego Resource Policy Qt API: libresourceqt</a> or libresource C/Glib API (see the <i>libresourceqt</i> library in the <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a>).</p>
+<p>The basic Policy usage for a game is that it uses <code>AudioPlayback</code> and <code>VideoPlayback</code> resources and subscribes to the needed signals to get notified when some other application preempts you. First the application acquires the necessary resources, and when the application stops using them, it releases the resources.</p>
+<p>For further information, see the <a href="../../main.html?tab=0#treeview-1" class="external text" target="_top" title="../../main.html?tab=0#treeview-1" rel="nofollow">MeeGo 1.2 Harmattan API Reference Library</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

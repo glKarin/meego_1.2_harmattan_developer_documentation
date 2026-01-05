@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Example of displaying location data and a map in your application</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 15, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Example of displaying location data and a map in your application</h1>
+<div id="bodyContent">
+<p>The following example illustrates how to access the Nokia Maps plugin from your application and enable your application to show the current location of the device on the map. In addition, the application enables users to zoom and pan the map on the Harmattan device.</p>
+<p>In the example, the location and map functionalities are implemented in a QML file as follows:</p>
+<ul>
+<li>The QML file starts with import statements for Qt Quick 1.1, com.nokia.meego 1.0, and Qt Mobility 1.2 Location API.</li>
+<li>The <tt>Page</tt> component contains the <tt>Map</tt> element.</li>
+<li>The <tt>PositionSource::stop</tt> method stops updates from the location source (in this example, the global positioning system), when the application is terminated.</li>
+<li>The <tt>Connections</tt> element defines that position updates stop when the application is in the background.</li>
+<li>The <tt>Map</tt> object and the associated plugin element enable the map functionality. In this example, the plugin name <tt>"nokia"</tt> defines that the application uses the Nokia Maps plugin (included in Qt Mobility). The following properties are also used:
+<ul>
+<li>The <tt>center</tt> property defines the central point for the displayed portion of the map. In this example, the application shows the current location of the device as the central point.</li>
+<li>The <tt>mapType</tt> property defines which type of map is displayed. In this example, the application shows a 2D street map.</li>
+<li>The <tt>zoomLevel</tt> property defines the zoom level for the map.</li>
+</ul>
+</li>
+<li>The <tt>MapImage</tt> object defines the icon that shows the user's current location on the map. The following properties are also used:
+<ul>
+<li>The <tt>source</tt> property defines the directory in which the icon is stored. Note that a direct reference to an icon present in the device's theme is not possible when a <tt>MapImage</tt> is used, hence a separate file is used.</li>
+<li>The <tt>coordinate</tt> property sets the icon to show the current location on the map.</li>
+<li>The <tt>offset.x</tt> and <tt>offset.y</tt> properties define how many pixels the icon is moved away from the on-screen position of the coordinate.
+<dl>
+<dd><b>Note</b>: You must adjust the offset values in the example according to the shape and size of the icon.</dd>
+</dl>
+</li>
+</ul>
+</li>
+<li>The <tt>PinchArea</tt> element enables the user to zoom in and out of the map view.</li>
+<li>The <tt>MouseArea</tt> element enables the user to:
+<ul>
+<li>Navigate on the map by panning the touch screen.</li>
+<li>Zoom in the map view by double-tapping the touch screen.</li>
+</ul>
+</li>
+<li>The <tt>PositionSource</tt> element provides access to the positioning information. In this example, the default location source (the GPS) is used.
+<ul>
+<li>The <tt>updateInterval</tt> property defines how often the application fetches location data from the location source. In this example, the interval between updates is 10000 milliseconds.</li>
+</ul>
+</li>
+</ul>
+<p>For more information, see the code comments in the following section.</p>
+<a id="Creating_the_example_application"></a>
+<h2><span class="mw-headline">Creating the example application</span></h2>
+<p>To use the Location API and the Nokia Maps plugin in an example application:</p>
+<dl>
+<dd>1. Create a new project and select <b>Qt Quick Components for MeeGo/Harmattan</b> as the application type.</dd>
+<dd>2. Add the following lines into your application's project file:
+<dl>
+<dd><tt>CONFIG += mobility</tt></dd>
+<dd><tt>MOBILITY += location</tt></dd>
+</dl>
+</dd>
+<dd>3. Create an icons directory under the <tt>qml</tt> directory (where the source code resides).</dd>
+<dd>4. Create an icon for the example application. In the following example, the size of the icon is 48 x 48.</dd>
+<dd>5. Save the icon in the icons directory.</dd>
+<dd>6. Edit <tt>MainPage.qml</tt> to access location service and display the location of the device on the map. Add the following code to the file:</dd>
+</dl>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+import QtMobility.location 1.2
+
+/*!
+ * @brief Includes sample code for QtMobility Location and Map demo
+ * Show map with current position displaying coordinates.
+ */
+Page {
+    id: mainPage
+    property string latitudeStr: &quot;RESOLVING&quot;
+    property string longitudeStr: &quot;RESOLVING&quot;
+    property Coordinate currentCoord
+
+    //! Used to indicate if device is in portrait mode
+    property bool isPortrait: (screen.currentOrientation===Screen.Landscape)&nbsp;? false&nbsp;: true
+
+    //! Using common toolbar defined in main/qml/main.qml
+    tools: commonTools
+
+    //! We stop retrieving position information when component is to be destroyed
+    Component.onDestruction: positionSource.stop();
+
+    //! Check if application is active, stop position updates if not
+    Connections {
+        target: Qt.application
+        onActiveChanged: {
+            if (Qt.application.active)
+                positionSource.start();
+            else
+                positionSource.stop();
+        }
+    }
+
+    //! Container for map element
+    Rectangle {
+        id&nbsp;: mapview
+        height: parent.height
+        width: parent.width
+
+        //! Map element centered with current position
+        Map {
+            id: map
+            plugin&nbsp;: Plugin {
+                        name&nbsp;: &quot;nokia&quot;;
+
+                        //! Location requires usage of app_id and token parameters.
+                        //! Values below are for testing purposes only, please obtain real values.
+                        //! Go to https://api.developer.nokia.com/ovi-api/ui/registration?action=list.
+                        parameters: [
+                            PluginParameter { name: &quot;app_id&quot;; value: &quot;APPID&quot; },
+                            PluginParameter { name: &quot;token&quot;; value: &quot;TOKEN&quot; }
+                       ]
+                    }
+            anchors.fill: parent
+            size { width: parent.width; height: parent.height }
+            center: positionSource.position.coordinate
+            mapType: Map.StreetMap
+            zoomLevel: map.maximumZoomLevel - 1
+
+            //! Icon to display the current position
+            MapImage {
+                id: mapPlacer
+                source: &quot;icons/icon-m-common-location-selected.png&quot;
+                coordinate: positionSource.position.coordinate
+
+                /*!
+                 * We want that bottom middle edge of icon points to the location, so using offset parameter
+                 * to change the on-screen position from coordinate. Values are calculated based on icon size,
+                 * in our case icon is 48x48.
+                 */
+                offset.x: -24
+                offset.y: -48
+            }
+        }
+
+        //! Panning and pinch implementation on the maps
+        PinchArea {
+            id: pincharea
+
+            //! Holds previous zoom level value
+            property double __oldZoom
+
+            anchors.fill: parent
+
+            //! Calculate zoom level
+            function calcZoomDelta(zoom, percent) {
+                return zoom + Math.log(percent)/Math.log(2)
+            }
+
+            //! Save previous zoom level when pinch gesture started
+            onPinchStarted: {
+                __oldZoom = map.zoomLevel
+            }
+
+            //! Update map's zoom level when pinch is updating
+            onPinchUpdated: {
+                map.zoomLevel = calcZoomDelta(__oldZoom, pinch.scale)
+            }
+
+            //! Update map's zoom level when pinch is finished
+            onPinchFinished: {
+                map.zoomLevel = calcZoomDelta(__oldZoom, pinch.scale)
+            }
+        }
+
+        //! Map's mouse area for implementation of panning in the map and zoom on double click
+        MouseArea {
+            id: mousearea
+
+            //! Property used to indicate if panning the map
+            property bool __isPanning: false
+
+            //! Last pressed X and Y position
+            property int __lastX: -1
+            property int __lastY: -1
+
+            anchors.fill&nbsp;: parent
+
+            //! When pressed, indicate that panning has been started and update saved X and Y values
+            onPressed: {
+                __isPanning = true
+                __lastX = mouse.x
+                __lastY = mouse.y
+            }
+
+            //! When released, indicate that panning has finished
+            onReleased: {
+                __isPanning = false
+            }
+
+            //! Move the map when panning
+            onPositionChanged: {
+                if (__isPanning) {
+                    var dx = mouse.x - __lastX
+                    var dy = mouse.y - __lastY
+                    map.pan(-dx, -dy)
+                    __lastX = mouse.x
+                    __lastY = mouse.y
+                }
+            }
+
+            //! When canceled, indicate that panning has finished
+            onCanceled: {
+                __isPanning = false;
+            }
+
+            //! Zoom one level when double clicked
+            onDoubleClicked: {
+                map.center = map.toCoordinate(Qt.point(__lastX,__lastY))
+                map.zoomLevel += 1
+            }
+        }
+    }
+
+    //! Source for retrieving the positioning information
+    PositionSource {
+        id: positionSource
+
+        //! Desired interval between updates in milliseconds
+        updateInterval: 10000
+        active: true
+
+        //! When position changed, update the location strings
+        onPositionChanged: {
+            updateGeoInfo()
+        }
+    }
+
+    function updateGeoInfo() {
+        currentCoord = positionSource.position.coordinate
+        latitudeStr = currentCoord.latitude
+        longitudeStr = currentCoord.longitude
+    }
+
+    Column {
+        anchors { bottom: parent.bottom; bottomMargin: 32; left: parent.left; leftMargin: 16 }
+        spacing: 16
+
+        Rectangle {
+            id: longRect
+            color: &quot;#FFFFFF&quot;
+            height: 36
+            width: 330
+
+            Label {
+                id: longLabel
+                anchors { fill: parent; margins: 5 }
+                font { family: &quot;Nokia Pure Text&quot;; weight: Font.Light; pixelSize: 24 }
+
+                text: &quot;Longitude: &quot; + longitudeStr + &quot;.&quot;
+            }
+        }
+
+        Rectangle {
+            id: latRect
+            color: &quot;#FFFFFF&quot;
+            height: 36
+            width: 330
+
+            Label {
+                id: latLabel
+                anchors { fill: parent; margins: 5 }
+                font { family: &quot;Nokia Pure Text&quot;; weight: Font.Light; pixelSize: 24 }
+
+                text: &quot;Latitude: &quot; + latitudeStr + &quot;.&quot;
+            }
+        }
+    }
+}
+
+</pre>
+<p>The final example application displays the device's location on a map, as illustrated in the following figure.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:254px;"><a href="../figures/Example_of_displaying_a_map.png" class="image" title="Example of displaying a map"><img alt="" src="../figures/Example_of_displaying_a_map.png" width="252" height="450" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Example of displaying a map</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

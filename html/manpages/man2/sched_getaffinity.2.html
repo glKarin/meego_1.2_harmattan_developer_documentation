@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SCHED_GETAFFINITY</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 3], [0, 1, 1, 0, 5, 3], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SCHED_GETAFFINITY</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sched_setaffinity, sched_getaffinity - set and get a process's CPU affinity mask <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#define _GNU_SOURCE</b>             /* See <a href="../man7/feature_test_macros.7.html">feature_test_macros</a>(7) */
+<b>#include &lt;<a href="../headers/sched.html">sched.h</a>&gt;</b>
+
+<b>int sched_setaffinity(pid_t </b><i>pid</i><b>, size_t </b><i>cpusetsize</i><b>,</b>
+<b>                      cpu_set_t *</b><i>mask</i><b>);</b>
+
+<b>int sched_getaffinity(pid_t </b><i>pid</i><b>, size_t </b><i>cpusetsize</i><b>,</b>
+<b>                      cpu_set_t *</b><i>mask</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+A process's CPU affinity mask determines the set of CPUs on which it is eligible to run. On a multiprocessor system, setting the CPU affinity mask can be used to obtain performance benefits. For example, by dedicating one CPU to a particular process (i.e., setting the affinity mask of that process to specify a single CPU, and setting the affinity mask of all other processes to exclude that CPU), it is possible to ensure maximum execution speed for that process. Restricting a process to run on a single CPU also avoids the performance cost caused by the cache invalidation that occurs when a process ceases to execute on one CPU and then recommences execution on a different CPU.
+<p>A CPU affinity mask is represented by the <i>cpu_set_t</i> structure, a &quot;CPU set&quot;, pointed to by <i>mask</i>. A set of macros for manipulating CPU sets is described in <b><a href="../man3/CPU_SET.3.html">CPU_SET</a></b>(3).</p>
+<p><b>sched_setaffinity</b>() sets the CPU affinity mask of the process whose ID is <i>pid</i> to the value specified by <i>mask</i>. If <i>pid</i> is zero, then the calling process is used. The argument <i>cpusetsize</i> is the length (in bytes) of the data pointed to by <i>mask</i>. Normally this argument would be specified as <i>sizeof(cpu_set_t)</i>.</p>
+<p>If the process specified by <i>pid</i> is not currently running on one of the CPUs specified in <i>mask</i>, then that process is migrated to one of the CPUs specified in <i>mask</i>.</p>
+<p><b>sched_getaffinity</b>() writes the affinity mask of the process whose ID is <i>pid</i> into the <i>cpu_set_t</i> structure pointed to by <i>mask</i>. The <i>cpusetsize</i> argument specifies the size (in bytes) of <i>mask</i>. If <i>pid</i> is zero, then the mask of the calling process is returned. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>sched_setaffinity</b>() and <b>sched_getaffinity</b>() return 0. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd>A supplied memory address was invalid.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>The affinity bit mask <i>mask</i> contains no processors that are currently physically on the system and permitted to the process according to any restrictions that may be imposed by the &quot;cpuset&quot; mechanism described in <b><a href="../man7/cpuset.7.html">cpuset</a></b>(7).</dd>
+<dt><b>EINVAL</b></dt>
+<dd>(<b>sched_getaffinity</b>() and, in kernels before 2.6.9, <b>sched_setaffinity</b>()) <i>cpusetsize</i> is smaller than the size of the affinity mask used by the kernel.</dd>
+<dt><b>EPERM</b></dt>
+<dd>(<b>sched_setaffinity</b>()) The calling process does not have appropriate privileges. The caller needs an effective user ID equal to the user ID or effective user ID of the process identified by <i>pid</i>, or it must possess the <b>CAP_SYS_NICE</b> capability.</dd>
+<dt><b>ESRCH</b></dt>
+<dd>The process whose ID is <i>pid</i> could not be found.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+The CPU affinity system calls were introduced in Linux kernel 2.5.8. The system call wrappers were introduced in glibc 2.3. Initially, the glibc interfaces included a <i>cpusetsize</i> argument, typed as <i>unsigned int</i>. In glibc 2.3.3, the <i>cpusetsize</i> argument was removed, but was then restored in glibc 2.3.4, with type <i>size_t</i>. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+These system calls are Linux-specific. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+After a call to <b>sched_setaffinity</b>(), the set of CPUs on which the process will actually run is the intersection of the set specified in the <i>mask</i> argument and the set of CPUs actually present on the system. The system may further restrict the set of CPUs on which the process runs if the &quot;cpuset&quot; mechanism described in <b><a href="../man7/cpuset.7.html">cpuset</a></b>(7) is being used. These restrictions on the actual set of CPUs on which the process will run are silently imposed by the kernel.
+<p><b><a href="../man2/sched_setscheduler.2.html">sched_setscheduler</a></b>(2) has a description of the Linux scheduling scheme.</p>
+<p>The affinity mask is actually a per-thread attribute that can be adjusted independently for each of the threads in a thread group. The value returned from a call to <b><a href="../man2/gettid.2.html">gettid</a></b>(2) can be passed in the argument <i>pid</i>. Specifying <i>pid</i> as 0 will set the attribute for the calling thread, and passing the value returned from a call to <b><a href="../man2/getpid.2.html">getpid</a></b>(2) will set the attribute for the main thread of the thread group. (If you are using the POSIX threads API, then use <b><a href="../man3/pthread_setaffinity_np.3.html">pthread_setaffinity_np</a></b>(3) instead of <b>sched_setaffinity</b>().)</p>
+<p>A child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) inherits its parent's CPU affinity mask. The affinity mask is preserved across an <b><a href="../man2/execve.2.html">execve</a></b>(2).</p>
+<p>This manual page describes the glibc interface for the CPU affinity calls. The actual system call interface is slightly different, with the <i>mask</i> being typed as <i>unsigned long *</i>, reflecting the fact that the underlying implementation of CPU sets is a simple bit mask. On success, the raw <b>sched_getaffinity</b>() system call returns the size (in bytes) of the <i>cpumask_t</i> data type that is used internally by the kernel to represent the CPU set bit mask. <a id="lbAJ">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/clone.2.html">clone</a></b>(2), <b><a href="../man2/getcpu.2.html">getcpu</a></b>(2), <b><a href="../man2/getpriority.2.html">getpriority</a></b>(2), <b><a href="../man2/gettid.2.html">gettid</a></b>(2), <b><a href="../man2/nice.2.html">nice</a></b>(2), <b><a href="../man2/sched_get_priority_max.2.html">sched_get_priority_max</a></b>(2), <b><a href="../man2/sched_get_priority_min.2.html">sched_get_priority_min</a></b>(2), <b><a href="../man2/sched_getscheduler.2.html">sched_getscheduler</a></b>(2), <b><a href="../man2/sched_setscheduler.2.html">sched_setscheduler</a></b>(2), <b><a href="../man2/setpriority.2.html">setpriority</a></b>(2), <b><a href="../man3/CPU_SET.3.html">CPU_SET</a></b>(3), <b><a href="../man3/sched_getcpu.3.html">sched_getcpu</a></b>(3), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man3/pthread_setaffinity_np.3.html">pthread_setaffinity_np</a></b>(3), <b><a href="../man7/cpuset.7.html">cpuset</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

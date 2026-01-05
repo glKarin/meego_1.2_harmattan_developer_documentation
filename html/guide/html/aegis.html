@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml; charset=utf-8" />
+<title>applauncherd: Requesting protected resources for the launcher</title>
+<link href="tabs.css" rel="stylesheet" type="text/css" />
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>Requesting protected resources for the launcher</h1>
+<div class="contents">
+<h2><a class="anchor" id="setup"></a> Setting up aegis security tokens</h2>
+<p>If your application does not have an aegis manifest file, no actions are needed for platform security.</p>
+<p>If your application has a manifest file, everything that is requested for the application binary must be requested to the application launcher binary as well.</p>
+<p>In the following example a manifest file for an application needs only an automatically generated application ID:</p>
+<div class="fragment">
+<pre class="fragment">
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;/usr/bin/application_name.launch&quot;</span> /&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;applauncherd-launcher::/usr/bin/applauncherd.bin&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;&quot;</span> /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre></div>
+<p>In the following example an application has a user-defined ID:</p>
+<div class="fragment">
+<pre class="fragment">
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;/usr/bin/application_name.launch&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;myownid&quot;</span> /&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;applauncherd-launcher::/usr/bin/applauncherd.bin&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;myownid&quot;</span> /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre></div>
+<p>In the following example an application has security tokens:</p>
+<div class="fragment">
+<pre class="fragment">
+&lt;aegis&gt;
+  &lt;request&gt;
+    &lt;credential name=<span class="stringliteral">&quot;GlobalToken&quot;</span> /&gt;
+    &lt;credential name=<span class="stringliteral">&quot;OwnToken&quot;</span> /&gt;
+    &lt;credential name=<span class="stringliteral">&quot;package::OtherToken&quot;</span> /&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;/usr/bin/application_name.launch&quot;</span> /&gt;
+    &lt;<span class="keywordflow">for</span> path=<span class="stringliteral">&quot;applauncherd-launcher::/usr/bin/applauncherd.bin&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;&quot;</span> /&gt;
+  &lt;/request&gt;
+&lt;/aegis&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</body>
+</html>

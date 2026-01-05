@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RT_SIGQUEUEINFO</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 4, 19], [0, 1, 1, 0, 4, 19], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RT_SIGQUEUEINFO</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sigqueue, rt_sigqueueinfo - queue a signal and data to a process <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;</b>
+<p><b>int sigqueue(pid_t</b> <i>pid</i><b>, int</b> <i>sig</i><b>, const union sigval</b> <i>value</i><b>);</b></p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>sigqueue</b>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>sigqueue</b>() sends the signal specified in <i>sig</i> to the process whose PID is given in <i>pid</i>. The permissions required to send a signal are the same as for <b><a href="../man2/kill.2.html">kill</a></b>(2). As with <b><a href="../man2/kill.2.html">kill</a></b>(2), the null signal (0) can be used to check if a process with a given PID exists.
+<p>The <i>value</i> argument is used to specify an accompanying item of data (either an integer or a pointer value) to be sent with the signal, and has the following type:</p>
+<pre>
+union sigval {
+    int   sival_int;
+    void *sival_ptr;
+};
+</pre>
+<p>If the receiving process has installed a handler for this signal using the <b>SA_SIGINFO</b> flag to <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), then it can obtain this data via the <i>si_value</i> field of the <i>siginfo_t</i> structure passed as the second argument to the handler. Furthermore, the <i>si_code</i> field of that structure will be set to <b>SI_QUEUE</b>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>sigqueue</b>() returns 0, indicating that the signal was successfully queued to the receiving process. Otherwise -1 is returned and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EAGAIN</b></dt>
+<dd>The limit of signals which may be queued has been reached. (See <b><a href="../man7/signal.7.html">signal</a></b>(7) for further information.)</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>sig</i> was invalid.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The process does not have permission to send the signal to the receiving process. For the required permissions, see <b><a href="../man2/kill.2.html">kill</a></b>(2).</dd>
+<dt><b>ESRCH</b></dt>
+<dd>No process has a PID matching <i>pid</i>.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+This system call first appeared in Linux 2.2. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+If this function results in the sending of a signal to the process that invoked it, and that signal was not blocked by the calling thread, and no other threads were willing to handle this signal (either by having it unblocked, or by waiting for it using <b><a href="../man3/sigwait.3.html">sigwait</a></b>(3)), then at least some signal must be delivered to this thread before this function returns.
+<p>On Linux, the underlying system call is actually named <b>rt_sigqueueinfo</b>(), and differs in its third argument, which is the <i>siginfo_t</i> structure that will be supplied to the receiving process's signal handler or returned by the receiving process's <b><a href="../man2/sigtimedwait.2.html">sigtimedwait</a></b>(2) call. Inside the glibc <b>sigqueue</b>() wrapper, this argument, <i>info</i>, is initialized as follows:</p>
+<pre>
+
+info.si_signo = sig;      /* argument supplied to sigqueue() */
+info.si_code = SI_QUEUE;
+info.si_pid = getpid();   /* Process ID of sender */
+info.si_uid = getuid();   /* Real UID of sender */
+info.si_value = val;      /* argument supplied to sigqueue() */
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/kill.2.html">kill</a></b>(2), <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/signal.2.html">signal</a></b>(2), <b><a href="../man3/sigwait.3.html">sigwait</a></b>(3), <b><a href="../man7/signal.7.html">signal</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

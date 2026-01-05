@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>malloc.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Prototypes and definition for malloc implementation.
+   Copyright (C) 1996, 1997, 1999, 2000, 2002-2004, 2005, 2007, 2009
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _MALLOC_H</strong></font>
+<font color="#0000FF"><strong>#define _MALLOC_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># define __malloc_ptr_t  void *</strong></font>
+
+<font color="#444444">/* Used by GNU libc internals. */</font>
+<font color="#0000FF"><strong>#define __malloc_size_t size_t</strong></font>
+<font color="#0000FF"><strong>#define __malloc_ptrdiff_t ptrdiff_t</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __GNUC__</strong></font>
+
+<font color="#0000FF"><strong># define __MALLOC_P(args)  args __THROW</strong></font>
+<font color="#444444">/* This macro will be used for functions which might take C++ callback
+   functions.  */</font>
+<font color="#0000FF"><strong># define __MALLOC_PMT(args)        args</strong></font>
+
+<font color="#0000FF"><strong>#else<font color="#444444">        /* Not GCC.  */</font></strong></font>
+
+<font color="#0000FF"><strong># define __MALLOC_P(args)  args</strong></font>
+<font color="#0000FF"><strong># define __MALLOC_PMT(args)        args</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* GCC.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Allocate SIZE bytes of memory.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">malloc</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Allocate NMEMB elements of SIZE bytes each, all initialized to 0.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">calloc</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__nmemb</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Re-allocate the previously allocated block in __ptr, making the new
+   block SIZE bytes long.  */</font>
+<font color="#444444">/* __attribute_malloc__ is not used, because if realloc returns
+   the same pointer that was passed to it, aliasing needs to be allowed
+   between objects pointed by the old and new pointers.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">realloc</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_warn_unused_result__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free a block allocated by `malloc', `realloc' or `calloc'.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">free</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free a block allocated by `calloc'. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">cfree</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Allocate SIZE bytes allocated to ALIGNMENT bytes.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memalign</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__alignment</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Allocate SIZE bytes on a page boundary.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">valloc</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Equivalent to valloc(minimum-page-that-holds(n)), that is, round up
+   __size to nearest pagesize. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font> <font color="#2040A0">pvalloc</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Underlying allocation function; successive calls should return
+   contiguous pieces of memory.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__morecore</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">ptrdiff_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Default value of `__morecore'.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__default_morecore</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">ptrdiff_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+       <font color="#2040A0">__attribute_malloc__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* SVID2/XPG mallinfo structure */</font>
+
+<strong>struct</strong> <font color="#2040A0">mallinfo</font> <font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">arena</font><font color="#4444FF">;</font>    <font color="#444444">/* non-mmapped space allocated from system */</font>
+  <strong>int</strong> <font color="#2040A0">ordblks</font><font color="#4444FF">;</font>  <font color="#444444">/* number of free chunks */</font>
+  <strong>int</strong> <font color="#2040A0">smblks</font><font color="#4444FF">;</font>   <font color="#444444">/* number of fastbin blocks */</font>
+  <strong>int</strong> <font color="#2040A0">hblks</font><font color="#4444FF">;</font>    <font color="#444444">/* number of mmapped regions */</font>
+  <strong>int</strong> <font color="#2040A0">hblkhd</font><font color="#4444FF">;</font>   <font color="#444444">/* space in mmapped regions */</font>
+  <strong>int</strong> <font color="#2040A0">usmblks</font><font color="#4444FF">;</font>  <font color="#444444">/* maximum total allocated space */</font>
+  <strong>int</strong> <font color="#2040A0">fsmblks</font><font color="#4444FF">;</font>  <font color="#444444">/* space available in freed fastbin blocks */</font>
+  <strong>int</strong> <font color="#2040A0">uordblks</font><font color="#4444FF">;</font> <font color="#444444">/* total allocated space */</font>
+  <strong>int</strong> <font color="#2040A0">fordblks</font><font color="#4444FF">;</font> <font color="#444444">/* total free space */</font>
+  <strong>int</strong> <font color="#2040A0">keepcost</font><font color="#4444FF">;</font> <font color="#444444">/* top-most, releasable (via malloc_trim) space */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Returns a copy of the updated current mallinfo. */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">mallinfo</font> <font color="#2040A0">mallinfo</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* SVID2/XPG mallopt options */</font>
+<font color="#0000FF"><strong>#ifndef M_MXFAST</strong></font>
+<font color="#0000FF"><strong># define M_MXFAST  1<font color="#444444"> /* maximum request size for &quot;fastbins&quot; */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifndef M_NLBLKS</strong></font>
+<font color="#0000FF"><strong># define M_NLBLKS  2<font color="#444444"> /* UNUSED in this malloc */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifndef M_GRAIN</strong></font>
+<font color="#0000FF"><strong># define M_GRAIN   3<font color="#444444"> /* UNUSED in this malloc */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifndef M_KEEP</strong></font>
+<font color="#0000FF"><strong># define M_KEEP    4<font color="#444444"> /* UNUSED in this malloc */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* mallopt options that actually do something */</font>
+<font color="#0000FF"><strong>#define M_TRIM_THRESHOLD    -1</strong></font>
+<font color="#0000FF"><strong>#define M_TOP_PAD           -2</strong></font>
+<font color="#0000FF"><strong>#define M_MMAP_THRESHOLD    -3</strong></font>
+<font color="#0000FF"><strong>#define M_MMAP_MAX          -4</strong></font>
+<font color="#0000FF"><strong>#define M_CHECK_ACTION      -5</strong></font>
+<font color="#0000FF"><strong>#define M_PERTURB      -6</strong></font>
+<font color="#0000FF"><strong>#define M_ARENA_TEST           -7</strong></font>
+<font color="#0000FF"><strong>#define M_ARENA_MAX            -8</strong></font>
+
+<font color="#444444">/* General SVID/XPG interface to tunable parameters. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mallopt</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__param</font>, <strong>int</strong> <font color="#2040A0">__val</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Release all but __pad bytes of freed top-most memory back to the
+   system. Return 1 if successful, else 0. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">malloc_trim</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__pad</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Report the number of usable allocated bytes associated with allocated
+   chunk __ptr. */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">malloc_usable_size</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Prints brief summary statistics on stderr. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">malloc_stats</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Output information about state of allocator to stream FP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">malloc_info</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__options</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Record the state of all malloc variables in an opaque data structure. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">malloc_get_state</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Restore the state of all malloc variables from data obtained with
+   malloc_get_state(). */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">malloc_set_state</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Called once when malloc is initialized; redefining this variable in
+   the application provides the preferred way to set up the hook
+   pointers. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__malloc_initialize_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Hooks for debugging and user-defined versions. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__free_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font>,
+                                        <font color="#2040A0">__const</font> <font color="#2040A0">__malloc_ptr_t</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__malloc_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                                             <font color="#2040A0">__const</font> <font color="#2040A0">__malloc_ptr_t</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__realloc_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                                              <font color="#2040A0">__const</font> <font color="#2040A0">__malloc_ptr_t</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__memalign_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__alignment</font>,
+                                               <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                                               <font color="#2040A0">__const</font> <font color="#2040A0">__malloc_ptr_t</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__after_morecore_hook</font><font color="#4444FF">)</font> <font color="#2040A0">__MALLOC_PMT</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Activate a standard set of debugging hooks. */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__malloc_check_init</font> <font color="#2040A0">__MALLOC_P</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* malloc.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

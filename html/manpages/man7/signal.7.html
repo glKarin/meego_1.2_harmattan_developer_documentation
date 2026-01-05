@@ -1,0 +1,702 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SIGNAL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SIGNAL</h1>
+core(5)).
+<dl>
+<dt>Stop</dt>
+<dd>Default action is to stop the process.</dd>
+<dt>Cont</dt>
+<dd>Default action is to continue the process if it is currently stopped.</dd>
+</dl>
+<p>A process can change the disposition of a signal using <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2) or <b><a href="../man2/signal.2.html">signal</a></b>(2). (The latter is less portable when establishing a signal handler; see <b><a href="../man2/signal.2.html">signal</a></b>(2) for details.) Using these system calls, a process can elect one of the following behaviors to occur on delivery of the signal: perform the default action; ignore the signal; or catch the signal with a <i>signal handler</i>, a programmer-defined function that is automatically invoked when the signal is delivered. (By default, the signal handler is invoked on the normal process stack. It is possible to arrange that the signal handler uses an alternate stack; see <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2) for a discussion of how to do this and when it might be useful.)</p>
+<p>The signal disposition is a per-process attribute: in a multithreaded application, the disposition of a particular signal is the same for all threads.</p>
+<p>A child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) inherits a copy of its parent's signal dispositions. During an <b><a href="../man2/execve.2.html">execve</a></b>(2), the dispositions of handled signals are reset to the default; the dispositions of ignored signals are left unchanged. <a id="lbAE">&nbsp;</a></p>
+<h3>Sending a Signal</h3>
+The following system calls and library functions allow the caller to send a signal:
+<dl compact="compact">
+<dt><b><a href="../man3/raise.3.html">raise</a></b>(3)</dt>
+<dd>Sends a signal to the calling thread.</dd>
+<dt><b><a href="../man2/kill.2.html">kill</a></b>(2)</dt>
+<dd>Sends a signal to a specified process, to all members of a specified process group, or to all processes on the system.</dd>
+<dt><b><a href="../man2/killpg.2.html">killpg</a></b>(2)</dt>
+<dd>Sends a signal to all of the members of a specified process group.</dd>
+<dt><b><a href="../man3/pthread_kill.3.html">pthread_kill</a></b>(3)</dt>
+<dd>Sends a signal to a specified POSIX thread in the same process as the caller.</dd>
+<dt><b><a href="../man2/tgkill.2.html">tgkill</a></b>(2)</dt>
+<dd>Sends a signal to a specified thread within a specific process. (This is the system call used to implement <b><a href="../man3/pthread_kill.3.html">pthread_kill</a></b>(3).)</dd>
+<dt><b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2)</dt>
+<dd>Sends a real-time signal with accompanying data to a specified process.</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h3>Waiting for a Signal to be Caught</h3>
+The following system calls suspend execution of the calling process or thread until a signal is caught (or an unhandled signal terminates the process):
+<dl compact="compact">
+<dt><b><a href="../man2/pause.2.html">pause</a></b>(2)</dt>
+<dd>Suspends execution until any signal is caught.</dd>
+<dt><b><a href="../man2/sigsuspend.2.html">sigsuspend</a></b>(2)</dt>
+<dd>Temporarily changes the signal mask (see below) and suspends execution until one of the unmasked signals is caught.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h3>Synchronously Accepting a Signal</h3>
+Rather than asynchronously catching a signal via a signal handler, it is possible to synchronously accept the signal, that is, to block execution until the signal is delivered, at which point the kernel returns information about the signal to the caller. There are two general ways to do this:
+<dl compact="compact">
+<dt>*</dt>
+<dd><b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2), <b><a href="../man2/sigtimedwait.2.html">sigtimedwait</a></b>(2), and <b><a href="../man3/sigwait.3.html">sigwait</a></b>(3) suspend execution until one of the signals in a specified set is delivered. Each of these calls returns information about the delivered signal.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/signalfd.2.html">signalfd</a></b>(2) returns a file descriptor that can be used to read information about signals that are delivered to the caller. Each <b><a href="../man2/read.2.html">read</a></b>(2) from this file descriptor blocks until one of the signals in the set specified in the <b><a href="../man2/signalfd.2.html">signalfd</a></b>(2) call is delivered to the caller. The buffer returned by <b><a href="../man2/read.2.html">read</a></b>(2) contains a structure describing the signal.</dd>
+</dl>
+<a id="lbAH">&nbsp;</a>
+<h3>Signal Mask and Pending Signals</h3>
+A signal may be <i>blocked</i>, which means that it will not be delivered until it is later unblocked. Between the time when it is generated and when it is delivered a signal is said to be <i>pending</i>.
+<p>Each thread in a process has an independent <i>signal mask</i>, which indicates the set of signals that the thread is currently blocking. A thread can manipulate its signal mask using <b><a href="../man3/pthread_sigmask.3.html">pthread_sigmask</a></b>(3). In a traditional single-threaded application, <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2) can be used to manipulate the signal mask.</p>
+<p>A child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) inherits a copy of its parent's signal mask; the signal mask is preserved across <b><a href="../man2/execve.2.html">execve</a></b>(2).</p>
+<p>A signal may be generated (and thus pending) for a process as a whole (e.g., when sent using <b><a href="../man2/kill.2.html">kill</a></b>(2)) or for a specific thread (e.g., certain signals, such as <b>SIGSEGV</b> and <b>SIGFPE</b>, generated as a consequence of executing a specific machine-language instruction are thread directed, as are signals targeted at a specific thread using <b><a href="../man3/pthread_kill.3.html">pthread_kill</a></b>(3)). A process-directed signal may be delivered to any one of the threads that does not currently have the signal blocked. If more than one of the threads has the signal unblocked, then the kernel chooses an arbitrary thread to which to deliver the signal.</p>
+<p>A thread can obtain the set of signals that it currently has pending using <b><a href="../man2/sigpending.2.html">sigpending</a></b>(2). This set will consist of the union of the set of pending process-directed signals and the set of signals pending for the calling thread.</p>
+<p>A child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) initially has an empty pending signal set; the pending signal set is preserved across an <b><a href="../man2/execve.2.html">execve</a></b>(2). <a id="lbAI">&nbsp;</a></p>
+<h3>Standard Signals</h3>
+Linux supports the standard signals listed below. Several signal numbers are architecture-dependent, as indicated in the &quot;Value&quot; column. (Where three values are given, the first one is usually valid for alpha and sparc, the middle one for ix86, ia64, ppc, s390, arm and sh, and the last one for mips. A - denotes that a signal is absent on the corresponding architecture.)
+<p>First the signals described in the original POSIX.1-1990 standard.</p>
+<table>
+<tr valign="top">
+<td>Signal</td>
+<td align="center">Value</td>
+<td align="center">Action</td>
+<td>Comment<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td align="center"></td>
+<td align="center"></td>
+<td>or death of controlling process<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGINT</b></td>
+<td align="center">&nbsp;2</td>
+<td align="center">Term</td>
+<td>Interrupt from keyboard<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGQUIT</b></td>
+<td align="center">&nbsp;3</td>
+<td align="center">Core</td>
+<td>Quit from keyboard<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGILL</b></td>
+<td align="center">&nbsp;4</td>
+<td align="center">Core</td>
+<td>Illegal Instruction<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGABRT</b></td>
+<td align="center">&nbsp;6</td>
+<td align="center">Core</td>
+<td>Abort signal from <b><a href="../man3/abort.3.html">abort</a></b>(3)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGFPE</b></td>
+<td align="center">&nbsp;8</td>
+<td align="center">Core</td>
+<td>Floating point exception<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGKILL</b></td>
+<td align="center">&nbsp;9</td>
+<td align="center">Term</td>
+<td>Kill signal<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGSEGV</b></td>
+<td align="center">11</td>
+<td align="center">Core</td>
+<td>Invalid memory reference<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGPIPE</b></td>
+<td align="center">13</td>
+<td align="center">Term</td>
+<td>Broken pipe: write to pipe with no<br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td align="center"></td>
+<td align="center"></td>
+<td>readers<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGALRM</b></td>
+<td align="center">14</td>
+<td align="center">Term</td>
+<td>Timer signal from <b><a href="../man2/alarm.2.html">alarm</a></b>(2)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGTERM</b></td>
+<td align="center">15</td>
+<td align="center">Term</td>
+<td>Termination signal<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGUSR1</b></td>
+<td align="center">30,10,16</td>
+<td align="center">Term</td>
+<td>User-defined signal 1<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGUSR2</b></td>
+<td align="center">31,12,17</td>
+<td align="center">Term</td>
+<td>User-defined signal 2<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGCHLD</b></td>
+<td align="center">20,17,18</td>
+<td align="center">Ign</td>
+<td>Child stopped or terminated<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGCONT</b></td>
+<td align="center">19,18,25</td>
+<td align="center">Cont</td>
+<td>Continue if stopped<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGSTOP</b></td>
+<td align="center">17,19,23</td>
+<td align="center">Stop</td>
+<td>Stop process<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGTSTP</b></td>
+<td align="center">18,20,24</td>
+<td align="center">Stop</td>
+<td>Stop typed at tty<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGTTIN</b></td>
+<td align="center">21,21,26</td>
+<td align="center">Stop</td>
+<td>tty input for background process<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGTTOU</b></td>
+<td align="center">22,22,27</td>
+<td align="center">Stop</td>
+<td>tty output for background process<br /></td>
+</tr>
+</table>
+<p>The signals <b>SIGKILL</b> and <b>SIGSTOP</b> cannot be caught, blocked, or ignored.</p>
+<p>Next the signals not in the POSIX.1-1990 standard but described in SUSv2 and POSIX.1-2001.</p>
+<table>
+<tr valign="top">
+<td>Signal</td>
+<td align="center">Value</td>
+<td align="center">Action</td>
+<td>Comment<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGPOLL</b></td>
+<td align="center"></td>
+<td align="center">Term</td>
+<td>Pollable event (Sys V).<br /></td>
+</tr>
+<tr valign="top">
+<td></td>
+<td align="center"></td>
+<td align="center"></td>
+<td>Synonym for <b>SIGIO</b><br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGPROF</b></td>
+<td align="center">27,27,29</td>
+<td align="center">Term</td>
+<td>Profiling timer expired<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGSYS</b></td>
+<td align="center">12,31,12</td>
+<td align="center">Core</td>
+<td>Bad argument to routine (SVr4)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGTRAP</b></td>
+<td align="center">5</td>
+<td align="center">Core</td>
+<td>Trace/breakpoint trap<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGURG</b></td>
+<td align="center">16,23,21</td>
+<td align="center">Ign</td>
+<td>Urgent condition on socket (4.2BSD)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGVTALRM</b></td>
+<td align="center">26,26,28</td>
+<td align="center">Term</td>
+<td>Virtual alarm clock (4.2BSD)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGXCPU</b></td>
+<td align="center">24,24,30</td>
+<td align="center">Core</td>
+<td>CPU time limit exceeded (4.2BSD)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGXFSZ</b></td>
+<td align="center">25,25,31</td>
+<td align="center">Core</td>
+<td>File size limit exceeded (4.2BSD)<br /></td>
+</tr>
+</table>
+<p>Up to and including Linux 2.2, the default behavior for <b>SIGSYS</b>, <b>SIGXCPU</b>, <b>SIGXFSZ</b>, and (on architectures other than SPARC and MIPS) <b>SIGBUS</b> was to terminate the process (without a core dump). (On some other Unix systems the default action for <b>SIGXCPU</b> and <b>SIGXFSZ</b> is to terminate the process without a core dump.) Linux 2.4 conforms to the POSIX.1-2001 requirements for these signals, terminating the process with a core dump.</p>
+<p>Next various other signals.</p>
+<table>
+<tr valign="top">
+<td>Signal</td>
+<td align="center">Value</td>
+<td align="center">Action</td>
+<td>Comment<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGEMT</b></td>
+<td align="center">7,-,7</td>
+<td align="center">Term</td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGSTKFLT</b></td>
+<td align="center">-,16,-</td>
+<td align="center">Term</td>
+<td>Stack fault on coprocessor (unused)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGIO</b></td>
+<td align="center">23,29,22</td>
+<td align="center">Term</td>
+<td>I/O now possible (4.2BSD)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGCLD</b></td>
+<td align="center">-,-,18</td>
+<td align="center">Ign</td>
+<td>A synonym for <b>SIGCHLD</b><br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGPWR</b></td>
+<td align="center">29,30,19</td>
+<td align="center">Term</td>
+<td>Power failure (System V)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGINFO</b></td>
+<td align="center">29,-,-</td>
+<td align="center"></td>
+<td>A synonym for <b>SIGPWR</b><br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGLOST</b></td>
+<td align="center">-,-,-</td>
+<td align="center">Term</td>
+<td>File lock lost<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGWINCH</b></td>
+<td align="center">28,28,20</td>
+<td align="center">Ign</td>
+<td>Window resize signal (4.3BSD, Sun)<br /></td>
+</tr>
+<tr valign="top">
+<td><b>SIGUNUSED</b></td>
+<td align="center">-,31,-</td>
+<td align="center">Core</td>
+<td>Synonymous with <b>SIGSYS</b><br /></td>
+</tr>
+</table>
+<p>(Signal 29 is <b>SIGINFO</b> / <b>SIGPWR</b> on an alpha but <b>SIGLOST</b> on a sparc.)</p>
+<p><b>SIGEMT</b> is not specified in POSIX.1-2001, but nevertheless appears on most other Unix systems, where its default action is typically to terminate the process with a core dump.</p>
+<p><b>SIGPWR</b> (which is not specified in POSIX.1-2001) is typically ignored by default on those other Unix systems where it appears.</p>
+<p><b>SIGIO</b> (which is not specified in POSIX.1-2001) is ignored by default on several other Unix systems.</p>
+<p>Where defined, <b>SIGUNUSED</b> is synonymous with <b>SIGSYS</b> on most architectures. <a id="lbAJ">&nbsp;</a></p>
+<h3>Real-time Signals</h3>
+Linux supports real-time signals as originally defined in the POSIX.1b real-time extensions (and now included in POSIX.1-2001). The range of supported real-time signals is defined by the macros <b>SIGRTMIN</b> and <b>SIGRTMAX</b>. POSIX.1-2001 requires that an implementation support at least <b>_POSIX_RTSIG_MAX</b> (8) real-time signals.
+<p>The Linux kernel supports a range of 32 different real-time signals, numbered 33 to 64. However, the glibc POSIX threads implementation internally uses two (for NPTL) or three (for LinuxThreads) real-time signals (see <b><a href="../man7/pthreads.7.html">pthreads</a></b>(7)), and adjusts the value of <b>SIGRTMIN</b> suitably (to 34 or 35). Because the range of available real-time signals varies according to the glibc threading implementation (and this variation can occur at run time according to the available kernel and glibc), and indeed the range of real-time signals varies across Unix systems, programs should <i>never refer to real-time signals using hard-coded numbers</i>, but instead should always refer to real-time signals using the notation <b>SIGRTMIN</b>+n, and include suitable (run-time) checks that <b>SIGRTMIN</b>+n does not exceed <b>SIGRTMAX</b>.</p>
+<p>Unlike standard signals, real-time signals have no predefined meanings: the entire set of real-time signals can be used for application-defined purposes. (Note, however, that the LinuxThreads implementation uses the first three real-time signals.)</p>
+<p>The default action for an unhandled real-time signal is to terminate the receiving process.</p>
+<p>Real-time signals are distinguished by the following:</p>
+<dl compact="compact">
+<dt>1.</dt>
+<dd>Multiple instances of real-time signals can be queued. By contrast, if multiple instances of a standard signal are delivered while that signal is currently blocked, then only one instance is queued.</dd>
+<dt>2.</dt>
+<dd>If the signal is sent using <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2), an accompanying value (either an integer or a pointer) can be sent with the signal. If the receiving process establishes a handler for this signal using the <b>SA_SIGINFO</b> flag to <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2) then it can obtain this data via the <i>si_value</i> field of the <i>siginfo_t</i> structure passed as the second argument to the handler. Furthermore, the <i>si_pid</i> and <i>si_uid</i> fields of this structure can be used to obtain the PID and real user ID of the process sending the signal.</dd>
+<dt>3.</dt>
+<dd>Real-time signals are delivered in a guaranteed order. Multiple real-time signals of the same type are delivered in the order they were sent. If different real-time signals are sent to a process, they are delivered starting with the lowest-numbered signal. (I.e., low-numbered signals have highest priority.) By contrast, if multiple standard signals are pending for a process, the order in which they are delivered is unspecified.</dd>
+</dl>
+<p>If both standard and real-time signals are pending for a process, POSIX leaves it unspecified which is delivered first. Linux, like many other implementations, gives priority to standard signals in this case.</p>
+<p>According to POSIX, an implementation should permit at least <b>_POSIX_SIGQUEUE_MAX</b> (32) real-time signals to be queued to a process. However, Linux does things differently. In kernels up to and including 2.6.7, Linux imposes a system-wide limit on the number of queued real-time signals for all processes. This limit can be viewed and (with privilege) changed via the <i>/proc/sys/kernel/rtsig-max</i> file. A related file, <i>/proc/sys/kernel/rtsig-nr</i>, can be used to find out how many real-time signals are currently queued. In Linux 2.6.8, these <i>/proc</i> interfaces were replaced by the <b>RLIMIT_SIGPENDING</b> resource limit, which specifies a per-user limit for queued signals; see <b><a href="../man2/setrlimit.2.html">setrlimit</a></b>(2) for further details. <a id="lbAK">&nbsp;</a></p>
+<h3>Async-signal-safe functions</h3>
+<p>A signal handler function must be very careful, since processing elsewhere may be interrupted at some arbitrary point in the execution of the program. POSIX has the concept of &quot;safe function&quot;. If a signal interrupts the execution of an unsafe function, and <i>handler</i> calls an unsafe function, then the behavior of the program is undefined.</p>
+<p>POSIX.1-2004 (also known as POSIX.1-2001 Technical Corrigendum 2) requires an implementation to guarantee that the following functions can be safely called inside a signal handler:</p>
+<pre>
+_Exit()
+_exit()
+abort()
+accept()
+access()
+aio_error()
+aio_return()
+aio_suspend()
+alarm()
+bind()
+cfgetispeed()
+cfgetospeed()
+cfsetispeed()
+cfsetospeed()
+chdir()
+chmod()
+chown()
+clock_gettime()
+close()
+connect()
+creat()
+dup()
+dup2()
+execle()
+execve()
+fchmod()
+fchown()
+fcntl()
+fdatasync()
+fork()
+fpathconf()
+fstat()
+fsync()
+ftruncate()
+getegid()
+geteuid()
+getgid()
+getgroups()
+getpeername()
+getpgrp()
+getpid()
+getppid()
+getsockname()
+getsockopt()
+getuid()
+kill()
+link()
+listen()
+lseek()
+lstat()
+mkdir()
+mkfifo()
+open()
+pathconf()
+pause()
+pipe()
+poll()
+posix_trace_event()
+pselect()
+raise()
+read()
+readlink()
+recv()
+recvfrom()
+recvmsg()
+rename()
+rmdir()
+select()
+sem_post()
+send()
+sendmsg()
+sendto()
+setgid()
+setpgid()
+setsid()
+setsockopt()
+setuid()
+shutdown()
+sigaction()
+sigaddset()
+sigdelset()
+sigemptyset()
+sigfillset()
+sigismember()
+signal()
+sigpause()
+sigpending()
+sigprocmask()
+sigqueue()
+sigset()
+sigsuspend()
+sleep()
+sockatmark()
+socket()
+socketpair()
+stat()
+symlink()
+sysconf()
+tcdrain()
+tcflow()
+tcflush()
+tcgetattr()
+tcgetpgrp()
+tcsendbreak()
+tcsetattr()
+tcsetpgrp()
+time()
+timer_getoverrun()
+timer_gettime()
+timer_settime()
+times()
+umask()
+uname()
+unlink()
+utime()
+wait()
+waitpid()
+write()
+</pre>
+<p>POSIX.1-2008 removes fpathconf(), pathconf(), and sysconf() from the above list, and adds the following functions:</p>
+<pre>
+execl()
+execv()
+faccessat()
+fchmodat()
+fchownat()
+fexecve()
+fstatat()
+futimens()
+linkat()
+mkdirat()
+mkfifoat()
+mknod()
+mknodat()
+openat()
+readlinkat()
+renameat()
+symlinkat()
+unlinkat()
+utimensat()
+utimes()
+</pre>
+<a id="lbAL">&nbsp;</a>
+<h3>Interruption of System Calls and Library Functions by Signal Handlers</h3>
+If a signal handler is invoked while a system call or library function call is blocked, then either:
+<dl compact="compact">
+<dt>*</dt>
+<dd>the call is automatically restarted after the signal handler returns; or</dd>
+<dt>*</dt>
+<dd>the call fails with the error <b>EINTR</b>.</dd>
+</dl>
+<p>Which of these two behaviors occurs depends on the interface and whether or not the signal handler was established using the <b>SA_RESTART</b> flag (see <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2)). The details vary across Unix systems; below, the details for Linux.</p>
+<p>If a blocked call to one of the following interfaces is interrupted by a signal handler, then the call will be automatically restarted after the signal handler returns if the <b>SA_RESTART</b> flag was used; otherwise the call will fail with the error <b>EINTR</b>:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt>*</dt>
+<dd><b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/readv.2.html">readv</a></b>(2), <b><a href="../man2/write.2.html">write</a></b>(2), <b><a href="../man2/writev.2.html">writev</a></b>(2), and <b><a href="../man2/ioctl.2.html">ioctl</a></b>(2) calls on &quot;slow&quot; devices. A &quot;slow&quot; device is one where the I/O call may block for an indefinite time, for example, a terminal, pipe, or socket. (A disk is not a slow device according to this definition.) If an I/O call on a slow device has already transferred some data by the time it is interrupted by a signal handler, then the call will return a success status (normally, the number of bytes transferred).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/open.2.html">open</a></b>(2), if it can block (e.g., when opening a FIFO; see <b><a href="../man7/fifo.7.html">fifo</a></b>(7)).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/wait.2.html">wait</a></b>(2), <b><a href="../man2/wait3.2.html">wait3</a></b>(2), <b><a href="../man2/wait4.2.html">wait4</a></b>(2), <b><a href="../man2/waitid.2.html">waitid</a></b>(2), and <b><a href="../man2/waitpid.2.html">waitpid</a></b>(2).</dd>
+<dt>*</dt>
+<dd>Socket interfaces: <b><a href="../man2/accept.2.html">accept</a></b>(2), <b><a href="../man2/connect.2.html">connect</a></b>(2), <b><a href="../man2/recv.2.html">recv</a></b>(2), <b><a href="../man2/recvfrom.2.html">recvfrom</a></b>(2), <b><a href="../man2/recvmsg.2.html">recvmsg</a></b>(2), <b><a href="../man2/send.2.html">send</a></b>(2), <b><a href="../man2/sendto.2.html">sendto</a></b>(2), and <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2), unless a timeout has been set on the socket (see below).</dd>
+<dt>*</dt>
+<dd>File locking interfaces: <b><a href="../man2/flock.2.html">flock</a></b>(2) and <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2) <b>F_SETLKW</b>.</dd>
+<dt>*</dt>
+<dd>POSIX message queue interfaces: <b><a href="../man3/mq_receive.3.html">mq_receive</a></b>(3), <b><a href="../man3/mq_timedreceive.3.html">mq_timedreceive</a></b>(3), <b><a href="../man3/mq_send.3.html">mq_send</a></b>(3), and <b><a href="../man3/mq_timedsend.3.html">mq_timedsend</a></b>(3).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/futex.2.html">futex</a></b>(2) <b>FUTEX_WAIT</b> (since Linux 2.6.22; beforehand, always failed with <b>EINTR</b>).</dd>
+<dt>*</dt>
+<dd>POSIX semaphore interfaces: <b><a href="../man3/sem_wait.3.html">sem_wait</a></b>(3) and <b><a href="../man3/sem_timedwait.3.html">sem_timedwait</a></b>(3) (since Linux 2.6.22; beforehand, always failed with <b>EINTR</b>).</dd>
+</dl>
+</dd>
+</dl>
+<p>The following interfaces are never restarted after being interrupted by a signal handler, regardless of the use of <b>SA_RESTART</b>; they always fail with the error <b>EINTR</b> when interrupted by a signal handler:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt>*</dt>
+<dd>Socket interfaces, when a timeout has been set on the socket using <b><a href="../man2/setsockopt.2.html">setsockopt</a></b>(2): <b><a href="../man2/accept.2.html">accept</a></b>(2), <b><a href="../man2/recv.2.html">recv</a></b>(2), <b><a href="../man2/recvfrom.2.html">recvfrom</a></b>(2), and <b><a href="../man2/recvmsg.2.html">recvmsg</a></b>(2), if a receive timeout (<b>SO_RCVTIMEO</b>) has been set; <b><a href="../man2/connect.2.html">connect</a></b>(2), <b><a href="../man2/send.2.html">send</a></b>(2), <b><a href="../man2/sendto.2.html">sendto</a></b>(2), and <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2), if a send timeout (<b>SO_SNDTIMEO</b>) has been set.</dd>
+<dt>*</dt>
+<dd>Interfaces used to wait for signals: <b><a href="../man2/pause.2.html">pause</a></b>(2), <b><a href="../man2/sigsuspend.2.html">sigsuspend</a></b>(2), <b><a href="../man2/sigtimedwait.2.html">sigtimedwait</a></b>(2), and <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2).</dd>
+<dt>*</dt>
+<dd>File descriptor multiplexing interfaces: <b><a href="../man2/epoll_wait.2.html">epoll_wait</a></b>(2), <b><a href="../man2/epoll_pwait.2.html">epoll_pwait</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), <b><a href="../man2/ppoll.2.html">ppoll</a></b>(2), <b><a href="../man2/select.2.html">select</a></b>(2), and <b><a href="../man2/pselect.2.html">pselect</a></b>(2).</dd>
+<dt>*</dt>
+<dd>System V IPC interfaces: <b><a href="../man2/msgrcv.2.html">msgrcv</a></b>(2), <b><a href="../man2/msgsnd.2.html">msgsnd</a></b>(2), <b><a href="../man2/semop.2.html">semop</a></b>(2), and <b><a href="../man2/semtimedop.2.html">semtimedop</a></b>(2).</dd>
+<dt>*</dt>
+<dd>Sleep interfaces: <b><a href="../man2/clock_nanosleep.2.html">clock_nanosleep</a></b>(2), <b><a href="../man2/nanosleep.2.html">nanosleep</a></b>(2), and <b><a href="../man3/usleep.3.html">usleep</a></b>(3).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/read.2.html">read</a></b>(2) from an <b><a href="../man7/inotify.7.html">inotify</a></b>(7) file descriptor.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/io_getevents.2.html">io_getevents</a></b>(2).</dd>
+</dl>
+</dd>
+</dl>
+<p>The <b><a href="../man3/sleep.3.html">sleep</a></b>(3) function is also never restarted if interrupted by a handler, but gives a success return: the number of seconds remaining to sleep. <a id="lbAM">&nbsp;</a></p>
+<h3>Interruption of System Calls and Library Functions by Stop Signals</h3>
+On Linux, even in the absence of signal handlers, certain blocking interfaces can fail with the error <b>EINTR</b> after the process is stopped by one of the stop signals and then resumed via <b>SIGCONT</b>. This behavior is not sanctioned by POSIX.1, and doesn't occur on other systems.
+<p>The Linux interfaces that display this behavior are:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt>*</dt>
+<dd>Socket interfaces, when a timeout has been set on the socket using <b><a href="../man2/setsockopt.2.html">setsockopt</a></b>(2): <b><a href="../man2/accept.2.html">accept</a></b>(2), <b><a href="../man2/recv.2.html">recv</a></b>(2), <b><a href="../man2/recvfrom.2.html">recvfrom</a></b>(2), and <b><a href="../man2/recvmsg.2.html">recvmsg</a></b>(2), if a receive timeout (<b>SO_RCVTIMEO</b>) has been set; <b><a href="../man2/connect.2.html">connect</a></b>(2), <b><a href="../man2/send.2.html">send</a></b>(2), <b><a href="../man2/sendto.2.html">sendto</a></b>(2), and <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2), if a send timeout (<b>SO_SNDTIMEO</b>) has been set.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/epoll_wait.2.html">epoll_wait</a></b>(2), <b><a href="../man2/epoll_pwait.2.html">epoll_pwait</a></b>(2).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/semop.2.html">semop</a></b>(2), <b><a href="../man2/semtimedop.2.html">semtimedop</a></b>(2).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/sigtimedwait.2.html">sigtimedwait</a></b>(2), <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2).</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/read.2.html">read</a></b>(2) from an <b><a href="../man7/inotify.7.html">inotify</a></b>(7) file descriptor.</dd>
+<dt>*</dt>
+<dd>Linux 2.6.21 and earlier: <b><a href="../man2/futex.2.html">futex</a></b>(2) <b>FUTEX_WAIT</b>, <b><a href="../man3/sem_timedwait.3.html">sem_timedwait</a></b>(3), <b><a href="../man3/sem_wait.3.html">sem_wait</a></b>(3).</dd>
+<dt>*</dt>
+<dd>Linux 2.6.8 and earlier: <b><a href="../man2/msgrcv.2.html">msgrcv</a></b>(2), <b><a href="../man2/msgsnd.2.html">msgsnd</a></b>(2).</dd>
+<dt>*</dt>
+<dd>Linux 2.4 and earlier: <b><a href="../man2/nanosleep.2.html">nanosleep</a></b>(2).</dd>
+</dl>
+</dd>
+</dl>
+kill(1), <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2), <b><a href="../man2/kill.2.html">kill</a></b>(2), <b><a href="../man2/killpg.2.html">killpg</a></b>(2), <b><a href="../man2/setitimer.2.html">setitimer</a></b>(2), <b><a href="../man2/setrlimit.2.html">setrlimit</a></b>(2), <b><a href="../man2/sgetmask.2.html">sgetmask</a></b>(2), <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2), <b><a href="../man2/signal.2.html">signal</a></b>(2), <b><a href="../man2/signalfd.2.html">signalfd</a></b>(2), <b><a href="../man2/sigpending.2.html">sigpending</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2), <b><a href="../man2/sigsuspend.2.html">sigsuspend</a></b>(2), <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2), <b><a href="../man3/abort.3.html">abort</a></b>(3), <b><a href="../man3/bsd_signal.3.html">bsd_signal</a></b>(3), <b><a href="../man3/longjmp.3.html">longjmp</a></b>(3), <b><a href="../man3/raise.3.html">raise</a></b>(3), <b><a href="../man3/sigset.3.html">sigset</a></b>(3), <b><a href="../man3/sigsetops.3.html">sigsetops</a></b>(3), <b><a href="../man3/sigvec.3.html">sigvec</a></b>(3), <b><a href="../man3/sigwait.3.html">sigwait</a></b>(3), <b><a href="../man3/strsignal.3.html">strsignal</a></b>(3), <b><a href="../man3/sysv_signal.3.html">sysv_signal</a></b>(3), <b>core</b>(5), <b>proc</b>(5), <b><a href="../man7/pthreads.7.html">pthreads</a></b>(7), <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) <a id="lbAQ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">Signal Dispositions</a></dt>
+<dt><a href="#lbAE">Sending a Signal</a></dt>
+<dt><a href="#lbAF">Waiting for a Signal to be Caught</a></dt>
+<dt><a href="#lbAG">Synchronously Accepting a Signal</a></dt>
+<dt><a href="#lbAH">Signal Mask and Pending Signals</a></dt>
+<dt><a href="#lbAI">Standard Signals</a></dt>
+<dt><a href="#lbAJ">Real-time Signals</a></dt>
+<dt><a href="#lbAK">Async-signal-safe functions</a></dt>
+<dt><a href="#lbAL">Interruption of System Calls and Library Functions by Signal Handlers</a></dt>
+<dt><a href="#lbAM">Interruption of System Calls and Library Functions by Stop Signals</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAN">CONFORMING TO</a></dt>
+<dt><a href="#lbAO">BUGS</a></dt>
+<dt><a href="#lbAP">SEE ALSO</a></dt>
+<dt><a href="#lbAQ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

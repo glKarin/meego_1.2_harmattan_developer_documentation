@@ -1,0 +1,160 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Creating a manifest file manually in Scratchbox</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 12]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Creating a manifest file manually in Scratchbox</h1>
+<div id="bodyContent">
+<p>In most cases, the Aegis manifest file is created automatically during packaging. For more information, see the <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">Security guide</a> and <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_file_generation_tool.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest file generation tool">Aegis manifest file generation tool</a>. However if you need to create the manifest file manually, you can run the aegis-manifest tool.</p>
+<p>To use the aegis-manifest tool:</p>
+<p><b>Prerequisites</b></p>
+<p>You need to have <code>aegis-manifest-dev</code> package installed inside your development ARM target's file system and a recent version of Scratchbox development kit <code>scratchbox-devkit-hashutils-squeeze-sdk</code>.</p>
+<p>The <code>aegis-manifest-dev</code> package includes:</p>
+<ul>
+<li>Manifest Generator tool <code>aegis-manifest</code></li>
+<li>a database for mapping API calls to tokens (in <code>/usr/share/aegis-manifest-dev/api</code> of the target)</li>
+</ul>
+<p>The Manifest Generator detects API calls and compares them to the required tokens in the database. If credentials are required, it creates the manifest file with the required credentials automatically.</p>
+<p><b>Note</b>: Other languages than C/C++, such as scripts embedded in an application, are currently not supported.</p>
+<p><b>Manifest Generator tool</b></p>
+<p>To see possible command line options, run:</p>
+<pre>
+[sbox-armv7: ~] &gt; aegis-manifest -h
+aegis-manifest: version harmattan
+</pre>
+<pre>
+Generates Aegis manifests for binary packages based on a static scan.
+Manifest lists the required tokens for the application to function based
+on API calls made which are known to require tokens.
+
+The tool takes destination directory of a built binary package and output
+manifest file matching the package as arguments.
+
+If arguments are not supplied, the tool expects it is run inside an armel
+source package directory as a part of or after running dpkg-buildpackage,
+and processes installation destdirs for packages listed in debian/control .
+
+Options:
+       -d       Print debug messages to stderr.
+       -t PREFIX
+                Path and prefix to toolchain utilities.
+                ex. '-t /toolchain/path/arm-none-linux-gnueabi-'
+                also environment AEGIS_TOOL_PREFIX
+       -a PATH  Look for API definitions under this path.
+                Default is /usr/share/aegis-manifest-dev/api
+                also environment AEGIS_API_PATH
+       -f       Overwrite existing Aegis manifest files.
+       -h       Show this usage message. 
+
+Arguments:
+       DESTDIR  Input destination directory to scan.
+       AEGIS    Output Aegis Manifest file.
+</pre>
+<p>You can edit the file by using a simple text editor.</p>
+<p><br /></p>
+<a id="Building_a_package_that_includes_a_manifest_file"></a>
+<h2><span class="mw-headline">Building a package that includes a manifest file</span></h2>
+<ol>
+<li>To include your <code>&lt;packagename&gt;.aegis</code> manifest file in the application package, place it under the <code>/debian</code> directory in the package source directory.</li>
+<li>See the corresponding instructions below based on whether you want to use <a href="#debhelper.mk.2Fautotools.mk_command" title="">the <code>debhelper.mk/autotools.mk</code> command</a>, or a manually created <a href="#debian.2Frules_file" title=""><code>debian/rules</code> file</a> for building the package.</li>
+<li>To build a <code>&lt;packagename&gt;_&lt;version&gt;.deb</code> file, run the <code>dpkg-buildpackage</code> script. The manifest file is stored with the name <code>_aegis</code> as the fourth file in addition to standard Debian files (<code>debian-binary</code>, <code>control.tar.gz</code>, and <code>data.tar.gz</code>).</li>
+</ol>
+<p><b>Note:</b> All standard Debian tools ignore files with names that start with "_". The <code>_aegis</code> and <code>&lt;packagename&gt;.aegis</code> files are identical.</p>
+<a id="debhelper.mk.2Fautotools.mk_command"></a>
+<h3><span class="mw-headline"><code>debhelper.mk/autotools.mk</code> command</span></h3>
+<p>Add the following lines into the rules file of your application package:</p>
+<pre>
+include /usr/share/cdbs/1/rules/debhelper.mk
+include /usr/share/cdbs/1/class/autotools.mk
+PACKAGE_TARGETS&nbsp;:=  $(foreach pkg,$(DEB_ALL_PACKAGES),binary/$(pkg))
+$(PACKAGE_TARGETS)::
+[&nbsp;! -f debian/$(notdir $@).aegis ] || aegis-deb-add -control debian/$(notdir $@)/DEBIAN/control .. debian/$(notdir $@).aegis=_aegis 
+</pre>
+<p>You must also add a build dependency to the <code>aegis_builder</code> package for your <code>debian/control</code> file. The following example illustrates how to add the dependency:</p>
+<pre>
+Build-Depends: ..., aegis-builder (&gt;= 1.4)
+</pre>
+<a id="debian.2Frules_file"></a>
+<h3><span class="mw-headline"><code>debian/rules</code> file</span></h3>
+<p>For each package that has a manifest file, add the calls to <code>aegis-deb-add</code> after the rule that builds the actual Debian packages:</p>
+<pre>
+aegis-deb-add -control debian/&lt;your_application_package&gt;/DEBIAN/control .. 
+debian/&lt;your_application_package&gt;.aegis=_aegis
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

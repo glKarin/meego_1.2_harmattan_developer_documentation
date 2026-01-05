@@ -1,0 +1,973 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>wchar.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1995-2008, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.24
+ *      Extended multibyte and wide character utilities &lt;wchar.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _WCHAR_H</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __need_mbstate_t &amp;&amp; !defined __need_wint_t</strong></font>
+<font color="#0000FF"><strong># define _WCHAR_H 1</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef _WCHAR_H</strong></font>
+<font color="#444444">/* Get FILE definition.  */</font>
+<font color="#0000FF"><strong># define __need___FILE</strong></font>
+<font color="#0000FF"><strong># if defined __USE_UNIX98 || defined __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong>#  define __need_FILE</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+<font color="#444444">/* Get va_list definition.  */</font>
+<font color="#0000FF"><strong># define __need___va_list</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stdarg.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/wchar.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get size_t, wchar_t, wint_t and NULL from &lt;stddef.h&gt;.  */</font>
+<font color="#0000FF"><strong># define __need_size_t</strong></font>
+<font color="#0000FF"><strong># define __need_wchar_t</strong></font>
+<font color="#0000FF"><strong># define __need_NULL</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#if defined _WCHAR_H || defined __need_wint_t || !defined __WINT_TYPE__</strong></font>
+<font color="#0000FF"><strong># undef __need_wint_t</strong></font>
+<font color="#0000FF"><strong># define __need_wint_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* Tell the caller that we provide correct C++ prototypes.  */</font>
+<font color="#0000FF"><strong>#if defined __cplusplus &amp;&amp; __GNUC_PREREQ (4, 4)</strong></font>
+<font color="#0000FF"><strong># define __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* We try to get wint_t from &lt;stddef.h&gt;, but not all GCC versions define it
+   there.  So define it ourselves if it remains undefined.  */</font>
+<font color="#0000FF"><strong># ifndef _WINT_T</strong></font>
+<font color="#444444">/* Integral type unchanged by default argument promotions that can
+   hold any value corresponding to members of the extended character
+   set, as well as at least one value that does not correspond to any
+   member of the extended character set.  */</font>
+<font color="#0000FF"><strong>#  define _WINT_T</strong></font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">wint_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#444444">/* Work around problems with the &lt;stddef.h&gt; file which doesn't put
+   wint_t in the std namespace.  */</font>
+<font color="#0000FF"><strong>#  if defined __cplusplus &amp;&amp; defined _GLIBCPP_USE_NAMESPACES \</strong></font>
+      <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__WINT_TYPE__</font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<strong>typedef</strong> <font color="#2040A0">__WINT_TYPE__</font> <font color="#2040A0">wint_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if (defined _WCHAR_H || defined __need_mbstate_t) &amp;&amp; !defined __mbstate_t_defined</strong></font>
+<font color="#0000FF"><strong># define __mbstate_t_defined       1</strong></font>
+<font color="#444444">/* Conversion state information.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">__count</font><font color="#4444FF">;</font>
+  <strong>union</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong># ifdef __WINT_TYPE__</strong></font>
+    <font color="#2040A0">__WINT_TYPE__</font> <font color="#2040A0">__wch</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+    <font color="#2040A0">wint_t</font> <font color="#2040A0">__wch</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+    <strong>char</strong> <font color="#2040A0">__wchb</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__value</font><font color="#4444FF">;</font>              <font color="#444444">/* Value so far.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__mbstate_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#undef __need_mbstate_t</strong></font>
+
+
+<font color="#444444">/* The rest of the file is only used if used if __need_mbstate_t is not
+   defined.  */</font>
+<font color="#0000FF"><strong>#ifdef _WCHAR_H</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Public type.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__mbstate_t</font> <font color="#2040A0">mbstate_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#2040A0">__USING_NAMESPACE_C99</font><font color="#4444FF">(</font><font color="#2040A0">mbstate_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef WCHAR_MIN</strong></font>
+<font color="#444444">/* These constants might also be defined in &lt;inttypes.h&gt;.  */</font>
+<font color="#0000FF"><strong># define WCHAR_MIN __WCHAR_MIN</strong></font>
+<font color="#0000FF"><strong># define WCHAR_MAX __WCHAR_MAX</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef WEOF</strong></font>
+<font color="#0000FF"><strong># define WEOF (0xffffffffu)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* For XPG4 compliance we have to define the stuff from &lt;wctype.h&gt; here
+   as well.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_XOPEN &amp;&amp; !defined __USE_UNIX98</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;wctype.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* This incomplete type is defined in &lt;time.h&gt; but needed here because
+   of `wcsftime'.  */</font>
+<strong>struct</strong> <font color="#2040A0">tm</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#444444">/* XXX We have to clean this up at some point.  Since tm is in the std
+   namespace but wcsftime is in __c99 the type wouldn't be found
+   without inserting it in the global namespace.  */</font>
+<font color="#2040A0">__USING_NAMESPACE_STD</font><font color="#4444FF">(</font><font color="#2040A0">tm</font><font color="#4444FF">)</font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Copy SRC to DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcscpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Copy no more than N wide-characters of SRC to DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsncpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                         <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Append SRC onto DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcscat</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Append no more than N wide-characters of SRC onto DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsncat</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                         <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcscmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#444444">/* Compare N wide-characters of S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcsncmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Compare S1 and S2, ignoring case.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcscasecmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare no more than N chars of S1 and S2, ignoring case.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcsncasecmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                        <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Similar to the two functions above but take the information from
+   the provided locale and not the global locale.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcscasecmp_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                         <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcsncasecmp_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                          <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Compare S1 and S2, both interpreted as appropriate to the
+   LC_COLLATE category of the current locale.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcscoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Transform S2 into array pointed to by S1 such that if wcscmp is
+   applied to two transformed strings the result is the as applying
+   `wcscoll' to the original strings.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsxfrm</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s1</font>,
+                       <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Similar to the two functions above but take the information from
+   the provided locale and not the global locale.  */</font>
+
+<font color="#444444">/* Compare S1 and S2, both interpreted as appropriate to the
+   LC_COLLATE category of the given locale.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcscoll_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                      <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Transform S2 into array pointed to by S1 such that if wcscmp is
+   applied to two transformed strings the result is the as applying
+   `wcscoll' to the original strings.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsxfrm_l</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                         <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Duplicate S, returning an identical malloc'd string.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsdup</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Find the first occurrence of WC in WCS.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcschr</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcschr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcschr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcschr&quot;</font><font color="#4444FF">)</font>  <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcschr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* Find the last occurrence of WC in WCS.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsrchr</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcsrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcsrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* This function is similar to `wcschr'.  But it returns a pointer to
+   the closing NUL wide character in case C is not found in S.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcschrnul</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the length of the initial segmet of WCS which
+   consists entirely of wide characters not in REJECT.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcscspn</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__reject</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the length of the initial segmet of WCS which
+   consists entirely of wide characters in  ACCEPT.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsspn</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#444444">/* Find the first occurrence in WCS of any character in ACCEPT.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcspbrk</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcspbrk&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcspbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>,
+                                       <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcspbrk&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcspbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__wcs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* Find the first occurrence of NEEDLE in HAYSTACK.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsstr</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcsstr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsstr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>,
+                                      <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcsstr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcsstr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Divide WCS into tokens separated by characters in DELIM.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcstok</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__delim</font>,
+                        <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the number of wide characters in S.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcslen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Another name for `wcsstr' from XPG4.  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcswcs</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcswcs&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcswcs</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>,
+                                      <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wcswcs&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcswcs</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Return the number of wide characters in S, but at most MAXLEN.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsnlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxlen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Search N wide characters of S for C.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_WCHAR_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemchr</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wmemchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__c</font>,
+                                       <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wmemchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Compare N wide characters of S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wmemcmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s1</font>,
+                    <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy N wide characters of SRC to DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemcpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s1</font>,
+                         <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy N wide characters of SRC to DEST, guaranteeing
+   correct behavior for overlapping strings.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemmove</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set N wide characters of S to C.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmemset</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Copy N wide characters of SRC to DEST and return pointer to following
+   wide character.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wmempcpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s1</font>,
+                          <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Determine whether C constitutes a valid (one-byte) multibyte
+   character.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">btowc</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine whether C corresponds to a member of the extended
+   character set whose multibyte representation is a single byte.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wctob</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine whether PS points to an object representing the initial
+   state.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mbsinit</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write wide character representation of multibyte character pointed
+   to by S to PWC.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">mbrtowc</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pwc</font>,
+                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                       <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write multibyte representation of wide character WC to S.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcrtomb</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font>,
+                       <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return number of bytes in multibyte character pointed to by S.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">__mbrlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                        <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">mbrlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                      <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_EXTERN_INLINES</strong></font>
+<font color="#444444">/* Define inline function as optimization.  */</font>
+
+<font color="#444444">/* We can use the BTOWC and WCTOB optimizations since we know that all
+   locales must use ASCII encoding for the values in the ASCII range
+   and because the wchar_t encoding is always ISO 10646.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">__btowc_alias</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;btowc&quot;</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">wint_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">btowc</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font> <strong>return</strong> <font color="#4444FF">(</font><font color="#2040A0">__builtin_constant_p</font> <font color="#4444FF">(</font><font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__c</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#008000">'<font color="#77DD77">\0</font>'</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__c</font> <font color="#4444FF">&lt;</font><font color="#4444FF">=</font> '\<font color="#2040A0">x7f</font>'
+          ? <font color="#4444FF">(</font><font color="#2040A0">wint_t</font><font color="#4444FF">)</font> <font color="#2040A0">__c</font> <font color="#4444FF">:</font> <font color="#2040A0">__btowc_alias</font> <font color="#4444FF">(</font><font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__wctob_alias</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;wctob&quot;</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__extern_inline</font> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">wctob</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font> <strong>return</strong> <font color="#4444FF">(</font><font color="#2040A0">__builtin_constant_p</font> <font color="#4444FF">(</font><font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__wc</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#2040A0">L</font><font color="#008000">'<font color="#77DD77">\0</font>'</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__wc</font> <font color="#4444FF">&lt;</font><font color="#4444FF">=</font> <font color="#2040A0">L</font>'\<font color="#2040A0">x7f</font>'
+          ? <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__wc</font> <font color="#4444FF">:</font> <font color="#2040A0">__wctob_alias</font> <font color="#4444FF">(</font><font color="#2040A0">__wc</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">size_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">mbrlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+               <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font> <strong>return</strong> <font color="#4444FF">(</font><font color="#2040A0">__ps</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font>
+          ? <font color="#2040A0">mbrtowc</font> <font color="#4444FF">(</font><font color="#2040A0">NULL</font>, <font color="#2040A0">__s</font>, <font color="#2040A0">__n</font>, <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#2040A0">__mbrlen</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__n</font>, <font color="#2040A0">NULL</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Write wide character representation of multibyte character string
+   SRC to DST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">mbsrtowcs</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dst</font>,
+                         <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font>,
+                         <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write multibyte character representation of wide character string
+   SRC to DST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsrtombs</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dst</font>,
+                         <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font>,
+                         <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Write wide character representation of at most NMC bytes of the
+   multibyte character string SRC to DST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">mbsnrtowcs</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dst</font>,
+                          <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nmc</font>,
+                          <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font>, <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write multibyte character representation of at most NWC characters
+   from the wide character string SRC to DST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsnrtombs</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dst</font>,
+                          <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>,
+                          <font color="#2040A0">size_t</font> <font color="#2040A0">__nwc</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font>,
+                          <font color="#2040A0">mbstate_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ps</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* use POSIX 2008 */</font></strong></font>
+
+
+<font color="#444444">/* The following functions are extensions found in X/Open CAE.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Determine number of column positions required for C.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcwidth</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine number of column positions required for first N wide
+   characters (or fewer if S ends before this) in S.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wcswidth</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use X/Open.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Convert initial portion of the wide string NPTR to `double'
+   representation.  */</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">wcstod</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                      <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Likewise for `float' and `long double' sizes of floating-point numbers.  */</font>
+<strong>extern</strong> <strong>float</strong> <font color="#2040A0">wcstof</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                     <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>long</strong> <strong>double</strong> <font color="#2040A0">wcstold</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                            <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* C99 */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Convert initial portion of wide string NPTR to `long int'
+   representation.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstol</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                        <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert initial portion of wide string NPTR to `unsigned long int'
+   representation.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoul</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                  <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 || (defined __GNUC__ &amp;&amp; defined __USE_GNU)</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Convert initial portion of wide string NPTR to `long long int'
+   representation.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                              <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert initial portion of wide string NPTR to `unsigned long long int'
+   representation.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoull</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                        <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                        <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* ISO C99 or GCC and GNU.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __GNUC__ &amp;&amp; defined __USE_GNU</strong></font>
+<font color="#444444">/* Convert initial portion of wide string NPTR to `long long int'
+   representation.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoq</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                             <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert initial portion of wide string NPTR to `unsigned long long int'
+   representation.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstouq</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                       <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                       <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* GCC and use GNU.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* The concept of one static locale per category is not very well
+   thought out.  Many applications will need to process its data using
+   information from several different locales.  Another application is
+   the implementation of the internationalization handling in the
+   upcoming ISO C++ standard library.  To support this another set of
+   the functions using locale data exist which have an additional
+   argument.
+
+   Attention: all these functions are *not* standardized in any form.
+   This is a proof-of-concept implementation.  */</font>
+
+<font color="#444444">/* Structure for reentrant locale using functions.  This is an
+   (almost) opaque type for the user level programs.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Special versions of the functions above which take the locale to
+   use as an additional parameter.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstol_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                          <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font>,
+                          <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoul_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                    <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                    <strong>int</strong> <font color="#2040A0">__base</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoll_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                <strong>int</strong> <font color="#2040A0">__base</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wcstoull_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                          <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                          <strong>int</strong> <font color="#2040A0">__base</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">wcstod_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                        <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>float</strong> <font color="#2040A0">wcstof_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                       <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>long</strong> <strong>double</strong> <font color="#2040A0">wcstold_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                              <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                              <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* GNU */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Copy SRC to DEST, returning the address of the terminating L'\0' in
+   DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcpcpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__src</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy no more than N characters of SRC to DEST, returning the address of
+   the last character written into DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">wcpncpy</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* use GNU */</font></strong></font>
+
+
+<font color="#444444">/* Wide character I/O functions.  */</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Like OPEN_MEMSTREAM, but the stream is wide oriented and produces
+   a wide character string.  */</font>
+<strong>extern</strong> <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">open_wmemstream</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__bufloc</font>, <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__sizeloc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC95 || defined __USE_UNIX98</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+
+<font color="#444444">/* Select orientation for stream.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fwide</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font>, <strong>int</strong> <font color="#2040A0">__mode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Write formatted output to STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fwprintf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                     <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 2, 3))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to stdout.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wprintf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 1, 2))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output of at most N characters to S.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">swprintf</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                     <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 3, 4))) */</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write formatted output to S from argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vfwprintf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                      <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                      <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 2, 0))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to stdout from argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vwprintf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                     <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 1, 0))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output of at most N character to S from argument
+   list ARG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vswprintf</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                      <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                      <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wprintf__, 3, 0))) */</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Read formatted input from STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                    <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 3))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from stdin.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 1, 2))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from S.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">swscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                    <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 3))) */</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if defined __USE_ISOC99 &amp;&amp; !defined __USE_GNU \</strong></font>
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__LDBL_COMPAT</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__REDIRECT</font><font color="#4444FF">)</font> \
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STRICT_ANSI__</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN2K</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<font color="#444444">/* For strict ISO C99 or POSIX compliance disallow %as, %aS and %a[
+   GNU extension which conflicts with valid %a followed by letter
+   s, S or [.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fwscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                                 <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_fwscanf</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 3))) */</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">wscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_wscanf</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 1, 2))) */</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">swscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                                 <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_swscanf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 3))) */</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_fwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                             <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_wscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_swscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                             <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define fwscanf __isoc99_fwscanf</strong></font>
+<font color="#0000FF"><strong>#   define wscanf __isoc99_wscanf</strong></font>
+<font color="#0000FF"><strong>#   define swscanf __isoc99_swscanf</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use ISO C95, C99 and Unix98. */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Read formatted input from S into argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vfwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                     <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                     <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 0))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from stdin into argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                    <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 1, 0))) */</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from S into argument list ARG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vswscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                     <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                     <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 0))) */</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if !defined __USE_GNU \</strong></font>
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__LDBL_COMPAT</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__REDIRECT</font><font color="#4444FF">)</font> \
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STRICT_ANSI__</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN2K</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vfwscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                                  <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                                  <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <font color="#2040A0">__isoc99_vfwscanf</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 0))) */</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vwscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                                 <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <font color="#2040A0">__isoc99_vwscanf</font><font color="#4444FF">)</font>
+     <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 1, 0))) */</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vswscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                                  <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                                  <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <font color="#2040A0">__isoc99_vswscanf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#444444">/* __attribute__ ((__format__ (__wscanf__, 2, 0))) */</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vfwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                              <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                              <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vwscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                             <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vswscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                              <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                              <font color="#2040A0">__gnuc_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define vfwscanf __isoc99_vfwscanf</strong></font>
+<font color="#0000FF"><strong>#   define vwscanf __isoc99_vwscanf</strong></font>
+<font color="#0000FF"><strong>#   define vswscanf __isoc99_vswscanf</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use ISO C99. */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Read a character from STREAM.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">fgetwc</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">getwc</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read a character from stdin.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">getwchar</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Write a character to STREAM.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">fputwc</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">putwc</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write a character to stdout.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">putwchar</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get a newline-terminated wide character string of finite length
+   from STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">fgetws</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ws</font>, <strong>int</strong> <font color="#2040A0">__n</font>,
+                        <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write a string to STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputws</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ws</font>,
+                   <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Push a character back onto the input buffer of STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">ungetwc</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* These are defined to be equivalent to the `char' functions defined
+   in POSIX.1:1996.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">getwc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">getwchar_unlocked</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the wide character version of a GNU extension.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">fgetwc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Faster version when locking is not necessary.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">fputwc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* These are defined to be equivalent to the `char' functions defined
+   in POSIX.1:1996.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">putwc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">putwchar_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* This function does the same as `fgetws' but does not lock the stream.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">fgetws_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ws</font>, <strong>int</strong> <font color="#2040A0">__n</font>,
+                                 <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This function does the same as `fputws' but does not lock the stream.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputws_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ws</font>,
+                            <font color="#2040A0">__FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Format TP into S according to FORMAT.
+   Write no more than MAXSIZE wide characters and return the number
+   of wide characters written, or 0 if it would exceed MAXSIZE.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsftime</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxsize</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Similar to `wcsftime' but takes the information from
+   the provided locale and not the global locale.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcsftime_l</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxsize</font>,
+                          <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                          <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font>,
+                          <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* The X/Open standard demands that most of the functions defined in
+   the &lt;wctype.h&gt; header must also appear here.  This is probably
+   because some X/Open members wrote their implementation before the
+   ISO C standard was published and introduced the better solution.
+   We have to provide these definitions for compliance reasons but we
+   do this nonsense only if really necessary.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_UNIX98 &amp;&amp; !defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define __need_iswxxx</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;wctype.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Define some macros helping to catch buffer overflows.  */</font>
+<font color="#0000FF"><strong>#if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/wchar2.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __LDBL_COMPAT</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/wchar-ldbl.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _WCHAR_H defined */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* wchar.h  */</font></strong></font>
+
+<font color="#444444">/* Undefined all __need_* constants in case we are included to get those
+   constants but the whole file was already read.  */</font>
+<font color="#0000FF"><strong>#undef __need_mbstate_t</strong></font>
+<font color="#0000FF"><strong>#undef __need_wint_t</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

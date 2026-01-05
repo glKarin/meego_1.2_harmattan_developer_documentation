@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Accessing protected X server interfaces</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 1, 7]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Accessing protected X server interfaces</h1>
+<div id="bodyContent">
+<p><b>Note:</b> This section is only relevant if your application requires access to protected X server interfaces, therefore it is not relevant to the majority of Harmattan developers.</p>
+<p>In an upcoming MeeGo 1.2 Harmattan release, certain X server interfaces will be protected and the credentials to access them will be introduced. For a general introduction to this subject, see <a href="http://en.wikipedia.org/wiki/X_Window_System" class="external text" title="http://en.wikipedia.org/wiki/X_Window_System" rel="nofollow" target="_blank">X Window System</a> Wikipedia article.</p>
+<p>By default, applications are not allowed to monitor input events, or synthesise input events for other applications. Reading the contents of windows and <a href="http://www.pygtk.org/pygtktutorial/sec-pixmaps.html" class="external text" title="http://www.pygtk.org/pygtktutorial/sec-pixmaps.html" rel="nofollow" target="_blank">pixmaps</a> that belong to other applications is also prohibited. Separate X clients (connections to X server) are considered to belong to the same application if a parent-child relationship exists between the processes that have created the X connections. Therefore applications are considered separate, if their X connections have been created from separate branches in the process tree.</p>
+<p>Full access to services provided by the X server is provided with Aegis credentials. If an application tries to use protected interfaces without appropriate credentials, some events might be filtered, some responses may be partially censored and some requests may result in a <tt>BadAccess</tt> or <tt>BadRequest</tt> error. <b>Note:</b> The <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_file_generation_tool.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest file generation tool">Aegis manifest file generation tool</a> cannot detect the need for X server credentials. You must edit the Aegis manifest file manually.</p>
+<p>Applications need access to protected X server interfaces only in special cases. Examples of such applications are:</p>
+<ul>
+<li>Screen shot application: see <a href="#Reading_window_contents" title="">Reading window contents</a>.</li>
+<li>Application that uses a virtual keyboard which is implemented in a different process than the application: see <a href="#Synthesising_input_events" title="">Synthesising input events</a>.</li>
+<li>Application that replays input events, such as a test automation tool: see <a href="#Listening_to_input_events" title="">Listening to input events</a>.</li>
+<li>(Legacy) applications that share images via X mechanisms (pixmaps or windows), for example, in a multi-process architecture: see <a href="#Sharing_window_and_pixmap_contents" title="">Sharing window and pixmap contents</a>.</li>
+<li>Window managers, especially compositing window managers: see <a href="#Window_management" title="">Window management</a>.</li>
+</ul>
+<p>The following credentials and interfaces affect X server access:</p>
+<ul>
+<li><tt>xserver-security-policy::record-input</tt>: Receive input events without restrictions.</li>
+<li><tt>xserver-security-policy::playback-input</tt>: Send input events without restrictions.</li>
+<li><tt>xserver-security-policy::capture-drawables</tt>: Read window contents without restrictions.</li>
+<li><tt>XSERVER_SECURITY_POLICY_SHARE_DRAWABLE</tt>: Client message type for sharing individual drawables.</li>
+<li>All credentials simultaneously: Manage windows without restrictions.</li>
+</ul>
+<a id="Adding_the_required_credential_for_X_server_access"></a>
+<h2><span class="mw-headline">Adding the required credential for X server access</span></h2>
+<p>To enable X server access for your application, you need to use credential matching mechanism, instead of the credential name. This is done by adding the line <tt>&lt;credential match="&lt;credential&gt;" /&gt;</tt> to the Aegis manifest file.</p>
+<p>Example:</p>
+<pre>
+&lt;credential match="xserver-security-policy::record-input" /&gt;
+</pre>
+<p>For instructions on editing the Aegis manifest file manually, see:</p>
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Creating_a_manifest_file_manually_with_Qt_SDK.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Creating a manifest file manually with Qt SDK">Creating the Aegis manifest file manually with Qt SDK</a></li>
+<li><a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_a_manifest_file_manually_in_Scratchbox.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating a manifest file manually in Scratchbox">Creating the Aegis manifest file manually with Platform SDK</a></li>
+</ul>
+<a id="Listening_to_input_events"></a>
+<h2><span class="mw-headline">Listening to input events</span></h2>
+<p>By default, clients have no access to listen to input events of another application. To enable listening to input events, use the <tt>xserver-security-policy::record-input</tt>. However, some mechanisms have been modified in order to protect applications.</p>
+<p>Affected interfaces:</p>
+<ul>
+<li><tt>XRecord</tt></li>
+<li><tt>ChangeWindowAttributes</tt></li>
+<li><tt>XISelectEvents</tt></li>
+<li><tt>GrabPointer</tt></li>
+<li><tt>GrabButton</tt></li>
+<li><tt>GrabKeyboard</tt></li>
+<li><tt>GrabKey</tt></li>
+<li><tt>XIGrabDevice</tt></li>
+<li><tt>XIPassiveGrabDevice</tt></li>
+<li><tt>QueryKeymap</tt></li>
+<li><tt>QueryPointer</tt></li>
+<li><tt>GetMotionEvents</tt></li>
+<li><tt>XIQueryPointer</tt></li>
+<li><tt>XIQueryDevice</tt></li>
+<li><tt>GetDeviceMotionEvents</tt></li>
+</ul>
+<a id="Synthesising_input_events"></a>
+<h2><span class="mw-headline">Synthesising input events</span></h2>
+<p>By default, clients are not allowed to send events such as key presses to other applications. To enable synthesising input events, you need to use the <tt>xserver-security-policy::playback-input</tt>.</p>
+<p>Affected interfaces:</p>
+<ul>
+<li><tt>XTest</tt></li>
+<li><tt>SendEvent</tt></li>
+</ul>
+<a id="Reading_window_contents"></a>
+<h2><span class="mw-headline">Reading window contents</span></h2>
+<p>By default, clients are not allowed to read the contents of windows or pixmaps that belong to other applications. There are some exceptions to this rule as applications sometimes need to access the drawable areas of components that have been designed to share content, such as status menu and theme daemon. In these cases, credentials are not needed.</p>
+<p>To read the contents of windows or pixmaps of other applications in a way that compositing window manager would, the application must include the security credentials. In order to read contents of drawable areas that belong to other applications, you need to use the <tt>xserver-security-policy::capture-drawables</tt> credential.</p>
+<p>Affected interfaces:</p>
+<ul>
+<li><tt>CopyArea</tt></li>
+<li><tt>CopyPlane</tt></li>
+<li><tt>GetImage</tt></li>
+<li><tt>ShmGetImage</tt></li>
+<li><tt>CompositeNameWindowPixmap</tt></li>
+<li><tt>RenderCreatePicture</tt></li>
+<li><tt>RenderComposite</tt></li>
+<li><tt>RenderCompositeGlyphs</tt></li>
+<li><tt>DRI2GetBuffers</tt></li>
+<li><tt>DRI2GetBuffersWithFormat</tt></li>
+</ul>
+<a id="Sharing_window_and_pixmap_contents"></a>
+<h2><span class="mw-headline">Sharing window and pixmap contents</span></h2>
+<p>Some applications need to share their window and pixmap contents to other applications. In order to enable that, the application must send a properly formatted client message to the X server. A properly formatted client message contains an event of type <tt>ClientMessage</tt> that is sent with the <tt>SendEvent</tt> request as described below.</p>
+<a id="Constructing_a_proper_client_message_type"></a>
+<h3><span class="mw-headline">Constructing a proper client message type</span></h3>
+<pre>
+Atom message = XInternAtom(d, "XSERVER_SECURITY_POLICY_SHARE_DRAWABLE", True);
+</pre>
+<p>If the returned <a href="http://tronche.com/gui/x/xlib/window-information/properties-and-atoms.html" class="external text" title="http://tronche.com/gui/x/xlib/window-information/properties-and-atoms.html" rel="nofollow" target="_blank">atom</a> is <tt>None</tt>, the X server security is not active and there is no point in executing the related <tt>SendEvent</tt> request.</p>
+<p>For efficiency, use <tt>XInternAtoms</tt> if the application interns multiple atoms.</p>
+<a id="Constructing_a_proper_client_message"></a>
+<h3><span class="mw-headline">Constructing a proper client message</span></h3>
+<p>In the following example <tt>drawableToShare</tt> can be a window or a pixmap ID. The drawable can be shared or protected with the <tt>isDrawableShared</tt> boolean variable.</p>
+<pre>
+XClientMessageEvent event = { 0 };
+event.type = ClientMessage;
+event.window = drawableToShare;
+event.message_type = message;
+event.format = 8;
+event.data.b[0] = isDrawableShared;
+</pre>
+<p>Null resource ID <tt>None</tt> can be also used in place of <tt>drawableToShare</tt>. This is intended for applications that want to share all of their drawables by default.</p>
+<p>To share all (protect none) drawables by default regardless of the sharing status of individual drawables, use the following:</p>
+<pre>
+event.window = None;
+event.data.b[0] = False;
+</pre>
+<p>To not share any drawables by default and to check sharing status of each individual drawable, use the following:</p>
+<pre>
+event.window = None;
+event.data.b[0] = True;
+</pre>
+<a id="Sending_the_message_to_server_client_.28creator_of_root_window.29"></a>
+<h3><span class="mw-headline">Sending the message to server client (creator of root window)</span></h3>
+<p>Send the message with the following command:</p>
+<pre>
+XSendEvent(d, DefaultRootWindow(d), False, 0, (XEvent *)&amp;event);
+</pre>
+<p><b>Note:</b> The sent message has an effect only if the drawable is valid and owned by the application that issues the request.</p>
+<a id="Window_management"></a>
+<h2><span class="mw-headline">Window management</span></h2>
+<p>Clients are not allowed to manage windows that are owned by other applications. In order to manage windows, all <tt>xserver-security-policy</tt> credentials are needed. This feature is relevant if you want to test your own window manager in Harmattan, or if you want to use certain X tools such as <tt>xkbwatch</tt>. Applications submitted to Nokia Store are not allowed to manage the windows of other applications.</p>
+<p>Affected interfaces:</p>
+<ul>
+<li><tt>CreateWindow</tt></li>
+<li><tt>ConfigureWindow</tt></li>
+<li>All similar requests dealing with the window hierarchy.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

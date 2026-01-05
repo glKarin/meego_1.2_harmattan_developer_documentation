@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ip.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * INET         An implementation of the TCP/IP protocol suite for the LINUX
+ *              operating system.  INET is implemented using the  BSD Socket
+ *              interface as the means of communication with the user level.
+ *
+ *              Definitions for the IP protocol.
+ *
+ * Version:     @(#)ip.h        1.0.2   04/28/93
+ *
+ * Authors:     Fred N. van Kempen, &lt;waltje@uWalt.NL.Mugnet.ORG&gt;
+ *
+ *              This program is free software; you can redistribute it and/or
+ *              modify it under the terms of the GNU General Public License
+ *              as published by the Free Software Foundation; either version
+ *              2 of the License, or (at your option) any later version.
+ */</font>
+<font color="#0000FF"><strong>#ifndef _LINUX_IP_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_IP_H</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;asm/byteorder.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define IPTOS_TOS_MASK             0x1E</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_TOS(tos)             ((tos)&amp;IPTOS_TOS_MASK)</strong></font>
+<font color="#0000FF"><strong>#define    IPTOS_LOWDELAY          0x10</strong></font>
+<font color="#0000FF"><strong>#define    IPTOS_THROUGHPUT        0x08</strong></font>
+<font color="#0000FF"><strong>#define    IPTOS_RELIABILITY       0x04</strong></font>
+<font color="#0000FF"><strong>#define    IPTOS_MINCOST           0x02</strong></font>
+
+<font color="#0000FF"><strong>#define IPTOS_PREC_MASK            0xE0</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC(tos)            ((tos)&amp;IPTOS_PREC_MASK)</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_NETCONTROL           0xe0</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_INTERNETCONTROL      0xc0</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_CRITIC_ECP           0xa0</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_FLASHOVERRIDE        0x80</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_FLASH                0x60</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_IMMEDIATE            0x40</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_PRIORITY             0x20</strong></font>
+<font color="#0000FF"><strong>#define IPTOS_PREC_ROUTINE              0x00</strong></font>
+
+
+<font color="#444444">/* IP options */</font>
+<font color="#0000FF"><strong>#define IPOPT_COPY         0x80</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_CLASS_MASK   0x60</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_NUMBER_MASK  0x1f</strong></font>
+
+<font color="#0000FF"><strong>#define    IPOPT_COPIED(o)         ((o)&amp;IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_CLASS(o)          ((o)&amp;IPOPT_CLASS_MASK)</strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_NUMBER(o)         ((o)&amp;IPOPT_NUMBER_MASK)</strong></font>
+
+<font color="#0000FF"><strong>#define    IPOPT_CONTROL           0x00</strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_RESERVED1         0x20</strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_MEASUREMENT       0x40</strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_RESERVED2         0x60</strong></font>
+
+<font color="#0000FF"><strong>#define IPOPT_END  (0 |IPOPT_CONTROL)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_NOOP (1 |IPOPT_CONTROL)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_SEC  (2 |IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_LSRR (3 |IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_TIMESTAMP    (4 |IPOPT_MEASUREMENT)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_CIPSO        (6 |IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_RR   (7 |IPOPT_CONTROL)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_SID  (8 |IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_SSRR (9 |IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_RA   (20|IPOPT_CONTROL|IPOPT_COPY)</strong></font>
+
+<font color="#0000FF"><strong>#define IPVERSION  4</strong></font>
+<font color="#0000FF"><strong>#define MAXTTL             255</strong></font>
+<font color="#0000FF"><strong>#define IPDEFTTL   64</strong></font>
+
+<font color="#0000FF"><strong>#define IPOPT_OPTVAL 0</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_OLEN   1</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_OFFSET 2</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_MINOFF 4</strong></font>
+<font color="#0000FF"><strong>#define MAX_IPOPTLEN 40</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_NOP IPOPT_NOOP</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_EOL IPOPT_END</strong></font>
+<font color="#0000FF"><strong>#define IPOPT_TS  IPOPT_TIMESTAMP</strong></font>
+
+<font color="#0000FF"><strong>#define    IPOPT_TS_TSONLY         0       <font color="#444444">  /* timestamps only */</font></strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_TS_TSANDADDR      1       <font color="#444444">  /* timestamps and addresses */</font></strong></font>
+<font color="#0000FF"><strong>#define    IPOPT_TS_PRESPEC        3       <font color="#444444">  /* specified modules only */</font></strong></font>
+
+<font color="#0000FF"><strong>#define IPV4_BEET_PHMAXLEN 8</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">iphdr</font> <font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong>#if defined(__LITTLE_ENDIAN_BITFIELD)</strong></font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">ihl</font><font color="#4444FF">:</font><font color="#FF0000">4</font>,
+                <font color="#2040A0">version</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#elif defined (__BIG_ENDIAN_BITFIELD)</strong></font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">version</font><font color="#4444FF">:</font><font color="#FF0000">4</font>,
+                <font color="#2040A0">ihl</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong>#error     <font color="#008000">&quot;Please fix &lt;asm/byteorder.h&gt;&quot;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">tos</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font>     <font color="#2040A0">tot_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font>     <font color="#2040A0">id</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font>     <font color="#2040A0">frag_off</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">ttl</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">protocol</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__sum16</font>    <font color="#2040A0">check</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font>     <font color="#2040A0">saddr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font>     <font color="#2040A0">daddr</font><font color="#4444FF">;</font>
+        <font color="#444444">/*The options start here. */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<strong>struct</strong> <font color="#2040A0">ip_auth_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font>  <font color="#2040A0">nexthdr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>  <font color="#2040A0">hdrlen</font><font color="#4444FF">;</font>             <font color="#444444">/* This one is measured in 32 bit units! */</font>
+        <font color="#2040A0">__be16</font> <font color="#2040A0">reserved</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font> <font color="#2040A0">spi</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font> <font color="#2040A0">seq_no</font><font color="#4444FF">;</font>            <font color="#444444">/* Sequence number */</font>
+        <font color="#2040A0">__u8</font>  <font color="#2040A0">auth_data</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font><font color="#4444FF">;</font>  <font color="#444444">/* Variable len but &gt;=4. Mind the 64 bit alignment! */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ip_esp_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__be32</font> <font color="#2040A0">spi</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font> <font color="#2040A0">seq_no</font><font color="#4444FF">;</font>            <font color="#444444">/* Sequence number */</font>
+        <font color="#2040A0">__u8</font>  <font color="#2040A0">enc_data</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font><font color="#4444FF">;</font>   <font color="#444444">/* Variable len but &gt;=8. Mind the 64 bit alignment! */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ip_comp_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">nexthdr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font> <font color="#2040A0">cpi</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ip_beet_phdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">nexthdr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">hdrlen</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">padlen</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">reserved</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_IP_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

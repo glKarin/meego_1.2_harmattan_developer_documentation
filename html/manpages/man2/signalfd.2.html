@@ -1,0 +1,285 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SIGNALFD</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 70], [0, 1, 1, 0, 5, 70], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SIGNALFD</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+signalfd - create a file descriptor for accepting signals <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/signalfd.html">sys/signalfd.h</a>&gt;</b>
+<p><b>int signalfd(int</b> <i>fd</i><b>, const sigset_t *</b><i>mask</i><b>, int</b> <i>flags</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>signalfd</b>() creates a file descriptor that can be used to accept signals targeted at the caller. This provides an alternative to the use of a signal handler or <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2), and has the advantage that the file descriptor may be monitored by <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), and <b><a href="../man7/epoll.7.html">epoll</a></b>(7).
+<p>The <i>mask</i> argument specifies the set of signals that the caller wishes to accept via the file descriptor. This argument is a signal set whose contents can be initialized using the macros described in <b><a href="../man3/sigsetops.3.html">sigsetops</a></b>(3). Normally, the set of signals to be received via the file descriptor should be blocked using <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), to prevent the signals being handled according to their default dispositions. It is not possible to receive <b>SIGKILL</b> or <b>SIGSTOP</b> signals via a signalfd file descriptor; these signals are silently ignored if specified in <i>mask</i>.</p>
+<p>If the <i>fd</i> argument is -1, then the call creates a new file descriptor and associates the signal set specified in <i>mask</i> with that descriptor. If <i>fd</i> is not -1, then it must specify a valid existing signalfd file descriptor, and <i>mask</i> is used to replace the signal set associated with that descriptor.</p>
+<p>Starting with Linux 2.6.27, the following values may be bitwise ORed in <i>flags</i> to change the behaviour of <b>signalfd</b>():</p>
+<dl compact="compact">
+<dt><b>SFD_NONBLOCK</b></dt>
+<dd>Set the <b>O_NONBLOCK</b> file status flag on the new open file description. Using this flag saves extra calls to <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2) to achieve the same result.</dd>
+<dt><b>SFD_CLOEXEC</b></dt>
+<dd>Set the close-on-exec (<b>FD_CLOEXEC</b>) flag on the new file descriptor. See the description of the <b>O_CLOEXEC</b> flag in <b><a href="../man2/open.2.html">open</a></b>(2) for reasons why this may be useful.</dd>
+</dl>
+<p>In Linux up to version 2.6.26, the <i>flags</i> argument is unused, and must be specified as zero.</p>
+<p><b>signalfd</b>() returns a file descriptor that supports the following operations:</p>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If one or more of the signals specified in <i>mask</i> is pending for the process, then the buffer supplied to <b><a href="../man2/read.2.html">read</a></b>(2) is used to return one or more <i>signalfd_siginfo</i> structures (see below) that describe the signals. The <b><a href="../man2/read.2.html">read</a></b>(2) returns information for as many signals as are pending and will fit in the supplied buffer. The buffer must be at least <i>sizeof(struct signalfd_siginfo)</i> bytes. The return value of the <b><a href="../man2/read.2.html">read</a></b>(2) is the total number of bytes read.</dd>
+<dd>As a consequence of the <b><a href="../man2/read.2.html">read</a></b>(2), the signals are consumed, so that they are no longer pending for the process (i.e., will not be caught by signal handlers, and cannot be accepted using <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2)).</dd>
+<dd>If none of the signals in <i>mask</i> is pending for the process, then the <b><a href="../man2/read.2.html">read</a></b>(2) either blocks until one of the signals in <i>mask</i> is generated for the process, or fails with the error <b>EAGAIN</b> if the file descriptor has been made nonblocking.</dd>
+<dt><b><a href="../man2/poll.2.html">poll</a></b>(2), <b><a href="../man2/select.2.html">select</a></b>(2) (and similar)</dt>
+<dd>The file descriptor is readable (the <b><a href="../man2/select.2.html">select</a></b>(2) <i>readfds</i> argument; the <b><a href="../man2/poll.2.html">poll</a></b>(2) <b>POLLIN</b> flag) if one or more of the signals in <i>mask</i> is pending for the process.</dd>
+<dd>The signalfd file descriptor also supports the other file-descriptor multiplexing APIs: <b><a href="../man2/pselect.2.html">pselect</a></b>(2), <b><a href="../man2/ppoll.2.html">ppoll</a></b>(2), and <b><a href="../man7/epoll.7.html">epoll</a></b>(7).</dd>
+<dt><b><a href="../man2/close.2.html">close</a></b>(2)</dt>
+<dd>When the file descriptor is no longer required it should be closed. When all file descriptors associated with the same signalfd object have been closed, the resources for object are freed by the kernel.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h3>The signalfd_siginfo structure</h3>
+The format of the <i>signalfd_siginfo</i> structure(s) returned by <b><a href="../man2/read.2.html">read</a></b>(2)s from a signalfd file descriptor is as follows:
+<pre>
+
+struct signalfd_siginfo {
+    uint32_t ssi_signo;   /* Signal number */
+    int32_t  ssi_errno;   /* Error number (unused) */
+    int32_t  ssi_code;    /* Signal code */
+    uint32_t ssi_pid;     /* PID of sender */
+    uint32_t ssi_uid;     /* Real UID of sender */
+    int32_t  ssi_fd;      /* File descriptor (SIGIO) */
+    uint32_t ssi_tid;     /* Kernel timer ID (POSIX timers)
+    uint32_t ssi_band;    /* Band event (SIGIO) */
+    uint32_t ssi_overrun; /* POSIX timer overrun count */
+    uint32_t ssi_trapno;  /* Trap number that caused signal */
+    int32_t  ssi_status;  /* Exit status or signal (SIGCHLD) */
+    int32_t  ssi_int;     /* Integer sent by <a href="../man2/sigqueue.2.html">sigqueue</a>(2) */
+    uint64_t ssi_ptr;     /* Pointer sent by <a href="../man2/sigqueue.2.html">sigqueue</a>(2) */
+    uint64_t ssi_utime;   /* User CPU time consumed (SIGCHLD) */
+    uint64_t ssi_stime;   /* System CPU time consumed (SIGCHLD) */
+    uint64_t ssi_addr;    /* Address that generated signal
+                             (for hardware-generated signals) */
+    uint8_t  pad[<i>X</i>];      /* Pad size to 128 bytes (allow for
+                              additional fields in the future) */
+};
+
+</pre>
+Each of the fields in this structure is analogous to the similarly named field in the <i>siginfo_t</i> structure. The <i>siginfo_t</i> structure is described in <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2). Not all fields in the returned <i>signalfd_siginfo</i> structure will be valid for a specific signal; the set of valid fields can be determined from the value returned in the <i>ssi_code</i> field. This field is the analog of the <i>siginfo_t</i> <i>si_code</i> field; see <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2) for details. <a id="lbAF">&nbsp;</a>
+<h3><a href="../man2/fork.2.html">fork</a>(2) semantics</h3>
+After a <b><a href="../man2/fork.2.html">fork</a></b>(2), the child inherits a copy of the signalfd file descriptor. A <b><a href="../man2/read.2.html">read</a></b>(2) from the file descriptor in the child will return information about signals queued to the child. <a id="lbAG">&nbsp;</a>
+<h3><a href="../man2/execve.2.html">execve</a>(2) semantics</h3>
+Just like any other file descriptor, a signalfd file descriptor remains open across an <b><a href="../man2/execve.2.html">execve</a></b>(2), unless it has been marked for close-on-exec (see <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2)). Any signals that were available for reading before the <b><a href="../man2/execve.2.html">execve</a></b>(2) remain available to the newly loaded program. (This is analogous to traditional signal semantics, where a blocked signal that is pending remains pending across an <b><a href="../man2/execve.2.html">execve</a></b>(2).) <a id="lbAH">&nbsp;</a>
+<h3>Thread semantics</h3>
+The semantics of signalfd file descriptors in a multithreaded program mirror the standard semantics for signals. In other words, when a thread reads from a signalfd file descriptor, it will read the signals that are directed to the thread itself and the signals that are directed to the process (i.e., the entire thread group). (A thread will not be able to read signals that are directed to other threads in the process.) <a id="lbAI">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, <b>signalfd</b>() returns a signalfd file descriptor; this is either a new file descriptor (if <i>fd</i> was -1), or <i>fd</i> if <i>fd</i> was a valid signalfd file descriptor. On error, -1 is returned and <i>errno</i> is set to indicate the error. <a id="lbAJ">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd>The <i>fd</i> file descriptor is not a valid file descriptor.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>fd</i> is not a valid signalfd file descriptor.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>flags</i> is invalid; or, in Linux 2.6.26 or earlier, <i>flags</i> is nonzero.</dd>
+<dt><b>EMFILE</b></dt>
+<dd>The per-process limit of open file descriptors has been reached.</dd>
+<dt><b>ENFILE</b></dt>
+<dd>The system-wide limit on the total number of open files has been reached.</dd>
+<dt><b>ENODEV</b></dt>
+<dd>Could not mount (internal) anonymous inode device.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>There was insufficient memory to create a new signalfd file descriptor.</dd>
+</dl>
+<a id="lbAK">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>signalfd</b>() is available on Linux since kernel 2.6.22. Working support is provided in glibc since version 2.8. The <b>signalfd4</b>() system call (see NOTES) is available on Linux since kernel 2.6.27. <a id="lbAL">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+<b>signalfd</b>() and <b>signalfd4</b>() are Linux-specific. <a id="lbAM">&nbsp;</a>
+<h2>NOTES</h2>
+The underlying Linux system call requires an additional argument, <i>size_t sizemask</i>, which specifies the size of the <i>mask</i> argument. The glibc <b>signalfd</b>() wrapper function does not include this argument, since it provides the required value for the underlying system call.
+<p>A process can create multiple signalfd file descriptors. This makes it possible to accept different signals on different file descriptors. (This may be useful if monitoring the file descriptors using <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), or <b><a href="../man7/epoll.7.html">epoll</a></b>(7): the arrival of different signals will make different descriptors ready.) If a signal appears in the <i>mask</i> of more than one of the file descriptors, then occurrences of that signal can be read (once) from any one of the descriptors. <a id="lbAN">&nbsp;</a></p>
+<h3>Underlying Linux system calls</h3>
+There are two underlying Linux system calls: <b>signalfd</b>() and the more recent <b>signalfd4</b>(). The former system call does not implement a <i>flags</i> argument. The latter system call implements the <i>flags</i> values described above. Starting with glibc 2.9, the <b>signalfd</b>() wrapper function will use <b>signalfd4</b>() where it is available. <a id="lbAO">&nbsp;</a>
+<h2>BUGS</h2>
+In kernels before 2.6.25, the <i>ssi_ptr</i> and <i>ssi_int</i> fields are not filled in with the data accompanying a signal sent by <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2). <a id="lbAP">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The program below accepts the signals <b>SIGINT</b> and <b>SIGQUIT</b> via a signalfd file descriptor. The program terminates after accepting a <b>SIGQUIT</b> signal. The following shell session demonstrates the use of the program:
+<pre>
+
+$<b> ./signalfd_demo</b>
+<b>^C</b>                   # Control-C generates SIGINT
+Got SIGINT
+<b>^C</b>
+Got SIGINT
+<b>^\</b>                    # Control-\ generates SIGQUIT
+Got SIGQUIT
+$
+</pre>
+<a id="lbAQ">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#include &lt;<a href="../headers/sys/signalfd.html">sys/signalfd.h</a>&gt;
+#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+
+#define handle_error(msg) \
+    do { perror(msg); exit(EXIT_FAILURE); } while (0)
+
+int
+main(int argc, char *argv[])
+{
+    sigset_t mask;
+    int sfd;
+    struct signalfd_siginfo fdsi;
+    ssize_t s;
+
+    sigemptyset(&amp;mask);
+    sigaddset(&amp;mask, SIGINT);
+    sigaddset(&amp;mask, SIGQUIT);
+
+    /* Block signals so that they aren't handled
+       according to their default dispositions */
+
+    if (sigprocmask(SIG_BLOCK, &amp;mask, NULL) == -1)
+        handle_error(&quot;sigprocmask&quot;);
+
+    sfd = signalfd(-1, &amp;mask, 0);
+    if (sfd == -1)
+        handle_error(&quot;signalfd&quot;);
+
+    for (;;) {
+        s = read(sfd, &amp;fdsi, sizeof(struct signalfd_siginfo));
+        if (s != sizeof(struct signalfd_siginfo))
+            handle_error(&quot;read&quot;);
+
+        if (fdsi.ssi_signo == SIGINT) {
+            printf(&quot;Got SIGINT\n&quot;);
+        } else if (fdsi.ssi_signo == SIGQUIT) {
+            printf(&quot;Got SIGQUIT\n&quot;);
+            exit(EXIT_SUCCESS);
+        } else {
+            printf(&quot;Read unexpected signal\n&quot;);
+        }
+    }
+}
+</pre>
+<a id="lbAR">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/eventfd.2.html">eventfd</a></b>(2), <b><a href="../man2/poll.2.html">poll</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), <b><a href="../man2/sigwaitinfo.2.html">sigwaitinfo</a></b>(2), <b><a href="../man2/timerfd_create.2.html">timerfd_create</a></b>(2), <b><a href="../man3/sigsetops.3.html">sigsetops</a></b>(3), <b><a href="../man3/sigwait.3.html">sigwait</a></b>(3), <b><a href="../man7/epoll.7.html">epoll</a></b>(7), <b><a href="../man7/signal.7.html">signal</a></b>(7) <a id="lbAS">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">The signalfd_siginfo structure</a></dt>
+<dt><a href="#lbAF">fork(2) semantics</a></dt>
+<dt><a href="#lbAG">execve(2) semantics</a></dt>
+<dt><a href="#lbAH">Thread semantics</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">RETURN VALUE</a></dt>
+<dt><a href="#lbAJ">ERRORS</a></dt>
+<dt><a href="#lbAK">VERSIONS</a></dt>
+<dt><a href="#lbAL">CONFORMING TO</a></dt>
+<dt><a href="#lbAM">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAN">Underlying Linux system calls</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAO">BUGS</a></dt>
+<dt><a href="#lbAP">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAQ">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAR">SEE ALSO</a></dt>
+<dt><a href="#lbAS">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

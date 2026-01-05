@@ -1,0 +1,1217 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glTexEnv</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 86], [0, 0, 2, 86], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glTexEnv"><a id="glTexEnv" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glTexEnv — set texture environment parameters</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnvf</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnvi</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnvx</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfixed <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>target</code></em></span></dt>
+<dd>
+<p>Specifies a texture environment. May be <code class="constant">GL_TEXTURE_ENV</code> or <code class="constant">GL_POINT_SPRITE_OES</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies the symbolic name of a single-valued texture environment parameter. May be either <code class="constant">GL_TEXTURE_ENV_MODE</code>, <code class="constant">GL_COMBINE_RGB</code>, <code class="constant">GL_COMBINE_ALPHA</code>, <code class="constant">GL_SRC0_RGB</code>, <code class="constant">GL_SRC1_RGB</code>, <code class="constant">GL_SRC2_RGB</code>, <code class="constant">GL_SRC0_ALPHA</code>, <code class="constant">GL_SRC1_ALPHA</code>, <code class="constant">GL_SRC2_ALPHA</code>, <code class="constant">GL_OPERAND0_RGB</code>, <code class="constant">GL_OPERAND1_RGB</code>, <code class="constant">GL_OPERAND2_RGB</code>, <code class="constant">GL_OPERAND0_ALPHA</code>, <code class="constant">GL_OPERAND1_ALPHA</code>, <code class="constant">GL_OPERAND2_ALPHA</code>, <code class="constant">GL_RGB_SCALE</code>, <code class="constant">GL_ALPHA_SCALE</code>, or <code class="constant">GL_COORD_REPLACE_OES</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>param</code></em></span></dt>
+<dd>
+<p>Specifies a single symbolic constant, one of <code class="constant">GL_ADD</code>, <code class="constant">GL_ADD_SIGNED</code>, <code class="constant">GL_DOT3_RGB</code>, <code class="constant">GL_DOT3_RGBA</code>, <code class="constant">GL_INTERPOLATE</code>, <code class="constant">GL_MODULATE</code>, <code class="constant">GL_DECAL</code>, <code class="constant">GL_BLEND</code>, <code class="constant">GL_REPLACE</code>, <code class="constant">GL_SUBTRACT</code>, <code class="constant">GL_COMBINE</code>, <code class="constant">GL_TEXTURE</code>, <code class="constant">GL_CONSTANT</code>, <code class="constant">GL_PRIMARY_COLOR</code>, <code class="constant">GL_PREVIOUS</code>, <code class="constant">GL_SRC_COLOR</code>, <code class="constant">GL_ONE_MINUS_SRC_COLOR</code>, <code class="constant">GL_SRC_ALPHA</code>, <code class="constant">GL_ONE_MINUS_SRC_ALPHA</code>, a single boolean value for the point sprite texture coordinate replacement, or 1.0, 2.0, or 4.0 when specifying the <code class="constant">GL_RGB_SCALE</code> or <code class="constant">GL_ALPHA_SCALE</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnvfv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnviv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLint * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexEnvxv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfixed * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters2" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>target</code></em></span></dt>
+<dd>
+<p>Specifies a texture environment. May be <code class="constant">GL_TEXTURE_ENV</code> or <code class="constant">GL_POINT_SPRITE_OES</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies the symbolic name of a single-valued texture environment parameter. May be either <code class="constant">GL_TEXTURE_ENV_MODE</code>, <code class="constant">GL_TEXTURE_ENV_COLOR</code>, <code class="constant">GL_COMBINE_RGB</code>, <code class="constant">GL_COMBINE_ALPHA</code>, <code class="constant">GL_SRC0_RGB</code>, <code class="constant">GL_SRC1_RGB</code>, <code class="constant">GL_SRC2_RGB</code>, <code class="constant">GL_SRC0_ALPHA</code>, <code class="constant">GL_SRC1_ALPHA</code>, <code class="constant">GL_SRC2_ALPHA</code>, <code class="constant">GL_OPERAND0_RGB</code>, <code class="constant">GL_OPERAND1_RGB</code>, <code class="constant">GL_OPERAND2_RGB</code>, <code class="constant">GL_OPERAND0_ALPHA</code>, <code class="constant">GL_OPERAND1_ALPHA</code>, <code class="constant">GL_OPERAND2_ALPHA</code>, <code class="constant">GL_RGB_SCALE</code>, <code class="constant">GL_ALPHA_SCALE</code>, or <code class="constant">GL_COORD_REPLACE_OES</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>params</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to a parameter array that contains either an RGBA color, a single symbolic constant, one of <code class="constant">GL_ADD</code>, <code class="constant">GL_ADD_SIGNED</code>, <code class="constant">GL_DOT3_RGB</code>, <code class="constant">GL_DOT3_RGBA</code>, <code class="constant">GL_INTERPOLATE</code>, <code class="constant">GL_MODULATE</code>, <code class="constant">GL_DECAL</code>, <code class="constant">GL_BLEND</code>, <code class="constant">GL_REPLACE</code>, <code class="constant">GL_SUBTRACT</code>, <code class="constant">GL_COMBINE</code>, <code class="constant">GL_TEXTURE</code>, <code class="constant">GL_CONSTANT</code>, <code class="constant">GL_PRIMARY_COLOR</code>, <code class="constant">GL_PREVIOUS</code>, <code class="constant">GL_SRC_COLOR</code>, <code class="constant">GL_ONE_MINUS_SRC_COLOR</code>, <code class="constant">GL_SRC_ALPHA</code>, <code class="constant">GL_ONE_MINUS_SRC_ALPHA</code>, a single boolean value for the point sprite texture coordinate replacement, or 1.0, 2.0, or 4.0 when specifying the <code class="constant">GL_RGB_SCALE</code> or <code class="constant">GL_ALPHA_SCALE</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p>A texture environment specifies how texture values are interpreted when a fragment is textured. When <em class="parameter"><code>target</code></em> is <code class="constant">GL_POINT_SPRITE_OES</code>, <em class="parameter"><code>pname</code></em> must be <code class="constant">GL_COORD_REPLACE_OES</code>. When <em class="parameter"><code>target</code></em> is <code class="constant">GL_TEXTURE_ENV</code>, <em class="parameter"><code>pname</code></em> can be <code class="constant">GL_TEXTURE_ENV_MODE</code>, <code class="constant">GL_TEXTURE_ENV_COLOR</code>, <code class="constant">GL_COMBINE_RGB</code>, <code class="constant">GL_COMBINE_ALPHA</code>, <code class="constant">GL_RGB_SCALE</code>, <code class="constant">GL_ALPHA_SCALE</code>, <code class="constant">GL_OPERAND0_RGB</code>, <code class="constant">GL_OPERAND1_RGB</code>, <code class="constant">GL_OPERAND2_RGB</code>, <code class="constant">GL_OPERAND0_ALPHA</code>, <code class="constant">GL_OPERAND1_ALPHA</code>, <code class="constant">GL_OPERAND2_ALPHA</code>, <code class="constant">GL_SRC0_RGB</code>, <code class="constant">GL_SRC1_RGB</code>, <code class="constant">GL_SRC2_RGB</code>, <code class="constant">GL_SRC0_ALPHA</code>, <code class="constant">GL_SRC1_ALPHA</code>, or <code class="constant">GL_SRC2_ALPHA</code>.</p>
+<p>If <em class="parameter"><code>pname</code></em> is <code class="constant">GL_TEXTURE_ENV_MODE</code>, then <em class="parameter"><code>params</code></em> is (or points to) the symbolic name of a texture function. Six texture functions may be specified: <code class="constant">GL_ADD</code>, <code class="constant">GL_MODULATE</code>, <code class="constant">GL_DECAL</code>, <code class="constant">GL_BLEND</code>, <code class="constant">GL_REPLACE</code>, or <code class="constant">GL_COMBINE</code>.</p>
+<p>The following table shows the correspondence of filtered texture values <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154107" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154122" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154136" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154151" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154165" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span> to texture source components. <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154180" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154194" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span> are used by the texture functions described below.</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1">Texture Base Internal Format</th>
+<th align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154253" class="mrow"><span><span class="mi1" style="font-style: upright; font-weight: bold; font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></th>
+<th align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154279" class="mrow"><span><span class="mi1" style="font-style: upright; font-weight: bold; font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ALPHA</code></td>
+<td align="left" rowspan="1" colspan="1">(0, 0, 0)</td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154325" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_LUMINANCE</code></td>
+<td align="left" rowspan="1" colspan="1">( <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154362" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154377" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154391" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span> )</td>
+<td align="left" rowspan="1" colspan="1">1</td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_LUMINANCE_ALPHA</code></td>
+<td align="left" rowspan="1" colspan="1">( <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154436" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154451" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154466" class="mrow"><span><span class="mi1" style="font-style: italic;">L</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span> )</td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154488" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_RGB</code></td>
+<td align="left" rowspan="1" colspan="1">( <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154525" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154540" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154554" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span> )</td>
+<td align="left" rowspan="1" colspan="1">1</td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_RGBA</code></td>
+<td align="left" rowspan="1" colspan="1">( <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154600" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154614" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154629" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span> )</td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154651" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">t</span></sub></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A texture function acts on the fragment to be textured using the texture image value that applies to the fragment (see <a class="citerefentry" href="glTexParameter.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexParameter</span></span></a>) and produces an RGBA color for that fragment. The following table shows how the RGBA color is produced for each of the first five texture functions that can be chosen. <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154687" class="mrow"><span class="mi1" style="font-style: italic;">C</span></span> is a triple of color values (RGB) and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154696" class="mrow"><span class="mi1" style="font-style: italic;">A</span></span> is the associated alpha value. RGBA values extracted from a texture image are in the range [0,1]. The subscript <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154705" class="mrow"><span class="mi1" style="font-style: italic;">p</span></span> refers to the color computed from the previous texture stage (or the incoming fragment if processing texture stage 0), the subscript <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154715" class="mrow"><span class="mi1" style="font-style: italic;">s</span></span> to the texture source color, the subscript <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154724" class="mrow"><span class="mi1" style="font-style: italic;">c</span></span> to the texture environment color, and the subscript <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154733" class="mrow"><span class="mi1" style="font-style: italic;">v</span></span> indicates a value produced by the texture function.</p>
+<div class="informaltable">
+<table width="100%" border="0">
+<colgroup span="1">
+<col align="center" span="1" />
+<col align="center" span="1" />
+<col align="center" span="1" />
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col align="left" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="center" rowspan="1" colspan="1">Texture Base Internal Format</th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">Value</code></th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">GL_REPLACE</code> Function</th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">GL_MODULATE</code> Function</th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">GL_DECAL</code> Function</th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">GL_BLEND</code> Function</th>
+<th align="center" rowspan="1" colspan="1"><code class="constant">GL_ADD</code> Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" rowspan="1" colspan="1"><code class="constant">GL_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154904" class="mrow"><span id="id154909" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id154923" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154937" class="mrow"><span id="id154941" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id154966" class="mrow"><span id="id154970" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1">undefined</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155004" class="mrow"><span id="id155008" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155033" class="mrow"><span id="id155037" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1"></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155071" class="mrow"><span id="id155075" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id155090" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155103" class="mrow"><span id="id155107" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155132" class="mrow"><span id="id155136" class="mrow"><span id="id155139" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155153" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155188" class="mrow"><span id="id155193" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id155207" class="mo">=</span><span id="id155210" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155225" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155252" class="mrow"><span id="id155256" class="mrow"><span id="id155258" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155273" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1"><code class="constant">GL_LUMINANCE</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155315" class="mrow"><span id="id155319" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id155333" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155347" class="mrow"><span id="id155351" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155376" class="mrow"><span id="id155380" class="mrow"><span id="id155382" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155397" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1">undefined</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155433" class="mrow"><span id="id155437" class="mrow"><span id="id155439" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155454" class="mo">﻿</span><span id="id155457L">(</span><span id="id155457M"><span id="id155463" class="mrow"><span class="mn">1</span><span id="id155602" class="mo">−</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span><span id="id155457R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id155457M.offsetHeight;
+mrowStretch(id155457L,"æ","ç","ç","è");
+mrowStretch(id155457R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id155620" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub><span id="id155636" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155663" class="mrow"><span id="id155667" class="mrow"><span id="id155669" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155684" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1">(or 1)</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155721" class="mrow"><span id="id155725" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id155739" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155753" class="mrow"><span id="id155757" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155782" class="mrow"><span id="id155786" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155819" class="mrow"><span id="id155823" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155848" class="mrow"><span id="id155852" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1"><code class="constant">GL_LUMINANCE_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155892" class="mrow"><span id="id155896" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id155910" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155924" class="mrow"><span id="id155928" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id155953" class="mrow"><span id="id155957" class="mrow"><span id="id155959" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id155974" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1">undefined</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156010" class="mrow"><span id="id156014" class="mrow"><span id="id156016" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156031" class="mo">﻿</span><span id="id156034L">(</span><span id="id156034M"><span id="id156040" class="mrow"><span class="mn">1</span><span id="id156045" class="mo">−</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span><span id="id156034R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id156034M.offsetHeight;
+mrowStretch(id156034L,"æ","ç","ç","è");
+mrowStretch(id156034R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id156063" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub><span id="id156079" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156106" class="mrow"><span id="id156110" class="mrow"><span id="id156112" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156127" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1">(or 2)</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156164" class="mrow"><span id="id156168" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id156183" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156196" class="mrow"><span id="id156200" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156225" class="mrow"><span id="id156229" class="mrow"><span id="id156232" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156246" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156281" class="mrow"><span id="id156286" class="mrow"><span id="id156288" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156302" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156329" class="mrow"><span id="id156334" class="mrow"><span id="id156336" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156350" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1"><code class="constant">GL_RGB</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156392" class="mrow"><span id="id156396" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id156411" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156424" class="mrow"><span id="id156428" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156453" class="mrow"><span id="id156457" class="mrow"><span id="id156459" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156474" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156501" class="mrow"><span id="id156505" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156530" class="mrow"><span id="id156534" class="mrow"><span id="id156536" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156551" class="mo">﻿</span><span id="id156554L">(</span><span id="id156554M"><span id="id156560" class="mrow"><span class="mn">1</span><span id="id156566" class="mo">−</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span><span id="id156554R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id156554M.offsetHeight;
+mrowStretch(id156554L,"æ","ç","ç","è");
+mrowStretch(id156554R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id156584" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub><span id="id156599" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156626" class="mrow"><span id="id156631" class="mrow"><span id="id156633" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156647" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1">(or 3)</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156684" class="mrow"><span id="id156688" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id156703" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156717" class="mrow"><span id="id156721" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156746" class="mrow"><span id="id156750" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156775" class="mrow"><span id="id156779" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156804" class="mrow"><span id="id156808" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156833" class="mrow"><span id="id156837" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1"><code class="constant">GL_RGBA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156876" class="mrow"><span id="id156880" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id156895" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156909" class="mrow"><span id="id156913" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156938" class="mrow"><span id="id156942" class="mrow"><span id="id156944" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id156959" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id156986" class="mrow"><span id="id156990" class="mrow"><span id="id156992" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157007" class="mo">﻿</span><span id="id157010L">(</span><span id="id157010M"><span id="id157016" class="mrow"><span class="mn">1</span><span id="id157021" class="mo">−</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span><span id="id157010R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id157010M.offsetHeight;
+mrowStretch(id157010L,"æ","ç","ç","è");
+mrowStretch(id157010R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id157039" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id157055" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157082" class="mrow"><span id="id157086" class="mrow"><span id="id157088" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157103" class="mo">﻿</span><span id="id157106L">(</span><span id="id157106M"><span id="id157112" class="mrow"><span class="mn">1</span><span id="id157118" class="mo">−</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span><span id="id157106R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id157106M.offsetHeight;
+mrowStretch(id157106L,"æ","ç","ç","è");
+mrowStretch(id157106R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id157135" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub><span id="id157151" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157178" class="mrow"><span id="id157182" class="mrow"><span id="id157184" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157199" class="mo">+</span><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+<tr>
+<td align="center" rowspan="1" colspan="1">(or 4)</td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157236" class="mrow"><span id="id157240" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">v</span></sub><span id="id157255" class="mo">=</span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157268" class="mrow"><span id="id157272" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157297" class="mrow"><span id="id157302" class="mrow"><span id="id157304" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157318" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157345" class="mrow"><span id="id157350" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157374" class="mrow"><span id="id157379" class="mrow"><span id="id157381" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157395" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157422" class="mrow"><span id="id157427" class="mrow"><span id="id157429" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub><span id="id157443" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If <em class="parameter"><code>pname</code></em> is <code class="constant">GL_TEXTURE_ENV_MODE</code>, and <em class="parameter"><code>params</code></em> is <code class="constant">GL_COMBINE</code>, the form of the texture function depends on the values of <code class="constant">GL_COMBINE_RGB</code> and <code class="constant">GL_COMBINE_ALPHA</code>.</p>
+<p>The following describes how the texture sources, as specified by <code class="constant">GL_SRC0_RGB</code>, <code class="constant">GL_SRC1_RGB</code>, <code class="constant">GL_SRC2_RGB</code>, <code class="constant">GL_SRC0_ALPHA</code>, <code class="constant">GL_SRC1_ALPHA</code>, and <code class="constant">GL_SRC2_ALPHA</code>, are combined to produce a final texture color. In the following tables, <code class="constant">GL_SRC0_c</code> is represented by <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157539" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span></span>, <code class="constant">GL_SRC1_c</code> is represented by <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157556" class="mrow"><span class="mi" style="font-style: italic;">Arg1</span></span>, and <code class="constant">GL_SRC2_c</code> is represented by <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157572" class="mrow"><span class="mi" style="font-style: italic;">Arg2</span></span>.</p>
+<p><code class="constant">GL_COMBINE_RGB</code> accepts any of <code class="constant">GL_REPLACE</code>, <code class="constant">GL_MODULATE</code>, <code class="constant">GL_ADD</code>, <code class="constant">GL_ADD_SIGNED</code>, <code class="constant">GL_INTERPOLATE</code>, <code class="constant">GL_SUBTRACT</code>, <code class="constant">GL_DOT3_RGB</code>, or <code class="constant">GL_DOT3_RGBA</code>.</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_COMBINE_RGB</code></strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong>Texture Function</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_REPLACE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157722" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_MODULATE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157757" class="mrow"><span id="id157762" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id157769" class="mo">×</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ADD</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157806" class="mrow"><span id="id157811" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id157819" class="mo">+</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ADD_SIGNED</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157855" class="mrow"><span id="id157860" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id157868" class="mo">+</span><span class="mi" style="font-style: italic;">Arg1</span><span id="id157877" class="mo">−</span><span class="mn">0.5</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_INTERPOLATE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id157911" class="mrow"><span id="id157916" class="mrow"><span id="id157918" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id157926" class="mo">×</span><span class="mi" style="font-style: italic;">Arg2</span></span><span id="id157936" class="mo">+</span><span id="id157939" class="mrow"><span class="mi" style="font-style: italic;">Arg1</span><span id="id157947" class="mo">×</span><span id="id157951L">(</span><span id="id157951M"><span id="id157957" class="mrow"><span class="mn">1</span><span id="id157962" class="mo">−</span><span class="mi" style="font-style: italic;">Arg2</span></span></span><span id="id157951R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id157951M.offsetHeight;
+mrowStretch(id157951L,"æ","ç","ç","è");
+mrowStretch(id157951R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SUBTRACT</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158002" class="mrow"><span id="id158007" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158014" class="mo">−</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_DOT3_RGB</code> or <code class="constant">GL_DOT3_RGBA</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158058" class="mrow"><span id="id158063" class="mrow"><span class="mn">4</span><span id="id158068" class="mo">×</span><span id="id158071L">(</span><span id="id158071M"><span id="id158077" class="mrow"><span id="id158080L">(</span><span id="id158080M"><span id="id158086" class="mrow"><span id="id158088L">(</span><span id="id158088M"><span id="id158094" class="mrow"><span id="id158096L">(</span><span id="id158096M"><span><span class="mi" style="font-style: italic;">Arg0</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub></span><span id="id158096R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158096M.offsetHeight;
+mrowStretch(id158096L,"æ","ç","ç","è");
+mrowStretch(id158096R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158120" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158088R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158088M.offsetHeight;
+mrowStretch(id158088L,"æ","ç","ç","è");
+mrowStretch(id158088R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158129" class="mo">×</span><span id="id158132L">(</span><span id="id158132M"><span id="id158138" class="mrow"><span id="id158140L">(</span><span id="id158140M"><span><span class="mi" style="font-style: italic;">Arg1</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub></span><span id="id158140R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158140M.offsetHeight;
+mrowStretch(id158140L,"æ","ç","ç","è");
+mrowStretch(id158140R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158163" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158132R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158132M.offsetHeight;
+mrowStretch(id158132L,"æ","ç","ç","è");
+mrowStretch(id158132R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id158080R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158080M.offsetHeight;
+mrowStretch(id158080L,"æ","ç","ç","è");
+mrowStretch(id158080R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158174" class="mo">+</span><span id="id158177L">(</span><span id="id158177M"><span id="id158183" class="mrow"><span id="id158185L">(</span><span id="id158185M"><span id="id158191" class="mrow"><span id="id158193L">(</span><span id="id158193M"><span><span class="mi" style="font-style: italic;">Arg0</span></span><sub><span class="mi1" style="font-style: italic;">g</span></sub></span><span id="id158193R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158193M.offsetHeight;
+mrowStretch(id158193L,"æ","ç","ç","è");
+mrowStretch(id158193R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158216" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158185R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158185M.offsetHeight;
+mrowStretch(id158185L,"æ","ç","ç","è");
+mrowStretch(id158185R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158224" class="mo">×</span><span id="id158228L">(</span><span id="id158228M"><span id="id158234" class="mrow"><span id="id158236L">(</span><span id="id158236M"><span><span class="mi" style="font-style: italic;">Arg1</span></span><sub><span class="mi1" style="font-style: italic;">g</span></sub></span><span id="id158236R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158236M.offsetHeight;
+mrowStretch(id158236L,"æ","ç","ç","è");
+mrowStretch(id158236R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158259" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158228R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158228M.offsetHeight;
+mrowStretch(id158228L,"æ","ç","ç","è");
+mrowStretch(id158228R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id158177R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158177M.offsetHeight;
+mrowStretch(id158177L,"æ","ç","ç","è");
+mrowStretch(id158177R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158269" class="mo">+</span><span id="id158272L">(</span><span id="id158272M"><span id="id158279" class="mrow"><span id="id158281L">(</span><span id="id158281M"><span id="id158287" class="mrow"><span id="id158289L">(</span><span id="id158289M"><span><span class="mi" style="font-style: italic;">Arg0</span></span><sub><span class="mi1" style="font-style: italic;">b</span></sub></span><span id="id158289R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158289M.offsetHeight;
+mrowStretch(id158289L,"æ","ç","ç","è");
+mrowStretch(id158289R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158312" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158281R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158281M.offsetHeight;
+mrowStretch(id158281L,"æ","ç","ç","è");
+mrowStretch(id158281R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158320" class="mo">×</span><span id="id158324L">(</span><span id="id158324M"><span id="id158330" class="mrow"><span id="id158332L">(</span><span id="id158332M"><span><span class="mi" style="font-style: italic;">Arg1</span></span><sub><span class="mi1" style="font-style: italic;">b</span></sub></span><span id="id158332R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158332M.offsetHeight;
+mrowStretch(id158332L,"æ","ç","ç","è");
+mrowStretch(id158332R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id158354" class="mo">−</span><span class="mn">0.5</span></span></span><span id="id158324R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158324M.offsetHeight;
+mrowStretch(id158324L,"æ","ç","ç","è");
+mrowStretch(id158324R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id158272R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158272M.offsetHeight;
+mrowStretch(id158272L,"æ","ç","ç","è");
+mrowStretch(id158272R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id158071R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158071M.offsetHeight;
+mrowStretch(id158071L,"æ","ç","ç","è");
+mrowStretch(id158071R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The scalar results for <code class="constant">GL_DOT3_RGB</code> and <code class="constant">GL_DOT3_RGBA</code> are placed into each of the 3 (RGB) or 4 (RGBA) components on output.</p>
+<p>Likewise, <code class="constant">GL_COMBINE_ALPHA</code> accepts any of <code class="constant">GL_REPLACE</code>, <code class="constant">GL_MODULATE</code>, <code class="constant">GL_ADD</code>, <code class="constant">GL_ADD_SIGNED</code>, <code class="constant">GL_INTERPOLATE</code>, or <code class="constant">GL_SUBTRACT</code>. The following table describes how alpha values are combined:</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_COMBINE_ALPHA</code></strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong>Texture Function</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_REPLACE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158513" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_MODULATE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158548" class="mrow"><span id="id158553" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158560" class="mo">×</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ADD</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158597" class="mrow"><span id="id158602" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158610" class="mo">+</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ADD_SIGNED</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158646" class="mrow"><span id="id158651" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158659" class="mo">+</span><span class="mi" style="font-style: italic;">Arg1</span><span id="id158668" class="mo">−</span><span class="mn">0.5</span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_INTERPOLATE</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158702" class="mrow"><span id="id158707" class="mrow"><span id="id158709" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158717" class="mo">×</span><span class="mi" style="font-style: italic;">Arg2</span></span><span id="id158726" class="mo">+</span><span id="id158730" class="mrow"><span class="mi" style="font-style: italic;">Arg1</span><span id="id158737" class="mo">×</span><span id="id158741L">(</span><span id="id158741M"><span id="id158747" class="mrow"><span class="mn">1</span><span id="id158752" class="mo">−</span><span class="mi" style="font-style: italic;">Arg2</span></span></span><span id="id158741R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id158741M.offsetHeight;
+mrowStretch(id158741L,"æ","ç","ç","è");
+mrowStretch(id158741R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SUBTRACT</code></td>
+<td align="left" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158793" class="mrow"><span id="id158798" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span><span id="id158805" class="mo">−</span><span class="mi" style="font-style: italic;">Arg1</span></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the following tables, the value <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158820" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span> represents the color sampled from the currently bound texture, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158841" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span> represents the constant texture-environment color, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158862" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span> represents the primary color of the incoming fragment, and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158882" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span> represents the color computed from the previous texture stage or <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158903" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span> if processing texture stage 0. Likewise, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158923" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158943" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158963" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span>, and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id158984" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span> represent the respective alpha values.</p>
+<p>The following table describes the values assigned to <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159007" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159018" class="mrow"><span class="mi" style="font-style: italic;">Arg1</span></span>, and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159028" class="mrow"><span class="mi" style="font-style: italic;">Arg2</span></span> based upon the RGB sources and operands:</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col align="center" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_SRCn_RGB</code></strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_OPERANDn_RGB</code></strong></span></th>
+<th align="center" rowspan="1" colspan="1"><span class="bold"><strong>Argument Value</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_TEXTURE</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159162" class="mrow"><span id="id159168L">(</span><span id="id159168M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159168R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159168M.offsetHeight;
+mrowStretch(id159168L,"æ","ç","ç","è");
+mrowStretch(id159168R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159223" class="mrow"><span id="id159228" class="mrow"><span class="mn">1</span><span id="id159233" class="mo">−</span><span id="id159237L">(</span><span id="id159237M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159237R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159237M.offsetHeight;
+mrowStretch(id159237L,"æ","ç","ç","è");
+mrowStretch(id159237R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159293" class="mrow"><span id="id159298L">(</span><span id="id159298M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159298R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159298M.offsetHeight;
+mrowStretch(id159298L,"æ","ç","ç","è");
+mrowStretch(id159298R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159354" class="mrow"><span id="id159359" class="mrow"><span class="mn">1</span><span id="id159364" class="mo">−</span><span id="id159367L">(</span><span id="id159367M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159367R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159367M.offsetHeight;
+mrowStretch(id159367L,"æ","ç","ç","è");
+mrowStretch(id159367R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_TEXTUREn</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159430" class="mrow"><span id="id159435L">(</span><span id="id159435M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159435R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159435M.offsetHeight;
+mrowStretch(id159435L,"æ","ç","ç","è");
+mrowStretch(id159435R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159490" class="mrow"><span id="id159495" class="mrow"><span class="mn">1</span><span id="id159500" class="mo">−</span><span id="id159504L">(</span><span id="id159504M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159504R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159504M.offsetHeight;
+mrowStretch(id159504L,"æ","ç","ç","è");
+mrowStretch(id159504R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159560" class="mrow"><span id="id159565L">(</span><span id="id159565M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159565R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159565M.offsetHeight;
+mrowStretch(id159565L,"æ","ç","ç","è");
+mrowStretch(id159565R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159621" class="mrow"><span id="id159626" class="mrow"><span class="mn">1</span><span id="id159631" class="mo">−</span><span id="id159634L">(</span><span id="id159634M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id159634R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159634M.offsetHeight;
+mrowStretch(id159634L,"æ","ç","ç","è");
+mrowStretch(id159634R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_CONSTANT</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159697" class="mrow"><span id="id159702L">(</span><span id="id159702M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id159702R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159702M.offsetHeight;
+mrowStretch(id159702L,"æ","ç","ç","è");
+mrowStretch(id159702R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159757" class="mrow"><span id="id159762" class="mrow"><span class="mn">1</span><span id="id159768" class="mo">−</span><span id="id159771L">(</span><span id="id159771M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id159771R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159771M.offsetHeight;
+mrowStretch(id159771L,"æ","ç","ç","è");
+mrowStretch(id159771R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159827" class="mrow"><span id="id159832L">(</span><span id="id159832M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id159832R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159832M.offsetHeight;
+mrowStretch(id159832L,"æ","ç","ç","è");
+mrowStretch(id159832R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159888" class="mrow"><span id="id159893" class="mrow"><span class="mn">1</span><span id="id159898" class="mo">−</span><span id="id159901L">(</span><span id="id159901M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id159901R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159901M.offsetHeight;
+mrowStretch(id159901L,"æ","ç","ç","è");
+mrowStretch(id159901R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_PRIMARY_COLOR</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id159964" class="mrow"><span id="id159969L">(</span><span id="id159969M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id159969R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id159969M.offsetHeight;
+mrowStretch(id159969L,"æ","ç","ç","è");
+mrowStretch(id159969R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160024" class="mrow"><span id="id160029" class="mrow"><span class="mn">1</span><span id="id160035" class="mo">−</span><span id="id160038L">(</span><span id="id160038M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id160038R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160038M.offsetHeight;
+mrowStretch(id160038L,"æ","ç","ç","è");
+mrowStretch(id160038R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160094" class="mrow"><span id="id160099L">(</span><span id="id160099M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id160099R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160099M.offsetHeight;
+mrowStretch(id160099L,"æ","ç","ç","è");
+mrowStretch(id160099R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160155" class="mrow"><span id="id160160" class="mrow"><span class="mn">1</span><span id="id160165" class="mo">−</span><span id="id160168L">(</span><span id="id160168M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id160168R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160168M.offsetHeight;
+mrowStretch(id160168L,"æ","ç","ç","è");
+mrowStretch(id160168R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_PREVIOUS</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160231" class="mrow"><span id="id160236L">(</span><span id="id160236M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id160236R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160236M.offsetHeight;
+mrowStretch(id160236L,"æ","ç","ç","è");
+mrowStretch(id160236R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_COLOR</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160291" class="mrow"><span id="id160296" class="mrow"><span class="mn">1</span><span id="id160302" class="mo">−</span><span id="id160305L">(</span><span id="id160305M"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id160305R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160305M.offsetHeight;
+mrowStretch(id160305L,"æ","ç","ç","è");
+mrowStretch(id160305R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160361" class="mrow"><span id="id160366L">(</span><span id="id160366M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id160366R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160366M.offsetHeight;
+mrowStretch(id160366L,"æ","ç","ç","è");
+mrowStretch(id160366R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160422" class="mrow"><span id="id160427" class="mrow"><span class="mn">1</span><span id="id160432" class="mo">−</span><span id="id160436L">(</span><span id="id160436M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id160436R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160436M.offsetHeight;
+mrowStretch(id160436L,"æ","ç","ç","è");
+mrowStretch(id160436R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For <code class="constant">GL_TEXTUREn</code> sources, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160467" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160487" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span> represent the color and alpha, respectively, produced from texture stage <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160508" class="mrow"><span class="mi1" style="font-style: italic;">n</span></span>.</p>
+<p>The follow table describes the values assigned to <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160521" class="mrow"><span class="mi" style="font-style: italic;">Arg0</span></span>, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160532" class="mrow"><span class="mi" style="font-style: italic;">Arg1</span></span>, and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160543" class="mrow"><span class="mi" style="font-style: italic;">Arg2</span></span> based upon the alpha sources and operands:</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col align="center" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_SRCn_ALPHA</code></strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong><code class="constant">GL_OPERANDn_ALPHA</code></strong></span></th>
+<th align="center" rowspan="1" colspan="1"><span class="bold"><strong>Argument Value</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_TEXTURE</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160677" class="mrow"><span id="id160682L">(</span><span id="id160682M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id160682R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160682M.offsetHeight;
+mrowStretch(id160682L,"æ","ç","ç","è");
+mrowStretch(id160682R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160737" class="mrow"><span id="id160742" class="mrow"><span class="mn">1</span><span id="id160748" class="mo">−</span><span id="id160751L">(</span><span id="id160751M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id160751R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160751M.offsetHeight;
+mrowStretch(id160751L,"æ","ç","ç","è");
+mrowStretch(id160751R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_TEXTUREn</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160813" class="mrow"><span id="id160818L">(</span><span id="id160818M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id160818R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160818M.offsetHeight;
+mrowStretch(id160818L,"æ","ç","ç","è");
+mrowStretch(id160818R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160874" class="mrow"><span id="id160879" class="mrow"><span class="mn">1</span><span id="id160884" class="mo">−</span><span id="id160887L">(</span><span id="id160887M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id160887R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160887M.offsetHeight;
+mrowStretch(id160887L,"æ","ç","ç","è");
+mrowStretch(id160887R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_CONSTANT</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id160950" class="mrow"><span id="id160955L">(</span><span id="id160955M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id160955R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id160955M.offsetHeight;
+mrowStretch(id160955L,"æ","ç","ç","è");
+mrowStretch(id160955R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161010" class="mrow"><span id="id161015" class="mrow"><span class="mn">1</span><span id="id161021" class="mo">−</span><span id="id161024L">(</span><span id="id161024M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span><span id="id161024R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161024M.offsetHeight;
+mrowStretch(id161024L,"æ","ç","ç","è");
+mrowStretch(id161024R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_PRIMARY_COLOR</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161086" class="mrow"><span id="id161091L">(</span><span id="id161091M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id161091R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161091M.offsetHeight;
+mrowStretch(id161091L,"æ","ç","ç","è");
+mrowStretch(id161091R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161147" class="mrow"><span id="id161152" class="mrow"><span class="mn">1</span><span id="id161157" class="mo">−</span><span id="id161160L">(</span><span id="id161160M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">f</span></sub></span><span id="id161160R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161160M.offsetHeight;
+mrowStretch(id161160L,"æ","ç","ç","è");
+mrowStretch(id161160R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_PREVIOUS</code></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161222" class="mrow"><span id="id161228L">(</span><span id="id161228M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id161228R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161228M.offsetHeight;
+mrowStretch(id161228L,"æ","ç","ç","è");
+mrowStretch(id161228R,"ö","÷","÷","ø");
+//]]>
+</script></span></td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"></td>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_ONE_MINUS_SRC_ALPHA</code></td>
+<td align="center" rowspan="1" colspan="1"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161283" class="mrow"><span id="id161288" class="mrow"><span class="mn">1</span><span id="id161293" class="mo">−</span><span id="id161297L">(</span><span id="id161297M"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">p</span></sub></span><span id="id161297R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161297M.offsetHeight;
+mrowStretch(id161297L,"æ","ç","ç","è");
+mrowStretch(id161297R,"ö","÷","÷","ø");
+//]]>
+</script></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The RGB and alpha results of the texture function are multipled by the values of <code class="constant">GL_RGB_SCALE</code> and <code class="constant">GL_ALPHA_SCALE</code>, respectively, and clamped to the range <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161335" class="mrow"><span id="id161340L">[</span><span id="id161340M"><span class="mn">0</span><span id="id161347X1">,</span><span class="mn">1</span></span><span id="id161340R">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id161340M.offsetHeight;
+mrowStretch(id161340L,"é","ê","ê","ë");
+mrowStretch(id161340R,"ù","ú","ú","û");
+//]]>
+</script></span>.</p>
+<p>If <em class="parameter"><code>pname</code></em> is <code class="constant">GL_TEXTURE_ENV_COLOR</code>, <em class="parameter"><code>params</code></em> is a pointer to an array that holds an RGBA color consisting of four values. Integer color components are interpreted linearly such that the most positive integer maps to 1.0, and the most negative integer maps to -1.0. The values are clamped to the range [0,1] when they are specified. <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id161382" class="mrow"><span><span class="mi1" style="font-style: italic;">C</span></span><sub><span class="mi1" style="font-style: italic;">c</span></sub></span> takes these four values.</p>
+<p><code class="constant">GL_TEXTURE_ENV_MODE</code> defaults to <code class="constant">GL_MODULATE</code> and <code class="constant">GL_TEXTURE_ENV_COLOR</code> defaults to (0, 0, 0, 0).</p>
+<p>If <em class="parameter"><code>target</code></em> is <code class="constant">GL_POINT_SPRITE_OES</code> and <em class="parameter"><code>pname</code></em> is <code class="constant">GL_COORD_REPLACE_OES</code>, the boolean value specified is used to either enable or disable point sprite texture coordinate replacement. The default value is <code class="constant">GL_FALSE</code>.</p>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p><code class="function">glTexEnv</code> controls the texture environment for the current active texture unit, selected by <a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>.</p>
+<p><code class="constant">GL_POINT_SPRITE_OES</code> and <code class="constant">GL_COORD_REPLACE_OES</code> are available only if the OpenGL ES version is 1.1 or greater.</p>
+</div>
+<div class="refsect1" title="Errors"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated when <em class="parameter"><code>target</code></em> or <em class="parameter"><code>pname</code></em> is not one of the accepted defined values, or when <em class="parameter"><code>params</code></em> should have a defined constant value (based on the value of <em class="parameter"><code>pname</code></em>) and does not.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if the <em class="parameter"><code>params</code></em> value for <code class="constant">GL_RGB_SCALE</code> or <code class="constant">GL_ALPHA_SCALE</code> are not one of 1.0, 2.0, or 4.0.</p>
+</div>
+<div class="refsect1" title="Associated Gets"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGetTexEnv.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetTexEnv</span></span></a></p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>, <a class="citerefentry" href="glCompressedTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCompressedTexImage2D</span></span></a>, <a class="citerefentry" href="glCompressedTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCompressedTexSubImage2D</span></span></a>, <a class="citerefentry" href="glCopyTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexImage2D</span></span></a>, <a class="citerefentry" href="glCopyTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexSubImage2D</span></span></a>, <a class="citerefentry" href="glTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexImage2D</span></span></a>, <a class="citerefentry" href="glTexParameter.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexParameter</span></span></a>, <a class="citerefentry" href="glTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexSubImage2D</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

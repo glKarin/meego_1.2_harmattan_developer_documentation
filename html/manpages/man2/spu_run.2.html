@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SPU_RUN</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 84], [0, 1, 1, 0, 5, 84], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SPU_RUN</h1>
+sys/spu.h&gt; <b>int spu_run(int</b> <i>fd</i><b>, unsigned int *</b><i>npc</i><b>, unsigned int *</b><i>event</i><b>);</b> <a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>spu_run</b>() system call is used on PowerPC machines that implement the Cell Broadband Engine Architecture in order to access Synergistic Processor Units (SPUs). The <i>fd</i> argument is a file descriptor returned by <b><a href="../man2/spu_create.2.html">spu_create</a></b>(2) that refers to a specific SPU context. When the context gets scheduled to a physical SPU, it starts execution at the instruction pointer passed in <i>npc</i>.
+<p>Execution of SPU code happens synchronously, meaning that <b>spu_run</b>() blocks while the SPU is still running. If there is a need to execute SPU code in parallel with other code on either the main CPU or other SPUs, a new thread of execution must be created first (e.g., using <b><a href="../man3/pthread_create.3.html">pthread_create</a></b>(3)).</p>
+<p>When <b>spu_run</b>() returns, the current value of the SPU program counter is written to <i>npc</i>, so successive calls to <b>spu_run</b>() can use the same <i>npc</i> pointer.</p>
+<p>The <i>event</i> argument provides a buffer for an extended status code. If the SPU context was created with the <b>SPU_CREATE_EVENTS_ENABLED</b> flag, then this buffer is populated by the Linux kernel before <b>spu_run</b>() returns.</p>
+<p>The status code may be one (or more) of the following constants:</p>
+<dl compact="compact">
+<dt><b>SPE_EVENT_DMA_ALIGNMENT</b></dt>
+<dd>A DMA alignment error occurred.</dd>
+<dt><b>SPE_EVENT_INVALID_DMA</b></dt>
+<dd>An invalid MFC DMA command was attempted.</dd>
+<dt><b>SPE_EVENT_SPE_DATA_STORAGE</b></dt>
+<dd>A DMA storage error occurred.</dd>
+<dt><b>SPE_EVENT_SPE_ERROR</b></dt>
+<dd>An illegal instruction was executed.</dd>
+</dl>
+<p>NULL is a valid value for the <i>event</i> argument. In this case, the events will not be reported to the calling process. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>spu_run</b>() returns the value of the <i>spu_status</i> register. On error it returns -1 and sets <i>errno</i> to one of the error codes listed below.
+<p>The <i>spu_status</i> register value is a bit mask of status codes and optionally a 14-bit code returned from the <b>stop-and-signal</b> instruction on the SPU. The bit masks for the status codes are:</p>
+<dl compact="compact">
+<dt><b>0x02</b></dt>
+<dd>SPU was stopped by a <b>stop-and-signal</b> instruction.</dd>
+<dt><b>0x04</b></dt>
+<dd>SPU was stopped by a <b>halt</b> instruction.</dd>
+<dt><b>0x08</b></dt>
+<dd>SPU is waiting for a channel.</dd>
+<dt><b>0x10</b></dt>
+<dd>SPU is in single-step mode.</dd>
+<dt><b>0x20</b></dt>
+<dd>SPU has tried to execute an invalid instruction.</dd>
+<dt><b>0x40</b></dt>
+<dd>SPU has tried to access an invalid channel.</dd>
+<dt><b>0x3fff0000</b></dt>
+<dd>The bits masked with this value contain the code returned from a <b>stop-and-signal</b> instruction. These bits are only valid if the 0x02 bit is set.</dd>
+</dl>
+<p>If <b>spu_run</b>() has not returned an error, one or more bits among the lower eight ones are always set. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd><i>fd</i> is not a valid file descriptor.</dd>
+<dt><b>EFAULT</b></dt>
+<dd><i>npc</i> is not a valid pointer, or <i>event</i> is non-NULL and an invalid pointer.</dd>
+<dt><b>EINTR</b></dt>
+<dd>A signal occurred while <b>spu_run</b>() was in progress; see <b><a href="../man7/signal.7.html">signal</a></b>(7). The <i>npc</i> value has been updated to the new program counter value if necessary.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>fd</i> is not a valid file descriptor returned from <b><a href="../man2/spu_create.2.html">spu_create</a></b>(2).</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>There was not enough memory available to handle a page fault resulting from a Memory Flow Controller (MFC) direct memory access.</dd>
+<dt><b>ENOSYS</b></dt>
+<dd>The functionality is not provided by the current system, because either the hardware does not provide SPUs or the spufs module is not loaded.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+The <b>spu_run</b>() system call was added to Linux in kernel 2.6.16. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This call is Linux-specific and only implemented by the PowerPC architecture. Programs using this system call are not portable. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+Glibc does not provide a wrapper for this system call; call it using <b><a href="../man2/syscall.2.html">syscall</a></b>(2). Note however, that <b>spu_run</b>() is meant to be used from libraries that implement a more abstract interface to SPUs, not to be used from regular applications. See <i><a href="http://www.bsc.es/projects/deepcomputing/linuxoncell/" target="_blank">http://www.bsc.es/projects/deepcomputing/linuxoncell/</a></i> for the recommended libraries. <a id="lbAJ">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The following is an example of running a simple, one-instruction SPU program with the <b>spu_run</b>() system call.
+<pre>
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/stdint.html">stdint.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;
+#include &lt;<a href="../headers/fcntl.html">fcntl.h</a>&gt;
+
+#define handle_error(msg) \
+    do { perror(msg); exit(EXIT_FAILURE); } while (0)
+
+int main(void)
+{
+    int context, fd, spu_status;
+    uint32_t instruction, npc;
+
+    context = spu_create(&quot;/spu/example-context&quot;, 0, 0755);
+    if (context == -1)
+        handle_error(&quot;spu_create&quot;);
+
+    /* write a 'stop 0x1234' instruction to the SPU's
+     * local store memory
+     */
+    instruction = 0x00001234;
+
+    fd = open(&quot;/spu/example-context/mem&quot;, O_RDWR);
+    if (fd == -1)
+        handle_error(&quot;open&quot;);
+    write(fd, &amp;instruction, sizeof(instruction));
+
+    /* set npc to the starting instruction address of the
+     * SPU program. Since we wrote the instruction at the
+     * start of the mem file, the entry point will be 0x0
+     */
+    npc = 0;
+
+    spu_status = spu_run(context, &amp;npc, NULL);
+    if (spu_status == -1)
+        handle_error(&quot;open&quot;);
+
+    /* we should see a status code of 0x1234002:
+     *   0x00000002 (spu was stopped due to stop-and-signal)
+     * | 0x12340000 (the stop-and-signal code)
+     */
+    printf(&quot;SPU Status: 0x%08x\n&quot;, spu_status);
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/close.2.html">close</a></b>(2), <b><a href="../man2/spu_create.2.html">spu_create</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/spufs.7.html">spufs</a></b>(7) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">EXAMPLE</a></dt>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

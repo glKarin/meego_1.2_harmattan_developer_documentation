@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>rpc.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * rpc.h, Just includes the billions of rpc header files necessary to
+ * do remote procedure calling.
+ *
+ * Copyright (C) 1984, Sun Microsystems, Inc.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *     * Redistributions of source code must retain the above copyright
+ *       notice, this list of conditions and the following disclaimer.
+ *     * Redistributions in binary form must reproduce the above
+ *       copyright notice, this list of conditions and the following
+ *       disclaimer in the documentation and/or other materials
+ *       provided with the distribution.
+ *     * Neither the name of Sun Microsystems, Inc. nor the names of its
+ *       contributors may be used to endorse or promote products derived
+ *       from this software without specific prior written permission.
+ *
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *   &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *   LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+ *   FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+ *   COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+ *   GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ *   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ *   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _RPC_RPC_H</strong></font>
+<font color="#0000FF"><strong>#define _RPC_RPC_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/types.h&gt;</font>  <font color="#444444">  /* some typedefs */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;netinet/in.h&gt;</font></strong></font>
+
+<font color="#444444">/* external data representation interfaces */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/xdr.h&gt;</font>    <font color="#444444">  /* generic (de)serializer */</font></strong></font>
+
+<font color="#444444">/* Client side only authentication */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/auth.h&gt;</font>   <font color="#444444">  /* generic authenticator (client side) */</font></strong></font>
+
+<font color="#444444">/* Client side (mostly) remote procedure call */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/clnt.h&gt;</font>   <font color="#444444">  /* generic rpc stuff */</font></strong></font>
+
+<font color="#444444">/* semi-private protocol headers */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/rpc_msg.h&gt;</font><font color="#444444">  /* protocol for rpc messages */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/auth_unix.h&gt;</font><font color="#444444">        /* protocol for unix style cred */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/auth_des.h&gt;</font><font color="#444444"> /* protocol for des style cred */</font></strong></font>
+
+<font color="#444444">/* Server side only remote procedure callee */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/svc.h&gt;</font>    <font color="#444444">  /* service manager and multiplexer */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/svc_auth.h&gt;</font><font color="#444444"> /* service side authenticator */</font></strong></font>
+
+<font color="#444444">/*
+ * COMMENT OUT THE NEXT INCLUDE IF RUNNING ON SUN OS OR ON A VERSION
+ * OF UNIX BASED ON NFSSRC.  These systems will already have the structures
+ * defined by &lt;rpc/netdb.h&gt; included in &lt;netdb.h&gt;.
+ */</font>
+<font color="#444444">/* routines for parsing /etc/rpc */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/netdb.h&gt;</font>  <font color="#444444">  /* structures and routines to parse /etc/rpc */</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Global variables, protected for multi-threaded applications.  */</font>
+<strong>extern</strong> <font color="#2040A0">fd_set</font> <font color="#4444FF">*</font><font color="#2040A0">__rpc_thread_svc_fdset</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define svc_fdset (*__rpc_thread_svc_fdset ())</strong></font>
+
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">rpc_createerr</font> <font color="#4444FF">*</font><font color="#2040A0">__rpc_thread_createerr</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define get_rpc_createerr() (*__rpc_thread_createerr ())</strong></font>
+<font color="#444444">/* The people who &quot;engineered&quot; RPC should bee punished for naming the
+   data structure and the variable the same.  We cannot always define the
+   macro 'rpc_createerr' because this would prevent people from defining
+   object of type 'struct rpc_createerr'.  So we leave it up to the user
+   to select transparent replacement also of this variable.  */</font>
+<font color="#0000FF"><strong>#ifdef _RPC_MT_VARS</strong></font>
+<font color="#0000FF"><strong># define rpc_createerr (*__rpc_thread_createerr ())</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">pollfd</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__rpc_thread_svc_pollfd</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define svc_pollfd (*__rpc_thread_svc_pollfd ())</strong></font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__rpc_thread_svc_max_pollfd</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define svc_max_pollfd (*__rpc_thread_svc_max_pollfd ())</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* rpc/rpc.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

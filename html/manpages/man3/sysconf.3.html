@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SYSCONF</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 14, 192], [0, 1, 1, 1, 14, 192], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SYSCONF</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sysconf - Get configuration information at runtime <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+
+<b>long sysconf(int </b><i>name</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+POSIX allows an application to test at compile or run time whether certain options are supported, or what the value is of certain configurable constants or limits.
+<p>At compile time this is done by including <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i> and/or <i>&lt;<a href="../headers/limits.html">limits.h</a>&gt;</i> and testing the value of certain macros.</p>
+<p>At run time, one can ask for numerical values using the present function <b>sysconf</b>(). One can ask for numerical values that may depend on the file system a file is in using the calls <b><a href="../man3/fpathconf.3.html">fpathconf</a></b>(3) and <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3). One can ask for string values using <b><a href="../man3/confstr.3.html">confstr</a></b>(3).</p>
+<p>The values obtained from these functions are system configuration constants. They do not change during the lifetime of a process.</p>
+<p>For options, typically, there is a constant <b>_POSIX_FOO</b> that may be defined in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i>. If it is undefined, one should ask at run time. If it is defined to -1, then the option is not supported. If it is defined to 0, then relevant functions and headers exist, but one has to ask at runtime what degree of support is available. If it is defined to a value other than -1 or 0, then the option is supported. Usually the value (such as 200112L) indicates the year and month of the POSIX revision describing the option. Glibc uses the value 1 to indicate support as long as the POSIX revision has not been published yet. The <b>sysconf</b>() argument will be <b>_SC_FOO</b>. For a list of options, see <b><a href="../man7/posixoptions.7.html">posixoptions</a></b>(7).</p>
+<p>For variables or limits, typically, there is a constant <b>_FOO</b>, maybe defined in <i>&lt;<a href="../headers/limits.html">limits.h</a>&gt;</i>, or <b>_POSIX_FOO</b>, maybe defined in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i>. The constant will not be defined if the limit is unspecified. If the constant is defined, it gives a guaranteed value, and a greater value might actually be supported. If an application wants to take advantage of values which may change between systems, a call to <b>sysconf</b>() can be made. The <b>sysconf</b>() argument will be <b>_SC_FOO</b>. <a id="lbAE">&nbsp;</a></p>
+<h3>POSIX.1 Variables</h3>
+We give the name of the variable, the name of the <b>sysconf</b>() argument used to inquire about its value, and a short description.
+<p>First, the POSIX.1 compatible values.</p>
+<dl compact="compact">
+<dt><b>ARG_MAX</b> - <b>_SC_ARG_MAX</b></dt>
+<dd>The maximum length of the arguments to the <b><a href="../man3/exec.3.html">exec</a></b>(3) family of functions. Must not be less than <b>_POSIX_ARG_MAX</b> (4096).</dd>
+<dt><b>CHILD_MAX</b> - <b>_SC_CHILD_MAX</b></dt>
+<dd>The max number of simultaneous processes per user ID. Must not be less than <b>_POSIX_CHILD_MAX</b> (25).</dd>
+<dt><b>HOST_NAME_MAX</b> - <b>_SC_HOST_NAME_MAX</b></dt>
+<dd>Max length of a hostname, not including the terminating null byte, as returned by <b><a href="../man2/gethostname.2.html">gethostname</a></b>(2). Must not be less than <b>_POSIX_HOST_NAME_MAX</b> (255).</dd>
+<dt><b>LOGIN_NAME_MAX</b> - <b>_SC_LOGIN_NAME_MAX</b></dt>
+<dd>Maximum length of a login name, including the terminating null byte. Must not be less than <b>_POSIX_LOGIN_NAME_MAX</b> (9).</dd>
+<dt>clock ticks - <b>_SC_CLK_TCK</b></dt>
+<dd>The number of clock ticks per second. The corresponding variable is obsolete. It was of course called <b>CLK_TCK</b>. (Note: the macro <b>CLOCKS_PER_SEC</b> does not give information: it must equal 1000000.)</dd>
+<dt><b>OPEN_MAX</b> - <b>_SC_OPEN_MAX</b></dt>
+<dd>The maximum number of files that a process can have open at any time. Must not be less than <b>_POSIX_OPEN_MAX</b> (20).</dd>
+<dt><b>PAGESIZE</b> - <b>_SC_PAGESIZE</b></dt>
+<dd>Size of a page in bytes. Must not be less than 1. (Some systems use PAGE_SIZE instead.)</dd>
+<dt><b>RE_DUP_MAX</b> - <b>_SC_RE_DUP_MAX</b></dt>
+<dd>The number of repeated occurrences of a BRE permitted by <b><a href="../man3/regexec.3.html">regexec</a></b>(3) and <b><a href="../man3/regcomp.3.html">regcomp</a></b>(3). Must not be less than <b>_POSIX2_RE_DUP_MAX</b> (255).</dd>
+<dt><b>STREAM_MAX</b> - <b>_SC_STREAM_MAX</b></dt>
+<dd>The maximum number of streams that a process can have open at any time. If defined, it has the same value as the standard C macro <b>FOPEN_MAX</b>. Must not be less than <b>_POSIX_STREAM_MAX</b> (8).</dd>
+<dt><b>SYMLOOP_MAX</b></dt>
+<dd>The maximum number of symbolic links seen in a pathname before resolution returns <b>ELOOP</b>. Must not be less than <b>_POSIX_SYMLOOP_MAX</b> (8).</dd>
+<dt><b>TTY_NAME_MAX</b> - <b>_SC_TTY_NAME_MAX</b></dt>
+<dd>The maximum length of terminal device name, including the terminating null byte. Must not be less than <b>_POSIX_TTY_NAME_MAX</b> (9).</dd>
+<dt><b>TZNAME_MAX</b> - <b>_SC_TZNAME_MAX</b></dt>
+<dd>The maximum number of bytes in a timezone name. Must not be less than <b>_POSIX_TZNAME_MAX</b> (6).</dd>
+<dt><b>_POSIX_VERSION</b> - <b>_SC_VERSION</b></dt>
+<dd>indicates the year and month the POSIX.1 standard was approved in the format <b>YYYYMML</b>; the value <b>199009L</b> indicates the Sept. 1990 revision.</dd>
+</dl>
+bc(1) utility.
+<dl>
+<dt><b>BC_DIM_MAX</b> - <b>_SC_BC_DIM_MAX</b></dt>
+<dd>indicates the maximum value of elements permitted in an array by <b>bc</b>(1).</dd>
+<dt><b>BC_SCALE_MAX</b> - <b>_SC_BC_SCALE_MAX</b></dt>
+<dd>indicates the maximum <i>scale</i> value allowed by <b>bc</b>(1).</dd>
+<dt><b>BC_STRING_MAX</b> - <b>_SC_BC_STRING_MAX</b></dt>
+<dd>indicates the maximum length of a string accepted by <b>bc</b>(1).</dd>
+<dt><b>COLL_WEIGHTS_MAX</b> - <b>_SC_COLL_WEIGHTS_MAX</b></dt>
+<dd>indicates the maximum numbers of weights that can be assigned to an entry of the <b>LC_COLLATE order</b> keyword in the locale definition file,</dd>
+<dt><b>EXPR_NEST_MAX</b> - <b>_SC_EXPR_NEST_MAX</b></dt>
+<dd>is the maximum number of expressions which can be nested within parentheses by <b>expr</b>(1).</dd>
+<dt><b>LINE_MAX</b> - <b>_SC_LINE_MAX</b></dt>
+<dd>The maximum length of a utility's input line length, either from standard input or from a file. This includes length for a trailing newline.</dd>
+<dt><b>RE_DUP_MAX</b> - <b>_SC_RE_DUP_MAX</b></dt>
+<dd>The maximum number of repeated occurrences of a regular expression when the interval notation <b>\{m,n\}</b> is used.</dd>
+<dt><b>POSIX2_VERSION</b> - <b>_SC_2_VERSION</b></dt>
+<dd>indicates the version of the POSIX.2 standard in the format of YYYYMML.</dd>
+<dt><b>POSIX2_C_DEV</b> - <b>_SC_2_C_DEV</b></dt>
+<dd>indicates whether the POSIX.2 C language development facilities are supported.</dd>
+<dt><b>POSIX2_FORT_DEV</b> - <b>_SC_2_FORT_DEV</b></dt>
+<dd>indicates whether the POSIX.2 FORTRAN development utilities are supported.</dd>
+<dt><b>POSIX2_FORT_RUN</b> - <b>_SC_2_FORT_RUN</b></dt>
+<dd>indicates whether the POSIX.2 FORTRAN runtime utilities are supported.</dd>
+<dt><b>_POSIX2_LOCALEDEF</b> - <b>_SC_2_LOCALEDEF</b></dt>
+<dd>indicates whether the POSIX.2 creation of locates via <b>localedef</b>(1) is supported.</dd>
+<dt><b>POSIX2_SW_DEV</b> - <b>_SC_2_SW_DEV</b></dt>
+<dd>indicates whether the POSIX.2 software development utilities option is supported.</dd>
+</dl>
+<p>These values also exist, but may not be standard.</p>
+<dl compact="compact">
+<dt>- <b>_SC_PHYS_PAGES</b></dt>
+<dd>The number of pages of physical memory. Note that it is possible for the product of this value and the value of <b>_SC_PAGE_SIZE</b> to overflow.</dd>
+<dt>- <b>_SC_AVPHYS_PAGES</b></dt>
+<dd>The number of currently available pages of physical memory.</dd>
+<dt>- <b>_SC_NPROCESSORS_CONF</b></dt>
+<dd>The number of processors configured.</dd>
+<dt>- <b>_SC_NPROCESSORS_ONLN</b></dt>
+<dd>The number of processors currently online (available).</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+If <i>name</i> is invalid, -1 is returned, and <i>errno</i> is set to <b>EINVAL</b>. Otherwise, the value returned is the value of the system resource and <i>errno</i> is not changed. In the case of options, a positive value is returned if a queried option is available, and -1 if it is not. In the case of limits, -1 means that there is no definite limit. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. <a id="lbAI">&nbsp;</a>
+<h2>BUGS</h2>
+It is difficult to use <b>ARG_MAX</b> because it is not specified how much of the argument space for <b><a href="../man3/exec.3.html">exec</a></b>(3) is consumed by the user's environment variables.
+<p>Some returned values may be huge; they are not suitable for allocating memory. bc(1), <b>expr</b>(1), <b>getconf</b>(1), <b>locale</b>(1), <b><a href="../man3/fpathconf.3.html">fpathconf</a></b>(3), <b><a href="../man3/pathconf.3.html">pathconf</a></b>(3), <b><a href="../man7/posixoptions.7.html">posixoptions</a></b>(7) <a id="lbAK">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">POSIX.1 Variables</a></dt>
+<dt><a href="#lbAF">POSIX.2 Variables</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAG">RETURN VALUE</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">BUGS</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

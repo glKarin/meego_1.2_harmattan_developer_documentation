@@ -1,0 +1,1194 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>unistd.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2006, 2007, 2008, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      POSIX Standard: 2.10 Symbolic Constants         &lt;unistd.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _UNISTD_H</strong></font>
+<font color="#0000FF"><strong>#define    _UNISTD_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* These may be used to determine what facilities are present at compile time.
+   Their values can be obtained at run time from `sysconf'.  */</font>
+
+<font color="#444444">/* POSIX Standard approved as ISO/IEC 9945-1 as of September 2008.  */</font>
+<font color="#0000FF"><strong>#define    _POSIX_VERSION  200809L</strong></font>
+
+<font color="#444444">/* These are not #ifdef __USE_POSIX2 because they are
+   in the theoretically application-owned namespace.  */</font>
+
+<font color="#444444">/* The utilities on GNU systems also correspond to this version.  */</font>
+<font color="#0000FF"><strong>#define _POSIX2_VERSION    200809L</strong></font>
+
+<font color="#444444">/* If defined, the implementation supports the
+   C Language Bindings Option.  */</font>
+<font color="#0000FF"><strong>#define    _POSIX2_C_BIND  200809L</strong></font>
+
+<font color="#444444">/* If defined, the implementation supports the
+   C Language Development Utilities Option.  */</font>
+<font color="#0000FF"><strong>#define    _POSIX2_C_DEV   200809L</strong></font>
+
+<font color="#444444">/* If defined, the implementation supports the
+   Software Development Utilities Option.  */</font>
+<font color="#0000FF"><strong>#define    _POSIX2_SW_DEV  200809L</strong></font>
+
+<font color="#444444">/* If defined, the implementation supports the
+   creation of locales with the localedef utility.  */</font>
+<font color="#0000FF"><strong>#define _POSIX2_LOCALEDEF       200809L</strong></font>
+
+<font color="#444444">/* X/Open version number to which the library conforms.  It is selectable.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_VERSION    700</strong></font>
+<font color="#0000FF"><strong>#elif defined __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_VERSION    600</strong></font>
+<font color="#0000FF"><strong>#elif defined __USE_UNIX98</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_VERSION    500</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_VERSION    4</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Commands and utilities from XPG4 are available.  */</font>
+<font color="#0000FF"><strong>#define _XOPEN_XCU_VERSION 4</strong></font>
+
+<font color="#444444">/* We are compatible with the old published standards as well.  */</font>
+<font color="#0000FF"><strong>#define _XOPEN_XPG2        1</strong></font>
+<font color="#0000FF"><strong>#define _XOPEN_XPG3        1</strong></font>
+<font color="#0000FF"><strong>#define _XOPEN_XPG4        1</strong></font>
+
+<font color="#444444">/* The X/Open Unix extensions are available.  */</font>
+<font color="#0000FF"><strong>#define _XOPEN_UNIX        1</strong></font>
+
+<font color="#444444">/* Encryption is present.  */</font>
+<font color="#0000FF"><strong>#define    _XOPEN_CRYPT    1</strong></font>
+
+<font color="#444444">/* The enhanced internationalization capabilities according to XPG4.2
+   are present.  */</font>
+<font color="#0000FF"><strong>#define    _XOPEN_ENH_I18N 1</strong></font>
+
+<font color="#444444">/* The legacy interfaces are also available.  */</font>
+<font color="#0000FF"><strong>#define _XOPEN_LEGACY      1</strong></font>
+
+
+<font color="#444444">/* Get values of POSIX options:
+
+   If these symbols are defined, the corresponding features are
+   always available.  If not, they may be available sometimes.
+   The current values can be obtained with `sysconf'.
+
+   _POSIX_JOB_CONTROL           Job control is supported.
+   _POSIX_SAVED_IDS             Processes have a saved set-user-ID
+                                and a saved set-group-ID.
+   _POSIX_REALTIME_SIGNALS      Real-time, queued signals are supported.
+   _POSIX_PRIORITY_SCHEDULING   Priority scheduling is supported.
+   _POSIX_TIMERS                POSIX.4 clocks and timers are supported.
+   _POSIX_ASYNCHRONOUS_IO       Asynchronous I/O is supported.
+   _POSIX_PRIORITIZED_IO        Prioritized asynchronous I/O is supported.
+   _POSIX_SYNCHRONIZED_IO       Synchronizing file data is supported.
+   _POSIX_FSYNC                 The fsync function is present.
+   _POSIX_MAPPED_FILES          Mapping of files to memory is supported.
+   _POSIX_MEMLOCK               Locking of all memory is supported.
+   _POSIX_MEMLOCK_RANGE         Locking of ranges of memory is supported.
+   _POSIX_MEMORY_PROTECTION     Setting of memory protections is supported.
+   _POSIX_MESSAGE_PASSING       POSIX.4 message queues are supported.
+   _POSIX_SEMAPHORES            POSIX.4 counting semaphores are supported.
+   _POSIX_SHARED_MEMORY_OBJECTS POSIX.4 shared memory objects are supported.
+   _POSIX_THREADS               POSIX.1c pthreads are supported.
+   _POSIX_THREAD_ATTR_STACKADDR Thread stack address attribute option supported.
+   _POSIX_THREAD_ATTR_STACKSIZE Thread stack size attribute option supported.
+   _POSIX_THREAD_SAFE_FUNCTIONS Thread-safe functions are supported.
+   _POSIX_THREAD_PRIORITY_SCHEDULING
+                                POSIX.1c thread execution scheduling supported.
+   _POSIX_THREAD_PRIO_INHERIT   Thread priority inheritance option supported.
+   _POSIX_THREAD_PRIO_PROTECT   Thread priority protection option supported.
+   _POSIX_THREAD_PROCESS_SHARED Process-shared synchronization supported.
+   _POSIX_PII                   Protocol-independent interfaces are supported.
+   _POSIX_PII_XTI               XTI protocol-indep. interfaces are supported.
+   _POSIX_PII_SOCKET            Socket protocol-indep. interfaces are supported.
+   _POSIX_PII_INTERNET          Internet family of protocols supported.
+   _POSIX_PII_INTERNET_STREAM   Connection-mode Internet protocol supported.
+   _POSIX_PII_INTERNET_DGRAM    Connectionless Internet protocol supported.
+   _POSIX_PII_OSI               ISO/OSI family of protocols supported.
+   _POSIX_PII_OSI_COTS          Connection-mode ISO/OSI service supported.
+   _POSIX_PII_OSI_CLTS          Connectionless ISO/OSI service supported.
+   _POSIX_POLL                  Implementation supports `poll' function.
+   _POSIX_SELECT                Implementation supports `select' and `pselect'.
+
+   _XOPEN_REALTIME              X/Open realtime support is available.
+   _XOPEN_REALTIME_THREADS      X/Open realtime thread support is available.
+   _XOPEN_SHM                   Shared memory interface according to XPG4.2.
+
+   _XBS5_ILP32_OFF32            Implementation provides environment with 32-bit
+                                int, long, pointer, and off_t types.
+   _XBS5_ILP32_OFFBIG           Implementation provides environment with 32-bit
+                                int, long, and pointer and off_t with at least
+                                64 bits.
+   _XBS5_LP64_OFF64             Implementation provides environment with 32-bit
+                                int, and 64-bit long, pointer, and off_t types.
+   _XBS5_LPBIG_OFFBIG           Implementation provides environment with at
+                                least 32 bits int and long, pointer, and off_t
+                                with at least 64 bits.
+
+   If any of these symbols is defined as -1, the corresponding option is not
+   true for any file.  If any is defined as other than -1, the corresponding
+   option is true for all files.  If a symbol is not defined at all, the value
+   for a specific file can be obtained from `pathconf' and `fpathconf'.
+
+   _POSIX_CHOWN_RESTRICTED      Only the super user can use `chown' to change
+                                the owner of a file.  `chown' can only be used
+                                to change the group ID of a file to a group of
+                                which the calling process is a member.
+   _POSIX_NO_TRUNC              Pathname components longer than
+                                NAME_MAX generate an error.
+   _POSIX_VDISABLE              If defined, if the value of an element of the
+                                `c_cc' member of `struct termios' is
+                                _POSIX_VDISABLE, no character will have the
+                                effect associated with that element.
+   _POSIX_SYNC_IO               Synchronous I/O may be performed.
+   _POSIX_ASYNC_IO              Asynchronous I/O may be performed.
+   _POSIX_PRIO_IO               Prioritized Asynchronous I/O may be performed.
+
+   Support for the Large File Support interface is not generally available.
+   If it is available the following constants are defined to one.
+   _LFS64_LARGEFILE             Low-level I/O supports large files.
+   _LFS64_STDIO                 Standard I/O supports large files.
+   */</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/posix_opt.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get the environment definitions from Unix98.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/environments.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Standard file descriptors.  */</font>
+<font color="#0000FF"><strong>#define    STDIN_FILENO    0<font color="#444444"> /* Standard input.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    STDOUT_FILENO   1<font color="#444444"> /* Standard output.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    STDERR_FILENO   2<font color="#444444"> /* Standard error output.  */</font></strong></font>
+
+
+<font color="#444444">/* All functions that are not declared anywhere else.  */</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef    __ssize_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">ssize_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define __ssize_t_defined</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#define    __need_size_t</strong></font>
+<font color="#0000FF"><strong>#define __need_NULL</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_XOPEN || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* The Single Unix specification says that some more types are
+   available here.  */</font>
+<font color="#0000FF"><strong># ifndef __gid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__gid_t</font> <font color="#2040A0">gid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __gid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifndef __uid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__uid_t</font> <font color="#2040A0">uid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __uid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifndef __off_t_defined</strong></font>
+<font color="#0000FF"><strong>#  ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__off_t</font> <font color="#2040A0">off_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">off_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong>#  define __off_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># if defined __USE_LARGEFILE64 &amp;&amp; !defined __off64_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">off64_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __off64_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifndef __useconds_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__useconds_t</font> <font color="#2040A0">useconds_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __useconds_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifndef __pid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">pid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __pid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* X/Open */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#0000FF"><strong># ifndef __intptr_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__intptr_t</font> <font color="#2040A0">intptr_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __intptr_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># ifndef __socklen_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__socklen_t</font> <font color="#2040A0">socklen_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __socklen_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Values for the second argument to access.
+   These may be OR'd together.  */</font>
+<font color="#0000FF"><strong>#define    R_OK    4       <font color="#444444">  /* Test for read permission.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    W_OK    2       <font color="#444444">  /* Test for write permission.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    X_OK    1       <font color="#444444">  /* Test for execute permission.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    F_OK    0       <font color="#444444">  /* Test for existence.  */</font></strong></font>
+
+<font color="#444444">/* Test for access to NAME using the real UID and real GID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">access</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Test for access to NAME using the effective UID and GID
+   (as normal file operations use).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">euidaccess</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* An alias for `euidaccess', used by some other systems.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">eaccess</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Test for access to FILE relative to the directory FD is open on.
+   If AT_EACCESS is set in FLAG, then use effective IDs like `eaccess',
+   otherwise use real IDs like `access'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">faccessat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <strong>int</strong> <font color="#2040A0">__type</font>, <strong>int</strong> <font color="#2040A0">__flag</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use GNU.  */</font></strong></font>
+
+
+<font color="#444444">/* Values for the WHENCE argument to lseek.  */</font>
+<font color="#0000FF"><strong>#ifndef    _STDIO_H        <font color="#444444">  /* &lt;stdio.h&gt; has the same definitions.  */</font></strong></font>
+<font color="#0000FF"><strong># define SEEK_SET  0<font color="#444444"> /* Seek from beginning of file.  */</font></strong></font>
+<font color="#0000FF"><strong># define SEEK_CUR  1<font color="#444444"> /* Seek from current position.  */</font></strong></font>
+<font color="#0000FF"><strong># define SEEK_END  2<font color="#444444"> /* Seek from end of file.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD &amp;&amp; !defined L_SET</strong></font>
+<font color="#444444">/* Old BSD names for the same constants; just for compatibility.  */</font>
+<font color="#0000FF"><strong># define L_SET             SEEK_SET</strong></font>
+<font color="#0000FF"><strong># define L_INCR            SEEK_CUR</strong></font>
+<font color="#0000FF"><strong># define L_XTND            SEEK_END</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Move FD's file position to OFFSET bytes from the
+   beginning of the file (if WHENCE is SEEK_SET),
+   the current position (if WHENCE is SEEK_CUR),
+   or the end of the file (if WHENCE is SEEK_END).
+   Return the new file position.  */</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <font color="#2040A0">__off_t</font> <font color="#2040A0">lseek</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off_t</font> <font color="#2040A0">__offset</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">lseek</font>,
+                                 <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font>,
+                                 <font color="#2040A0">lseek64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define lseek lseek64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">lseek64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Close the file descriptor FD.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">close</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read NBYTES into BUF from FD.  Return the
+   number read, -1 for errors or 0 for EOF.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">read</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write N bytes of BUF to FD.  Return the number written, or -1.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">write</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<font color="#444444">/* Read NBYTES into BUF from FD at the given position OFFSET without
+   changing the file pointer.  Return the number read, -1 for errors
+   or 0 for EOF.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">pread</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                      <font color="#2040A0">__off_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write N bytes of BUF to FD at the given position OFFSET without
+   changing the file pointer.  Return the number written, or -1.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">pwrite</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                       <font color="#2040A0">__off_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">pread</font>, <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                                   <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">pread64</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">pwrite</font>, <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>,
+                                    <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">pwrite64</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define pread pread64</strong></font>
+<font color="#0000FF"><strong>#   define pwrite pwrite64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<font color="#444444">/* Read NBYTES into BUF from FD at the given position OFFSET without
+   changing the file pointer.  Return the number read, -1 for errors
+   or 0 for EOF.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">pread64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                        <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write N bytes of BUF to FD at the given position OFFSET without
+   changing the file pointer.  Return the number written, or -1.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">pwrite64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                         <font color="#2040A0">__off64_t</font> <font color="#2040A0">__offset</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Create a one-way communication channel (pipe).
+   If successful, two file descriptors are stored in PIPEDES;
+   bytes written on PIPEDES[1] can be read from PIPEDES[0].
+   Returns 0 if successful, -1 if not.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pipe</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__pipedes</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Same as pipe but apply flags passed in FLAGS to the new file
+   descriptors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pipe2</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__pipedes</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Schedule an alarm.  In SECONDS seconds, the process will get a SIGALRM.
+   If SECONDS is zero, any currently scheduled alarm will be cancelled.
+   The function returns the number of seconds remaining until the last
+   alarm scheduled would have signaled, or zero if there wasn't one.
+   There is no return value to indicate an error, but you can set `errno'
+   to 0 and check its value after calling `alarm', and this might tell you.
+   The signal may come late due to processor scheduling.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">alarm</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seconds</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Make the process sleep for SECONDS seconds, or until a signal arrives
+   and is not ignored.  The function returns the number of seconds less
+   than SECONDS which it actually slept (thus zero if it slept the full time).
+   If a signal handler does a `longjmp' or modifies the handling of the
+   SIGALRM signal while inside `sleep' call, the handling of the SIGALRM
+   signal afterwards is undefined.  There is no return value to indicate
+   error, but if `sleep' returns SECONDS, it probably didn't work.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">sleep</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seconds</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Set an alarm to go off (generating a SIGALRM signal) in VALUE
+   microseconds.  If INTERVAL is nonzero, when the alarm goes off, the
+   timer is reset to go off every INTERVAL microseconds thereafter.
+   Returns the number of microseconds remaining before the alarm.  */</font>
+<strong>extern</strong> <font color="#2040A0">__useconds_t</font> <font color="#2040A0">ualarm</font> <font color="#4444FF">(</font><font color="#2040A0">__useconds_t</font> <font color="#2040A0">__value</font>, <font color="#2040A0">__useconds_t</font> <font color="#2040A0">__interval</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Sleep USECONDS microseconds, or until a signal arrives that is not blocked
+   or ignored.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">usleep</font> <font color="#4444FF">(</font><font color="#2040A0">__useconds_t</font> <font color="#2040A0">__useconds</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Suspend the process until a signal arrives.
+   This always returns -1 and sets `errno' to EINTR.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pause</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Change the owner and group of FILE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">chown</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__owner</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Change the owner and group of the file that FD is open on.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fchown</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__owner</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__group</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Change owner and group of FILE, if it is a symbolic
+   link the ownership of the symbolic link is changed.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lchown</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__owner</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open Unix.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Change the owner and group of FILE relative to the directory FD is open
+   on.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fchownat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__owner</font>,
+                     <font color="#2040A0">__gid_t</font> <font color="#2040A0">__group</font>, <strong>int</strong> <font color="#2040A0">__flag</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use GNU.  */</font></strong></font>
+
+<font color="#444444">/* Change the process's working directory to PATH.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">chdir</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Change the process's working directory to the one FD is open on.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fchdir</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Get the pathname of the current working directory,
+   and put it in SIZE bytes of BUF.  Returns NULL if the
+   directory couldn't be determined or SIZE was too small.
+   If successful, returns BUF.  In GNU, if BUF is NULL,
+   an array is allocated with `malloc'; the array is SIZE
+   bytes long, unless SIZE == 0, in which case it is as
+   big as necessary.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getcwd</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Return a malloc'd string containing the current directory name.
+   If the environment variable `PWD' is set, and its value is correct,
+   that value is used.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">get_current_dir_name</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Put the absolute pathname of the current working directory in BUF.
+   If successful, return BUF.  If not, put an error message in
+   BUF and return NULL.  BUF should be at least PATH_MAX bytes long.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getwd</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_deprecated__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Duplicate FD, returning a new file descriptor on the same file.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dup</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Duplicate FD to FD2, closing FD2 and making it open on the same file.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dup2</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__fd2</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Duplicate FD to FD2, closing FD2 and making it open on the same
+   file while setting flags according to FLAGS.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dup3</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__fd2</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* NULL-terminated array of &quot;NAME=VALUE&quot; environment variables.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__environ</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">environ</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Replace the current process, executing PATH with arguments ARGV and
+   environment ENVP.  ARGV and ENVP are terminated by NULL pointers.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execve</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__argv</font><font color="#4444FF">[</font><font color="#4444FF">]</font>,
+                   <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__envp</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Execute the file FD refers to, overlaying the running program image.
+   ARGV and ENVP are passed to the new program, as for `execve'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fexecve</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__argv</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__envp</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Execute PATH with arguments ARGV and environment from `environ'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__argv</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Execute PATH with all arguments after PATH until a NULL pointer,
+   and the argument after that for environment.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execle</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Execute PATH with all arguments after PATH until
+   a NULL pointer and environment from `environ'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execl</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Execute FILE, searching in the `PATH' environment variable if it contains
+   no slashes, with arguments ARGV and environment from `environ'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execvp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__argv</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Execute FILE, searching in the `PATH' environment variable if
+   it contains no slashes, with all arguments after FILE until a
+   NULL pointer and environment from `environ'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">execlp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_XOPEN</strong></font>
+<font color="#444444">/* Add INC to priority of the current process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">nice</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__inc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Terminate program execution with the low-order 8 bits of STATUS.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">_exit</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__status</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get the `_PC_*' symbols for the NAME argument to `pathconf' and `fpathconf';
+   the `_SC_*' symbols for the NAME argument to `sysconf';
+   and the `_CS_*' symbols for the NAME argument to `confstr'.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/confname.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get file-specific configuration information about PATH.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">pathconf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font>, <strong>int</strong> <font color="#2040A0">__name</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get file-specific configuration about descriptor FD.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">fpathconf</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the value of the system variable NAME.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">sysconf</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX2</strong></font>
+<font color="#444444">/* Get the value of the string-valued system variable NAME.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">confstr</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__name</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Get the process ID of the calling process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">getpid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the process ID of the calling process's parent.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">getppid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the process group ID of the calling process.
+   This function is different on old BSD. */</font>
+<font color="#0000FF"><strong>#ifndef __FAVOR_BSD</strong></font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">getpgrp</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">getpgrp</font>, <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font><font color="#4444FF">)</font>, <font color="#2040A0">__getpgid</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define getpgrp __getpgid</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Get the process group ID of process PID.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">__getpgid</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN_EXTENDED</strong></font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">getpgid</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Set the process group ID of the process matching PID to PGID.
+   If PID is zero, the current process's process group ID is set.
+   If PGID is zero, the process ID of the process is used.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setpgid</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">__pid_t</font> <font color="#2040A0">__pgid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Both System V and BSD have `setpgrp' functions, but with different
+   calling conventions.  The BSD function is the same as POSIX.1 `setpgid'
+   (above).  The System V function takes no arguments and puts the calling
+   process in its on group like `setpgid (0, 0)'.
+
+   New programs should always use `setpgid' instead.
+
+   The default in GNU is to provide the System V function.  The BSD
+   function is available under -D_BSD_SOURCE.  */</font>
+
+<font color="#0000FF"><strong># ifndef __FAVOR_BSD</strong></font>
+
+<font color="#444444">/* Set the process group ID of the calling process to its own PID.
+   This is exactly the same as `setpgid (0, 0)'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setpgrp</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># else</strong></font>
+
+<font color="#444444">/* Another name for `setpgid' (above).  */</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">setpgrp</font>, <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">__pid_t</font> <font color="#2040A0">__pgrp</font><font color="#4444FF">)</font>, <font color="#2040A0">setpgid</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define setpgrp setpgid</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444">      /* Favor BSD.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use SVID or BSD.  */</font></strong></font>
+
+<font color="#444444">/* Create a new session with the calling process as its leader.
+   The process group IDs of the session and the calling process
+   are set to the process ID of the calling process, which is returned.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">setsid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Return the session ID of the given process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">getsid</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Get the real user ID of the calling process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__uid_t</font> <font color="#2040A0">getuid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the effective user ID of the calling process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__uid_t</font> <font color="#2040A0">geteuid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the real group ID of the calling process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__gid_t</font> <font color="#2040A0">getgid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the effective group ID of the calling process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__gid_t</font> <font color="#2040A0">getegid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* If SIZE is zero, return the number of supplementary groups
+   the calling process is in.  Otherwise, fill in the group IDs
+   of its supplementary groups in LIST and return the number written.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getgroups</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__size</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Return nonzero iff the calling process is in group GID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">group_member</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#2040A0">__gid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Set the user ID of the calling process to UID.
+   If the calling process is the super-user, set the real
+   and effective user IDs, and the saved set-user-ID to UID;
+   if not, the effective user ID is set to UID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setuid</font> <font color="#4444FF">(</font><font color="#2040A0">__uid_t</font> <font color="#2040A0">__uid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Set the real user ID of the calling process to RUID,
+   and the effective user ID of the calling process to EUID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setreuid</font> <font color="#4444FF">(</font><font color="#2040A0">__uid_t</font> <font color="#2040A0">__ruid</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__euid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Set the effective user ID of the calling process to UID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">seteuid</font> <font color="#4444FF">(</font><font color="#2040A0">__uid_t</font> <font color="#2040A0">__uid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#444444">/* Set the group ID of the calling process to GID.
+   If the calling process is the super-user, set the real
+   and effective group IDs, and the saved set-group-ID to GID;
+   if not, the effective group ID is set to GID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setgid</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#2040A0">__gid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Set the real group ID of the calling process to RGID,
+   and the effective group ID of the calling process to EGID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setregid</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#2040A0">__rgid</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__egid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Set the effective group ID of the calling process to GID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setegid</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#2040A0">__gid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Fetch the real user ID, effective user ID, and saved-set user ID,
+   of the calling process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getresuid</font> <font color="#4444FF">(</font><font color="#2040A0">__uid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ruid</font>, <font color="#2040A0">__uid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__euid</font>, <font color="#2040A0">__uid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__suid</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Fetch the real group ID, effective group ID, and saved-set group ID,
+   of the calling process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getresgid</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rgid</font>, <font color="#2040A0">__gid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__egid</font>, <font color="#2040A0">__gid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__sgid</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the real user ID, effective user ID, and saved-set user ID,
+   of the calling process to RUID, EUID, and SUID, respectively.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setresuid</font> <font color="#4444FF">(</font><font color="#2040A0">__uid_t</font> <font color="#2040A0">__ruid</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__euid</font>, <font color="#2040A0">__uid_t</font> <font color="#2040A0">__suid</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the real group ID, effective group ID, and saved-set group ID,
+   of the calling process to RGID, EGID, and SGID, respectively.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setresgid</font> <font color="#4444FF">(</font><font color="#2040A0">__gid_t</font> <font color="#2040A0">__rgid</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__egid</font>, <font color="#2040A0">__gid_t</font> <font color="#2040A0">__sgid</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Clone the calling process, creating an exact copy.
+   Return -1 for errors, 0 to the new process,
+   and the process ID of the new process to the old process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">fork</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Clone the calling process, but without copying the whole address space.
+   The calling process is suspended until the new process exits or is
+   replaced by a call to `execve'.  Return -1 for errors, 0 to the new process,
+   and the process ID of the new process to the old process.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">vfork</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD. */</font></strong></font>
+
+
+<font color="#444444">/* Return the pathname of the terminal FD is open on, or NULL on errors.
+   The returned storage is good only until the next call to this function.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ttyname</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Store at most BUFLEN characters of the pathname of the terminal FD is
+   open on in BUF.  Return 0 on success, otherwise an error number.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ttyname_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return 1 if FD is a valid descriptor associated
+   with a terminal, zero if not.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">isatty</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD \</strong></font>
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN_EXTENDED</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_UNIX98</font><font color="#4444FF">)</font>
+<font color="#444444">/* Return the index into the active-logins file (utmp) for
+   the controlling terminal.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ttyslot</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Make a link to FROM named TO.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">link</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__from</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__to</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Like link but relative paths in TO and FROM are interpreted relative
+   to FROMFD and TOFD respectively.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">linkat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fromfd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__from</font>, <strong>int</strong> <font color="#2040A0">__tofd</font>,
+                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__to</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Make a symbolic link to FROM named TO.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">symlink</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__from</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__to</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read the contents of the symbolic link PATH into no more than
+   LEN bytes of BUF.  The contents are not null-terminated.
+   Returns the number of characters read, or -1 for errors.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">readlink</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__path</font>,
+                         <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Like symlink but a relative path in TO is interpreted relative to TOFD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">symlinkat</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__from</font>, <strong>int</strong> <font color="#2040A0">__tofd</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__to</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like readlink but a relative PATH is interpreted relative to FD.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">readlinkat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__path</font>,
+                           <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Remove the link NAME.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">unlink</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Remove the link NAME relative to FD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">unlinkat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__flag</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Remove the directory PATH.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rmdir</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the foreground process group ID of FD.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">tcgetpgrp</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the foreground process group ID of FD set PGRP_ID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcsetpgrp</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__pid_t</font> <font color="#2040A0">__pgrp_id</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the login name of the user.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getlogin</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#if defined __USE_REENTRANT || defined __USE_POSIX199506</strong></font>
+<font color="#444444">/* Return at most NAME_LEN characters of the login name of the user in NAME.
+   If it cannot be determined or some other error occurred, return the error
+   code.  Otherwise return 0.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getlogin_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__name_len</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* Set the login name returned by `getlogin'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setlogin</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX2</strong></font>
+<font color="#444444">/* Get definitions and prototypes for functions to process the
+   arguments in ARGV (ARGC of them, minus the program name) for
+   options given in OPTS.  */</font>
+<font color="#0000FF"><strong># define __need_getopt</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;getopt.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_UNIX98</strong></font>
+<font color="#444444">/* Put the name of the current host in no more than LEN bytes of NAME.
+   The result is null-terminated if LEN is large enough for the full
+   name and the terminator.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gethostname</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || (defined __USE_XOPEN &amp;&amp; !defined __USE_UNIX98)</strong></font>
+<font color="#444444">/* Set the name of the current host to NAME, which is LEN bytes long.
+   This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sethostname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the current machine's Internet number to ID.
+   This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sethostid</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__id</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get and set the NIS (aka YP) domain name, if any.
+   Called just like `gethostname' and `sethostname'.
+   The NIS domain name is usually the empty string when not using NIS.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getdomainname</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setdomainname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Revoke access permissions to all processes currently communicating
+   with the control terminal, and then send a SIGHUP signal to the process
+   group of the control terminal.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vhangup</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Revoke the access of all descriptors currently open on FILE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">revoke</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Enable statistical profiling, writing samples of the PC into at most
+   SIZE bytes of SAMPLE_BUFFER; every processor clock tick while profiling
+   is enabled, the system examines the user PC and increments
+   SAMPLE_BUFFER[((PC - OFFSET) / 2) * SCALE / 65536].  If SCALE is zero,
+   disable profiling.  Returns zero on success, -1 on error.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">profil</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__sample_buffer</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                   <font color="#2040A0">size_t</font> <font color="#2040A0">__offset</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__scale</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Turn accounting on if NAME is an existing file.  The system will then write
+   a record for each process as it terminates, to this file.  If NAME is NULL,
+   turn accounting off.  This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">acct</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Successive calls return the shells listed in `/etc/shells'.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getusershell</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endusershell</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font> <font color="#444444">/* Discard cached info.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setusershell</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font> <font color="#444444">/* Rewind and re-read the file.  */</font>
+
+
+<font color="#444444">/* Put the program in the background, and dissociate from the controlling
+   terminal.  If NOCHDIR is zero, do `chdir (&quot;/&quot;)'.  If NOCLOSE is zero,
+   redirects stdin, stdout, and stderr to /dev/null.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">daemon</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__nochdir</font>, <strong>int</strong> <font color="#2040A0">__noclose</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || (defined __USE_XOPEN &amp;&amp; !defined __USE_XOPEN2K)</strong></font>
+<font color="#444444">/* Make PATH be the root directory (the starting point for absolute paths).
+   This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">chroot</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__path</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Prompt with PROMPT and read a string from the terminal without echoing.
+   Uses /dev/tty if possible; otherwise stderr and stdin.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getpass</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__prompt</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Make all changes done to FD actually appear on disk.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fsync</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open || Unix98.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+
+<font color="#444444">/* Return identifier for the current host.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">gethostid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Make all changes done to all files actually appear on disk.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">sync</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the number of bytes in a page.  This is the system's page size,
+   which is not necessarily the same as the hardware page size.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getpagesize</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>  <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return the maximum number of file descriptors
+   the current process could possibly have.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getdtablesize</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Truncate FILE to LENGTH bytes.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">truncate</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__off_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">truncate</font>,
+                           <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">truncate64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define truncate truncate64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">truncate64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open Unix.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED || defined __USE_XOPEN2K</strong></font>
+
+<font color="#444444">/* Truncate the file FD is open on to LENGTH bytes.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ftruncate</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">ftruncate</font>, <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">ftruncate64</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define ftruncate ftruncate64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ftruncate64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__length</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD || X/Open Unix || POSIX 2003.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_XOPEN_EXTENDED</strong></font>
+
+<font color="#444444">/* Set the end of accessible data space (aka &quot;the break&quot;) to ADDR.
+   Returns zero on success and -1 for errors (with errno set).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">brk</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__addr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Increase or decrease the end of accessible data space by DELTA bytes.
+   If successful, returns the address the previous end of data space
+   (i.e. the beginning of the new space, if DELTA &gt; 0);
+   returns (void *) -1 for errors (with errno set).  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">sbrk</font> <font color="#4444FF">(</font><font color="#2040A0">intptr_t</font> <font color="#2040A0">__delta</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Invoke `system call' number SYSNO, passing it the remaining arguments.
+   This is completely system-dependent, and not often useful.
+
+   In Unix, `syscall' sets `errno' for all errors and most calls return -1
+   for errors; in many systems you cannot pass arguments or get return
+   values for all system calls (`pipe', `fork', and `getppid' typically
+   among them).
+
+   In Mach, all system calls take normal arguments and always return an
+   error code (zero for success).  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">syscall</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__sysno</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use misc.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if (defined __USE_MISC || defined __USE_XOPEN_EXTENDED) &amp;&amp; !defined F_LOCK</strong></font>
+<font color="#444444">/* NOTE: These declarations also appear in &lt;fcntl.h&gt;; be sure to keep both
+   files consistent.  Some systems have them there and some here, and some
+   software depends on the macros being defined without including both.  */</font>
+
+<font color="#444444">/* `lockf' is a simpler interface to the locking facilities of `fcntl'.
+   LEN is always relative to the current file position.
+   The CMD argument is one of the following.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+
+<font color="#0000FF"><strong># define F_ULOCK 0<font color="#444444">   /* Unlock a previously locked region.  */</font></strong></font>
+<font color="#0000FF"><strong># define F_LOCK  1<font color="#444444">   /* Lock a region for exclusive use.  */</font></strong></font>
+<font color="#0000FF"><strong># define F_TLOCK 2<font color="#444444">   /* Test and lock a region for exclusive use.  */</font></strong></font>
+<font color="#0000FF"><strong># define F_TEST  3<font color="#444444">   /* Test a region for other processes locks.  */</font></strong></font>
+
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lockf</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__cmd</font>, <font color="#2040A0">__off_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">lockf</font>, <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__cmd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">lockf64</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define lockf lockf64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lockf64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__cmd</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use misc and F_LOCK not already defined.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+
+<font color="#444444">/* Evaluate EXPRESSION, and repeat as long as it returns -1 with `errno'
+   set to EINTR.  */</font>
+
+<font color="#0000FF"><strong># define TEMP_FAILURE_RETRY(expression) \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font>                                                             \
+    <font color="#4444FF">(</font><font color="#4444FF"><strong>{</strong></font> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__result</font><font color="#4444FF">;</font>                                                 \
+       <strong>do</strong> <font color="#2040A0">__result</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">expression</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                    \
+       <strong>while</strong> <font color="#4444FF">(</font><font color="#2040A0">__result</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">1L</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">errno</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">EINTR</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                        \
+       <font color="#2040A0">__result</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX199309 || defined __USE_UNIX98</strong></font>
+<font color="#444444">/* Synchronize at least the data part of a file with the underlying
+   media.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fdatasync</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fildes</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX199309 */</font></strong></font>
+
+
+<font color="#444444">/* XPG4.2 specifies that prototypes for the encryption functions must
+   be defined here.  */</font>
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN</strong></font>
+<font color="#444444">/* Encrypt at most 8 characters from KEY using salt to perturb DES.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">crypt</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__salt</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Encrypt data in BLOCK in place if EDFLAG is zero; otherwise decrypt
+   block in place.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">encrypt</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__block</font>, <strong>int</strong> <font color="#2040A0">__edflag</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Swab pairs bytes in the first N bytes of the area pointed to by
+   FROM and copy the result to TO.  The value of TO must not be in the
+   range [FROM - N + 1, FROM - 1].  If N is odd the first byte in FROM
+   is without partner.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">swab</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__from</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__to</font>,
+                  <font color="#2040A0">ssize_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* The Single Unix specification demands this prototype to be here.
+   It is also found in &lt;stdio.h&gt;.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Return the name of the controlling terminal.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ctermid</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Define some macros helping to catch buffer overflows.  */</font>
+<font color="#0000FF"><strong>#if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/unistd.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* unistd.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

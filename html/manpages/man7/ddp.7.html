@@ -1,0 +1,214 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of DDP</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>DDP</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+ddp - Linux AppleTalk protocol implementation <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/netatalk/at.html">netatalk/at.h</a>&gt;</b>
+<p><i>ddp_socket</i> <b>= socket(AF_APPLETALK, SOCK_DGRAM, 0);</b><br />
+<i>raw_socket</i> <b>= socket(AF_APPLETALK, SOCK_RAW,</b> <i>protocol</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+Linux implements the Appletalk protocols described in <i>Inside Appletalk</i>. Only the DDP layer and AARP are present in the kernel. They are designed to be used via the <b>netatalk</b> protocol libraries. This page documents the interface for those who wish or need to use the DDP layer directly.
+<p>The communication between Appletalk and the user program works using a BSD-compatible socket interface. For more information on sockets, see <b><a href="../man7/socket.7.html">socket</a></b>(7).</p>
+<p>An AppleTalk socket is created by calling the <b><a href="../man2/socket.2.html">socket</a></b>(2) function with a <b>AF_APPLETALK</b> socket family argument. Valid socket types are <b>SOCK_DGRAM</b> to open a <b>ddp</b> socket or <b>SOCK_RAW</b> to open a <b>raw</b> socket. <i>protocol</i> is the Appletalk protocol to be received or sent. For <b>SOCK_RAW</b> you must specify <b>ATPROTO_DDP</b>.</p>
+<p>Raw sockets may be only opened by a process with effective user ID 0 or when the process has the <b>CAP_NET_RAW</b> capability. <a id="lbAE">&nbsp;</a></p>
+<h3>Address Format</h3>
+An Appletalk socket address is defined as a combination of a network number, a node number, and a port number.
+<pre>
+struct at_addr {
+    unsigned short s_net;
+    unsigned char  s_node;
+};
+
+struct sockaddr_atalk {
+    sa_family_t    sat_family;    /* address family */
+    unsigned char  sat_port;      /* port */
+    struct at_addr sat_addr;      /* net/node */
+};
+</pre>
+<p><i>sat_family</i> is always set to <b>AF_APPLETALK</b>. <i>sat_port</i> contains the port. The port numbers below 129 are known as <i>reserved ports</i>. Only processes with the effective user ID 0 or the <b>CAP_NET_BIND_SERVICE</b> capability may <b><a href="../man2/bind.2.html">bind</a></b>(2) to these sockets. <i>sat_addr</i> is the host address. The <i>net</i> member of <i>struct at_addr</i> contains the host network in network byte order. The value of <b>AT_ANYNET</b> is a wildcard and also implies "this network." The <i>node</i> member of <i>struct at_addr</i> contains the host node number. The value of <b>AT_ANYNODE</b> is a wildcard and also implies "this node." The value of <b>ATADDR_BCAST</b> is a link local broadcast address. <a id="lbAF">&nbsp;</a></p>
+<h3>Socket Options</h3>
+No protocol-specific socket options are supported. <a id="lbAG">&nbsp;</a>
+<h3>/proc interfaces</h3>
+IP supports a set of <i>/proc</i> interfaces to configure some global AppleTalk parameters. The parameters can be accessed by reading or writing files in the directory <i>/proc/sys/net/atalk/</i>.
+<dl compact="compact">
+<dt><i>aarp-expiry-time</i></dt>
+<dd>The time interval (in seconds) before an AARP cache entry expires.</dd>
+<dt><i>aarp-resolve-time</i></dt>
+<dd>The time interval (in seconds) before an AARP cache entry is resolved.</dd>
+<dt><i>aarp-retransmit-limit</i></dt>
+<dd>The number of retransmissions of an AARP query before the node is declared dead.</dd>
+<dt><i>aarp-tick-time</i></dt>
+<dd>The timer rate (in seconds) for the timer driving AARP.</dd>
+</dl>
+<p>The default values match the specification and should never need to be changed. <a id="lbAH">&nbsp;</a></p>
+<h3>Ioctls</h3>
+All ioctls described in <b><a href="../man7/socket.7.html">socket</a></b>(7) apply to DDP. <a id="lbAI">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>The user tried to execute an operation without the necessary permissions. These include sending to a broadcast address without having the broadcast flag set, and trying to bind to a reserved port without effective user ID 0 or <b>CAP_NET_BIND_SERVICE</b>.</dd>
+<dt><b>EADDRINUSE</b></dt>
+<dd>Tried to bind to an address already in use.</dd>
+<dt><b>EADDRNOTAVAIL</b></dt>
+<dd>A nonexistent interface was requested or the requested source address was not local.</dd>
+<dt><b>EAGAIN</b></dt>
+<dd>Operation on a nonblocking socket would block.</dd>
+<dt><b>EALREADY</b></dt>
+<dd>A connection operation on a nonblocking socket is already in progress.</dd>
+<dt><b>ECONNABORTED</b></dt>
+<dd>A connection was closed during an <b><a href="../man2/accept.2.html">accept</a></b>(2).</dd>
+<dt><b>EHOSTUNREACH</b></dt>
+<dd>No routing table entry matches the destination address.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Invalid argument passed.</dd>
+<dt><b>EISCONN</b></dt>
+<dd><b><a href="../man2/connect.2.html">connect</a></b>(2) was called on an already connected socket.</dd>
+<dt><b>EMSGSIZE</b></dt>
+<dd>Datagram is bigger than the DDP MTU.</dd>
+<dt><b>ENODEV</b></dt>
+<dd>Network device not available or not capable of sending IP.</dd>
+<dt><b>ENOENT</b></dt>
+<dd><b>SIOCGSTAMP</b> was called on a socket where no packet arrived.</dd>
+<dt><b>ENOMEM</b> and <b>ENOBUFS</b></dt>
+<dd>Not enough memory available.</dd>
+<dt><b>ENOPKG</b></dt>
+<dd>A kernel subsystem was not configured.</dd>
+<dt><b>ENOPROTOOPT</b> and <b>EOPNOTSUPP</b></dt>
+<dd>Invalid socket option passed.</dd>
+<dt><b>ENOTCONN</b></dt>
+<dd>The operation is only defined on a connected socket, but the socket wasn't connected.</dd>
+<dt><b>EPERM</b></dt>
+<dd>User doesn't have permission to set high priority, make a configuration change, or send signals to the requested process or group,</dd>
+<dt><b>EPIPE</b></dt>
+<dd>The connection was unexpectedly closed or shut down by the other end.</dd>
+<dt><b>ESOCKTNOSUPPORT</b></dt>
+<dd>The socket was unconfigured, or an unknown socket type was requested.</dd>
+</dl>
+<a id="lbAJ">&nbsp;</a>
+<h2>VERSIONS</h2>
+Appletalk is supported by Linux 2.0 or higher. The <i>/proc</i> interfaces exist since Linux 2.2. <a id="lbAK">&nbsp;</a>
+<h2>NOTES</h2>
+Be very careful with the <b>SO_BROADCAST</b> option - it is not privileged in Linux. It is easy to overload the network with careless sending to broadcast addresses. <a id="lbAL">&nbsp;</a>
+<h3>Compatibility</h3>
+The basic AppleTalk socket interface is compatible with <b>netatalk</b> on BSD-derived systems. Many BSD systems fail to check <b>SO_BROADCAST</b> when sending broadcast frames; this can lead to compatibility problems.
+<p>The raw socket mode is unique to Linux and exists to support the alternative CAP package and AppleTalk monitoring tools more easily. <a id="lbAM">&nbsp;</a></p>
+<h2>BUGS</h2>
+There are too many inconsistent error values.
+<p>The ioctls used to configure routing tables, devices, AARP tables and other devices are not yet described. <a id="lbAN">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/recvmsg.2.html">recvmsg</a></b>(2), <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/socket.7.html">socket</a></b>(7) <a id="lbAO">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Address Format</a></dt>
+<dt><a href="#lbAF">Socket Options</a></dt>
+<dt><a href="#lbAG">/proc interfaces</a></dt>
+<dt><a href="#lbAH">Ioctls</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">ERRORS</a></dt>
+<dt><a href="#lbAJ">VERSIONS</a></dt>
+<dt><a href="#lbAK">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAL">Compatibility</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAM">BUGS</a></dt>
+<dt><a href="#lbAN">SEE ALSO</a></dt>
+<dt><a href="#lbAO">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

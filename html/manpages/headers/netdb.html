@@ -1,0 +1,766 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>netdb.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+  <font color="#444444">/* Copyright (C) 1996-2002, 2003, 2004, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/* All data returned by the network data base library are supplied in
+   host order and returned in network order (suitable for use in
+   system calls).  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _NETDB_H</strong></font>
+<font color="#0000FF"><strong>#define    _NETDB_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;netinet/in.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdint.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* This is necessary to make this include file properly replace the
+   Sun version.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;rpc/netdb.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define __need_sigevent_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/siginfo.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># define __need_timespec</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/netdb.h&gt;</font></strong></font>
+
+<font color="#444444">/* Absolute file name for network data base files.  */</font>
+<font color="#0000FF"><strong>#define    _PATH_HEQUIV            <font color="#008000">&quot;/etc/hosts.equiv&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define    _PATH_HOSTS             <font color="#008000">&quot;/etc/hosts&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define    _PATH_NETWORKS          <font color="#008000">&quot;/etc/networks&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define    _PATH_NSSWITCH_CONF     <font color="#008000">&quot;/etc/nsswitch.conf&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define    _PATH_PROTOCOLS         <font color="#008000">&quot;/etc/protocols&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define    _PATH_SERVICES          <font color="#008000">&quot;/etc/services&quot;</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Error status for non-reentrant lookup functions.
+   We use a macro to access always the thread-specific `h_errno' variable.  */</font>
+<font color="#0000FF"><strong>#define h_errno (*__h_errno_location ())</strong></font>
+
+<font color="#444444">/* Function to get address of global `h_errno' variable.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__h_errno_location</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Possible values left in `h_errno'.  */</font>
+<font color="#0000FF"><strong>#define    HOST_NOT_FOUND  1<font color="#444444"> /* Authoritative Answer Host not found.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    TRY_AGAIN       2       /* Non-Authoritative Host not found,</strong></font>
+                                   <font color="#2040A0">or</font> <font color="#2040A0">SERVERFAIL</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define    NO_RECOVERY     3       /* Non recoverable errors, FORMERR, REFUSED,</strong></font>
+                                   <font color="#2040A0">NOTIMP</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define    NO_DATA         4       /* Valid name, no data record of requested</strong></font>
+                                   <font color="#2040A0">type</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define NETDB_INTERNAL    -1<font color="#444444">        /* See errno.  */</font></strong></font>
+<font color="#0000FF"><strong># define NETDB_SUCCESS     0<font color="#444444"> /* No problem.  */</font></strong></font>
+<font color="#0000FF"><strong># define NO_ADDRESS        NO_DATA<font color="#444444">   /* No address, look for MX record.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Highest reserved Internet port number.  */</font>
+<font color="#0000FF"><strong># define IPPORT_RESERVED   1024</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Scope delimiter for getaddrinfo(), getnameinfo().  */</font>
+<font color="#0000FF"><strong># define SCOPE_DELIMITER   '%'</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#444444">/* Print error indicated by `h_errno' variable on standard error.  STR
+   if non-null is printed before the error string.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">herror</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__str</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return string associated with error ERR_NUM.  */</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">hstrerror</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__err_num</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Description of data base entry for a single host.  */</font>
+<strong>struct</strong> <font color="#2040A0">hostent</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">h_name</font><font color="#4444FF">;</font>                   <font color="#444444">/* Official name of host.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">h_aliases</font><font color="#4444FF">;</font>           <font color="#444444">/* Alias list.  */</font>
+  <strong>int</strong> <font color="#2040A0">h_addrtype</font><font color="#4444FF">;</font>             <font color="#444444">/* Host address type.  */</font>
+  <strong>int</strong> <font color="#2040A0">h_length</font><font color="#4444FF">;</font>                       <font color="#444444">/* Length of address.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">h_addr_list</font><font color="#4444FF">;</font>         <font color="#444444">/* List of addresses from name server.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define   h_addr  h_addr_list[0]<font color="#444444"> /* Address, for backward compatibility.*/</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open host data base files and mark them as staying open even after
+   a later search if STAY_OPEN is non-zero.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">sethostent</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__stay_open</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close host data base files and clear `stay open' flag.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endhostent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get next entry from host data base file.  Open data base if
+   necessary.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">gethostent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from host data base which address match ADDR with
+   length LEN and type TYPE.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">gethostbyaddr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__addr</font>, <font color="#2040A0">__socklen_t</font> <font color="#2040A0">__len</font>,
+                                      <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from host data base for host with NAME.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">gethostbyname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Return entry from host data base for host with NAME.  AF must be
+   set to the address type which is `AF_INET' for IPv4 or `AF_INET6'
+   for IPv6.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">gethostbyname2</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__af</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Reentrant versions of the functions above.  The additional
+   arguments specify a buffer of BUFLEN starting at BUF.  The last
+   argument is a pointer to a variable which gets the value which
+   would be stored in the global variable `herrno' by the
+   non-reentrant functions.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gethostent_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                         <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                         <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                         <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gethostbyaddr_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__addr</font>, <font color="#2040A0">__socklen_t</font> <font color="#2040A0">__len</font>,
+                            <strong>int</strong> <font color="#2040A0">__type</font>,
+                            <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                            <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                            <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gethostbyname_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                            <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                            <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                            <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gethostbyname2_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>, <strong>int</strong> <font color="#2040A0">__af</font>,
+                             <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                             <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                             <strong>struct</strong> <font color="#2040A0">hostent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                             <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* misc */</font></strong></font>
+
+
+<font color="#444444">/* Open network data base files and mark them as staying open even
+   after a later search if STAY_OPEN is non-zero.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setnetent</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__stay_open</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close network data base files and clear `stay open' flag.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endnetent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get next entry from network data base file.  Open data base if
+   necessary.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">getnetent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from network data base which address match NET and
+   type TYPE.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">getnetbyaddr</font> <font color="#4444FF">(</font><font color="#2040A0">uint32_t</font> <font color="#2040A0">__net</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from network data base for network with NAME.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">getnetbyname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant versions of the functions above.  The additional
+   arguments specify a buffer of BUFLEN starting at BUF.  The last
+   argument is a pointer to a variable which gets the value which
+   would be stored in the global variable `herrno' by the
+   non-reentrant functions.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnetent_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                        <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                        <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnetbyaddr_r</font> <font color="#4444FF">(</font><font color="#2040A0">uint32_t</font> <font color="#2040A0">__net</font>, <strong>int</strong> <font color="#2040A0">__type</font>,
+                           <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                           <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                           <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnetbyname_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                           <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                           <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                           <strong>struct</strong> <font color="#2040A0">netent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font>,
+                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__h_errnop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* misc */</font></strong></font>
+
+
+<font color="#444444">/* Description of data base entry for a single service.  */</font>
+<strong>struct</strong> <font color="#2040A0">servent</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">s_name</font><font color="#4444FF">;</font>                   <font color="#444444">/* Official service name.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">s_aliases</font><font color="#4444FF">;</font>           <font color="#444444">/* Alias list.  */</font>
+  <strong>int</strong> <font color="#2040A0">s_port</font><font color="#4444FF">;</font>                 <font color="#444444">/* Port number.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">s_proto</font><font color="#4444FF">;</font>          <font color="#444444">/* Protocol to use.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open service data base files and mark them as staying open even
+   after a later search if STAY_OPEN is non-zero.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setservent</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__stay_open</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close service data base files and clear `stay open' flag.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endservent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get next entry from service data base file.  Open data base if
+   necessary.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">getservent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from network data base for network with NAME and
+   protocol PROTO.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">getservbyname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>,
+                                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__proto</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from service data base which matches port PORT and
+   protocol PROTO.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">getservbyport</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__port</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__proto</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant versions of the functions above.  The additional
+   arguments specify a buffer of BUFLEN starting at BUF.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getservent_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                         <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                         <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getservbyname_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                            <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__proto</font>,
+                            <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                            <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getservbyport_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__port</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__proto</font>,
+                            <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                            <strong>struct</strong> <font color="#2040A0">servent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* misc */</font></strong></font>
+
+
+<font color="#444444">/* Description of data base entry for a single service.  */</font>
+<strong>struct</strong> <font color="#2040A0">protoent</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">p_name</font><font color="#4444FF">;</font>                   <font color="#444444">/* Official protocol name.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">p_aliases</font><font color="#4444FF">;</font>           <font color="#444444">/* Alias list.  */</font>
+  <strong>int</strong> <font color="#2040A0">p_proto</font><font color="#4444FF">;</font>                        <font color="#444444">/* Protocol number.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open protocol data base files and mark them as staying open even
+   after a later search if STAY_OPEN is non-zero.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setprotoent</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__stay_open</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close protocol data base files and clear `stay open' flag.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endprotoent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get next entry from protocol data base file.  Open data base if
+   necessary.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">getprotoent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from protocol data base for network with NAME.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">getprotobyname</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return entry from protocol data base which number is PROTO.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">getprotobynumber</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__proto</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant versions of the functions above.  The additional
+   arguments specify a buffer of BUFLEN starting at BUF.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getprotoent_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                          <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                          <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getprotobyname_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                             <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                             <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                             <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getprotobynumber_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__proto</font>,
+                               <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result_buf</font>,
+                               <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font>,
+                               <strong>struct</strong> <font color="#2040A0">protoent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Establish network group NETGROUP for enumeration.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setnetgrent</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__netgroup</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free all space allocated by previous `setnetgrent' call.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">endnetgrent</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get next member of netgroup established by last `setnetgrent' call
+   and return pointers to elements in HOSTP, USERP, and DOMAINP.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnetgrent</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__hostp</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__userp</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__domainp</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Test whether NETGROUP contains the triple (HOST,USER,DOMAIN).
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">innetgr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__netgroup</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__host</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__user</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__domain</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Reentrant version of `getnetgrent' where result is placed in BUFFER.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnetgrent_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__hostp</font>,
+                          <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__userp</font>,
+                          <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__domainp</font>,
+                          <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* misc */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Call `rshd' at port RPORT on remote machine *AHOST to execute CMD.
+   The local user is LOCUSER, on the remote machine the command is
+   executed as REMUSER.  In *FD2P the descriptor to the socket for the
+   connection is returned.  The caller must have the right to use a
+   reserved port.  When the function returns *AHOST contains the
+   official host name.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rcmd</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ahost</font>, <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__rport</font>,
+                 <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__locuser</font>,
+                 <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__remuser</font>,
+                 <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cmd</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fd2p</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the equivalent function where the protocol can be selected
+   and which therefore can be used for IPv6.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rcmd_af</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ahost</font>, <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__rport</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__locuser</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__remuser</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cmd</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fd2p</font>,
+                    <font color="#2040A0">sa_family_t</font> <font color="#2040A0">__af</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Call `rexecd' at port RPORT on remote machine *AHOST to execute
+   CMD.  The process runs at the remote machine using the ID of user
+   NAME whose cleartext password is PASSWD.  In *FD2P the descriptor
+   to the socket for the connection is returned.  When the function
+   returns *AHOST contains the official host name.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rexec</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ahost</font>, <strong>int</strong> <font color="#2040A0">__rport</font>,
+                  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pass</font>,
+                  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cmd</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fd2p</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the equivalent function where the protocol can be selected
+   and which therefore can be used for IPv6.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rexec_af</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ahost</font>, <strong>int</strong> <font color="#2040A0">__rport</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pass</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cmd</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fd2p</font>,
+                     <font color="#2040A0">sa_family_t</font> <font color="#2040A0">__af</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Check whether user REMUSER on system RHOST is allowed to login as LOCUSER.
+   If SUSER is not zero the user tries to become superuser.  Return 0 if
+   it is possible.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ruserok</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__rhost</font>, <strong>int</strong> <font color="#2040A0">__suser</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__remuser</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__locuser</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the equivalent function where the protocol can be selected
+   and which therefore can be used for IPv6.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ruserok_af</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__rhost</font>, <strong>int</strong> <font color="#2040A0">__suser</font>,
+                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__remuser</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__locuser</font>,
+                       <font color="#2040A0">sa_family_t</font> <font color="#2040A0">__af</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to allocate reserved port, returning a descriptor for a socket opened
+   at this port or -1 if unsuccessful.  The search for an available port
+   will start at ALPORT and continues with lower numbers.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rresvport</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__alport</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the equivalent function where the protocol can be selected
+   and which therefore can be used for IPv6.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rresvport_af</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__alport</font>, <font color="#2040A0">sa_family_t</font> <font color="#2040A0">__af</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Extension from POSIX.1g.  */</font>
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX</strong></font>
+<font color="#444444">/* Structure to contain information about address of a service provider.  */</font>
+<strong>struct</strong> <font color="#2040A0">addrinfo</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">ai_flags</font><font color="#4444FF">;</font>                       <font color="#444444">/* Input flags.  */</font>
+  <strong>int</strong> <font color="#2040A0">ai_family</font><font color="#4444FF">;</font>              <font color="#444444">/* Protocol family for socket.  */</font>
+  <strong>int</strong> <font color="#2040A0">ai_socktype</font><font color="#4444FF">;</font>            <font color="#444444">/* Socket type.  */</font>
+  <strong>int</strong> <font color="#2040A0">ai_protocol</font><font color="#4444FF">;</font>            <font color="#444444">/* Protocol for socket.  */</font>
+  <font color="#2040A0">socklen_t</font> <font color="#2040A0">ai_addrlen</font><font color="#4444FF">;</font>           <font color="#444444">/* Length of socket address.  */</font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#4444FF">*</font><font color="#2040A0">ai_addr</font><font color="#4444FF">;</font>  <font color="#444444">/* Socket address for socket.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ai_canonname</font><font color="#4444FF">;</font>             <font color="#444444">/* Canonical name for service location.  */</font>
+  <strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#2040A0">ai_next</font><font color="#4444FF">;</font>  <font color="#444444">/* Pointer to next in list.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Structure used as control block for asynchronous lookup.  */</font>
+<strong>struct</strong> <font color="#2040A0">gaicb</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ar_name</font><font color="#4444FF">;</font>           <font color="#444444">/* Name to look up.  */</font>
+  <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ar_service</font><font color="#4444FF">;</font>        <font color="#444444">/* Service name.  */</font>
+  <strong>const</strong> <strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#2040A0">ar_request</font><font color="#4444FF">;</font> <font color="#444444">/* Additional request specification.  */</font>
+  <strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#2040A0">ar_result</font><font color="#4444FF">;</font>        <font color="#444444">/* Pointer to result.  */</font>
+  <font color="#444444">/* The following are internal elements.  */</font>
+  <strong>int</strong> <font color="#2040A0">__return</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__unused</font><font color="#4444FF">[</font><font color="#FF0000">5</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Lookup mode.  */</font>
+<font color="#0000FF"><strong>#  define GAI_WAIT 0</strong></font>
+<font color="#0000FF"><strong>#  define GAI_NOWAIT       1</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Possible values for `ai_flags' field in `addrinfo' structure.  */</font>
+<font color="#0000FF"><strong># define AI_PASSIVE        0x0001<font color="#444444">    /* Socket address is intended for `bind'.  */</font></strong></font>
+<font color="#0000FF"><strong># define AI_CANONNAME      0x0002<font color="#444444">    /* Request for canonical name.  */</font></strong></font>
+<font color="#0000FF"><strong># define AI_NUMERICHOST    0x0004<font color="#444444">    /* Don't use name resolution.  */</font></strong></font>
+<font color="#0000FF"><strong># define AI_V4MAPPED       0x0008<font color="#444444">    /* IPv4 mapped addresses are acceptable.  */</font></strong></font>
+<font color="#0000FF"><strong># define AI_ALL            0x0010<font color="#444444">    /* Return IPv4 mapped and IPv6 addresses.  */</font></strong></font>
+<font color="#0000FF"><strong># define AI_ADDRCONFIG     0x0020  /* Use configuration of this host to choose</strong></font>
+                                   <font color="#2040A0">returned</font> <font color="#2040A0">address</font> <font color="#2040A0">type</font>..  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define AI_IDN   0x0040  /* IDN encode input (assuming it is encoded</strong></font>
+                                   <font color="#2040A0">in</font> <font color="#2040A0">the</font> <font color="#2040A0">current</font> <font color="#2040A0">locale</font>'<font color="#2040A0">s</font> <font color="#2040A0">character</font> <font color="#2040A0">set</font><font color="#4444FF">)</font>
+                                   <font color="#2040A0">before</font> <font color="#2040A0">looking</font> <font color="#2040A0">it</font> <font color="#2040A0">up</font>. <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#  define AI_CANONIDN      0x0080<font color="#444444">    /* Translate canonical name from IDN format. */</font></strong></font>
+<font color="#0000FF"><strong>#  define AI_IDN_ALLOW_UNASSIGNED 0x0100 /* Don't reject unassigned Unicode</strong></font>
+                                            <font color="#2040A0">code</font> <font color="#2040A0">points</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#  define AI_IDN_USE_STD3_ASCII_RULES 0x0200 /* Validate strings according to</strong></font>
+                                                <font color="#2040A0">STD3</font> <font color="#2040A0">rules</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># define AI_NUMERICSERV    0x0400<font color="#444444">    /* Don't use name resolution.  */</font></strong></font>
+
+<font color="#444444">/* Error values for `getaddrinfo' function.  */</font>
+<font color="#0000FF"><strong># define EAI_BADFLAGS        -1<font color="#444444">      /* Invalid value for `ai_flags' field.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_NONAME          -2<font color="#444444">      /* NAME or SERVICE is unknown.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_AGAIN   -3<font color="#444444">      /* Temporary failure in name resolution.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_FAIL    -4<font color="#444444">      /* Non-recoverable failure in name res.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_FAMILY          -6<font color="#444444">      /* `ai_family' not supported.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_SOCKTYPE        -7<font color="#444444">      /* `ai_socktype' not supported.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_SERVICE         -8<font color="#444444">      /* SERVICE not supported for `ai_socktype'.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_MEMORY          -10<font color="#444444">     /* Memory allocation failure.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_SYSTEM          -11<font color="#444444">     /* System error returned in `errno'.  */</font></strong></font>
+<font color="#0000FF"><strong># define EAI_OVERFLOW        -12<font color="#444444">     /* Argument buffer overflow.  */</font></strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define EAI_NODATA         -5<font color="#444444">      /* No address associated with NAME.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_ADDRFAMILY  -9<font color="#444444"> /* Address family for NAME not supported.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_INPROGRESS  -100<font color="#444444">       /* Processing request in progress.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_CANCELED       -101<font color="#444444">    /* Request canceled.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_NOTCANCELED -102<font color="#444444">       /* Request not canceled.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_ALLDONE        -103<font color="#444444">    /* All requests done.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_INTR   -104<font color="#444444">    /* Interrupted by a signal.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define EAI_IDN_ENCODE  -105<font color="#444444">       /* IDN encoding failed.  */</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_MISC</strong></font>
+<font color="#0000FF"><strong>#  define NI_MAXHOST      1025</strong></font>
+<font color="#0000FF"><strong>#  define NI_MAXSERV      32</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># define NI_NUMERICHOST    1<font color="#444444"> /* Don't try to look up hostname.  */</font></strong></font>
+<font color="#0000FF"><strong># define NI_NUMERICSERV 2<font color="#444444">    /* Don't convert port number to name.  */</font></strong></font>
+<font color="#0000FF"><strong># define NI_NOFQDN 4<font color="#444444"> /* Only return nodename portion.  */</font></strong></font>
+<font color="#0000FF"><strong># define NI_NAMEREQD       8<font color="#444444"> /* Don't return numeric addresses.  */</font></strong></font>
+<font color="#0000FF"><strong># define NI_DGRAM  16<font color="#444444">        /* Look up UDP service rather than TCP.  */</font></strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define NI_IDN   32<font color="#444444">        /* Convert name from IDN format.  */</font></strong></font>
+<font color="#0000FF"><strong>#  define NI_IDN_ALLOW_UNASSIGNED 64 /* Don't reject unassigned Unicode</strong></font>
+                                        <font color="#2040A0">code</font> <font color="#2040A0">points</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#  define NI_IDN_USE_STD3_ASCII_RULES 128 /* Validate strings according to</strong></font>
+                                             <font color="#2040A0">STD3</font> <font color="#2040A0">rules</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Translate name of a service location and/or a service name to set of
+   socket addresses.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getaddrinfo</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__service</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__req</font>,
+                        <strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pai</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free `addrinfo' structure AI including associated storage.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">freeaddrinfo</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">addrinfo</font> <font color="#4444FF">*</font><font color="#2040A0">__ai</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert error return from getaddrinfo() to a string.  */</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">gai_strerror</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__ecode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Translate a socket address to a location and service name.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getnameinfo</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sa</font>,
+                        <font color="#2040A0">socklen_t</font> <font color="#2040A0">__salen</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__host</font>,
+                        <font color="#2040A0">socklen_t</font> <font color="#2040A0">__hostlen</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__serv</font>,
+                        <font color="#2040A0">socklen_t</font> <font color="#2040A0">__servlen</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* POSIX */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Enqueue ENT requests from the LIST.  If MODE is GAI_WAIT wait until all
+   requests are handled.  If WAIT is GAI_NOWAIT return immediately after
+   queueing the requests and signal completion according to SIG.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getaddrinfo_a</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mode</font>, <strong>struct</strong> <font color="#2040A0">gaicb</font> <font color="#4444FF">*</font><font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#2040A0">__restrict_arr</font><font color="#4444FF">]</font>,
+                          <strong>int</strong> <font color="#2040A0">__ent</font>, <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sig</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Suspend execution of the thread until at least one of the ENT requests
+   in LIST is handled.  If TIMEOUT is not a null pointer it specifies the
+   longest time the function keeps waiting before returning with an error.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gai_suspend</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">gaicb</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__ent</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__timeout</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the error status of the request REQ.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gai_error</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">gaicb</font> <font color="#4444FF">*</font><font color="#2040A0">__req</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Cancel the requests associated with GAICBP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gai_cancel</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">gaicb</font> <font color="#4444FF">*</font><font color="#2040A0">__gaicbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* GNU */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* netdb.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

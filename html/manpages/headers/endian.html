@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>endian.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1992, 1996, 1997, 2000, 2008 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _ENDIAN_H</strong></font>
+<font color="#0000FF"><strong>#define    _ENDIAN_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/* Definitions for byte order, according to significance of bytes,
+   from low addresses to high addresses.  The value is what you get by
+   putting '4' in the most significant byte, '3' in the second most
+   significant byte, '2' in the second least significant byte, and '1'
+   in the least significant byte, and then writing down one digit for
+   each byte, starting with the byte at the lowest address at the left,
+   and proceeding to the byte with the highest address at the right.  */</font>
+
+<font color="#0000FF"><strong>#define    __LITTLE_ENDIAN 1234</strong></font>
+<font color="#0000FF"><strong>#define    __BIG_ENDIAN    4321</strong></font>
+<font color="#0000FF"><strong>#define    __PDP_ENDIAN    3412</strong></font>
+
+<font color="#444444">/* This file defines `__BYTE_ORDER' for the particular machine.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/endian.h&gt;</font></strong></font>
+
+<font color="#444444">/* Some machines may need to use a different endianness for floating point
+   values.  */</font>
+<font color="#0000FF"><strong>#ifndef __FLOAT_WORD_ORDER</strong></font>
+<font color="#0000FF"><strong># define __FLOAT_WORD_ORDER __BYTE_ORDER</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#0000FF"><strong># define LITTLE_ENDIAN     __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong># define BIG_ENDIAN        __BIG_ENDIAN</strong></font>
+<font color="#0000FF"><strong># define PDP_ENDIAN        __PDP_ENDIAN</strong></font>
+<font color="#0000FF"><strong># define BYTE_ORDER        __BYTE_ORDER</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong># define __LONG_LONG_PAIR(HI, LO) LO, HI</strong></font>
+<font color="#0000FF"><strong>#elif __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+<font color="#0000FF"><strong># define __LONG_LONG_PAIR(HI, LO) HI, LO</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Conversion interfaces.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/byteswap.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#  define htobe16(x) __bswap_16 (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole16(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define be16toh(x) __bswap_16 (x)</strong></font>
+<font color="#0000FF"><strong>#  define le16toh(x) (x)</strong></font>
+
+<font color="#0000FF"><strong>#  define htobe32(x) __bswap_32 (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole32(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define be32toh(x) __bswap_32 (x)</strong></font>
+<font color="#0000FF"><strong>#  define le32toh(x) (x)</strong></font>
+
+<font color="#0000FF"><strong>#  define htobe64(x) __bswap_64 (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole64(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define be64toh(x) __bswap_64 (x)</strong></font>
+<font color="#0000FF"><strong>#  define le64toh(x) (x)</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define htobe16(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole16(x) __bswap_16 (x)</strong></font>
+<font color="#0000FF"><strong>#  define be16toh(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define le16toh(x) __bswap_16 (x)</strong></font>
+
+<font color="#0000FF"><strong>#  define htobe32(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole32(x) __bswap_32 (x)</strong></font>
+<font color="#0000FF"><strong>#  define be32toh(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define le32toh(x) __bswap_32 (x)</strong></font>
+
+<font color="#0000FF"><strong>#  define htobe64(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define htole64(x) __bswap_64 (x)</strong></font>
+<font color="#0000FF"><strong>#  define be64toh(x) (x)</strong></font>
+<font color="#0000FF"><strong>#  define le64toh(x) __bswap_64 (x)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* endian.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

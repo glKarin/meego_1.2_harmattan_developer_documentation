@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>personality.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 2002, 2007 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/* Taken verbatim from Linux 2.6 (include/linux/personality.h).  */</font>
+
+<font color="#0000FF"><strong>#ifndef _SYS_PERSONALITY_H</strong></font>
+<font color="#0000FF"><strong>#define _SYS_PERSONALITY_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/* Flags for bug emulation.
+   These occupy the top three bytes.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">ADDR_NO_RANDOMIZE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0040000</font>,
+    <font color="#2040A0">MMAP_PAGE_ZERO</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0100000</font>,
+    <font color="#2040A0">ADDR_COMPAT_LAYOUT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0200000</font>,
+    <font color="#2040A0">READ_IMPLIES_EXEC</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0400000</font>,
+    <font color="#2040A0">ADDR_LIMIT_32BIT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0800000</font>,
+    <font color="#2040A0">SHORT_INODE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x1000000</font>,
+    <font color="#2040A0">WHOLE_SECONDS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x2000000</font>,
+    <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x4000000</font>,
+    <font color="#2040A0">ADDR_LIMIT_3GB</font> <font color="#4444FF">=</font>   <font color="#FF0000">0x8000000</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Personality types.
+
+   These go in the low byte.  Avoid using the top bit, it will
+   conflict with error returns.  */</font>
+<strong>enum</strong> 
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">PER_LINUX</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0000</font>,
+    <font color="#2040A0">PER_LINUX_32BIT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0000</font> <font color="#4444FF">|</font> <font color="#2040A0">ADDR_LIMIT_32BIT</font>,
+    <font color="#2040A0">PER_SVR4</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0001</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">MMAP_PAGE_ZERO</font>,
+    <font color="#2040A0">PER_SVR3</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0002</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">SHORT_INODE</font>,
+    <font color="#2040A0">PER_SCOSVR3</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0003</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">WHOLE_SECONDS</font> <font color="#4444FF">|</font> <font color="#2040A0">SHORT_INODE</font>,
+    <font color="#2040A0">PER_OSR5</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0003</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">WHOLE_SECONDS</font>,
+    <font color="#2040A0">PER_WYSEV386</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0004</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">SHORT_INODE</font>,
+    <font color="#2040A0">PER_ISCR4</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0005</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,
+    <font color="#2040A0">PER_BSD</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0006</font>,
+    <font color="#2040A0">PER_SUNOS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0006</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,
+    <font color="#2040A0">PER_XENIX</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0007</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">SHORT_INODE</font>,
+    <font color="#2040A0">PER_LINUX32</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0008</font>,
+    <font color="#2040A0">PER_LINUX32_3GB</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0008</font> <font color="#4444FF">|</font> <font color="#2040A0">ADDR_LIMIT_3GB</font>,
+    <font color="#2040A0">PER_IRIX32</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0009</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,       <font color="#444444">/* IRIX5 32-bit */</font>
+    <font color="#2040A0">PER_IRIXN32</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000a</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,      <font color="#444444">/* IRIX6 new 32-bit */</font>
+    <font color="#2040A0">PER_IRIX64</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000b</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,       <font color="#444444">/* IRIX6 64-bit */</font>
+    <font color="#2040A0">PER_RISCOS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000c</font>,
+    <font color="#2040A0">PER_SOLARIS</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000d</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font>,
+    <font color="#2040A0">PER_UW7</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000e</font> <font color="#4444FF">|</font> <font color="#2040A0">STICKY_TIMEOUTS</font> <font color="#4444FF">|</font> <font color="#2040A0">MMAP_PAGE_ZERO</font>,
+    <font color="#2040A0">PER_OSF4</font> <font color="#4444FF">=</font> <font color="#FF0000">0x000f</font>,
+    <font color="#2040A0">PER_HPUX</font> <font color="#4444FF">=</font> <font color="#FF0000">0x0010</font>,
+    <font color="#2040A0">PER_MASK</font> <font color="#4444FF">=</font> <font color="#FF0000">0x00ff</font>,
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Set different ABIs (personalities).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">personality</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__persona</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/personality.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

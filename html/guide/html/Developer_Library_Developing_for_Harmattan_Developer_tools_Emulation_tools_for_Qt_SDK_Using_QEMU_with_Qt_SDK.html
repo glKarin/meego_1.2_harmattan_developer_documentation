@@ -1,0 +1,366 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using QEMU with Qt SDK</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 3, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using QEMU with Qt SDK</h1>
+<div id="bodyContent"><a id="Harmattan_emulator_.28QEMU.29_overview"></a>
+<h2><span class="mw-headline">Harmattan emulator (QEMU) overview</span></h2>
+<p>QEMU, available as a separate component for the Qt SDK, provides access to an authentic Harmattan system, and emulates the hardware of the Harmattan device. You can run and test your application in an environment similar to that of a device without actually having one. Threre are separate versions of QEMU available for each Harmattan release:</p>
+<ul>
+<li>PR1.0</li>
+<li>PR1.1</li>
+<li>PR1.2</li>
+</ul>
+<table>
+<tr>
+<td>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:351px;"><a href="../figures/QEMU.png" class="image" title="QEMU window"><img alt="" src="../figures/QEMU.png" width="349" height="600" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">QEMU window</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<p>With QEMU, you can test:</p>
+<ul>
+<li>how your application reacts to the user using hardware controls, such as power button, and touch screen</li>
+<li>how your applications look in different orientation modes</li>
+</ul>
+<p>The difference between the emulations in Qt Simulator and QEMU is that in Qt Simulator the application is compiled to the host's architecture and when run, it uses the libraries in the host. When you use QEMU, the application is compiled to the target device's architecture and when run, it uses the same libraries as the target device.</p>
+<p>QEMU supports both hardware-based OpenGL and software-based graphics acceleration. Software-based graphics acceleration is used by default. When software graphics acceleration is used, this is indicated by the (SoftGL) string at the end of the emulator window title.</p>
+<p>To switch between software rendering and hardware acceleration in Qt Creator:</p>
+<ol>
+<li>In the <b>Tools menu</b>, select <b>Options</b>.</li>
+<li>Select <b>Linux Devices</b> and open the <b>MeeGo Qemu Settings</b> tab.</li>
+<li>Select the option that you want to use and click <b>OK</b>.</li>
+</ol>
+<a id="QEMU_performance"></a>
+<h3><span class="mw-headline">QEMU performance</span></h3>
+<p>The QEMU start-up takes about 90 seconds, but varies according to your host workstation's performance. On a moderately fast workstation, the emulation performance rate of the CPU is approximately 70 per cent of the speed on the actual device. Similarly, the QEMU graphics performance also depends on the performance, the operating system, and graphics drivers of your workstation. Typically, the performance rate is between 35 and 40 per cent with hardware-based graphics acceleration and approximately 20 per cent with software-based graphics acceleration.</p>
+<a id="Supported_hardware-based_graphics_acceleration_in_QEMU"></a>
+<h4><span class="mw-headline">Supported hardware-based graphics acceleration in QEMU</span></h4>
+<p>The following table presents the display controllers supported by different operating systems.</p>
+<table class="maintable">
+<caption><b>Supported graphics acceleration in QEMU</b></caption>
+<tr>
+<th class="coltitle">OS</th>
+<th class="coltitle">OS version</th>
+<th class="coltitle">Display controller</th>
+</tr>
+<tr>
+<td rowspan="3">Windows, 32-bit</td>
+<td rowspan="3">7</td>
+<td>NVIDIA Quadro FX 770M</td>
+</tr>
+<tr>
+<td>NVIDIA Quadro FX 580</td>
+</tr>
+<tr>
+<td>Intel Q45</td>
+</tr>
+<tr>
+<td>Windows, 64-bit</td>
+<td>7</td>
+<td>NVIDIA Quadro FX 580</td>
+</tr>
+<tr>
+<td>Windows, 32-bit</td>
+<td>XP</td>
+<td>NVIDIA Quadro FX 770M</td>
+</tr>
+<tr>
+<td>Linux, 32-bit</td>
+<td>Ubuntu 11.04, Natty Narwhal</td>
+<td>NVIDIA 880M</td>
+</tr>
+<tr>
+<td rowspan="2">Linux, 64-bit</td>
+<td rowspan="2">Ubuntu 11.04, Natty Narwhal</td>
+<td>NVIDIA Quadro NVS 285</td>
+</tr>
+<tr>
+<td>NVIDIA FX 580</td>
+</tr>
+<tr>
+<td rowspan="5">Mac OS X, 64-bit</td>
+<td rowspan="3">10.6, Snow Leopard</td>
+<td>NVIDIA GeForce 8600M GT</td>
+</tr>
+<tr>
+<td>ATI Radeon HD 6750M</td>
+</tr>
+<tr>
+<td>Intel HD Graphics 3000</td>
+</tr>
+<tr>
+<td rowspan="2">10.7, Lion</td>
+<td>ATI Radeon HD 6750M</td>
+</tr>
+<tr>
+<td>Intel HD Graphics 3000</td>
+</tr>
+</table>
+<a id="Updating_Qt_SDK_with_QEMU"></a>
+<h2><span class="mw-headline">Updating Qt SDK with QEMU</span></h2>
+<p>You must update the Qt SDK with QEMU unless you have already done so in the installing phase. To update the Qt SDK with QEMU:</p>
+<ol>
+<li>Click <b>Help</b> on the Qt Creator top toolbar and select <b>Start Updater</b>. On the <b>Package manager</b> tab, you can find the QEMU from under <b>Qt SDK</b> &gt; <b>Development Tools</b> &gt; <b>Harmattan</b> &gt; <b>Harmattan Emulator</b>.</li>
+<li>Click <b>Next</b>, then click <b>Update</b>.</li>
+<li>During the update, close Qt Creator if you are prompted to. Do not close the <b>Maintain Qt SDK</b> window.</li>
+<li>After the components have been downloaded, click <b>Finish</b>.</li>
+<li>Restart Qt Creator.</li>
+</ol>
+<p>The Qt SDK has now been updated with the automatically configured QEMU target.</p>
+<a id="Checking_QEMU_configuration"></a>
+<h2><span class="mw-headline">Checking QEMU configuration</span></h2>
+<p>To verify that the QEMU configuration is correct:</p>
+<ol>
+<li>In the <b>Tools</b> menu, select <b>Options</b>.</li>
+<li>Select <b>Linux Devices</b> &gt; <b>Device Configurations</b>.</li>
+<li>In the <b>Configuration</b> field, select QEMU.</li>
+<li>Check that the settings are as follows:
+<ul>
+<li>Device type: Emulator (Qemu)</li>
+<li>Authentication type: Password</li>
+<li>Host name: localhost</li>
+<li>Username: developer</li>
+<li>Password: &lt;blank&gt;</li>
+</ul>
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:607px;"><a href="../figures/Qt_SDK_MaemoDeviceConfigurations_Emulator.png" class="image" title="Device configuration settings for emulator"><img alt="" src="../figures/Qt_SDK_MaemoDeviceConfigurations_Emulator.png" width="605" height="400" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Device configuration settings for emulator</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+</ol>
+<a id="Enabling_hardware-based_graphics_acceleration"></a>
+<h2><span class="mw-headline">Enabling hardware-based graphics acceleration</span></h2>
+<p><b>Prerequisite</b></p>
+<ul>
+<li>You have installed the display drivers on your host workstation.</li>
+</ul>
+<p>To enable hardware-based graphics acceleration:</p>
+<p>In Linux:</p>
+<ol>
+<li>In your terminal application, enter the following command:
+<dl>
+<dd>
+<pre>
+echo &quot;export  DGLES2_BACKEND=glx&quot; &gt;&gt; ~/.profile
+</pre></dd>
+</dl>
+</li>
+<li>Restart your host workstation.</li>
+</ol>
+<p>In Windows:</p>
+<ol>
+<li>Start <b>Control Panel</b>.</li>
+<li>Go to <b>System</b> &gt; <b>Advanced system settings</b>.</li>
+<li>Select the <b>Advanced</b> tab and click <b>Environment Variables</b>.</li>
+<li>Under the <b>System variables</b> list, click <b>New...</b>.</li>
+<li>To add a new system variable:
+<ol>
+<li>Set <b>Variable name</b> as <i>DGLES2_BACKEND</i>.</li>
+<li>Set <b>Variable value</b> as <i>wgl</i>.</li>
+</ol>
+</li>
+<li>Click <b>OK</b> &gt; <b>OK</b> &gt; <b>OK</b>.</li>
+<li>Restart your host workstation.</li>
+</ol>
+<a id="Starting_QEMU"></a>
+<h2><span class="mw-headline">Starting QEMU</span></h2>
+<p>To run your application in QEMU:</p>
+<ol>
+<li><a href="/docs/library/html/guide/html/Developer_Library_Getting_started_with_Harmattan_using_Qt_SDK_Creating_and_running_a_Hello_World_application_with_Qt_SDK.html#Configuring_Hello_World_for_running_in_Harmattan_emulator_or_device" title="Developer Library/Getting started with Harmattan using Qt SDK/Creating and running a Hello World application with Qt SDK">Configure your application for the emulator</a>.</li>
+<li><a href="/docs/library/html/guide/html/Developer_Library_Getting_started_with_Harmattan_using_Qt_SDK_Creating_and_running_a_Hello_World_application_with_Qt_SDK.html#Running_Hello_World_in_Harmattan_emulator" title="Developer Library/Getting started with Harmattan using Qt SDK/Creating and running a Hello World application with Qt SDK">Run your application in the emulator</a>.</li>
+</ol>
+<p><b>Note:</b> If you are switching between QEMU versions, for example from QEMU PR1.1 to QEMU PR1.2, the running QEMU version must be <a href="#Closing_QEMU" title="">closed</a>. There cannot be two different instances running at the same time.</p>
+<a id="Using_QEMU_with_mouse_and_keyboard"></a>
+<h2><span class="mw-headline">Using QEMU with mouse and keyboard</span></h2>
+<p><b>Root console</b></p>
+<ul>
+<li>To access the root console of the platform, use the keyboard shortcut Ctrl + Alt + 3.</li>
+</ul>
+<p><b>Note:</b> Keyboard settings in the root console do not emulate the device keyboard. Instead, the normal computer keyboard settings are used.</p>
+<ul>
+<li>To return to the Harmattan GUI from root console, use the keyboard shortcut Ctrl + Alt + 1.</li>
+</ul>
+<p><b>Touch screen</b></p>
+<ul>
+<li>To emulate touch-screen use, click the desired place on the emulator with the left mouse button.</li>
+</ul>
+<a id="Emulating_device_keys_with_the_computer_keyboard"></a>
+<h3><span class="mw-headline">Emulating device keys with the computer keyboard</span></h3>
+<p>The following table summarises how to emulate device keys or functionalities using computer keys.</p>
+<table class="maintable">
+<caption><b>Key mapping between device and computer keyboard</b></caption>
+<tr>
+<th class="coltitle">Device key or functionality</th>
+<th class="coltitle">Computer key or shortkey</th>
+</tr>
+<tr>
+<td>
+<ul>
+<li>Alphabet keys</li>
+<li>comma (,)</li>
+<li>Period (.)</li>
+<li>Space</li>
+<li>Arrow keys</li>
+<li>Enter</li>
+<li>Backspace</li>
+</ul>
+</td>
+<td>Respective keys on the computer keyboard</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Shift key</td>
+</tr>
+<tr>
+<td>Ctrl</td>
+<td>Ctrl key</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Alt key</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Esc</td>
+</tr>
+<tr>
+<td>Keypad slider open/close</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>Camera focus</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>Camera take picture</td>
+<td>F5
+<p><b>Note</b>: The actual camera functionality is not emulated.</p>
+</td>
+</tr>
+<tr>
+<td>Volume down</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>Volume up</td>
+<td>F8</td>
+</tr>
+<tr>
+<td>Accelerometer X axis, negative</td>
+<td>1 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>Accelerometer X axis, positive</td>
+<td>2 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>Accelerometer Z axis, negative</td>
+<td>4 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>Accelerometer Z axis, positive</td>
+<td>5 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>Accelerometer Y axis, negative</td>
+<td>7 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>Accelerometer Y axis, positive</td>
+<td>8 (in the numeric keypad)</td>
+</tr>
+</table>
+<p><br />
+<b>Note:</b> One push of the accelerometer key turns the acceleration 50%.</p>
+<a id="Closing_QEMU"></a>
+<h2><span class="mw-headline">Closing QEMU</span></h2>
+<p>To close QEMU, click the X at the top right corner of the device emulator view. The emulator reads this as a press of the power button and displays the text "Shutting down" in the emulator window title pane. The emulator closes shortly after this.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>mtio.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* 
+ * linux/mtio.h header file for Linux. Written by H. Bergman
+ *
+ * Modified for special ioctls provided by zftape in September 1997
+ * by C.-J. Heine.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LINUX_MTIO_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_MTIO_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/ioctl.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * Structures and definitions for mag tape io control commands
+ */</font>
+
+<font color="#444444">/* structure for MTIOCTOP - mag tape op command */</font>
+<strong>struct</strong> <font color="#2040A0">mtop</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>short</strong>  <font color="#2040A0">mt_op</font><font color="#4444FF">;</font>         <font color="#444444">/* operations defined below */</font>
+        <strong>int</strong>    <font color="#2040A0">mt_count</font><font color="#4444FF">;</font>      <font color="#444444">/* how many of them */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Magnetic Tape operations [Not all operations supported by all drivers]: */</font>
+<font color="#0000FF"><strong>#define MTRESET 0<font color="#444444">    /* +reset drive in case of problems */</font></strong></font>
+<font color="#0000FF"><strong>#define MTFSF      1       /* forward space over FileMark,</strong></font>
+                         <font color="#4444FF">*</font> <font color="#2040A0">position</font> <font color="#2040A0">at</font> <font color="#2040A0">first</font> <font color="#2040A0">record</font> <font color="#2040A0">of</font> <font color="#2040A0">next</font> <font color="#2040A0">file</font> 
+                         <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define MTBSF      2<font color="#444444"> /* backward space FileMark (position before FM) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTFSR      3<font color="#444444"> /* forward space record */</font></strong></font>
+<font color="#0000FF"><strong>#define MTBSR      4<font color="#444444"> /* backward space record */</font></strong></font>
+<font color="#0000FF"><strong>#define MTWEOF     5<font color="#444444"> /* write an end-of-file record (mark) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTREW      6<font color="#444444"> /* rewind */</font></strong></font>
+<font color="#0000FF"><strong>#define MTOFFL     7<font color="#444444"> /* rewind and put the drive offline (eject?) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTNOP      8<font color="#444444"> /* no op, set status only (read with MTIOCGET) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTRETEN 9<font color="#444444">    /* retension tape */</font></strong></font>
+<font color="#0000FF"><strong>#define MTBSFM     10<font color="#444444">        /* +backward space FileMark, position at FM */</font></strong></font>
+<font color="#0000FF"><strong>#define MTFSFM  11<font color="#444444">   /* +forward space FileMark, position at FM */</font></strong></font>
+<font color="#0000FF"><strong>#define MTEOM      12      /* goto end of recorded media (for appending files).</strong></font>
+                         <font color="#4444FF">*</font> <font color="#2040A0">MTEOM</font> <font color="#2040A0">positions</font> <font color="#2040A0">after</font> <font color="#2040A0">the</font> <font color="#2040A0">last</font> <font color="#2040A0">FM</font>, <font color="#2040A0">ready</font> <strong>for</strong>
+                         <font color="#4444FF">*</font> <font color="#2040A0">appending</font> <font color="#2040A0">another</font> <font color="#2040A0">file</font>.
+                         <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define MTERASE 13<font color="#444444">   /* erase tape -- be careful! */</font></strong></font>
+
+<font color="#0000FF"><strong>#define MTRAS1  14<font color="#444444">   /* run self test 1 (nondestructive) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTRAS2     15<font color="#444444">        /* run self test 2 (destructive) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTRAS3  16<font color="#444444">   /* reserved for self test 3 */</font></strong></font>
+
+<font color="#0000FF"><strong>#define MTSETBLK 20<font color="#444444">  /* set block length (SCSI) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTSETDENSITY 21<font color="#444444">      /* set tape density (SCSI) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTSEEK     22<font color="#444444">        /* seek to block (Tandberg, etc.) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTTELL     23<font color="#444444">        /* tell block (Tandberg, etc.) */</font></strong></font>
+<font color="#0000FF"><strong>#define MTSETDRVBUFFER 24<font color="#444444"> /* set the drive buffering according to SCSI-2 */</font></strong></font>
+                        <font color="#444444">/* ordinary buffered operation with code 1 */</font>
+<font color="#0000FF"><strong>#define MTFSS      25<font color="#444444">        /* space forward over setmarks */</font></strong></font>
+<font color="#0000FF"><strong>#define MTBSS      26<font color="#444444">        /* space backward over setmarks */</font></strong></font>
+<font color="#0000FF"><strong>#define MTWSM      27<font color="#444444">        /* write setmarks */</font></strong></font>
+
+<font color="#0000FF"><strong>#define MTLOCK  28<font color="#444444">   /* lock the drive door */</font></strong></font>
+<font color="#0000FF"><strong>#define MTUNLOCK 29<font color="#444444">  /* unlock the drive door */</font></strong></font>
+<font color="#0000FF"><strong>#define MTLOAD  30<font color="#444444">   /* execute the SCSI load command */</font></strong></font>
+<font color="#0000FF"><strong>#define MTUNLOAD 31<font color="#444444">  /* execute the SCSI unload command */</font></strong></font>
+<font color="#0000FF"><strong>#define MTCOMPRESSION 3<font color="#444444">2/* control compression with SCSI mode page 15 */</font></strong></font>
+<font color="#0000FF"><strong>#define MTSETPART 33<font color="#444444"> /* Change the active tape partition */</font></strong></font>
+<font color="#0000FF"><strong>#define MTMKPART  34<font color="#444444"> /* Format the tape with one or two partitions */</font></strong></font>
+
+<font color="#444444">/* structure for MTIOCGET - mag tape get status command */</font>
+
+<strong>struct</strong> <font color="#2040A0">mtget</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>long</strong>   <font color="#2040A0">mt_type</font><font color="#4444FF">;</font>       <font color="#444444">/* type of magtape device */</font>
+        <strong>long</strong>   <font color="#2040A0">mt_resid</font><font color="#4444FF">;</font>      <font color="#444444">/* residual count: (not sure)
+                                 *      number of bytes ignored, or
+                                 *      number of files not skipped, or
+                                 *      number of records not skipped.
+                                 */</font>
+        <font color="#444444">/* the following registers are device dependent */</font>
+        <strong>long</strong>   <font color="#2040A0">mt_dsreg</font><font color="#4444FF">;</font>      <font color="#444444">/* status register */</font>
+        <strong>long</strong>   <font color="#2040A0">mt_gstat</font><font color="#4444FF">;</font>      <font color="#444444">/* generic (device independent) status */</font>
+        <strong>long</strong>   <font color="#2040A0">mt_erreg</font><font color="#4444FF">;</font>      <font color="#444444">/* error register */</font>
+        <font color="#444444">/* The next two fields are not always used */</font>
+        <font color="#2040A0">__kernel_daddr_t</font> <font color="#2040A0">mt_fileno</font><font color="#4444FF">;</font>       <font color="#444444">/* number of current file on tape */</font>
+        <font color="#2040A0">__kernel_daddr_t</font> <font color="#2040A0">mt_blkno</font><font color="#4444FF">;</font>        <font color="#444444">/* current block number */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+
+<font color="#444444">/*
+ * Constants for mt_type. Not all of these are supported,
+ * and these are not all of the ones that are supported.
+ */</font>
+<font color="#0000FF"><strong>#define MT_ISUNKNOWN               0x01</strong></font>
+<font color="#0000FF"><strong>#define MT_ISQIC02         0x02<font color="#444444">      /* Generic QIC-02 tape streamer */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISWT5150                0x03<font color="#444444">      /* Wangtek 5150EQ, QIC-150, QIC-02 */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISARCHIVE_5945L2        0x04<font color="#444444">      /* Archive 5945L-2, QIC-24, QIC-02? */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISCMSJ500               0x05<font color="#444444">      /* CMS Jumbo 500 (QIC-02?) */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISTDC3610               0x06<font color="#444444">      /* Tandberg 6310, QIC-24 */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISARCHIVE_VP60I 0x07<font color="#444444">      /* Archive VP60i, QIC-02 */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISARCHIVE_2150L 0x08<font color="#444444">      /* Archive Viper 2150L */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISARCHIVE_2060L 0x09<font color="#444444">      /* Archive Viper 2060L */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISARCHIVESC499  0x0A<font color="#444444">      /* Archive SC-499 QIC-36 controller */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISQIC02_ALL_FEATURES    0x0F<font color="#444444">      /* Generic QIC-02 with all features */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISWT5099EEN24   0x11<font color="#444444">      /* Wangtek 5099-een24, 60MB, QIC-24 */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISTEAC_MT2ST            0x12<font color="#444444">      /* Teac MT-2ST 155mb drive, Teac DC-1 card (Wangtek type) */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISEVEREX_FT40A  0x32<font color="#444444">      /* Everex FT40A (QIC-40) */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISDDS1          0x51<font color="#444444">      /* DDS device without partitions */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISDDS2          0x52<font color="#444444">      /* DDS device with partitions */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISONSTREAM_SC        0x61   /* OnStream SCSI tape drives (SC-x0)</strong></font>
+                                          <font color="#2040A0">and</font> <font color="#2040A0">SCSI</font> <font color="#2040A0">emulated</font> <font color="#4444FF">(</font><font color="#2040A0">DI</font>, <font color="#2040A0">DP</font>, <font color="#2040A0">USB</font><font color="#4444FF">)</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define MT_ISSCSI1         0x71<font color="#444444">      /* Generic ANSI SCSI-1 tape unit */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISSCSI2         0x72<font color="#444444">      /* Generic ANSI SCSI-2 tape unit */</font></strong></font>
+
+<font color="#444444">/* QIC-40/80/3010/3020 ftape supported drives.
+ * 20bit vendor ID + 0x800000 (see ftape-vendors.h)
+ */</font>
+<font color="#0000FF"><strong>#define MT_ISFTAPE_UNKNOWN 0x800000<font color="#444444"> /* obsolete */</font></strong></font>
+<font color="#0000FF"><strong>#define MT_ISFTAPE_FLAG    0x800000</strong></font>
+
+
+<font color="#444444">/* structure for MTIOCPOS - mag tape get position command */</font>
+
+<strong>struct</strong> <font color="#2040A0">mtpos</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>long</strong>   <font color="#2040A0">mt_blkno</font><font color="#4444FF">;</font>      <font color="#444444">/* current block number */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* mag tape io control commands */</font>
+<font color="#0000FF"><strong>#define    MTIOCTOP        _IOW('m', 1, struct mtop)<font color="#444444"> /* do a mag tape op */</font></strong></font>
+<font color="#0000FF"><strong>#define    MTIOCGET        _IOR('m', 2, struct mtget)<font color="#444444">        /* get tape status */</font></strong></font>
+<font color="#0000FF"><strong>#define    MTIOCPOS        _IOR('m', 3, struct mtpos)<font color="#444444">        /* get tape position */</font></strong></font>
+
+
+<font color="#444444">/* Generic Mag Tape (device independent) status macros for examining
+ * mt_gstat -- HP-UX compatible.
+ * There is room for more generic status bits here, but I don't
+ * know which of them are reserved. At least three or so should
+ * be added to make this really useful.
+ */</font>
+<font color="#0000FF"><strong>#define GMT_EOF(x)              ((x) &amp; 0x80000000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_BOT(x)              ((x) &amp; 0x40000000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_EOT(x)              ((x) &amp; 0x20000000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_SM(x)               ((x) &amp; 0x10000000) <font color="#444444"> /* DDS setmark */</font></strong></font>
+<font color="#0000FF"><strong>#define GMT_EOD(x)              ((x) &amp; 0x08000000) <font color="#444444"> /* DDS EOD */</font></strong></font>
+<font color="#0000FF"><strong>#define GMT_WR_PROT(x)          ((x) &amp; 0x04000000)</strong></font>
+<font color="#444444">/* #define GMT_ ?                 ((x) &amp; 0x02000000) */</font>
+<font color="#0000FF"><strong>#define GMT_ONLINE(x)           ((x) &amp; 0x01000000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_D_6250(x)           ((x) &amp; 0x00800000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_D_1600(x)           ((x) &amp; 0x00400000)</strong></font>
+<font color="#0000FF"><strong>#define GMT_D_800(x)            ((x) &amp; 0x00200000)</strong></font>
+<font color="#444444">/* #define GMT_ ?                 ((x) &amp; 0x00100000) */</font>
+<font color="#444444">/* #define GMT_ ?                 ((x) &amp; 0x00080000) */</font>
+<font color="#0000FF"><strong>#define GMT_DR_OPEN(x)          ((x) &amp; 0x00040000) <font color="#444444"> /* door open (no tape) */</font></strong></font>
+<font color="#444444">/* #define GMT_ ?                 ((x) &amp; 0x00020000) */</font>
+<font color="#0000FF"><strong>#define GMT_IM_REP_EN(x)        ((x) &amp; 0x00010000) <font color="#444444"> /* immediate report mode */</font></strong></font>
+<font color="#0000FF"><strong>#define GMT_CLN(x)              ((x) &amp; 0x00008000) <font color="#444444"> /* cleaning requested */</font></strong></font>
+<font color="#444444">/* 15 generic status bits unused */</font>
+
+
+<font color="#444444">/* SCSI-tape specific definitions */</font>
+<font color="#444444">/* Bitfield shifts in the status  */</font>
+<font color="#0000FF"><strong>#define MT_ST_BLKSIZE_SHIFT        0</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_BLKSIZE_MASK 0xffffff</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DENSITY_SHIFT        24</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DENSITY_MASK 0xff000000</strong></font>
+
+<font color="#0000FF"><strong>#define MT_ST_SOFTERR_SHIFT        0</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SOFTERR_MASK 0xffff</strong></font>
+
+<font color="#444444">/* Bitfields for the MTSETDRVBUFFER ioctl */</font>
+<font color="#0000FF"><strong>#define MT_ST_OPTIONS              0xf0000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_BOOLEANS             0x10000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SETBOOLEANS  0x30000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_CLEARBOOLEANS        0x40000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_WRITE_THRESHOLD      0x20000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_BLKSIZE  0x50000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_OPTIONS  0x60000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_TIMEOUTS             0x70000000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SET_TIMEOUT  (MT_ST_TIMEOUTS | 0x000000)</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SET_LONG_TIMEOUT     (MT_ST_TIMEOUTS | 0x100000)</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SET_CLN              0x80000000</strong></font>
+
+<font color="#0000FF"><strong>#define MT_ST_BUFFER_WRITES        0x1</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_ASYNC_WRITES 0x2</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_READ_AHEAD   0x4</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEBUGGING            0x8</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_TWO_FM               0x10</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_FAST_MTEOM   0x20</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_AUTO_LOCK            0x40</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_WRITES   0x80</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_CAN_BSR              0x100</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_NO_BLKLIMS   0x200</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_CAN_PARTITIONS    0x400</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SCSI2LOGICAL      0x800</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SYSV              0x1000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_NOWAIT            0x2000</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_SILI         0x4000</strong></font>
+
+<font color="#444444">/* The mode parameters to be controlled. Parameter chosen with bits 20-28 */</font>
+<font color="#0000FF"><strong>#define MT_ST_CLEAR_DEFAULT        0xfffff</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_DENSITY  (MT_ST_DEF_OPTIONS | 0x100000)</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_COMPRESSION      (MT_ST_DEF_OPTIONS | 0x200000)</strong></font>
+<font color="#0000FF"><strong>#define MT_ST_DEF_DRVBUFFER        (MT_ST_DEF_OPTIONS | 0x300000)</strong></font>
+
+<font color="#444444">/* The offset for the arguments for the special HP changer load command. */</font>
+<font color="#0000FF"><strong>#define MT_ST_HPLOADER_OFFSET 10000</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _LINUX_MTIO_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

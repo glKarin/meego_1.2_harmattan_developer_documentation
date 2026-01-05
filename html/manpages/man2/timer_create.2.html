@@ -1,0 +1,324 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of TIMER_CREATE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 6, 3], [0, 1, 1, 0, 6, 3], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>TIMER_CREATE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+timer_create - create a POSIX per-process timer <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/time.html">time.h</a>&gt;</b>
+
+<b>int timer_create(clockid_t </b><i>clockid</i><b>, struct sigevent *</b><i>evp</i><b>,</b>
+<b>                 timer_t *</b><i>timerid</i><b>);</b>
+</pre>
+<p>Link with <i>-lrt</i>.</p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>timer_create</b>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>timer_create</b>() creates a new per-process interval timer. The ID of the new timer is returned in the buffer pointed to by <i>timerid</i>, which must be a non-NULL pointer. This ID is unique within the process, until the timer is deleted. The new timer is initially disarmed.
+<p>The <i>clockid</i> argument specifies the clock that the new timer uses to measure time. It can be specified as one of the following values:</p>
+<dl compact="compact">
+<dt><b>CLOCK_REALTIME</b></dt>
+<dd>A settable system-wide real-time clock.</dd>
+<dt><b>CLOCK_MONOTONIC</b></dt>
+<dd>A nonsettable monotonically increasing clock that measures time from some unspecified point in the past that does not change after system startup.</dd>
+<dt><b>CLOCK_PROCESS_CPUTIME_ID</b> (since Linux 2.6.12)</dt>
+<dd>A clock that measures (user and system) CPU time consumed by (all of the threads in) the calling process.</dd>
+<dt><b>CLOCK_THREAD_CPUTIME_ID</b> (since Linux 2.6.12)</dt>
+<dd>A clock that measures (user and system) CPU time consumed by the calling thread.</dd>
+</dl>
+<p>As well as the above values, <i>clockid</i> can be specified as the <i>clockid</i> returned by a call to <b><a href="../man3/clock_getcpuclockid.3.html">clock_getcpuclockid</a></b>(3) or <b><a href="../man3/pthread_getcpuclockid.3.html">pthread_getcpuclockid</a></b>(3).</p>
+<p>The <i>evp</i> argument points to a <i>sigevent</i> structure that specifies how the caller should be notified when the timer expires. For the definition and general details of this structure, see <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7).</p>
+<p>The <i>evp.sigev_notify</i> field can have the following values:</p>
+<dl compact="compact">
+<dt><b>SIGEV_NONE</b></dt>
+<dd>Don't asynchronously notify when the timer expires. Progress of the timer can be monitored using <b><a href="../man2/timer_gettime.2.html">timer_gettime</a></b>(2).</dd>
+<dt><b>SIGEV_SIGNAL</b></dt>
+<dd>Upon timer expiration, generate the signal <i>sigev_signo</i> for the process. See <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) for general details. The <i>si_code</i> field of the <i>siginfo_t</i> structure will be set to <b>SI_TIMER</b>. At any point in time, at most one signal is queued to the process for a given timer; see <b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2) for more details.</dd>
+<dt><b>SIGEV_THREAD</b></dt>
+<dd>Upon timer expiration, invoke <i>sigev_notify_function</i> as if it were the start function of a new thread. See <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) for details.</dd>
+<dt><b>SIGEV_THREAD_ID</b> (Linux-specific)</dt>
+<dd>As for <b>SIGEV_SIGNAL</b>, but the signal is targeted at the thread whose ID is given in <i>sigev_notify_thread_id</i>, which must be a thread in the same process as the caller. The <i>sigev_notify_thread_id</i> field specifies a kernel thread ID, that is, the value returned by <b><a href="../man2/clone.2.html">clone</a></b>(2) or <b><a href="../man2/gettid.2.html">gettid</a></b>(2). This flag is only intended for use by threading libraries.</dd>
+</dl>
+<p>Specifying <i>evp</i> as NULL is equivalent to specifying a pointer to a <i>sigevent</i> structure in which <i>sigev_notify</i> is <b>SIGEV_SIGNAL</b>, <i>sigev_signo</i> is <b>SIGALRM</b>, and <i>sigev_value.sival_int</i> is the timer ID. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>timer_create</b>() returns 0, and the ID of the new timer is placed in <i>*timerid</i>. On failure, -1 is returned, and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EAGAIN</b></dt>
+<dd>Temporary error during kernel allocation of timer structures.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Clock ID, <i>sigev_notify</i>, <i>sigev_signo</i>, or <i>sigev_notify_thread_id</i> is invalid.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Could not allocate memory.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+This system call is available since Linux 2.6. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001 <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+A program may create multiple interval timers using <b>timer_create</b>().
+<p>Timers are not inherited by the child of a <b><a href="../man2/fork.2.html">fork</a></b>(2), and are disarmed and deleted during an <b><a href="../man2/execve.2.html">execve</a></b>(2).</p>
+<p>The kernel preallocates a &quot;queued real-time signal&quot; for each timer created using <b>timer_create</b>(). Consequently, the number of timers is limited by the <b>RLIMIT_SIGPENDING</b> resource limit (see <b><a href="../man2/setrlimit.2.html">setrlimit</a></b>(2)).</p>
+<p>The timers created by <b>timer_create</b>() are commonly known as &quot;POSIX (interval) timers&quot;. The POSIX timers API consists of the following interfaces:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd><b>timer_create</b>(): Create a timer.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/timer_settime.2.html">timer_settime</a></b>(2): Arm (start) or disarm (stop) a timer.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/timer_gettime.2.html">timer_gettime</a></b>(2): Fetch the time remaining until the next expiration of a timer, along with the interval setting of the timer.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2): Return the overrun count for the last timer expiration.</dd>
+<dt>*</dt>
+<dd><b><a href="../man2/timer_delete.2.html">timer_delete</a></b>(2): Disarm and delete a timer.</dd>
+</dl>
+<p>Part of the implementation of the POSIX timers API is provided by glibc. In particular:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>The functionality for <b>SIGEV_THREAD</b> is implemented within glibc, rather than the kernel.</dd>
+<dt>*</dt>
+<dd>The timer IDs presented at user level are maintained by glibc, which maps these IDs to the timer IDs employed by the kernel.</dd>
+</dl>
+<p>The POSIX timers system calls first appeared in Linux 2.6. Prior to this, glibc provided an incomplete userspace implementation (<b>CLOCK_REALTIME</b> timers only) using POSIX threads, and current glibc falls back to this implementation on systems running pre-2.6 Linux kernels. <a id="lbAJ">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+The program below takes two arguments: a sleep period in seconds, and a timer frequency in nanoseconds. The program establishes a handler for the signal it uses for the timer, blocks that signal, creates and arms a timer that expires with the given frequency, sleeps for the specified number of seconds, and then unblocks the timer signal. Assuming that the timer expired at least once while the program slept, the signal handler will be invoked, and the handler displays some information about the timer notification. The program terminates after one invocation of the signal handler.
+<p>In the following example run, the program sleeps for 1 second, after creating a timer that has a frequency of 100 nanoseconds. By the time the signal is unblocked and delivered, there have been around ten million overruns.</p>
+<pre>
+
+$ <b>./a.out 1 10</b>
+Establishing handler for signal 34
+Blocking signal 34
+timer ID is 0x804c008
+Sleeping for 1 seconds
+Unblocking signal 34
+Caught signal 34
+    sival_ptr = 0xbfb174f4;     *sival_ptr = 0x804c008
+    overrun count = 10004886
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h3>Program Source</h3>
+<pre>
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;
+#include &lt;<a href="../headers/time.html">time.h</a>&gt;
+
+#define CLOCKID CLOCK_REALTIME
+#define SIG SIGRTMIN
+
+#define errExit(msg)    do { perror(msg); exit(EXIT_FAILURE); \
+                        } while (0)
+
+static void
+print_siginfo(siginfo_t *si)
+{
+    timer_t *tidp;
+    int or;
+
+    tidp = si-&gt;si_value.sival_ptr;
+
+    printf(&quot;    sival_ptr = %p; &quot;, si-&gt;si_value.sival_ptr);
+    printf(&quot;    *sival_ptr = 0x%lx\n&quot;, (long) *tidp);
+
+    or = timer_getoverrun(*tidp);
+    if (or == -1)
+        errExit(&quot;timer_getoverrun&quot;);
+    else
+        printf(&quot;    overrun count = %d\n&quot;, or);
+}
+
+static void
+handler(int sig, siginfo_t *si, void *uc)
+{
+    /* Note: calling printf() from a signal handler is not
+       strictly correct, since printf() is not async-signal-safe;
+       see <a href="../man7/signal.7.html">signal</a>(7) */
+
+    printf(&quot;Caught signal %d\n&quot;, sig);
+    print_siginfo(si);
+    signal(sig, SIG_IGN);
+}
+
+int
+main(int argc, char *argv[])
+{
+    timer_t timerid;
+    struct sigevent sev;
+    struct itimerspec its;
+    long long freq_nanosecs;
+    sigset_t mask;
+    struct sigaction sa;
+
+    if (argc != 3) {
+        fprintf(stderr, &quot;Usage: %s &lt;sleep-secs&gt; &lt;freq-nanosecs&gt;\n&quot;,
+                argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    /* Establish handler for timer signal */
+
+    printf(&quot;Establishing handler for signal %d\n&quot;, SIG);
+    sa.sa_flags = SA_SIGINFO;
+    sa.sa_sigaction = handler;
+    sigemptyset(&amp;sa.sa_mask);
+    if (sigaction(SIG, &amp;sa, NULL) == -1)
+        errExit(&quot;sigaction&quot;);
+
+    /* Block timer signal temporarily */
+
+    printf(&quot;Blocking signal %d\n&quot;, SIG);
+    sigemptyset(&amp;mask);
+    sigaddset(&amp;mask, SIG);
+    if (sigprocmask(SIG_SETMASK, &amp;mask, NULL) == -1)
+        errExit(&quot;sigprocmask&quot;);
+
+    /* Create the timer */
+
+    sev.sigev_notify = SIGEV_SIGNAL;
+    sev.sigev_signo = SIG;
+    sev.sigev_value.sival_ptr = &amp;timerid;
+    if (timer_create(CLOCKID, &amp;sev, &amp;timerid) == -1)
+        errExit(&quot;timer_create&quot;);
+
+    printf(&quot;timer ID is 0x%lx\n&quot;, (long) timerid);
+
+    /* Start the timer */
+
+    freq_nanosecs = atoll(argv[2]);
+    its.it_value.tv_sec = freq_nanosecs / 1000000000;
+    its.it_value.tv_nsec = freq_nanosecs % 1000000000;
+    its.it_interval.tv_sec = its.it_value.tv_sec;
+    its.it_interval.tv_nsec = its.it_value.tv_nsec;
+
+    if (timer_settime(timerid, 0, &amp;its, NULL) == -1)
+         errExit(&quot;timer_settime&quot;);
+
+    /* Sleep for a while; meanwhile, the timer may expire
+       multiple times */
+
+    printf(&quot;Sleeping for %d seconds\n&quot;, atoi(argv[1]));
+    sleep(atoi(argv[1]));
+
+    /* Unlock the timer signal, so that timer notification
+       can be delivered */
+
+    printf(&quot;Unblocking signal %d\n&quot;, SIG);
+    if (sigprocmask(SIG_UNBLOCK, &amp;mask, NULL) == -1)
+        errExit(&quot;sigprocmask&quot;);
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAL">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/clock_gettime.2.html">clock_gettime</a></b>(2), <b><a href="../man2/setitimer.2.html">setitimer</a></b>(2), <b><a href="../man2/timer_delete.2.html">timer_delete</a></b>(2), <b><a href="../man2/timer_settime.2.html">timer_settime</a></b>(2), <b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2), <b><a href="../man2/timerfd_create.2.html">timerfd_create</a></b>(2), <b><a href="../man3/clock_getcpuclockid.3.html">clock_getcpuclockid</a></b>(3), <b><a href="../man3/pthread_getcpuclockid.3.html">pthread_getcpuclockid</a></b>(3), <b><a href="../man7/pthreads.7.html">pthreads</a></b>(7), <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7), <b><a href="../man7/signal.7.html">signal</a></b>(7), <b><a href="../man7/time.7.html">time</a></b>(7) <a id="lbAM">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAK">Program Source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAL">SEE ALSO</a></dt>
+<dt><a href="#lbAM">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

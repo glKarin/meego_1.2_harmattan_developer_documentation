@@ -1,0 +1,472 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glPointSize</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 71], [0, 0, 2, 71], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glPointSize"><a id="glPointSize" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glPointSize — specify the diameter of rasterized points</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glPointSize</b>(</code></td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">size</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glPointSizex</b>(</code></td>
+<td rowspan="1" colspan="1">GLfixed <var class="pdparam">size</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>size</code></em></span></dt>
+<dd>
+<p>Specifies the diameter of rasterized points. The initial value is 1.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glPointSize</code> specifies the rasterized diameter of both aliased and antialiased points. Using a point size other than 1 has different effects, depending on whether point antialiasing is enabled. To enable and disable point antialiasing, call <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a> and <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDisable</span></span></a> with argument <code class="constant">GL_POINT_SMOOTH</code>. Point antialiasing is initially disabled.</p>
+<p>If point antialiasing is disabled, the actual size is determined by rounding the supplied size to the nearest integer. (If the rounding results in the value 0, it is as if the point size were 1.) If the rounded size is odd, then the center point <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id337938" class="mrow"><span id="id337942L">(</span><span id="id337942M"><span class="mi1">x</span><span id="id337943X1">,</span><span class="mi1">y</span></span><span id="id337942R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id337942M.offsetHeight;
+mrowStretch(id337942L,"æ","ç","ç","è");
+mrowStretch(id337942R,"ö","÷","÷","ø");
+//]]>
+</script></span> of the pixel fragment that represents the point is computed as</p>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id337954" class="mrow"><span id="id337958L">(</span><span id="id337958M"><span id="id337960" class="mrow"><span id="id337962" class="mo">[</span><span><span class="mi1">x</span></span><sub><span class="mi1">w</span></sub><span id="id337972" class="mo">]</span><span id="id337975" class="mo">+</span></span></span></span>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid337978" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid337978" class="mfracb">
+<td><span class="mn">2</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid337978.offsetHeight >  bid337978.offsetHeight ) bid337978.style.setExpression("height",aid337978.offsetHeight );
+else aid337978.style.setExpression("height",bid337978.offsetHeight );
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+var mrowH = id337960.offsetHeight;
+
+mrowStretch(id337962,"é","ê","ê","ë");
+mrowStretch(id337972,"ù","ú","ú","û");
+//]]>
+</script><span id="id337960X1">,</span><span id="id337985" class="mrow"><span id="id337988" class="mo">[</span><span><span class="mi1">y</span></span><sub><span class="mi1">w</span></sub><span id="id337997" class="mo">]</span><span id="id338000" class="mo">+</span></span>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid338004" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid338004" class="mfracb">
+<td><span class="mn">2</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid338004.offsetHeight >  bid338004.offsetHeight ) bid338004.style.setExpression("height",aid338004.offsetHeight );
+else aid338004.style.setExpression("height",bid338004.offsetHeight );
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+var mrowH = id337985.offsetHeight;
+
+mrowStretch(id337988,"é","ê","ê","ë");
+mrowStretch(id337997,"ù","ú","ú","û");
+//]]>
+</script><span id="id337958R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id337958M.offsetHeight;
+mrowStretch(id337958L,"æ","ç","ç","è");
+mrowStretch(id337958R,"ö","÷","÷","ø");
+//]]>
+</script></div>
+<p>where <em class="replaceable"><code>w</code></em> subscripts indicate window coordinates. All pixels that lie within the square grid of the rounded size centered at <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id338022" class="mrow"><span id="id338026L">(</span><span id="id338026M"><span class="mi1">x</span><span id="id338027X1">,</span><span class="mi1">y</span></span><span id="id338026R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338026M.offsetHeight;
+mrowStretch(id338026L,"æ","ç","ç","è");
+mrowStretch(id338026R,"ö","÷","÷","ø");
+//]]>
+</script></span> make up the fragment. If the size is even, the center point is</p>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id338037" class="mrow"><span id="id338041L">(</span><span id="id338041M"><span id="id338044" class="mrow"><span id="id338046" class="mo">[</span><span><span class="mi1">x</span></span><sub><span class="mi1">w</span></sub><span id="id338055" class="mo">+</span></span></span></span>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid338058" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid338058" class="mfracb">
+<td><span class="mn">2</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid338058.offsetHeight >  bid338058.offsetHeight ) bid338058.style.setExpression("height",aid338058.offsetHeight );
+else aid338058.style.setExpression("height",bid338058.offsetHeight );
+//]]>
+</script><span id="id338065" class="mo">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338044.offsetHeight;
+
+mrowStretch(id338046,"é","ê","ê","ë");
+mrowStretch(id338065,"ù","ú","ú","û");
+//]]>
+</script><span id="id338044X1">,</span><span id="id338069" class="mrow"><span id="id338071" class="mo">[</span><span><span class="mi1">y</span></span><sub><span class="mi1">w</span></sub><span id="id338081" class="mo">+</span></span>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid338084" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid338084" class="mfracb">
+<td><span class="mn">2</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid338084.offsetHeight >  bid338084.offsetHeight ) bid338084.style.setExpression("height",aid338084.offsetHeight );
+else aid338084.style.setExpression("height",bid338084.offsetHeight );
+//]]>
+</script><span id="id338090" class="mo">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338069.offsetHeight;
+
+mrowStretch(id338071,"é","ê","ê","ë");
+mrowStretch(id338090,"ù","ú","ú","û");
+//]]>
+</script><span id="id338041R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338041M.offsetHeight;
+mrowStretch(id338041L,"æ","ç","ç","è");
+mrowStretch(id338041R,"ö","÷","÷","ø");
+//]]>
+</script></div>
+<p>and the rasterized fragment's centers are the half-integer window coordinates within the square of the rounded size centered at <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id338099" class="mrow"><span id="id338104L">(</span><span id="id338104M"><span class="mi1">x</span><span id="id338105X1">,</span><span class="mi1">y</span></span><span id="id338104R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338104M.offsetHeight;
+mrowStretch(id338104L,"æ","ç","ç","è");
+mrowStretch(id338104R,"ö","÷","÷","ø");
+//]]>
+</script></span>. All pixel fragments produced in rasterizing a nonantialiased point are assigned the same associated data, that of the vertex corresponding to the point.</p>
+<p>If antialiasing is enabled, then point rasterization produces a fragment for each pixel square that intersects the region lying within the circle having diameter equal to the current point size and centered at the point's <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id338117" class="mrow"><span id="id338121L">(</span><span id="id338121M"><span><span class="mi1">x</span></span><sub><span class="mi1">w</span></sub><span id="id338123X1">,</span><span><span class="mi1">y</span></span><sub><span class="mi1">w</span></sub></span><span id="id338121R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id338121M.offsetHeight;
+mrowStretch(id338121L,"æ","ç","ç","è");
+mrowStretch(id338121R,"ö","÷","÷","ø");
+//]]>
+</script></span>. The coverage value for each fragment is the window coordinate area of the intersection of the circular region with the corresponding pixel square. This value is saved and used in the final rasterization step. The data associated with each fragment is the data associated with the point being rasterized.</p>
+<p>Not all sizes are supported when point antialiasing is enabled. If an unsupported size is requested, the nearest supported size is used. Only size 1 is guaranteed to be supported; others depend on the implementation. To query the range of supported sizes, call <a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with the argument <code class="constant">GL_SMOOTH_POINT_SIZE_RANGE</code>. For aliased points, query the supported ranges <a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with the argument <code class="constant">GL_ALIASED_POINT_SIZE_RANGE</code>.</p>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>A non-antialiased point size may be clamped to an implementation-dependent maximum. Although this maximum cannot be queried, it must be no less than the maximum value for antialiased points, rounded to the nearest integer value.</p>
+</div>
+<div class="refsect1" title="Errors"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if <em class="parameter"><code>size</code></em> is less than or equal to 0.</p>
+</div>
+<div class="refsect1" title="Associated Gets"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_ALIASED_POINT_SIZE_RANGE</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_SMOOTH_POINT_SIZE_RANGE</code></p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a>, <a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>QML performance tips and tricks</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 3]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">QML performance tips and tricks</h1>
+<div id="bodyContent">
+<p>This section provides performance tips for Qt applications using QML. For more information on QML performance, see <a href="../../qt4/qdeclarativeperformance.html" class="external text" title="../../qt4/qdeclarativeperformance.html" rel="nofollow">Qt documentation</a>.</p>
+<a id="Best_practices_for_QML_application_architecture"></a>
+<h2><span class="mw-headline">Best practices for QML application architecture</span></h2>
+<p>When programming with QML, consider the following best practices for application architecture:</p>
+<ul>
+<li>Construct the QML UI without an extensive use of JavaScript.</li>
+<li>Implement the application engines or application logic outside of the UI interface in C++ to improve efficiency.</li>
+<li>Partition the application UI into QML files so that each file contains a logical UI entity. Do not use one large QML file for each application. This way, loading and unloading are easier to control.</li>
+<li>Time-consuming operations (&gt; N ms) must be implemented as asynchronous server calls, or by using threads so that the UI can update itself while the application is doing time-consuming back end operations.</li>
+</ul>
+<a id="Tips_and_tricks_for_showing_QML_in_a_Harmattan_device"></a>
+<h2><span class="mw-headline">Tips and tricks for showing QML in a Harmattan device</span></h2>
+<p>When programming with QML, consider the following when you want to show QML in a Harmattan device:</p>
+<ul>
+<li>Qt Creator only supports deploying <code>.pro</code> file based project to a device.</li>
+<li>You can convert a <code>.qmlproject</code> to a <code>.pro</code> file based project by creating a new Qt Quick Application Project:</li>
+</ul>
+<ol>
+<li>To start the wizard, click <b>File</b> -&gt; <b>New File</b> or <b>Project</b> ...-&gt; <b>Qt Quick Project</b> -&gt; <b>Qt Quick Application</b></li>
+<li>On the last page of the wizard, specify the root <code>.qml</code> file.</li>
+</ol>
+<a id="Best_practices_for_QML_development"></a>
+<h2><span class="mw-headline">Best practices for QML development</span></h2>
+<p>When programming with QML, consider the following list of best practices:</p>
+<ul>
+<li>Insert properties at the top of your element declaration.</li>
+</ul>
+<ul>
+<li>Use Loader elements to segment memory use and implement lazy loading where applicable.</li>
+</ul>
+<ul>
+<li>Use Qt's i18n concepts for internationalisation and localisation.</li>
+</ul>
+<dl>
+<dd>For example, you can use <code>qsTr()</code> to employ language-dependent resource loading for Image <code>{ source: qsTr("defaultFlagImage.png") }</code>.</dd>
+</dl>
+<ul>
+<li>Create <code>QServiceManager</code> during idle time.</li>
+</ul>
+<dl>
+<dd>Creating a <code>QServiceManager</code> instance during application launch causes a 40-50ms delay.</dd>
+</dl>
+<ul>
+<li>Use images in their actual size.</li>
+</ul>
+<dl>
+<dd>Scaling is a heavy operation in QML.</dd>
+</dl>
+<ul>
+<li>For faster string operations, try <code>QT_USE_FAST_CONCATENATION</code> and <code>QT_USE_FAST_OPERATOR_PLUS</code>.</li>
+</ul>
+<ul>
+<li>Wrap the state of the top-level QML item in an item.</li>
+</ul>
+<dl>
+<dd>Do not define states in the top-level item of reusable components because this exposes the top level state machine, which can cause breakage if additional states are defined when using the component. One workaround is to wrap the state of the top-level item in an item. This is especially important if it is likely that the component is used as a root object (for example, MyTopLevelWindow).</dd>
+</dl>
+<pre>
+// example reusable component
+Item {
+   id: rootComponent
+   // do not define states here
+   Item {
+      id: statesWrapper
+      states: .... // define states here, this guarantees they will be internal
+   }
+}
+</pre>
+<dl>
+<dd>Alternatively, you can use StageGroup, as it is lightweight compared to an Item. You can also have multiple state groups for independent states.</dd>
+</dl>
+<ul>
+<li>Use loaders.</li>
+</ul>
+<dl>
+<dd>The Loader item can be used to dynamically load and unload visual QML components defined in a QML file or items/components defined within a QML file. This dynamic behaviour allows the developer to control the memory usage and start-up speed of an application. Load the absolutely minimum amount of QML at start-up, do not create components unnecessarily. If your first view is very complex and requires plenty of QML to be parsed, show a splash screen or something similar. You can load pieces of UI only by demand, for example, when the user navigates to another view; on the other hand it may require more time to navigate between views.</dd>
+</dl>
+<ul>
+<li>Use threads or multiprocessing to allow responsive UI.</li>
+</ul>
+<dl>
+<dd>Use threads for the long lasting operations such as data retrieval to prevent the UI operations from blocking. In QML the WorkerScript element can be used to run JavaScript operations in a new thread.</dd>
+</dl>
+<ul>
+<li>In transition animations, make the animated area as small as possible.</li>
+</ul>
+<dl>
+<dd>If you need to move three elements in a second, try moving each at a time in 300ms. The system works so that it calculates the bounds of items that need repainting and paints everything inside those bounds. Animating two small objects in opposite corners can have adverse effects.</dd>
+</dl>
+<ul>
+<li>When integrating QML with a QGraphicsView-based UI, use QGraphicsView options for optimal performance.</li>
+</ul>
+<ul>
+<li>Use <code>cacheBuffer</code> for <code>ListView</code>.</li>
+</ul>
+<dl>
+<dd>To achieve smooth scrolling, remember to define the <code>cacheBuffer</code> size for <code>ListView</code>.</dd>
+</dl>
+<ul>
+<li>Reduce the expense of Qt::SmoothTransformation without reducing image quality.</li>
+</ul>
+<dl>
+<dd>A combination of Qt::FastTransformation and half scaling helps to reduce effort for scaling images without losing the quality of the resulting image. The trick is to do the scaling in two steps:</dd>
+</dl>
+<ol>
+<li>Scale down to two times of the destination size using Qt::FastTransformation</li>
+<li>Scale to the destination size by averaging two pixels in both dimensions using:</li>
+</ol>
+<pre>
+quint32 avg = (((c1 ^ c2) &amp; 0xfefefefeUL) &gt;&gt; 1) + (c1 &amp; c2);
+</pre>
+<dl>
+<dd><b>Note:</b> Previously we had suggested scaling down to a factor of 1.5 and applying smooth scaling. However this version should result in much better quality and it should be much faster. It should be faster as the new algorithm only requires bit arithmetic and bit shifting. So no floating point operations are needed anymore and there are no branches that require branch predictions (as would be the case for all kinds of bi-linear filtering).</dd>
+</dl>
+<dl>
+<dd>This transformation shows approximately over five times faster scaling.</dd>
+</dl>
+<dl>
+<dd>Drawback: This optimisation does not make any sense for smaller images. Therefore you need heuristic evaluation to decide whether it should be used.</dd>
+</dl>
+<dl>
+<dd>Example:</dd>
+</dl>
+<pre>
+// Smooth scaling is very expensive (size^2). Therefore we reduce the size
+// to 1.5 of the destination size and using fast transformation afterwards.
+// Therefore we speed up but do not loose quality..
+if ( canvasPixmap.size().width() &gt; ( 4 * size.toSize().width() ) ) // Primitive heuristic to decide whether optimization should be used.
+    {
+        // Improve scaling speed by add an intermediate fast transformation..
+        QSize intermediate_size = QSize( size.toSize().width() * 2, size.toSize().height() * 2 );
+        canvasPixmap = canvasPixmap.scaled( intermediate_size,
+                                            aspectRatioMode,
+                                            Qt::FastTransformation ); // Cheap operation!
+    }
+    canvasPixmap = canvasPixmap.scaled( size.toSize(),
+                                        aspectRatioMode,
+                                        Qt::SmoothTransformation ); // Expensive operation!
+</pre>
+<a id="Conventions_to_avoid_in_QML_development"></a>
+<h2><span class="mw-headline">Conventions to avoid in QML development</span></h2>
+<p>When programming with QML, follow this advice to avoid less-than-optimal conventions:</p>
+<ul>
+<li>Do not use JavaScript too much.</li>
+</ul>
+<dl>
+<dd>For example, do only small or trivial calls in handlers and for state changes in QML. Put business logic, and especially performance critical code either in WorkerScripts or in C++ code, or both. Use common sense.</dd>
+</dl>
+<dl>
+<dd>Running a complex JavaScript expression for each frame of an x property animation has negative effects on performance. Instead, create a <code>QDeclarativeExtensionPlugin</code> and expose the needed QObjects to QML. In the QObject one exposes the properties, invokable methods, signals and slots needed in the UI. For any long (&gt;2ms) operations one should use QRunnable with QThreadPool or QFuture.</dd>
+</dl>
+<dl>
+<dd>If you end up doing a lot of JavaScript, you are doing something wrong.</dd>
+</dl>
+<ul>
+<li>Do not build too complex QML hierarchies both in terms of depth and structure.</li>
+</ul>
+<dl>
+<dd>QML code can be clean and elegant - using multiple layers of Items and Rectangles could incur a cost in the long term.</dd>
+</dl>
+<ul>
+<li>Do not instantiate many separate processes with <code>QDeclarativeEngine</code>.</li>
+</ul>
+<dl>
+<dd>Each <code>QDeclarativeEngine</code> has a JavaScript engine, which consumes a lot of RAM.</dd>
+</dl>
+<ul>
+<li>Be careful when importing other QML files to your application.</li>
+</ul>
+<dl>
+<dd>When a QML application starts, every import is parsed. This causes a delay to the application start-up time.</dd>
+</dl>
+<ul>
+<li>Do not mix too many levels of transparency, rather pre-render them as bitmaps (for example, PNG).</li>
+</ul>
+<ul>
+<li>Do not abbreviate property names or element names, make your code readable and sensible.</li>
+</ul>
+<ul>
+<li>Avoid creating large numbers of QDeclarativeView objects when integrating with a QWidget-based UI.</li>
+</ul>
+<dl>
+<dd>This may lead to performance degradation.</dd>
+</dl>
+<ul>
+<li>Avoid mixing <code>when</code> conditionals with setting states explicitly (<code>state = "hidden"</code>).</li>
+</ul>
+<dl>
+<dd>Sometimes a Ternary operator, for example <code>val1 == val2&nbsp;? cond1&nbsp;: cond2</code>, can get you very far.</dd>
+</dl>
+<ul>
+<li>Do not connect to <code>QGraphicsScene::changed()</code> to avoid rather expensive change area calculations.</li>
+</ul>
+<ul>
+<li>Avoid unnecessary <code>QRegExp</code> construction.</li>
+</ul>
+<dl>
+<dd><code>QRegExp</code> is faster at matching rather than construction. If you plan to do a lot of regular expression matching, construct your <code>QRegExp</code> once, for example as a static const variable, and use it many times.</dd>
+</dl>
+<ul>
+<li>Do not use <code>qDebug</code> unnecessarily.</li>
+</ul>
+<dl>
+<dd><code>qDebug()</code> and related functions are expensive to call. They should only be used for diagnostic information of failures, not for tracking normal events.</dd>
+</dl>
+<ul>
+<li>Avoid duplicating containers by accident.</li>
+</ul>
+<dl>
+<dd>Qt's container classes such as <code>QList</code>, <code>QStringList</code>, <code>QVector</code> and <code>QMap</code> are all implicitly shared. That means that a simple copy from one to the other, for example as a function return value, does not cost much. Only a shallow copy is made, that is, only the container's management structure is really duplicated. The items are not copied, just a reference counter is incremented.</dd>
+</dl>
+<dl>
+<dd>This is true as long as you do not try to modify the copy. And even then a deep copy (that is, all items are copied) is only made if the reference counter is greater than 1.</dd>
+</dl>
+<dl>
+<dd>This is why the coding conventions insist that <code>const_iterators</code> should be used whenever possible: A non-const iterator is a write access to the container, causing a deep copy. <code>begin()</code> and <code>end()</code> on a non-const container are what get the deep copy started.</dd>
+</dl>
+<dl>
+<dd>The code in the following example is harmless:</dd>
+</dl>
+<pre>
+QDir dir(myPath);
+QStringList files=dir.entryList();
+for ( QStringList::iterator it=files.begin(); it&nbsp;!= files.end(); ++files ) {
+    myWidget-&gt;addItem(*it);
+}
+</pre>
+<dl>
+<dd>But this is just luck. The call to <code>files.begin()</code> would normally initiate copying the files QStringList that was returned by <code>dir.entryList()</code>. But since its reference count is back to 1 after returning from that function, there is no reason for a deep copy; files now hold the only reference to the items.</dd>
+</dl>
+<dl>
+<dd>Be explicit. For example:</dd>
+</dl>
+<pre>
+QDir dir(myPath);
+QStringList files=dir.entryList();
+for ( QStringList::const_iterator it=files.constBegin(); it&nbsp;!= files.constEnd(); ++files ) {
+    myWidget-&gt;addItem(*it);
+}
+</pre>
+<ul>
+<li>Avoid implicit copies caused by operator[].</li>
+</ul>
+<dl>
+<dd>The code in the following example can be harmful:</dd>
+</dl>
+<pre>
+QStringList nameList=myClass.nameList();
+if ( nameList[0]==searchName ) { // deep copy of nameList
+    ...
+}
+</pre>
+<dl>
+<dd>This seemingly harmless <code>nameList[0]</code> will cause a deep copy of <code>nameList</code>, duplicating each string it contains in the process. From this copy, element <code>#0</code> is taken and compared with <code>searchName</code>. After the <code>if()</code> statement this temporary copy of <code>nameList</code> is immediately destroyed again. These operations are useless.</dd>
+</dl>
+<dl>
+<dd>A temporary object is created because <code>nameList[]</code> is an <i>LValue</i> - a value that can be used on the left side of an assignment - for example:</dd>
+</dl>
+<pre>
+nameList[0]=someValue;
+</pre>
+<dl>
+<dd>This <code>operator[]</code> is a <i>write access</i> on its argument, and Qt's container classes initiate a deep copy on a write access.</dd>
+</dl>
+<dl>
+<dd>It is possible that there is no adverse effect, though: <code>QList</code> and so on have overloaded versions of <code>operator[]()</code> for <i>const</i> containers. In that case, no deep copy will occur. The following example is safe:</dd>
+</dl>
+<pre>
+void myFunc( const QStringList &amp;nameList )
+{
+    if ( nameList[0]==searchedName) { // no deep copy: nameList is const
+        ...
+    }
+}
+</pre>
+<dl>
+<dd>But again, this is just luck. Be explicit and use <code>at()</code> instead of <code>operator[]</code> if you do not want to assign a value to that element.</dd>
+</dl>
+<dl>
+<dd>Avoid a deep copy with code such as the following:</dd>
+</dl>
+<pre>
+QStringList nameList=myClass.nameList();
+if ( nameList.at(0)==searchName ) { // no deep copy
+    ...
+}
+</pre>
+<dl>
+<dd>In the special case of <code>at(0)</code> it is even a little more efficient and considerably better readable to use <code>first()</code>:</dd>
+</dl>
+<pre>
+QStringList nameList=myClass.nameList();
+if ( nameList.first()==searchName ) {
+    ...
+}
+</pre>
+<dl>
+<dd>Prefer <code>first()</code> to <code>at(0)</code>. Most Qt containers have <code>first()</code>. <code>QString</code> or <code>QByteArray</code> containers do not.</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

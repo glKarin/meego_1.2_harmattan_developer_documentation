@@ -1,0 +1,496 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>time.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2003,2006,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.23 Date and time    &lt;time.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _TIME_H</strong></font>
+
+<font color="#0000FF"><strong>#if (! defined __need_time_t &amp;&amp; !defined __need_clock_t &amp;&amp; \</strong></font>
+     <font color="#4444FF">!</font> <font color="#2040A0">defined</font> <font color="#2040A0">__need_timespec</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define _TIME_H   1</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _TIME_H</strong></font>
+<font color="#444444">/* Get size_t and NULL from &lt;stddef.h&gt;.  */</font>
+<font color="#0000FF"><strong># define __need_size_t</strong></font>
+<font color="#0000FF"><strong># define __need_NULL</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* This defines CLOCKS_PER_SEC, which is the number of processor clock
+   ticks per second.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/time.h&gt;</font></strong></font>
+
+<font color="#444444">/* This is the obsolete POSIX.1-1988 name for the same constant.  */</font>
+<font color="#0000FF"><strong># if !defined __STRICT_ANSI__ &amp;&amp; !defined __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong>#  ifndef CLK_TCK</strong></font>
+<font color="#0000FF"><strong>#   define CLK_TCK CLOCKS_PER_SEC</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* &lt;time.h&gt; included.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if !defined __clock_t_defined &amp;&amp; (defined _TIME_H || defined __need_clock_t)</strong></font>
+<font color="#0000FF"><strong># define __clock_t_defined 1</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Returned by `clock'.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__clock_t</font> <font color="#2040A0">clock_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#if defined __USE_XOPEN || defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#2040A0">__USING_NAMESPACE_STD</font><font color="#4444FF">(</font><font color="#2040A0">clock_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* clock_t not defined and &lt;time.h&gt; or need clock_t.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need_clock_t</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __time_t_defined &amp;&amp; (defined _TIME_H || defined __need_time_t)</strong></font>
+<font color="#0000FF"><strong># define __time_t_defined  1</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Returned by `time'.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__time_t</font> <font color="#2040A0">time_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC || defined __USE_SVID</strong></font>
+<font color="#2040A0">__USING_NAMESPACE_STD</font><font color="#4444FF">(</font><font color="#2040A0">time_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* time_t not defined and &lt;time.h&gt; or need time_t.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need_time_t</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __clockid_t_defined &amp;&amp; \</strong></font>
+   <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">_TIME_H</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_POSIX199309</font><font color="#4444FF">)</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__need_clockid_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __clockid_t_defined       1</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* Clock ID used in clock and timer functions.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__clockid_t</font> <font color="#2040A0">clockid_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* clockid_t not defined and &lt;time.h&gt; or need clockid_t.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __clockid_time_t</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __timer_t_defined &amp;&amp; \</strong></font>
+    <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">_TIME_H</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_POSIX199309</font><font color="#4444FF">)</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__need_timer_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __timer_t_defined 1</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* Timer ID returned by `timer_create'.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__timer_t</font> <font color="#2040A0">timer_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* timer_t not defined and &lt;time.h&gt; or need timer_t.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need_timer_t</strong></font>
+
+
+<font color="#0000FF"><strong>#if !defined __timespec_defined &amp;&amp;                         \</strong></font>
+    <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">_TIME_H</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font>                                      \
+      <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_POSIX199309</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_MISC</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">|</font><font color="#4444FF">|</font>     \
+      <font color="#2040A0">defined</font> <font color="#2040A0">__need_timespec</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __timespec_defined        1</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font><font color="#444444">  /* This defines __time_t for us.  */</font></strong></font>
+
+<font color="#444444">/* POSIX.1b structure for a time value.  This is like a `struct timeval' but
+   has nanoseconds instead of microseconds.  */</font>
+<strong>struct</strong> <font color="#2040A0">timespec</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__time_t</font> <font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>              <font color="#444444">/* Seconds.  */</font>
+    <strong>long</strong> <strong>int</strong> <font color="#2040A0">tv_nsec</font><font color="#4444FF">;</font>                <font color="#444444">/* Nanoseconds.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* timespec not defined and &lt;time.h&gt; or need timespec.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need_timespec</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     _TIME_H</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Used by other time functions.  */</font>
+<strong>struct</strong> <font color="#2040A0">tm</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">tm_sec</font><font color="#4444FF">;</font>                 <font color="#444444">/* Seconds.       [0-60] (1 leap second) */</font>
+  <strong>int</strong> <font color="#2040A0">tm_min</font><font color="#4444FF">;</font>                 <font color="#444444">/* Minutes.       [0-59] */</font>
+  <strong>int</strong> <font color="#2040A0">tm_hour</font><font color="#4444FF">;</font>                        <font color="#444444">/* Hours. [0-23] */</font>
+  <strong>int</strong> <font color="#2040A0">tm_mday</font><font color="#4444FF">;</font>                        <font color="#444444">/* Day.           [1-31] */</font>
+  <strong>int</strong> <font color="#2040A0">tm_mon</font><font color="#4444FF">;</font>                 <font color="#444444">/* Month. [0-11] */</font>
+  <strong>int</strong> <font color="#2040A0">tm_year</font><font color="#4444FF">;</font>                        <font color="#444444">/* Year   - 1900.  */</font>
+  <strong>int</strong> <font color="#2040A0">tm_wday</font><font color="#4444FF">;</font>                        <font color="#444444">/* Day of week.   [0-6] */</font>
+  <strong>int</strong> <font color="#2040A0">tm_yday</font><font color="#4444FF">;</font>                        <font color="#444444">/* Days in year.[0-365]   */</font>
+  <strong>int</strong> <font color="#2040A0">tm_isdst</font><font color="#4444FF">;</font>                       <font color="#444444">/* DST.           [-1/0/1]*/</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">tm_gmtoff</font><font color="#4444FF">;</font>                <font color="#444444">/* Seconds east of UTC.  */</font>
+  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">tm_zone</font><font color="#4444FF">;</font>     <font color="#444444">/* Timezone abbreviation.  */</font>
+<font color="#0000FF"><strong>#else</strong></font>
+  <strong>long</strong> <strong>int</strong> <font color="#2040A0">__tm_gmtoff</font><font color="#4444FF">;</font>              <font color="#444444">/* Seconds east of UTC.  */</font>
+  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__tm_zone</font><font color="#4444FF">;</font>   <font color="#444444">/* Timezone abbreviation.  */</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#if defined __USE_XOPEN || defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#2040A0">__USING_NAMESPACE_STD</font><font color="#4444FF">(</font><font color="#2040A0">tm</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_POSIX199309</strong></font>
+<font color="#444444">/* POSIX.1b structure for timer start values and intervals.  */</font>
+<strong>struct</strong> <font color="#2040A0">itimerspec</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#2040A0">it_interval</font><font color="#4444FF">;</font>
+    <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#2040A0">it_value</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* We can use a simple forward declaration.  */</font>
+<strong>struct</strong> <font color="#2040A0">sigevent</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* POSIX.1b */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong># ifndef __pid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">pid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __pid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Time used by the program so far (user time + system time).
+   The result / CLOCKS_PER_SECOND is program time in seconds.  */</font>
+<strong>extern</strong> <font color="#2040A0">clock_t</font> <font color="#2040A0">clock</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the current time and put it in *TIMER if TIMER is not NULL.  */</font>
+<strong>extern</strong> <font color="#2040A0">time_t</font> <font color="#2040A0">time</font> <font color="#4444FF">(</font><font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__timer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the difference between TIME1 and TIME0.  */</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">difftime</font> <font color="#4444FF">(</font><font color="#2040A0">time_t</font> <font color="#2040A0">__time1</font>, <font color="#2040A0">time_t</font> <font color="#2040A0">__time0</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the `time_t' representation of TP and normalize TP.  */</font>
+<strong>extern</strong> <font color="#2040A0">time_t</font> <font color="#2040A0">mktime</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Format TP into S according to FORMAT.
+   Write no more than MAXSIZE characters and return the number
+   of characters written, or 0 if it would exceed MAXSIZE.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strftime</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxsize</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Parse S according to FORMAT and store binary time information in TP.
+   The return value is a pointer to the first unparsed character in S.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strptime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>, <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Similar to the two functions above but take the information from
+   the provided locale and not the global locale.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strftime_l</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxsize</font>,
+                          <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                          <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font>,
+                          <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strptime_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                         <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>, <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font>,
+                         <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the `struct tm' representation of *TIMER
+   in Universal Coordinated Time (aka Greenwich Mean Time).  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">gmtime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__timer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the `struct tm' representation
+   of *TIMER in the local timezone.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">localtime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__timer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong># if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* Return the `struct tm' representation of *TIMER in UTC,
+   using *TP to store the result.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">gmtime_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timer</font>,
+                            <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the `struct tm' representation of *TIMER in local time,
+   using *TP to store the result.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">localtime_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timer</font>,
+                               <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* POSIX or misc */</font></strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return a string of the form &quot;Day Mon dd hh:mm:ss yyyy\n&quot;
+   that is the representation of TP in this format.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">asctime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Equivalent to `asctime (localtime (timer))'.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ctime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__timer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong># if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant versions of the above functions.  */</font>
+
+<font color="#444444">/* Return in BUF a string of the form &quot;Day Mon dd hh:mm:ss yyyy\n&quot;
+   that is the representation of TP in this format.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">asctime_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tp</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Equivalent to `asctime_r (localtime_r (timer, *TMP*), buf)'.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ctime_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timer</font>,
+                      <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* POSIX or misc */</font></strong></font>
+
+
+<font color="#444444">/* Defined in localtime.c.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__tzname</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>   <font color="#444444">/* Current timezone names.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__daylight</font><font color="#4444FF">;</font>               <font color="#444444">/* If daylight-saving time is ever in use.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__timezone</font><font color="#4444FF">;</font> <font color="#444444">/* Seconds west of UTC.  */</font>
+
+
+<font color="#0000FF"><strong># ifdef    __USE_POSIX</strong></font>
+<font color="#444444">/* Same as above.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">tzname</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set time conversion information from the TZ environment variable.
+   If TZ is not defined, a locale-dependent default is used.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">tzset</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">daylight</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">timezone</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_SVID</strong></font>
+<font color="#444444">/* Set the system time to *WHEN.
+   This call is restricted to the superuser.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">stime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">time_t</font> <font color="#4444FF">*</font><font color="#2040A0">__when</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+
+<font color="#444444">/* Nonzero if YEAR is a leap year (every 4 years,
+   except every 100th isn't, and every 400th is).  */</font>
+<font color="#0000FF"><strong># define __isleap(year)    \</strong></font>
+  <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">year</font><font color="#4444FF">)</font> <font color="#4444FF">%</font> <font color="#FF0000">4</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">year</font><font color="#4444FF">)</font> <font color="#4444FF">%</font> <font color="#FF0000">100</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#FF0000">0</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">year</font><font color="#4444FF">)</font> <font color="#4444FF">%</font> <font color="#FF0000">400</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+
+<font color="#0000FF"><strong># ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Miscellaneous functions many Unices inherited from the public domain
+   localtime package.  These are included only for compatibility.  */</font>
+
+<font color="#444444">/* Like `mktime', but for TP represents Universal Time, not local time.  */</font>
+<strong>extern</strong> <font color="#2040A0">time_t</font> <font color="#2040A0">timegm</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Another name for `mktime'.  */</font>
+<strong>extern</strong> <font color="#2040A0">time_t</font> <font color="#2040A0">timelocal</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the number of days in YEAR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dysize</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__year</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>  <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+
+<font color="#0000FF"><strong># ifdef __USE_POSIX199309</strong></font>
+<font color="#444444">/* Pause execution for a number of nanoseconds.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">nanosleep</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__requested_time</font>,
+                      <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__remaining</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get resolution of clock CLOCK_ID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clock_getres</font> <font color="#4444FF">(</font><font color="#2040A0">clockid_t</font> <font color="#2040A0">__clock_id</font>, <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__res</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get current value of clock CLOCK_ID and store it in TP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clock_gettime</font> <font color="#4444FF">(</font><font color="#2040A0">clockid_t</font> <font color="#2040A0">__clock_id</font>, <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set clock CLOCK_ID to value TP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clock_settime</font> <font color="#4444FF">(</font><font color="#2040A0">clockid_t</font> <font color="#2040A0">__clock_id</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__tp</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#  ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* High-resolution sleep with the specified clock.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clock_nanosleep</font> <font color="#4444FF">(</font><font color="#2040A0">clockid_t</font> <font color="#2040A0">__clock_id</font>, <strong>int</strong> <font color="#2040A0">__flags</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__req</font>,
+                            <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__rem</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return clock ID for CPU-time clock.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clock_getcpuclockid</font> <font color="#4444FF">(</font><font color="#2040A0">pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">clockid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__clock_id</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+
+<font color="#444444">/* Create new per-process timer using CLOCK_ID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">timer_create</font> <font color="#4444FF">(</font><font color="#2040A0">clockid_t</font> <font color="#2040A0">__clock_id</font>,
+                         <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__evp</font>,
+                         <font color="#2040A0">timer_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timerid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Delete timer TIMERID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">timer_delete</font> <font color="#4444FF">(</font><font color="#2040A0">timer_t</font> <font color="#2040A0">__timerid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set timer TIMERID to VALUE, returning old value in OVLAUE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">timer_settime</font> <font color="#4444FF">(</font><font color="#2040A0">timer_t</font> <font color="#2040A0">__timerid</font>, <strong>int</strong> <font color="#2040A0">__flags</font>,
+                          <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">itimerspec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__value</font>,
+                          <strong>struct</strong> <font color="#2040A0">itimerspec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ovalue</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get current value of timer TIMERID and store it in VLAUE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">timer_gettime</font> <font color="#4444FF">(</font><font color="#2040A0">timer_t</font> <font color="#2040A0">__timerid</font>, <strong>struct</strong> <font color="#2040A0">itimerspec</font> <font color="#4444FF">*</font><font color="#2040A0">__value</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get expiration overrun for timer TIMERID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">timer_getoverrun</font> <font color="#4444FF">(</font><font color="#2040A0">timer_t</font> <font color="#2040A0">__timerid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Set to one of the following values to indicate an error.
+     1  the DATEMSK environment variable is null or undefined,
+     2  the template file cannot be opened for reading,
+     3  failed to get file status information,
+     4  the template file is not a regular file,
+     5  an error is encountered while reading the template file,
+     6  memory allication failed (not enough memory available),
+     7  there is no line in the template that matches the input,
+     8  invalid input specification Example: February 31 or a time is
+        specified that can not be represented in a time_t (representing
+        the time in seconds since 00:00:00 UTC, January 1, 1970) */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getdate_err</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Parse the given string as a date specification and return a value
+   representing the value.  The templates from the file identified by
+   the environment variable DATEMSK are used.  In case of an error
+   `getdate_err' is set.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">getdate</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Since `getdate' is not reentrant because of the use of `getdate_err'
+   and the static buffer to return the result in, we provide a thread-safe
+   variant.  The functionality is the same.  The result is returned in
+   the buffer pointed to by RESBUFP and in case of an error the return
+   value is != 0 with the same values as given above for `getdate_err'.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getdate_r</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__string</font>,
+                      <strong>struct</strong> <font color="#2040A0">tm</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__resbufp</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* &lt;time.h&gt; included.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* &lt;time.h&gt; not already included.  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

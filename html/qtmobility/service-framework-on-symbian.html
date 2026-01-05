@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- sfw_s60.qdoc -->
+<title>Qt Mobility 1.2: Qt Service Framework on Symbian</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>QtMobility Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Qt Service Framework on Symbian</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<div class="toc">
+<h3><a id="toc">Contents</a></h3>
+<ul>
+<li class="level1"><a href="#how-to-register-and-unregister-service-plugins-in-s60">How to register and unregister service plugins in S60?</a></li>
+<li class="level2"><a href="#automatic-registration">Automatic registration</a></li>
+<li class="level2"><a href="#secure-registration">Secure registration</a></li>
+<li class="level2"><a href="#rom-build-registration">ROM build registration</a></li>
+<li class="level1"><a href="#what-s-special-from-the-security-perspective">What's special from the security perspective?</a></li>
+<li class="level1"><a href="#directory-structure">Directory structure</a></li>
+</ul>
+</div>
+<h1 class="title">Qt Service Framework on Symbian</h1>
+<!-- $$$service-framework-on-symbian.html-description -->
+<div class="descr"><a id="details"></a> <a id="how-to-register-and-unregister-service-plugins-in-s60"></a>
+<h2>How to register and unregister service plugins in S60?</h2>
+<p>All services must be registered for clients to be able to locate and use them. Symbian provides 3 different methods to register services.</p>
+<ul>
+<li><a href="#automatic-registration">Automatic registration</a></li>
+<li><a href="#secure-registration">Secure registration</a></li>
+<li><a href="#rom-build-registration">ROM build registration</a></li>
+</ul>
+<a id="automatic-registration"></a>
+<h3>Automatic registration</h3>
+<p>Registration phase is a little different compared to other platforms because of the authenticity of the provider is done during (un)registering phase based on the verification of VID/SID (vendor ID or secure ID). Durring automatic registration the VID/SID is set to 0. This method is suitable for services that aren't security critical.</p>
+<p>To use automatic registration the XML file is copied to the imports directory of the service framework database server. In the pro file for example:</p>
+<pre class="cpp">
+ xmlautoimport<span class="operator">.</span>path <span class="operator">=</span> <span class="operator">/</span><span class="keyword">private</span><span class="operator">/</span><span class="number">2002AC7F</span><span class="operator">/</span>import<span class="operator">/</span>
+ xmlautoimport<span class="operator">.</span>sources <span class="operator">=</span> <span class="operator">&lt;</span>service xml file<span class="operator">&gt;</span><span class="operator">.</span>xml
+ DEPLOYMENT <span class="operator">+</span><span class="operator">=</span> xmlautoimport
+</pre>
+<p>Or in a symbian .pkg file by:</p>
+<pre class="cpp">
+ <span class="string">&quot;/epoc32/data/z/private/2002AC7F/import/&lt;service xml file&gt;.xml&quot;</span> <span class="operator">-</span> <span class="string">&quot;c:\private\2002AC7F\import\&lt;service xml file&gt;.xml&quot;</span>
+</pre>
+<a id="secure-registration"></a>
+<h3>Secure registration</h3>
+<p>For security registration a tiny installer application can be implemented by the service provider. The installer application can then provide a VID/PID and is responsible for the registering (and the unregistering) of the service. The example code for the installer is shown below. The whole installer project can be found under <tt>examples/serviceinstaller_sfw_symbian</tt>.</p>
+<pre class="cpp">
+ <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> filemanagerxml <span class="operator">=</span> <span class="string">&quot;c:\\resource\\apps\\xmldata\\filemanagerservice.xml&quot;</span>;
+ <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> bluetoothxml <span class="operator">=</span> <span class="string">&quot;c:\\resource\\apps\\xmldata\\bluetoothtransferservice.xml&quot;</span>;
+ <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> notemanagerxml <span class="operator">=</span> <span class="string">&quot;c:\\resource\\apps\\xmldata\\notesmanagerservice.xml&quot;</span>;
+
+ <span class="type">int</span> main(<span class="type">int</span> argc<span class="operator">,</span> <span class="type">char</span> <span class="operator">*</span>argv<span class="operator">[</span><span class="operator">]</span>)
+ {
+     <span class="type"><a href="../qt4/qcoreapplication.html">QCoreApplication</a></span> app(argc<span class="operator">,</span> argv);
+
+     <span class="type"><a href="qservicemanager.html">QServiceManager</a></span> s;
+
+         <span class="keyword">if</span> (<span class="type"><a href="../qt4/qfile.html">QFile</a></span><span class="operator">::</span>exists(filemanagerxml)) {
+                 s<span class="operator">.</span>addService(filemanagerxml);
+         } <span class="keyword">else</span> {
+                 s<span class="operator">.</span>removeService(<span class="string">&quot;FileManagerService&quot;</span>);
+         }
+
+         <span class="keyword">if</span> (<span class="type"><a href="../qt4/qfile.html">QFile</a></span><span class="operator">::</span>exists(bluetoothxml)) {
+                 s<span class="operator">.</span>addService(bluetoothxml);
+         } <span class="keyword">else</span> {
+                 s<span class="operator">.</span>removeService(<span class="string">&quot;BluetoothTransferService&quot;</span>);
+         }
+
+     <span class="keyword">if</span> (<span class="type"><a href="../qt4/qfile.html">QFile</a></span><span class="operator">::</span>exists(notemanagerxml)) {
+                 s<span class="operator">.</span>addService(notemanagerxml);
+         } <span class="keyword">else</span> {
+                 s<span class="operator">.</span>removeService(<span class="string">&quot;NotesManagerService&quot;</span>);
+         }
+ }
+</pre>
+<p>If you want to create your own installer take a copy from the installer project (<tt>examples/serviceinstaller_sfw_symbian</tt>) and modify only the necessary parts e.g a target for your installer and define plugins which are deployed etc.</p>
+<p>If the installer defines the VID (non-zero value) then the VID is stored to the database, otherwise SID is used. When unregistering the plugin the VID/SID verification is done to ensure that only the application which actually registered the service is only allowed to remove it. VID/SID is left to the database even the service has been unregistered. This prevents the exactly same way named services to be installed afterwards because the VID/SID information is locked to the service name.</p>
+<p>More info about VID and SID can be found from</p>
+<ul>
+<li><a href="http://wiki.forum.nokia.com/index.php/Symbian_Platform_Security_Model" target="_blank">http://wiki.forum.nokia.com/index.php/Symbian_Platform_Security_Model</a></li>
+<li><a href="http://wiki.forum.nokia.com/index.php/Symbian_Signed_Test_Criteria_V4_Wiki_version" target="_blank">http://wiki.forum.nokia.com/index.php/Symbian_Signed_Test_Criteria_V4_Wiki_version</a></li>
+</ul>
+<a id="rom-build-registration"></a>
+<h3>ROM build registration</h3>
+<p>For application built into the ROM the host tool servicedbgen must be used prior to building the ROM image to add the service to the database.</p>
+<a id="what-s-special-from-the-security-perspective"></a>
+<h2>What's special from the security perspective?</h2>
+<p>There is only one database in S60 because both databases (user and system) are combined to the same database. The database is located behind the server's private folder, (<tt>c:\private\E3b48c24</tt>). This ensures the database can't be altered without Allfiles capability which isn't user-grantable (More about the capabilities: <a href="http://wiki.forum.nokia.com/index.php/Capabilities" target="_blank">http://wiki.forum.nokia.com/index.php/Capabilities</a>). That makes it impossible for example to replace the whole database with the new one which might contain malicious services.</p>
+<p>Note! It doesn't matter which scope is used on Symbian as <a href="qservice.html#Scope-enum">QService::UserScope</a> and <a href="qservice.html#Scope-enum">QService::SystemScope</a> are mapped to the same database.</p>
+<a id="directory-structure"></a>
+<h2>Directory structure</h2>
+<p>There are different implementations for the both emulator and device because emulator doesn't support multiple applications running at the same time, (Known issue: <a href="http://bugreports.qt.nokia.com/browse/QTBUG-2950" target="_blank">QTBUG-2950</a>) prior to Symbian. The dll approach must be used in the emulator environment and the exe approach instead of dll in the real device.</p>
+<p>Note! The greatest part of the S60 specific code is located under the symbian folder in a directory hierarchy of Service FW. ServiceDatabase class contains also S60 specific code and the DatabaseManager class has been replaced totally with the corresponding class.</p>
+</div>
+<!-- @@@service-framework-on-symbian.html -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>fd.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _LINUX_FD_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_FD_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/ioctl.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* New file layout: Now the ioctl definitions immediately follow the
+ * definitions of the structures that they use */</font>
+
+<font color="#444444">/*
+ * Geometry
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">size</font>,              <font color="#444444">/* nr of sectors total */</font>
+                        <font color="#2040A0">sect</font>,              <font color="#444444">/* sectors per track */</font>
+                        <font color="#2040A0">head</font>,              <font color="#444444">/* nr of heads */</font>
+                        <font color="#2040A0">track</font>,             <font color="#444444">/* nr of tracks */</font>
+                        <font color="#2040A0">stretch</font><font color="#4444FF">;</font>       <font color="#444444">/* bit 0 !=0 means double track steps */</font>
+                                        <font color="#444444">/* bit 1 != 0 means swap sides */</font>
+                                        <font color="#444444">/* bits 2..9 give the first sector */</font>
+                                        <font color="#444444">/*  number (the LSB is flipped) */</font>
+<font color="#0000FF"><strong>#define FD_STRETCH 1</strong></font>
+<font color="#0000FF"><strong>#define FD_SWAPSIDES 2</strong></font>
+<font color="#0000FF"><strong>#define FD_ZEROBASED 4</strong></font>
+<font color="#0000FF"><strong>#define FD_SECTBASEMASK 0x3FC</strong></font>
+<font color="#0000FF"><strong>#define FD_MKSECTBASE(s) (((s) ^ 1) &lt;&lt; 2)</strong></font>
+<font color="#0000FF"><strong>#define FD_SECTBASE(floppy) ((((floppy)-&gt;stretch &amp; FD_SECTBASEMASK) &gt;&gt; 2) ^ 1)</strong></font>
+
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">gap</font>,               <font color="#444444">/* gap1 size */</font>
+
+                        <font color="#2040A0">rate</font>,              <font color="#444444">/* data rate. |= 0x40 for perpendicular */</font>
+<font color="#0000FF"><strong>#define FD_2M 0x4</strong></font>
+<font color="#0000FF"><strong>#define FD_SIZECODEMASK 0x38</strong></font>
+<font color="#0000FF"><strong>#define FD_SIZECODE(floppy) (((((floppy)-&gt;rate&amp;FD_SIZECODEMASK)&gt;&gt; 3)+ 2) %8)</strong></font>
+<font color="#0000FF"><strong>#define FD_SECTSIZE(floppy) ( (floppy)-&gt;rate &amp; FD_2M ? \</strong></font>
+                             <font color="#FF0000">512</font> <font color="#4444FF">:</font> <font color="#FF0000">128</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#2040A0">FD_SIZECODE</font><font color="#4444FF">(</font><font color="#2040A0">floppy</font><font color="#4444FF">)</font> <font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define FD_PERP 0x40</strong></font>
+
+                        <font color="#2040A0">spec1</font>,             <font color="#444444">/* stepping rate, head unload time */</font>
+                        <font color="#2040A0">fmt_gap</font><font color="#4444FF">;</font>       <font color="#444444">/* gap2 size */</font>
+        <strong>const</strong> <strong>char</strong>    <font color="#4444FF">*</font> <font color="#2040A0">name</font><font color="#4444FF">;</font> <font color="#444444">/* used only for predefined formats */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* commands needing write access have 0x40 set */</font>
+<font color="#444444">/* commands needing super user access have 0x80 set */</font>
+
+<font color="#0000FF"><strong>#define FDCLRPRM _IO(2, 0x41)</strong></font>
+<font color="#444444">/* clear user-defined parameters */</font>
+
+<font color="#0000FF"><strong>#define FDSETPRM _IOW(2, 0x42, struct floppy_struct) </strong></font>
+<font color="#0000FF"><strong>#define FDSETMEDIAPRM FDSETPRM</strong></font>
+<font color="#444444">/* set user-defined parameters for current media */</font>
+
+<font color="#0000FF"><strong>#define FDDEFPRM _IOW(2, 0x43, struct floppy_struct) </strong></font>
+<font color="#0000FF"><strong>#define FDGETPRM _IOR(2, 0x04, struct floppy_struct)</strong></font>
+<font color="#0000FF"><strong>#define FDDEFMEDIAPRM FDDEFPRM</strong></font>
+<font color="#0000FF"><strong>#define FDGETMEDIAPRM FDGETPRM</strong></font>
+<font color="#444444">/* set/get disk parameters */</font>
+
+
+<font color="#0000FF"><strong>#define    FDMSGON  _IO(2,0x45)</strong></font>
+<font color="#0000FF"><strong>#define    FDMSGOFF _IO(2,0x46)</strong></font>
+<font color="#444444">/* issue/don't issue kernel messages on media type change */</font>
+
+
+<font color="#444444">/* 
+ * Formatting (obsolete)
+ */</font>
+<font color="#0000FF"><strong>#define FD_FILL_BYTE 0xF6<font color="#444444"> /* format fill byte. */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">format_descr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">device</font>,<font color="#2040A0">head</font>,<font color="#2040A0">track</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDFMTBEG _IO(2,0x47)</strong></font>
+<font color="#444444">/* begin formatting a disk */</font>
+<font color="#0000FF"><strong>#define    FDFMTTRK _IOW(2,0x48, struct format_descr)</strong></font>
+<font color="#444444">/* format the specified track */</font>
+<font color="#0000FF"><strong>#define FDFMTEND _IO(2,0x49)</strong></font>
+<font color="#444444">/* end formatting a disk */</font>
+
+
+<font color="#444444">/*
+ * Error thresholds
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_max_errors</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>
+          <font color="#2040A0">abort</font>,      <font color="#444444">/* number of errors to be reached before aborting */</font>
+          <font color="#2040A0">read_track</font>, <font color="#444444">/* maximal number of errors permitted to read an
+                       * entire track at once */</font>
+          <font color="#2040A0">reset</font>,      <font color="#444444">/* maximal number of errors before a reset is tried */</font>
+          <font color="#2040A0">recal</font>,      <font color="#444444">/* maximal number of errors before a recalibrate is
+                       * tried */</font>
+
+          <font color="#444444">/*
+           * Threshold for reporting FDC errors to the console.
+           * Setting this to zero may flood your screen when using
+           * ultra cheap floppies ;-)
+           */</font>
+          <font color="#2040A0">reporting</font><font color="#4444FF">;</font>
+
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDSETEMSGTRESH     _IO(2,0x4a)</strong></font>
+<font color="#444444">/* set fdc error reporting threshold */</font>
+
+<font color="#0000FF"><strong>#define FDFLUSH  _IO(2,0x4b)</strong></font>
+<font color="#444444">/* flush buffers for media; either for verifying media, or for
+ * handling a media change without closing the file descriptor */</font>
+
+<font color="#0000FF"><strong>#define FDSETMAXERRS _IOW(2, 0x4c, struct floppy_max_errors)</strong></font>
+<font color="#0000FF"><strong>#define FDGETMAXERRS _IOR(2, 0x0e, struct floppy_max_errors)</strong></font>
+<font color="#444444">/* set/get abortion and read_track threshold. See also floppy_drive_params
+ * structure */</font>
+
+
+<strong>typedef</strong> <strong>char</strong> <font color="#2040A0">floppy_drive_name</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define FDGETDRVTYP _IOR(2, 0x0f, floppy_drive_name)</strong></font>
+<font color="#444444">/* get drive type: 5 1/4 or 3 1/2 */</font>
+
+
+<font color="#444444">/*
+ * Drive parameters (user modifiable)
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_drive_params</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>signed</strong> <strong>char</strong> <font color="#2040A0">cmos</font><font color="#4444FF">;</font>            <font color="#444444">/* CMOS type */</font>
+        
+        <font color="#444444">/* Spec2 is (HLD&lt;&lt;1 | ND), where HLD is head load time (1=2ms, 2=4 ms 
+         * etc) and ND is set means no DMA. Hardcoded to 6 (HLD=6ms, use DMA).
+         */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">max_dtr</font><font color="#4444FF">;</font>               <font color="#444444">/* Step rate, usec */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">hlt</font><font color="#4444FF">;</font>                   <font color="#444444">/* Head load/settle time, msec */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">hut</font><font color="#4444FF">;</font>                   <font color="#444444">/* Head unload time (remnant of 
+                                         * 8&quot; drives) */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">srt</font><font color="#4444FF">;</font>                   <font color="#444444">/* Step rate, usec */</font>
+
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">spinup</font><font color="#4444FF">;</font>                <font color="#444444">/* time needed for spinup (expressed
+                                         * in jiffies) */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">spindown</font><font color="#4444FF">;</font>              <font color="#444444">/* timeout needed for spindown */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">spindown_offset</font><font color="#4444FF">;</font>       <font color="#444444">/* decides in which position the disk
+                                         * will stop */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">select_delay</font><font color="#4444FF">;</font>  <font color="#444444">/* delay to wait after select */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">rps</font><font color="#4444FF">;</font>           <font color="#444444">/* rotations per second */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tracks</font><font color="#4444FF">;</font>                <font color="#444444">/* maximum number of tracks */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">timeout</font><font color="#4444FF">;</font>               <font color="#444444">/* timeout for interrupt requests */</font>
+        
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">interleave_sect</font><font color="#4444FF">;</font>       <font color="#444444">/* if there are more sectors, use 
+                                         * interleave */</font>
+        
+        <strong>struct</strong> <font color="#2040A0">floppy_max_errors</font> <font color="#2040A0">max_errors</font><font color="#4444FF">;</font>
+        
+        <strong>char</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>                   <font color="#444444">/* various flags, including ftd_msg */</font>
+<font color="#444444">/*
+ * Announce successful media type detection and media information loss after
+ * disk changes.
+ * Also used to enable/disable printing of overrun warnings.
+ */</font>
+
+<font color="#0000FF"><strong>#define FTD_MSG 0x10</strong></font>
+<font color="#0000FF"><strong>#define FD_BROKEN_DCL 0x20</strong></font>
+<font color="#0000FF"><strong>#define FD_DEBUG 0x02</strong></font>
+<font color="#0000FF"><strong>#define FD_SILENT_DCL_CLEAR 0x4</strong></font>
+<font color="#0000FF"><strong>#define FD_INVERTED_DCL 0x80 /* must be 0x80, because of hardware </strong></font>
+                                <font color="#2040A0">considerations</font> <font color="#4444FF">*</font>/
+
+        <strong>char</strong> <font color="#2040A0">read_track</font><font color="#4444FF">;</font>              <font color="#444444">/* use readtrack during probing? */</font>
+
+<font color="#444444">/*
+ * Auto-detection. Each drive type has eight formats which are
+ * used in succession to try to read the disk. If the FDC cannot lock onto
+ * the disk, the next format is tried. This uses the variable 'probing'.
+ */</font>
+        <strong>short</strong> <font color="#2040A0">autodetect</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>             <font color="#444444">/* autodetected formats */</font>
+        
+        <strong>int</strong> <font color="#2040A0">checkfreq</font><font color="#4444FF">;</font> <font color="#444444">/* how often should the drive be checked for disk 
+                        * changes */</font>
+        <strong>int</strong> <font color="#2040A0">native_format</font><font color="#4444FF">;</font> <font color="#444444">/* native format of this drive */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">FD_NEED_TWADDLE_BIT</font>,       <font color="#444444">/* more magic */</font>
+        <font color="#2040A0">FD_VERIFY_BIT</font>,             <font color="#444444">/* inquire for write protection */</font>
+        <font color="#2040A0">FD_DISK_NEWCHANGE_BIT</font>,     <font color="#444444">/* change detected, and no action undertaken yet
+                                 * to clear media change status */</font>
+        <font color="#2040A0">FD_UNUSED_BIT</font>,
+        <font color="#2040A0">FD_DISK_CHANGED_BIT</font>,       <font color="#444444">/* disk has been changed since last i/o */</font>
+        <font color="#2040A0">FD_DISK_WRITABLE_BIT</font>       <font color="#444444">/* disk is writable */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDSETDRVPRM _IOW(2, 0x90, struct floppy_drive_params)</strong></font>
+<font color="#0000FF"><strong>#define FDGETDRVPRM _IOR(2, 0x11, struct floppy_drive_params)</strong></font>
+<font color="#444444">/* set/get drive parameters */</font>
+
+
+<font color="#444444">/*
+ * Current drive state (not directly modifiable by user, readonly)
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_drive_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+<font color="#444444">/* values for these flags */</font>
+<font color="#0000FF"><strong>#define FD_NEED_TWADDLE (1 &lt;&lt; FD_NEED_TWADDLE_BIT)</strong></font>
+<font color="#0000FF"><strong>#define FD_VERIFY (1 &lt;&lt; FD_VERIFY_BIT)</strong></font>
+<font color="#0000FF"><strong>#define FD_DISK_NEWCHANGE (1 &lt;&lt; FD_DISK_NEWCHANGE_BIT)</strong></font>
+<font color="#0000FF"><strong>#define FD_DISK_CHANGED (1 &lt;&lt; FD_DISK_CHANGED_BIT)</strong></font>
+<font color="#0000FF"><strong>#define FD_DISK_WRITABLE (1 &lt;&lt; FD_DISK_WRITABLE_BIT)</strong></font>
+
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">spinup_date</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">select_date</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">first_read_date</font><font color="#4444FF">;</font>
+        <strong>short</strong> <font color="#2040A0">probed_format</font><font color="#4444FF">;</font>
+        <strong>short</strong> <font color="#2040A0">track</font><font color="#4444FF">;</font> <font color="#444444">/* current track */</font>
+        <strong>short</strong> <font color="#2040A0">maxblock</font><font color="#4444FF">;</font> <font color="#444444">/* id of highest block read */</font>
+        <strong>short</strong> <font color="#2040A0">maxtrack</font><font color="#4444FF">;</font> <font color="#444444">/* id of highest half track read */</font>
+        <strong>int</strong> <font color="#2040A0">generation</font><font color="#4444FF">;</font> <font color="#444444">/* how many diskchanges? */</font>
+
+<font color="#444444">/*
+ * (User-provided) media information is _not_ discarded after a media change
+ * if the corresponding keep_data flag is non-zero. Positive values are
+ * decremented after each probe.
+ */</font>
+        <strong>int</strong> <font color="#2040A0">keep_data</font><font color="#4444FF">;</font>
+        
+        <font color="#444444">/* Prevent &quot;aliased&quot; accesses. */</font>
+        <strong>int</strong> <font color="#2040A0">fd_ref</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">fd_device</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">last_checked</font><font color="#4444FF">;</font> <font color="#444444">/* when was the drive last checked for a disk 
+                           * change? */</font>
+        
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dmabuf</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">bufblocks</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDGETDRVSTAT _IOR(2, 0x12, struct floppy_drive_struct)</strong></font>
+<font color="#0000FF"><strong>#define FDPOLLDRVSTAT _IOR(2, 0x13, struct floppy_drive_struct)</strong></font>
+<font color="#444444">/* get drive state: GET returns the cached state, POLL polls for new state */</font>
+
+
+<font color="#444444">/*
+ * reset FDC
+ */</font>
+<strong>enum</strong> <font color="#2040A0">reset_mode</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">FD_RESET_IF_NEEDED</font>,        <font color="#444444">/* reset only if the reset flags is set */</font>
+        <font color="#2040A0">FD_RESET_IF_RAWCMD</font>,        <font color="#444444">/* obsolete */</font>
+        <font color="#2040A0">FD_RESET_ALWAYS</font>            <font color="#444444">/* reset always */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define FDRESET _IO(2, 0x54)</strong></font>
+
+
+<font color="#444444">/*
+ * FDC state
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_fdc_state</font> <font color="#4444FF"><strong>{</strong></font>    
+        <strong>int</strong> <font color="#2040A0">spec1</font><font color="#4444FF">;</font>            <font color="#444444">/* spec1 value last used */</font>
+        <strong>int</strong> <font color="#2040A0">spec2</font><font color="#4444FF">;</font>            <font color="#444444">/* spec2 value last used */</font>
+        <strong>int</strong> <font color="#2040A0">dtr</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">version</font><font color="#4444FF">;</font>       <font color="#444444">/* FDC version code */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">dor</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">address</font><font color="#4444FF">;</font>       <font color="#444444">/* io address */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">rawcmd</font><font color="#4444FF">:</font><font color="#FF0000">2</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">reset</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">need_configure</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">perp_mode</font><font color="#4444FF">:</font><font color="#FF0000">2</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">has_fifo</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">driver_version</font><font color="#4444FF">;</font> <font color="#444444">/* version code for floppy driver */</font>
+<font color="#0000FF"><strong>#define FD_DRIVER_VERSION 0x100</strong></font>
+<font color="#444444">/* user programs using the floppy API should use floppy_fdc_state to
+ * get the version number of the floppy driver that they are running
+ * on. If this version number is bigger than the one compiled into the
+ * user program (the FD_DRIVER_VERSION define), it should be prepared
+ * to bigger structures
+ */</font>
+
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">track</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#444444">/* Position of the heads of the 4 units attached to this FDC,
+         * as stored on the FDC. In the future, the position as stored
+         * on the FDC might not agree with the actual physical
+         * position of these drive heads. By allowing such
+         * disagreement, it will be possible to reset the FDC without
+         * incurring the expensive cost of repositioning all heads.
+         * Right now, these positions are hard wired to 0. */</font>
+
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDGETFDCSTAT _IOR(2, 0x15, struct floppy_fdc_state)</strong></font>
+
+
+<font color="#444444">/*
+ * Asynchronous Write error tracking
+ */</font>
+<strong>struct</strong> <font color="#2040A0">floppy_write_errors</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#444444">/* Write error logging.
+         *
+         * These fields can be cleared with the FDWERRORCLR ioctl.
+         * Only writes that were attempted but failed due to a physical media
+         * error are logged.  write(2) calls that fail and return an error code
+         * to the user process are not counted.
+         */</font>
+
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">write_errors</font><font color="#4444FF">;</font>  <font color="#444444">/* number of physical write errors 
+                                     * encountered */</font>
+        
+        <font color="#444444">/* position of first and last write errors */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">first_error_sector</font><font color="#4444FF">;</font>
+        <strong>int</strong>           <font color="#2040A0">first_error_generation</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">last_error_sector</font><font color="#4444FF">;</font>
+        <strong>int</strong>           <font color="#2040A0">last_error_generation</font><font color="#4444FF">;</font>
+        
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">badness</font><font color="#4444FF">;</font> <font color="#444444">/* highest retry count for a read or write 
+                               * operation */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDWERRORCLR  _IO(2, 0x56)</strong></font>
+<font color="#444444">/* clear write error and badness information */</font>
+<font color="#0000FF"><strong>#define FDWERRORGET  _IOR(2, 0x17, struct floppy_write_errors)</strong></font>
+<font color="#444444">/* get write error and badness information */</font>
+
+
+<font color="#444444">/*
+ * Raw commands
+ */</font>
+<font color="#444444">/* new interface flag: now we can do them in batches */</font>
+<font color="#0000FF"><strong>#define FDHAVEBATCHEDRAWCMD</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">floppy_raw_cmd</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define FD_RAW_READ 1</strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_WRITE 2</strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_NO_MOTOR 4</strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_DISK_CHANGE 4<font color="#444444"> /* out: disk change flag was set */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_INTR 8   <font color="#444444"> /* wait for an interrupt */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_SPIN 0x10<font color="#444444"> /* spin up the disk for this command */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_NO_MOTOR_AFTER 0x20 /* switch the motor off after command </strong></font>
+                                    <font color="#4444FF">*</font> <font color="#2040A0">completion</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define FD_RAW_NEED_DISK 0x40 <font color="#444444"> /* this command needs a disk to be present */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_NEED_SEEK 0x80 <font color="#444444"> /* this command uses an implied seek (soft) */</font></strong></font>
+
+<font color="#444444">/* more &quot;in&quot; flags */</font>
+<font color="#0000FF"><strong>#define FD_RAW_MORE 0x100 <font color="#444444"> /* more records follow */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_STOP_IF_FAILURE 0x200<font color="#444444"> /* stop if we encounter a failure */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_STOP_IF_SUCCESS 0x400<font color="#444444"> /* stop if command successful */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_SOFTFAILURE 0x800 /* consider the return value for failure</strong></font>
+                                  <font color="#4444FF">*</font> <font color="#2040A0">detection</font> <font color="#2040A0">too</font> <font color="#4444FF">*</font>/
+
+<font color="#444444">/* more &quot;out&quot; flags */</font>
+<font color="#0000FF"><strong>#define FD_RAW_FAILURE 0x10000<font color="#444444"> /* command sent to fdc, fdc returned error */</font></strong></font>
+<font color="#0000FF"><strong>#define FD_RAW_HARDFAILURE 0x20000<font color="#444444"> /* fdc had to be reset, or timed out */</font></strong></font>
+
+        <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">kernel_data</font><font color="#4444FF">;</font> <font color="#444444">/* location of data buffer in the kernel */</font>
+        <strong>struct</strong> <font color="#2040A0">floppy_raw_cmd</font> <font color="#4444FF">*</font><font color="#2040A0">next</font><font color="#4444FF">;</font> <font color="#444444">/* used for chaining of raw cmd's 
+                                      * within the kernel */</font>
+        <strong>long</strong> <font color="#2040A0">length</font><font color="#4444FF">;</font> <font color="#444444">/* in: length of dma transfer. out: remaining bytes */</font>
+        <strong>long</strong> <font color="#2040A0">phys_length</font><font color="#4444FF">;</font> <font color="#444444">/* physical length, if different from dma length */</font>
+        <strong>int</strong> <font color="#2040A0">buffer_length</font><font color="#4444FF">;</font> <font color="#444444">/* length of allocated buffer */</font>
+
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">rate</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cmd_count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cmd</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">reply_count</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">reply</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">track</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">resultcode</font><font color="#4444FF">;</font>
+
+        <strong>int</strong> <font color="#2040A0">reserved1</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">reserved2</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define FDRAWCMD _IO(2, 0x58)</strong></font>
+<font color="#444444">/* send a raw command to the fdc. Structure size not included, because of
+ * batches */</font>
+
+<font color="#0000FF"><strong>#define FDTWADDLE _IO(2, 0x59)</strong></font>
+<font color="#444444">/* flicker motor-on bit before reading a sector. Experimental */</font>
+
+
+<font color="#0000FF"><strong>#define FDEJECT _IO(2, 0x5a)</strong></font>
+<font color="#444444">/* eject the disk */</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

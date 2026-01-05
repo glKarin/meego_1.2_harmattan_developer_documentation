@@ -1,0 +1,284 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of STRPTIME</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 14, 144], [0, 1, 1, 1, 14, 144], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>STRPTIME</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+strptime - convert a string representation of time to a time tm structure <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#define _XOPEN_SOURCE</b> /* glibc2 needs this */<br />
+<b>#include &lt;<a href="../headers/time.html">time.h</a>&gt;</b>
+<p><b>char *strptime(const char *</b><i>s</i><b>, const char *</b><i>format</i><b>,</b> <b>struct tm *</b><i>tm</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The <b>strptime</b>() function is the converse function to <b><a href="../man3/strftime.3.html">strftime</a></b>(3) and converts the character string pointed to by <i>s</i> to values which are stored in the <i>tm</i> structure pointed to by <i>tm</i>, using the format specified by <i>format</i>. Here <i>format</i> is a character string that consists of field descriptors and text characters, reminiscent of <b><a href="../man3/scanf.3.html">scanf</a></b>(3). Each field descriptor consists of a <b>%</b> character followed by another character that specifies the replacement for the field descriptor. All other characters in the <i>format</i> string must have a matching character in the input string, except for whitespace, which matches zero or more whitespace characters in the input string. There should be whitespace or other alphanumeric characters between any two field descriptors.
+<p>The <b>strptime</b>() function processes the input string from left to right. Each of the three possible input elements (whitespace, literal, or format) are handled one after the other. If the input cannot be matched to the format string the function stops. The remainder of the format and input strings are not processed.</p>
+<p>The supported input field descriptors are listed below. In case a text string (such as a weekday or month name) is to be matched, the comparison is case insensitive. In case a number is to be matched, leading zeros are permitted but not required.</p>
+<dl compact="compact">
+<dt><b>%%</b></dt>
+<dd>The <b>%</b> character.</dd>
+<dt><b>%a</b> or <b>%A</b></dt>
+<dd>The weekday name according to the current locale, in abbreviated form or the full name.</dd>
+<dt><b>%b</b> or <b>%B</b> or <b>%h</b></dt>
+<dd>The month name according to the current locale, in abbreviated form or the full name.</dd>
+<dt><b>%c</b></dt>
+<dd>The date and time representation for the current locale.</dd>
+<dt><b>%C</b></dt>
+<dd>The century number (0-99).</dd>
+<dt><b>%d</b> or <b>%e</b></dt>
+<dd>The day of month (1-31).</dd>
+<dt><b>%D</b></dt>
+<dd>Equivalent to <b>%m/%d/%y</b>. (This is the American style date, very confusing to non-Americans, especially since <b>%d/%m/%y</b> is widely used in Europe. The ISO 8601 standard format is <b>%Y-%m-%d</b>.)</dd>
+<dt><b>%H</b></dt>
+<dd>The hour (0-23).</dd>
+<dt><b>%I</b></dt>
+<dd>The hour on a 12-hour clock (1-12).</dd>
+<dt><b>%j</b></dt>
+<dd>The day number in the year (1-366).</dd>
+<dt><b>%m</b></dt>
+<dd>The month number (1-12).</dd>
+<dt><b>%M</b></dt>
+<dd>The minute (0-59).</dd>
+<dt><b>%n</b></dt>
+<dd>Arbitrary whitespace.</dd>
+<dt><b>%p</b></dt>
+<dd>The locale's equivalent of AM or PM. (Note: there may be none.)</dd>
+<dt><b>%r</b></dt>
+<dd>The 12-hour clock time (using the locale's AM or PM). In the POSIX locale equivalent to <b>%I:%M:%S %p</b>. If <i>t_fmt_ampm</i> is empty in the <b>LC_TIME</b> part of the current locale then the behavior is undefined.</dd>
+<dt><b>%R</b></dt>
+<dd>Equivalent to <b>%H:%M</b>.</dd>
+<dt><b>%S</b></dt>
+<dd>The second (0-60; 60 may occur for leap seconds; earlier also 61 was allowed).</dd>
+<dt><b>%t</b></dt>
+<dd>Arbitrary whitespace.</dd>
+<dt><b>%T</b></dt>
+<dd>Equivalent to <b>%H:%M:%S</b>.</dd>
+<dt><b>%U</b></dt>
+<dd>The week number with Sunday the first day of the week (0-53). The first Sunday of January is the first day of week 1.</dd>
+<dt><b>%w</b></dt>
+<dd>The weekday number (0-6) with Sunday = 0.</dd>
+<dt><b>%W</b></dt>
+<dd>The week number with Monday the first day of the week (0-53). The first Monday of January is the first day of week 1.</dd>
+<dt><b>%x</b></dt>
+<dd>The date, using the locale's date format.</dd>
+<dt><b>%X</b></dt>
+<dd>The time, using the locale's time format.</dd>
+<dt><b>%y</b></dt>
+<dd>The year within century (0-99). When a century is not otherwise specified, values in the range 69-99 refer to years in the twentieth century (1969-1999); values in the range 00-68 refer to years in the twenty-first century (2000-2068).</dd>
+<dt><b>%Y</b></dt>
+<dd>The year, including century (for example, 1991).</dd>
+</dl>
+<p>Some field descriptors can be modified by the E or O modifier characters to indicate that an alternative format or specification should be used. If the alternative format or specification does not exist in the current locale, the unmodified field descriptor is used.</p>
+<p>The E modifier specifies that the input string may contain alternative locale-dependent versions of the date and time representation:</p>
+<dl compact="compact">
+<dt><b>%Ec</b></dt>
+<dd>The locale's alternative date and time representation.</dd>
+<dt><b>%EC</b></dt>
+<dd>The name of the base year (period) in the locale's alternative representation.</dd>
+<dt><b>%Ex</b></dt>
+<dd>The locale's alternative date representation.</dd>
+<dt><b>%EX</b></dt>
+<dd>The locale's alternative time representation.</dd>
+<dt><b>%Ey</b></dt>
+<dd>The offset from <b>%EC</b> (year only) in the locale's alternative representation.</dd>
+<dt><b>%EY</b></dt>
+<dd>The full alternative year representation.</dd>
+</dl>
+<p>The O modifier specifies that the numerical input may be in an alternative locale-dependent format:</p>
+<dl compact="compact">
+<dt><b>%Od</b> or <b>%Oe</b></dt>
+<dd>The day of the month using the locale's alternative numeric symbols; leading zeros are permitted but not required.</dd>
+<dt><b>%OH</b></dt>
+<dd>The hour (24-hour clock) using the locale's alternative numeric symbols.</dd>
+<dt><b>%OI</b></dt>
+<dd>The hour (12-hour clock) using the locale's alternative numeric symbols.</dd>
+<dt><b>%Om</b></dt>
+<dd>The month using the locale's alternative numeric symbols.</dd>
+<dt><b>%OM</b></dt>
+<dd>The minutes using the locale's alternative numeric symbols.</dd>
+<dt><b>%OS</b></dt>
+<dd>The seconds using the locale's alternative numeric symbols.</dd>
+<dt><b>%OU</b></dt>
+<dd>The week number of the year (Sunday as the first day of the week) using the locale's alternative numeric symbols.</dd>
+<dt><b>%Ow</b></dt>
+<dd>The number of the weekday (Sunday=0) using the locale's alternative numeric symbols.</dd>
+<dt><b>%OW</b></dt>
+<dd>The week number of the year (Monday as the first day of the week) using the locale's alternative numeric symbols.</dd>
+<dt><b>%Oy</b></dt>
+<dd>The year (offset from <b>%C</b>) using the locale's alternative numeric symbols.</dd>
+</dl>
+<p>The broken-down time structure <i>tm</i> is defined in <i>&lt;<a href="../headers/time.html">time.h</a>&gt;</i> as follows:</p>
+<pre>
+struct tm {
+    int tm_sec;        /* seconds */
+    int tm_min;        /* minutes */
+    int tm_hour;       /* hours */
+    int tm_mday;       /* day of the month */
+    int tm_mon;        /* month */
+    int tm_year;       /* year */
+    int tm_wday;       /* day of the week */
+    int tm_yday;       /* day in the year */
+    int tm_isdst;      /* daylight saving time */
+};
+</pre>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+The return value of the function is a pointer to the first character not processed in this function call. In case the input string contains more characters than required by the format string the return value points right after the last consumed input character. In case the whole input string is consumed the return value points to the null byte at the end of the string. If <b>strptime</b>() fails to match all of the format string and therefore an error occurred the function returns NULL. <a id="lbAF">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SUSv2, POSIX.1-2001. <a id="lbAG">&nbsp;</a>
+<h2>NOTES</h2>
+<p>In principle, this function does not initialize <i>tm</i> but only stores the values specified. This means that <i>tm</i> should be initialized before the call. Details differ a bit between different Unix systems. The glibc implementation does not touch those fields which are not explicitly specified, except that it recomputes the <i>tm_wday</i> and <i>tm_yday</i> field if any of the year, month, or day elements changed.</p>
+<p>This function is available since libc 4.6.8. Linux libc4 and libc5 includes define the prototype unconditionally; glibc2 includes provide a prototype only when <b>_XOPEN_SOURCE</b> or <b>_GNU_SOURCE</b> are defined.</p>
+<p>Before libc 5.4.13 whitespace (and the 'n' and 't' specifications) was not handled, no 'E' and 'O' locale modifier characters were accepted, and the 'C' specification was a synonym for the 'c' specification.</p>
+<p>The 'y' (year in century) specification is taken to specify a year in the 20th century by libc4 and libc5. It is taken to be a year in the range 1950-2049 by glibc 2.0. It is taken to be a year in 1969-2068 since glibc 2.1. <a id="lbAH">&nbsp;</a></p>
+<h3>Glibc Notes</h3>
+For reasons of symmetry, glibc tries to support for <b>strptime</b>() the same format characters as for <b><a href="../man3/strftime.3.html">strftime</a></b>(3). (In most cases the corresponding fields are parsed, but no field in <i>tm</i> is changed.) This leads to
+<dl compact="compact">
+<dt><b>%F</b></dt>
+<dd>Equivalent to <b>%Y-%m-%d</b>, the ISO 8601 date format.</dd>
+<dt><b>%g</b></dt>
+<dd>The year corresponding to the ISO week number, but without the century (0-99).</dd>
+<dt><b>%G</b></dt>
+<dd>The year corresponding to the ISO week number. (For example, 1991.)</dd>
+<dt><b>%u</b></dt>
+<dd>The day of the week as a decimal number (1-7, where Monday = 1).</dd>
+<dt><b>%V</b></dt>
+<dd>The ISO 8601:1988 week number as a decimal number (1-53). If the week (starting on Monday) containing 1 January has four or more days in the new year, then it is considered week 1. Otherwise, it is the last week of the previous year, and the next week is week 1.</dd>
+<dt><b>%z</b></dt>
+<dd>An RFC-822/ISO 8601 standard timezone specification.</dd>
+<dt><b>%Z</b></dt>
+<dd>The timezone name.</dd>
+</dl>
+<p>Similarly, because of GNU extensions to <b><a href="../man3/strftime.3.html">strftime</a></b>(3), <b>%k</b> is accepted as a synonym for <b>%H</b>, and <b>%l</b> should be accepted as a synonym for <b>%I</b>, and <b>%P</b> is accepted as a synonym for <b>%p</b>. Finally</p>
+<dl compact="compact">
+<dt><b>%s</b></dt>
+<dd>The number of seconds since the Epoch, 1970-01-01 00:00:00 +0000 (UTC). Leap seconds are not counted unless leap second support is available.</dd>
+</dl>
+<p>The glibc implementation does not require whitespace between two field descriptors. <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+The following example demonstrates the use of <b>strptime</b>() and <b><a href="../man3/strftime.3.html">strftime</a></b>(3).
+<pre>
+#define _XOPEN_SOURCE
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/string.html">string.h</a>&gt;
+#include &lt;<a href="../headers/time.html">time.h</a>&gt;
+
+int
+main(void)
+{
+    struct tm tm;
+    char buf[255];
+
+    memset(&amp;tm, 0, sizeof(struct tm));
+    strptime(&quot;2001-11-12 18:31:01&quot;, &quot;%Y-%m-%d %H:%M:%S&quot;, &amp;tm);
+    strftime(buf, sizeof(buf), &quot;%d %b %Y %H:%M&quot;, &amp;tm);
+    puts(buf);
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/time.2.html">time</a></b>(2), <b><a href="../man3/getdate.3.html">getdate</a></b>(3), <b><a href="../man3/scanf.3.html">scanf</a></b>(3), <b><a href="../man3/setlocale.3.html">setlocale</a></b>(3), <b><a href="../man3/strftime.3.html">strftime</a></b>(3), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">CONFORMING TO</a></dt>
+<dt><a href="#lbAG">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAH">Glibc Notes</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

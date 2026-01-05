@@ -1,0 +1,271 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using Harmattan Platform SDK</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 2]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using Harmattan Platform SDK</h1>
+<div id="bodyContent">
+<p><b>Prerequisites</b></p>
+<ul>
+<li><a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK">MeeGo 1.2 Harmattan Platform SDK installed on the host system</a></li>
+</ul>
+<a id="Scratchbox_targets"></a>
+<h2><span class="mw-headline">Scratchbox targets</span></h2>
+<p>The installed Scratchbox environment includes the following targets for MeeGo 1.2 Harmattan development.</p>
+<ul>
+<li>HARMATTAN_X86: Mainly used for the development of applications.</li>
+<li>HARMATTAN_ARMEL: Mainly used for cross-compilation to generate ARMEL binaries that can run on the target device.</li>
+</ul>
+<p>The targets are configured to use the following:</p>
+<ul>
+<li>Debian Squeeze devkit, which provides tools from Debian Squeeze baseline.</li>
+<li>Perl devkit, which provides perl libraries.</li>
+<li>Code Sourcery CS2009q3 eglibc toolchains.</li>
+</ul>
+<p>Development rootstraps containing the needed headers and libraries are pre-installed on both targets.</p>
+<a id="Logging_into_Scratchbox"></a>
+<h2><span class="mw-headline">Logging into Scratchbox</span></h2>
+<p>Since Scratchbox is a chroot environment, you must log in just as you would with a real host. Normal users must be added as Scratchbox users before they can log into Scratchbox. This is already handled by the SDK installer. At your host prompt, enter the following command:</p>
+<pre>
+$ scratchbox 
+</pre>
+<p>The Scratchbox welcome message is displayed:</p>
+<pre>
+Welcome to Scratchbox, the cross-compilation toolkit!
+
+Use 'sb-menu' to change your compilation target.
+See /scratchbox/doc/ for documentation.
+
+[sbox-HARMATTAN_X86: ~] &gt;
+</pre>
+<p>The Scratchbox prompt <code>[sbox-HARMATTAN_X86: ~] &gt;</code> shows that you are in the Scratchbox environment and using a target called "HARMATTAN_X86".</p>
+<a id="Using_Harmattan_UI_inside_Scratchbox"></a>
+<h2><span class="mw-headline">Using Harmattan UI inside Scratchbox</span></h2>
+<p>To run any applications inside Scratchbox, you need Xephyr X11 server software on your host. Xephyr is an X11 server that provides a device screen that shows the application windows and visual elements on your host. It is available on most Linux distributions. This software is pre-installed on the provided vmware image.</p>
+<p>1. Outside Scratchbox, start Xephyr. Enter the following command:</p>
+<pre>
+Xephyr&nbsp;:2 -host-cursor -screen 480x854x16 -dpi 96 -ac +extension Composite &amp;
+</pre>
+<p>2. Inside Scratchbox, start MeeGo Touch Framework. Enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; meego-sb-session start
+</pre>
+<p>The home screen runs inside the Xephyr window, as displayed in the following figure:</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:328px;"><a href="../figures/SDK_home_wo_window.png" class="image" title="Harmattan homescreen in the Xephyr window"><img alt="" src="../figures/SDK_home_wo_window.png" width="326" height="598" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Harmattan homescreen in the Xephyr window</div>
+</div>
+</div>
+<p>To stop the UI framework, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; meego-sb-session stop
+</pre>
+<a id="Running_custom_applications_inside_Scratchbox"></a>
+<h2><span class="mw-headline">Running custom applications inside Scratchbox</span></h2>
+<p>To run your own application inside Scratchbox, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; meego-run &lt;your application name&gt;
+</pre>
+<a id="Using_Scratchbox"></a>
+<h2><span class="mw-headline">Using Scratchbox</span></h2>
+<a id="Switching_between_targets"></a>
+<h3><span class="mw-headline">Switching between targets</span></h3>
+<p>To switch from one target to another, enter the following command:</p>
+<pre>
+sb-conf se &lt;target name&gt;
+</pre>
+<a id="Resetting_target_rootstrap"></a>
+<h3><span class="mw-headline">Resetting target rootstrap</span></h3>
+<p>To clear the rootstrap content from your current Scratchbox target, enter the following command:</p>
+<pre>
+sb-conf re -f
+</pre>
+<a id="Installing_a_new_rootstrap"></a>
+<h3><span class="mw-headline">Installing a new rootstrap</span></h3>
+<p><b>Prerequisite:</b></p>
+<p><a href="#Resetting_target_rootstrap" title="">Target rootstrap reset</a></p>
+<p>To install a new rootstrap, enter the following command:</p>
+<pre>
+sb-conf in &lt;rootstrap name&gt;
+</pre>
+<a id="Killing_all_trailing_processes"></a>
+<h3><span class="mw-headline">Killing all trailing processes</span></h3>
+<p>To kill all trailing processes inside your target, enter the following command:</p>
+<pre>
+sb-conf killall
+</pre>
+<a id="Showing_your_target_configuration"></a>
+<h3><span class="mw-headline">Showing your target configuration</span></h3>
+<p>To display your current target configuration, enter the following command:</p>
+<pre>
+sb-conf sh
+</pre>
+<a id="Viewing_all_available_commands_and_options"></a>
+<h3><span class="mw-headline">Viewing all available commands and options</span></h3>
+<p>To view the complete list of commands and options available, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; sb-conf -h   
+
+Usage: sb-conf &lt;ACTION&gt; [&lt;OPTIONS&gt;]
+
+     ACTION  OPTIONS                  ACTION  OPTIONS
+     ------  -------                  ------  -------
+
+      setup  [&lt;TARGET&gt;]                   st  [&lt;TARGET&gt;]
+             [--compiler=&lt;COMPILER&gt;]          [-c &lt;COMPILER&gt;]
+             [--devkits=&lt;LIST&gt;]               [-d &lt;LIST]
+             [--cputransp=&lt;METHOD&gt;]           [-t &lt;METHOD]
+             [--force]                        [-f]
+
+    install  [&lt;TARGET&gt;]                   in  [&lt;TARGET&gt;]
+             [--clibrary]                     [-c]
+             [--cruntime]                     [-C]
+             [--etc]                          [-e]
+             [--devkits]                      [-d]
+             [--fakeroot]                     [-F]
+             [--gdb]                          [-G]
+             [--debug-links]                  [-L]
+             [--strace]                       [-S]
+
+  rootstrap  [&lt;TARGET&gt;]                   rs  [&lt;TARGET&gt;]
+             &lt;FILE&gt;|&lt;URL&gt;                     &lt;FILE&gt;|&lt;URL&gt;
+
+     select  [&lt;TARGET&gt;]                   se  [&lt;TARGET&gt;]
+
+      reset  [&lt;TARGET&gt;]                   re  [&lt;TARGET&gt;]
+             [--force]                        [-f]
+
+    killall  [--signal=&lt;SIGNAL&gt;]          ka  [-s &lt;SIGNAL&gt;]
+
+     remove  [&lt;TARGET&gt;]                   rm  [&lt;TARGET&gt;]
+             [--force]                        [-f]
+
+       show  [&lt;TARGET&gt;]                   sh  [&lt;TARGET&gt;]
+             [--compiler]                     [-c]
+             [--compiler-arch]                [-A]
+             [--compiler-subarch]             [-S]
+             [--compiler-clib]                [-C]
+             [--devkits]                      [-d]
+             [--cputransp]                    [-t]
+
+       list  [--compilers]                ls  [-c]
+             [--devkits]                      [-d]
+             [--cputransps]                   [-t]
+             [--targets]                      [-T]
+             [--sessions]                     [-S]
+
+    current                               cu
+
+    version                               ve
+
+See 'sb-menu' for interactive versions of these actions.
+[sbox-HARMATTAN_X86: ~] &gt; 
+</pre>
+<a id="Starting_the_dialog-based_interface_for_sb-conf"></a>
+<h3><span class="mw-headline">Starting the dialog-based interface for sb-conf</span></h3>
+<p>The <code>sb-menu</code> command provides a dialog-based interface to configure and modify your Scratchbox targets. To start the interface, enter the following command:</p>
+<pre>
+sb-menu
+</pre>
+<a id="Creating_additional_Harmattan_targets_manually"></a>
+<h2><span class="mw-headline">Creating additional Harmattan targets manually</span></h2>
+<p>To create additional targets for Harmattan:</p>
+<p>1. Create additional x86 and ARMEL targets for Harmattan from any Scratchbox target (in this example, HARMATTAN_X86 target is used). Enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; sb-conf st test_armel -c cs2009q3-eglibc2.10-armv7-hard -d qemu:perl:debian-squeeze:hashutils-squeeze-sdk -t qemu-arm-sb
+[sbox-HARMATTAN_X86: ~] &gt; sb-conf st test_x86 -c cs2009q3-eglibc2.10-i486 -d perl:debian-squeeze:hashutils-squeeze-sdk -t none
+</pre>
+<p>2. Install the available development rootstraps to the newly created targets.</p>
+<ul>
+<li>For test_armel, enter the following commands:</li>
+</ul>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; sb-conf se test_armel
+[sbox-test_armel: ~] &gt; sb-conf rs &lt;rootstrap for ARMEL target&gt;.tgz
+[sbox-test_armel: ~] &gt; sb-conf in -edFL
+</pre>
+<ul>
+<li>For test_x86, enter the following commands:</li>
+</ul>
+<pre>
+[sbox-test_armel: ~] &gt; sb-conf se test_x86
+[sbox-test_x86: ~] &gt; sb-conf rs &lt;rootstrap for X86 target&gt;.tgz
+[sbox-test_x86: ~] &gt; sb-conf in -edFL
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

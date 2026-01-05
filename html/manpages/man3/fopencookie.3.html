@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of FOPENCOOKIE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 5, 81], [0, 1, 1, 1, 5, 81], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>FOPENCOOKIE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+fopencookie - opening a custom stream <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#define _GNU_SOURCE</b>
+<b>#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;</b>
+
+<b>FILE *fopencookie(void *</b><i>cookie</i><b>, const char *</b><i>mode</i><b>,</b>
+<b>                  cookie_io_functions_t </b><i>io_funcs</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>fopencookie</b>() function allows the programmer to create a custom implementation for a standard I/O stream. This implementation can store the stream's data at a location of its own choosing; for example, <b>fopencookie</b>() is used to implement <b><a href="../man3/fmemopen.3.html">fmemopen</a></b>(3), which provides a stream interface to data that is stored in a buffer in memory.
+<p>In order to create a custom stream the programmer must:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>Implement four &quot;hook&quot; functions that are used internally by the standard I/O library when performing I/O on the stream.</dd>
+<dt>*</dt>
+<dd>Define a &quot;cookie&quot; data type, a structure that provides bookkeeping information (e.g., where to store data) used by the aforementioned hook functions. The standard I/O package knows nothing about the contents of this cookie (thus it is typed as <i>void&nbsp;*</i> when passed to <b>fopencookie</b>()), but automatically supplies the cookie as the first argument when calling the hook functions.</dd>
+<dt>*</dt>
+<dd>Call <b>fopencookie</b>() to open a new stream and associate the cookie and hook functions with that stream.</dd>
+</dl>
+<p>The <b>fopencookie</b>() function serves a purpose similar to <b><a href="../man3/fopen.3.html">fopen</a></b>(3): it opens a new stream and returns a pointer to a <i>FILE</i> object that is used to operate on that stream.</p>
+<p>The <i>cookie</i> argument is a pointer to the caller's cookie structure that is to be associated with the new stream. This pointer is supplied as the first argument when the standard I/O library invokes any of the hook functions described below.</p>
+<p>The <i>mode</i> argument serves the same purpose as for <b><a href="../man3/fopen.3.html">fopen</a></b>(3). The following modes are supported: <i>r</i>, <i>w</i>, <i>a</i>, <i>r+</i>, <i>w+</i>, and <i>a+</i>. See <b><a href="../man3/fopen.3.html">fopen</a></b>(3) for details.</p>
+<p>The <i>io_funcs</i> argument is a structure that contains four fields pointing to the programmer-defined hook functions that are used to implement this stream. The structure is defined as follows</p>
+<pre>
+
+struct cookie_io_functions_t {
+    cookie_read_function_t  *read;
+    cookie_write_function_t *write;
+    cookie_seek_function_t  *seek;
+    cookie_close_function_t *close;
+};
+
+</pre>
+The four fields are as follows:
+<dl compact="compact">
+<dt><i>cookie_read_function_t *read</i></dt>
+<dd>This function implements read operations for the stream. When called, it receives three arguments:
+<p><br />
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t&nbsp;read(void&nbsp;*cookie,&nbsp;char&nbsp;*buf,&nbsp;size_t&nbsp;size);</p>
+<p>The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer into which input data can be placed and the size of that buffer. As its function result, the <i>read</i> function should return the number of bytes copied into <i>buf</i>, 0 on end of file, or -1 on error. The <i>read</i> function should update the stream offset appropriately.</p>
+<p>If <i>*read</i> is a NULL pointer, then reads from the custom stream always return end of file.</p>
+</dd>
+<dt><i>cookie_write_function_t *write</i></dt>
+<dd>This function implements write operations for the stream. When called, it receives three arguments:
+<p><br />
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t&nbsp;write(void&nbsp;*cookie,&nbsp;const&nbsp;char&nbsp;*buf,&nbsp;size_t&nbsp;size);</p>
+<p>The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer of data to be output to the stream and the size of that buffer. As its function result, the <i>write</i> function should return the number of bytes copied from <i>buf</i>, or -1 on error. The <i>write</i> function should update the stream offset appropriately.</p>
+<p>If <i>*write</i> is a NULL pointer, then output to the stream is discarded.</p>
+</dd>
+<dt><i>cookie_seek_function_t *seek</i></dt>
+<dd>This function implements seek operations on the stream. When called, it receives three arguments:
+<p><br />
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;seek(void&nbsp;*cookie,&nbsp;off64_t&nbsp;*offset,&nbsp;int&nbsp;whence);</p>
+<p>The <i>*offset</i> argument specifies the new file offset depending on which of the following three values is supplied in <i>whence</i>:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>SEEK_SET</b></dt>
+<dd>The stream offset should be set <i>*offset</i> bytes from the start of the stream.</dd>
+<dt><b>SEEK_CUR</b></dt>
+<dd><i>*offset</i> should be added to the current stream offset.</dd>
+<dt><b>SEEK_END</b></dt>
+<dd>The stream offset should be set to the size of the stream plus <i>*offset</i>.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dd>Before returning, the <i>seek</i> function should update <i>*offset</i> to indicate the new stream offset.
+<p>As its function result, the <i>seek</i> function should return 0 on success, and -1 on error.</p>
+<p>If <i>*seek</i> is a NULL pointer, then it is not possible to perform seek operations on the stream.</p>
+</dd>
+<dt><i>cookie_close_function_t *close</i></dt>
+<dd>This function closes the stream. The hook function can do things such as freeing buffers allocated for the stream. When called, it receives one argument:
+<p><br />
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;close(void&nbsp;*cookie);</p>
+<p>The <i>cookie</i> argument is the cookie that the programmer supplied when calling <b>fopencookie</b>().</p>
+<p>As its function result, the <i>close</i> function should return 0 on success, and <b>EOF</b> on error.</p>
+<p>If <i>*close</i> is NULL, then no special action is performed when the stream is closed.</p>
+</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success <b>fopencookie</b>() returns a pointer to the new stream. On error, NULL is returned. <a id="lbAF">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This function is a nonstandard GNU extension. <a id="lbAG">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The program below implements a custom stream whose functionality is similar (but not identical) to that available via <b><a href="../man3/fmemopen.3.html">fmemopen</a></b>(3). It implements a stream whose data is stored in a memory buffer. The program writes its command-line arguments to the stream, and then seeks through the stream reading two out of every five characters and writing them to standard output. The following shell session demonstrates the use of the program:
+<pre>
+
+$<b> ./a.out 'hello world'</b>
+/he/
+/ w/
+/d/
+Reached end of file
+
+</pre>
+Note that a more general version of the program below could be improved to more robustly handle various error situations (e.g., opening a stream with a cookie that already has an open stream; closing a stream that has already been closed). <a id="lbAH">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#define _GNU_SOURCE
+#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/string.html">string.h</a>&gt;
+
+#define INIT_BUF_SIZE 4
+
+struct memfile_cookie {
+    char   *buf;        /* Dynamically sized buffer for data */
+    size_t  allocated;  /* Size of buf */
+    size_t  endpos;     /* Number of characters in buf */
+    off_t   offset;     /* Current file offset in buf */
+};
+
+ssize_t
+memfile_write(void *c, const char *buf, size_t size)
+{
+    char *new_buff;
+    struct memfile_cookie *cookie = c;
+
+    /* Buffer too small? Keep doubling size until big enough */
+
+    while (size + cookie-&gt;offset &gt; cookie-&gt;allocated) {
+        new_buff = realloc(cookie-&gt;buf, cookie-&gt;allocated * 2);
+        if (new_buff == NULL) {
+            return -1;
+        } else {
+            cookie-&gt;allocated *= 2;
+            cookie-&gt;buf = new_buff;
+        }
+    }
+
+    memcpy(cookie-&gt;buf + cookie-&gt;offset, buf, size);
+
+    cookie-&gt;offset += size;
+    if (cookie-&gt;offset &gt; cookie-&gt;endpos)
+        cookie-&gt;endpos = cookie-&gt;offset;
+
+    return size;
+}
+
+ssize_t
+memfile_read(void *c, char *buf, size_t size)
+{
+    ssize_t xbytes;
+    struct memfile_cookie *cookie = c;
+
+    /* Fetch minimum of bytes requested and bytes available */
+
+    xbytes = size;
+    if (cookie-&gt;offset + size &gt; cookie-&gt;endpos)
+        xbytes = cookie-&gt;endpos - cookie-&gt;offset;
+    if (xbytes &lt; 0)     /* offset may be past endpos */
+       xbytes = 0;
+
+    memcpy(buf, cookie-&gt;buf + cookie-&gt;offset, xbytes);
+
+    cookie-&gt;offset += xbytes;
+    return xbytes;
+}
+
+int
+memfile_seek(void *c, off64_t *offset, int whence)
+{
+    off64_t new_offset;
+    struct memfile_cookie *cookie = c;
+
+    if (whence == SEEK_SET)
+        new_offset = *offset;
+    else if (whence == SEEK_END)
+        new_offset = cookie-&gt;endpos + *offset;
+    else if (whence == SEEK_CUR)
+        new_offset = cookie-&gt;offset + *offset;
+    else
+        return -1;
+
+    if (new_offset &lt; 0)
+        return -1;
+
+    cookie-&gt;offset = new_offset;
+    *offset = new_offset;
+    return 0;
+}
+
+int
+memfile_close(void *c)
+{
+    struct memfile_cookie *cookie = c;
+
+    free(cookie-&gt;buf);
+    cookie-&gt;allocated = 0;
+    cookie-&gt;buf = NULL;
+
+    return 0;
+}
+
+int
+main(int argc, char *argv[])
+{
+    cookie_io_functions_t  memfile_func = {
+        .read  = memfile_read,
+        .write = memfile_write,
+        .seek  = memfile_seek,
+        .close = memfile_close
+    };
+    FILE *fp;
+    struct memfile_cookie mycookie;
+    ssize_t nread;
+    long p;
+    int j;
+    char buf[1000];
+
+    /* Set up the cookie before calling fopencookie() */
+
+    mycookie.buf = malloc(INIT_BUF_SIZE);
+    if (mycookie.buf == NULL) {
+        perror(&quot;malloc&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    mycookie.allocated = INIT_BUF_SIZE;
+    mycookie.offset = 0;
+    mycookie.endpos = 0;
+
+    fp = fopencookie(&amp;mycookie,&quot;w+&quot;, memfile_func);
+    if (fp == NULL) {
+        perror(&quot;fopencookie&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    /* Write command-line arguments to our file */
+
+    for (j = 1; j &lt; argc; j++)
+        if (fputs(argv[j], fp) == EOF) {
+            perror(&quot;fputs&quot;);
+            exit(EXIT_FAILURE);
+        }
+
+    /* Read two bytes out of every five, until EOF */
+
+    for (p = 0; ; p += 5) {
+        if (fseek(fp, p, SEEK_SET) == -1) {
+            perror(&quot;fseek&quot;);
+            exit(EXIT_FAILURE);
+        }
+        nread = fread(buf, 1, 2, fp);
+        if (nread == -1) {
+            perror(&quot;fread&quot;);
+            exit(EXIT_FAILURE);
+        }
+        if (nread == 0) {
+            printf(&quot;Reached end of file\n&quot;);
+            break;
+        }
+
+        printf(&quot;/%.*s/\n&quot;, nread, buf);
+    }
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAI">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/fclose.3.html">fclose</a></b>(3), <b><a href="../man3/fmemopen.3.html">fmemopen</a></b>(3), <b><a href="../man3/fopen.3.html">fopen</a></b>(3), <b><a href="../man3/fseek.3.html">fseek</a></b>(3), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">CONFORMING TO</a></dt>
+<dt><a href="#lbAG">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAH">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

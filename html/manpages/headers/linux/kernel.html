@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>kernel.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _LINUX_KERNEL_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_KERNEL_H</strong></font>
+
+<font color="#444444">/*
+ * 'kernel.h' contains some often-used function prototypes etc
+ */</font>
+
+
+
+<font color="#0000FF"><strong>#define SI_LOAD_SHIFT      16</strong></font>
+<strong>struct</strong> <font color="#2040A0">sysinfo</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>long</strong> <font color="#2040A0">uptime</font><font color="#4444FF">;</font>                  <font color="#444444">/* Seconds since boot */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">loads</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">;</font>         <font color="#444444">/* 1, 5, and 15 minute load averages */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">totalram</font><font color="#4444FF">;</font>              <font color="#444444">/* Total usable main memory size */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">freeram</font><font color="#4444FF">;</font>               <font color="#444444">/* Available memory size */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">sharedram</font><font color="#4444FF">;</font>     <font color="#444444">/* Amount of shared memory */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">bufferram</font><font color="#4444FF">;</font>     <font color="#444444">/* Memory used by buffers */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">totalswap</font><font color="#4444FF">;</font>     <font color="#444444">/* Total swap space size */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">freeswap</font><font color="#4444FF">;</font>              <font color="#444444">/* swap space still available */</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">procs</font><font color="#4444FF">;</font>                <font color="#444444">/* Number of current processes */</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">pad</font><font color="#4444FF">;</font>          <font color="#444444">/* explicit padding for m68k */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">totalhigh</font><font color="#4444FF">;</font>     <font color="#444444">/* Total high memory size */</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">freehigh</font><font color="#4444FF">;</font>              <font color="#444444">/* Available high memory size */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">mem_unit</font><font color="#4444FF">;</font>               <font color="#444444">/* Memory unit size in bytes */</font>
+        <strong>char</strong> <font color="#2040A0">_f</font><font color="#4444FF">[</font><font color="#FF0000">20</font><font color="#4444FF">-</font><font color="#FF0000">2</font><font color="#4444FF">*</font><strong>sizeof</strong><font color="#4444FF">(</font><strong>long</strong><font color="#4444FF">)</font><font color="#4444FF">-</font><strong>sizeof</strong><font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font><font color="#4444FF">]</font><font color="#4444FF">;</font>     <font color="#444444">/* Padding: libc5 uses this.. */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Force a compilation error if condition is true */</font>
+<font color="#0000FF"><strong>#define BUILD_BUG_ON(condition) ((void)BUILD_BUG_ON_ZERO(condition))</strong></font>
+
+<font color="#444444">/* Force a compilation error if condition is constant and true */</font>
+<font color="#0000FF"><strong>#define MAYBE_BUILD_BUG_ON(cond) ((void)sizeof(char[1 - 2 * !!(cond)]))</strong></font>
+
+<font color="#444444">/* Force a compilation error if condition is true, but also produce a
+   result (of value 0 and type size_t), so the expression can be used
+   e.g. in a structure initializer (or where-ever else comma expressions
+   aren't permitted). */</font>
+<font color="#0000FF"><strong>#define BUILD_BUG_ON_ZERO(e) (sizeof(struct { int:-!!(e); }))</strong></font>
+<font color="#0000FF"><strong>#define BUILD_BUG_ON_NULL(e) ((void *)sizeof(struct { int:-!!(e); }))</strong></font>
+
+<font color="#444444">/* Trap pasters of __FUNCTION__ at compile-time */</font>
+<font color="#0000FF"><strong>#define __FUNCTION__ (__func__)</strong></font>
+
+<font color="#444444">/* This helps us to avoid #ifdef CONFIG_NUMA */</font>
+<font color="#0000FF"><strong>#ifdef CONFIG_NUMA</strong></font>
+<font color="#0000FF"><strong>#define NUMA_BUILD 1</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong>#define NUMA_BUILD 0</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Rebuild everything on CONFIG_FTRACE_MCOUNT_RECORD */</font>
+<font color="#0000FF"><strong>#ifdef CONFIG_FTRACE_MCOUNT_RECORD</strong></font>
+<font color="#0000FF"><strong># define REBUILD_DUE_TO_FTRACE_MCOUNT_RECORD</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

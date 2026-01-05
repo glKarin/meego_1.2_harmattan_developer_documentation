@@ -1,0 +1,662 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RTNETLINK</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RTNETLINK</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+rtnetlink, NETLINK_ROUTE - Linux IPv4 routing socket <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/asm/types.html">asm/types.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/linux/netlink.html">linux/netlink.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/linux/rtnetlink.html">linux/rtnetlink.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</b>
+<p><b>rtnetlink_socket = socket(AF_NETLINK, int</b> <i>socket_type</i><b>, NETLINK_ROUTE);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+Rtnetlink allows the kernel's routing tables to be read and altered. It is used within the kernel to communicate between various subsystems, though this usage is not documented here, and for communication with user-space programs. Network routes, IP addresses, link parameters, neighbor setups, queueing disciplines, traffic classes and packet classifiers may all be controlled through <b>NETLINK_ROUTE</b> sockets. It is based on netlink messages; see <b><a href="../man7/netlink.7.html">netlink</a></b>(7) for more information. <a id="lbAE">&nbsp;</a>
+<h3>Routing Attributes</h3>
+Some rtnetlink messages have optional attributes after the initial header:
+<pre>
+struct rtattr {
+    unsigned short rta_len;    /* Length of option */
+    unsigned short rta_type;   /* Type of option */
+    /* Data follows */
+};
+</pre>
+<p>These attributes should be only manipulated using the RTA_* macros or libnetlink, see <b><a href="../man3/rtnetlink.3.html">rtnetlink</a></b>(3). <a id="lbAF">&nbsp;</a></p>
+<h3>Messages</h3>
+Rtnetlink consists of these message types (in addition to standard netlink messages):
+<dl compact="compact">
+<dt><b>RTM_NEWLINK</b>, <b>RTM_DELLINK</b>, <b>RTM_GETLINK</b></dt>
+<dd>Create, remove or get information about a specific network interface. These messages contain an <i>ifinfomsg</i> structure followed by a series of <i>rtattr</i> structures.
+<pre>
+struct ifinfomsg {
+    unsigned char  ifi_family; /* AF_UNSPEC */
+    unsigned short ifi_type;   /* Device type */
+    int            ifi_index;  /* Interface index */
+    unsigned int   ifi_flags;  /* Device flags  */
+    unsigned int   ifi_change; /* change mask */
+};
+</pre>
+<p><i>ifi_flags</i> contains the device flags, see <b><a href="../man7/netdevice.7.html">netdevice</a></b>(7); <i>ifi_index</i> is the unique interface index, <i>ifi_change</i> is reserved for future use and should be always set to 0xFFFFFFFF.</p>
+<table>
+<tr valign="top">
+<td align="center">Routing attributes<br /></td>
+</tr>
+<tr valign="top">
+<td>rta_type<br /></td>
+<td>value type<br /></td>
+<td>description<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_UNSPEC<br /></td>
+<td>-<br /></td>
+<td>unspecified.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_ADDRESS<br /></td>
+<td>hardware address<br /></td>
+<td>interface L2 address<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_BROADCAST<br /></td>
+<td>hardware address<br /></td>
+<td>L2 broadcast address.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_IFNAME<br /></td>
+<td>asciiz string<br /></td>
+<td>Device name.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_MTU<br /></td>
+<td>unsigned int<br /></td>
+<td>MTU of the device.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_LINK<br /></td>
+<td>int<br /></td>
+<td>Link type.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_QDISC<br /></td>
+<td>asciiz string<br /></td>
+<td>Queueing discipline.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFLA_STATS<br /></td>
+<td>see below<br /></td>
+<td>Interface Statistics.<br /></td>
+</tr>
+</table>
+<p>The value type for IFLA_STATS is <i>struct net_device_stats</i>.</p>
+</dd>
+<dt><b>RTM_NEWADDR</b>, <b>RTM_DELADDR</b>, <b>RTM_GETADDR</b></dt>
+<dd>Add, remove or receive information about an IP address associated with an interface. In Linux 2.2, an interface can carry multiple IP addresses, this replaces the alias device concept in 2.0. In Linux 2.2, these messages support IPv4 and IPv6 addresses. They contain an <i>ifaddrmsg</i> structure, optionally followed by <i>rtattr</i> routing attributes.
+<pre>
+struct ifaddrmsg {
+    unsigned char ifa_family;    /* Address type */
+    unsigned char ifa_prefixlen; /* Prefixlength of address */
+    unsigned char ifa_flags;     /* Address flags */
+    unsigned char ifa_scope;     /* Address scope */
+    int           ifa_index;     /* Interface index */
+};
+</pre>
+<p><i>ifa_family</i> is the address family type (currently <b>AF_INET</b> or <b>AF_INET6</b>), <i>ifa_prefixlen</i> is the length of the address mask of the address if defined for the family (like for IPv4), <i>ifa_scope</i> is the address scope, <i>ifa_index</i> is the interface index of the interface the address is associated with. <i>ifa_flags</i> is a flag word of <b>IFA_F_SECONDARY</b> for secondary address (old alias interface), <b>IFA_F_PERMANENT</b> for a permanent address set by the user and other undocumented flags.</p>
+<table>
+<tr valign="top">
+<td align="center">Attributes<br /></td>
+</tr>
+<tr valign="top">
+<td>rta_type<br /></td>
+<td>value type<br /></td>
+<td>description<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>IFA_UNSPEC<br /></td>
+<td>-<br /></td>
+<td>unspecified.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_ADDRESS<br /></td>
+<td>raw protocol address<br /></td>
+<td>interface address<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_LOCAL<br /></td>
+<td>raw protocol address<br /></td>
+<td>local address<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_LABEL<br /></td>
+<td>asciiz string<br /></td>
+<td>name of the interface<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_BROADCAST<br /></td>
+<td>raw protocol address<br /></td>
+<td>broadcast address.<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_ANYCAST<br /></td>
+<td>raw protocol address<br /></td>
+<td>anycast address<br /></td>
+</tr>
+<tr valign="top">
+<td>IFA_CACHEINFO<br /></td>
+<td>struct ifa_cacheinfo<br /></td>
+<td>Address information.<br /></td>
+</tr>
+</table>
+</dd>
+<dt><b>RTM_NEWROUTE</b>, <b>RTM_DELROUTE</b>, <b>RTM_GETROUTE</b></dt>
+<dd>Create, remove or receive information about a network route. These messages contain an <i>rtmsg</i> structure with an optional sequence of <i>rtattr</i> structures following. For <b>RTM_GETROUTE</b>, setting <i>rtm_dst_len</i> and <i>rtm_src_len</i> to 0 means you get all entries for the specified routing table. For the other fields, except <i>rtm_table</i> and <i>rtm_protocol</i>, 0 is the wildcard.
+<pre>
+struct rtmsg {
+    unsigned char rtm_family;   /* Address family of route */
+    unsigned char rtm_dst_len;  /* Length of destination */
+    unsigned char rtm_src_len;  /* Length of source */
+    unsigned char rtm_tos;      /* TOS filter */
+
+    unsigned char rtm_table;    /* Routing table ID */
+    unsigned char rtm_protocol; /* Routing protocol; see below */
+    unsigned char rtm_scope;    /* See below */
+    unsigned char rtm_type;     /* See below */
+
+    unsigned int  rtm_flags;
+};
+</pre>
+<table>
+<tr valign="top">
+<td>rtm_type</td>
+<td>Route type<br /></td>
+</tr>
+<tr valign="top">
+<td colspan="2">
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>RTN_UNSPEC</td>
+<td>unknown route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_UNICAST</td>
+<td>a gateway or direct route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_LOCAL</td>
+<td>a local interface route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_BROADCAST</td>
+<td>a local broadcast route (sent as a broadcast)<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_ANYCAST</td>
+<td>a local broadcast route (sent as a unicast)<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_MULTICAST</td>
+<td>a multicast route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_BLACKHOLE</td>
+<td>a packet dropping route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_UNREACHABLE</td>
+<td>an unreachable destination<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_PROHIBIT</td>
+<td>a packet rejection route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_THROW</td>
+<td>continue routing lookup in another table<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_NAT</td>
+<td>a network address translation rule<br /></td>
+</tr>
+<tr valign="top">
+<td>RTN_XRESOLVE</td>
+<td>refer to an external resolver (not implemented)<br /></td>
+</tr>
+</table>
+<table>
+<tr valign="top">
+<td>rtm_protocol</td>
+<td>Route origin.<br /></td>
+</tr>
+<tr valign="top">
+<td colspan="2">
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>RTPROT_UNSPEC</td>
+<td>unknown<br /></td>
+</tr>
+<tr valign="top">
+<td>RTPROT_REDIRECT</td>
+<td>by an ICMP redirect (currently unused)<br /></td>
+</tr>
+<tr valign="top">
+<td>RTPROT_KERNEL</td>
+<td>by the kernel<br /></td>
+</tr>
+<tr valign="top">
+<td>RTPROT_BOOT</td>
+<td>during boot<br /></td>
+</tr>
+<tr valign="top">
+<td>RTPROT_STATIC</td>
+<td>by the administrator<br /></td>
+</tr>
+</table>
+<p>Values larger than <b>RTPROT_STATIC</b> are not interpreted by the kernel, they are just for user information. They may be used to tag the source of a routing information or to distinguish between multiple routing daemons. See <i>&lt;<a href="../headers/linux/rtnetlink.html">linux/rtnetlink.h</a>&gt;</i> for the routing daemon identifiers which are already assigned.</p>
+<p><i>rtm_scope</i> is the distance to the destination:</p>
+<table>
+<tr valign="top">
+<td>RT_SCOPE_UNIVERSE</td>
+<td>global route<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_SCOPE_SITE</td>
+<td>interior route in the local autonomous system<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_SCOPE_LINK</td>
+<td>route on this link<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_SCOPE_HOST</td>
+<td>route on the local host<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_SCOPE_NOWHERE</td>
+<td>destination doesn't exist<br /></td>
+</tr>
+</table>
+<p>The values between <b>RT_SCOPE_UNIVERSE</b> and <b>RT_SCOPE_SITE</b> are available to the user.</p>
+<p>The <i>rtm_flags</i> have the following meanings:</p>
+<table>
+<tr valign="top">
+<td>RTM_F_NOTIFY</td>
+<td>if the route changes, notify the user via rtnetlink<br /></td>
+</tr>
+<tr valign="top">
+<td>RTM_F_CLONED</td>
+<td>route is cloned from another route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTM_F_EQUALIZE</td>
+<td>a multipath equalizer (not yet implemented)<br /></td>
+</tr>
+</table>
+<p><i>rtm_table</i> specifies the routing table</p>
+<table>
+<tr valign="top">
+<td>RT_TABLE_UNSPEC</td>
+<td>an unspecified routing table<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_TABLE_DEFAULT</td>
+<td>the default table<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_TABLE_MAIN</td>
+<td>the main table<br /></td>
+</tr>
+<tr valign="top">
+<td>RT_TABLE_LOCAL</td>
+<td>the local table<br /></td>
+</tr>
+</table>
+<p>The user may assign arbitrary values between <b>RT_TABLE_UNSPEC</b> and <b>RT_TABLE_DEFAULT</b>.</p>
+<table>
+<tr valign="top">
+<td align="center">Attributes<br /></td>
+</tr>
+<tr valign="top">
+<td>rta_type<br /></td>
+<td>value type<br /></td>
+<td>description<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>RTA_UNSPEC<br /></td>
+<td>-<br /></td>
+<td>ignored.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_DST<br /></td>
+<td>protocol address<br /></td>
+<td>Route destination address.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_SRC<br /></td>
+<td>protocol address<br /></td>
+<td>Route source address.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_IIF<br /></td>
+<td>int<br /></td>
+<td>Input interface index.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_OIF<br /></td>
+<td>int<br /></td>
+<td>Output interface index.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_GATEWAY<br /></td>
+<td>protocol address<br /></td>
+<td>The gateway of the route<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_PRIORITY<br /></td>
+<td>int<br /></td>
+<td>Priority of route.<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_PREFSRC<br /></td>
+<td><br /></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_METRICS<br /></td>
+<td>int<br /></td>
+<td>Route metric<br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_MULTIPATH<br /></td>
+<td><br /></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_PROTOINFO<br /></td>
+<td><br /></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_FLOW<br /></td>
+<td><br /></td>
+<td><br /></td>
+</tr>
+<tr valign="top">
+<td>RTA_CACHEINFO<br /></td>
+<td><br /></td>
+<td><br /></td>
+</tr>
+</table>
+<p><b>Fill these values in!</b></p>
+</dd>
+<dt><b>RTM_NEWNEIGH</b>, <b>RTM_DELNEIGH</b>, <b>RTM_GETNEIGH</b></dt>
+<dd>Add, remove or receive information about a neighbor table entry (e.g., an ARP entry). The message contains an <i>ndmsg</i> structure.
+<pre>
+struct ndmsg {
+    unsigned char ndm_family;
+    int           ndm_ifindex;  /* Interface index */
+    __u16         ndm_state;    /* State */
+    __u8          ndm_flags;    /* Flags */
+    __u8          ndm_type;
+};
+
+struct nda_cacheinfo {
+    __u32         ndm_confirmed;
+    __u32         ndm_used;
+    __u32         ndm_updated;
+    __u32         ndm_refcnt;
+};
+</pre>
+<p><i>ndm_state</i> is a bit mask of the following states:</p>
+<table>
+<tr valign="top">
+<td>NUD_INCOMPLETE</td>
+<td>a currently resolving cache entry<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_REACHABLE</td>
+<td>a confirmed working cache entry<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_STALE</td>
+<td>an expired cache entry<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_DELAY</td>
+<td>an entry waiting for a timer<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_PROBE</td>
+<td>a cache entry that is currently reprobed<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_FAILED</td>
+<td>an invalid cache entry<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_NOARP</td>
+<td>a device with no destination cache<br /></td>
+</tr>
+<tr valign="top">
+<td>NUD_PERMANENT</td>
+<td>a static entry<br /></td>
+</tr>
+</table>
+<p>Valid <i>ndm_flags</i> are:</p>
+<table>
+<tr valign="top">
+<td>NTF_PROXY</td>
+<td>a proxy arp entry<br /></td>
+</tr>
+<tr valign="top">
+<td>NTF_ROUTER</td>
+<td>an IPv6 router<br /></td>
+</tr>
+</table>
+<p>The <i>rtattr</i> struct has the following meanings for the <i>rta_type</i> field:</p>
+<table>
+<tr valign="top">
+<td>NDA_UNSPEC</td>
+<td>unknown type<br /></td>
+</tr>
+<tr valign="top">
+<td>NDA_DST</td>
+<td>a neighbor cache n/w layer destination address<br /></td>
+</tr>
+<tr valign="top">
+<td>NDA_LLADDR</td>
+<td>a neighbor cache link layer address<br /></td>
+</tr>
+<tr valign="top">
+<td>NDA_CACHEINFO</td>
+<td>cache statistics.<br /></td>
+</tr>
+</table>
+<p>If the <i>rta_type</i> field is <b>NDA_CACHEINFO</b> then a <i>struct nda_cacheinfo</i> header follows</p>
+</dd>
+<dt><b>RTM_NEWRULE</b>, <b>RTM_DELRULE</b>, <b>RTM_GETRULE</b></dt>
+<dd>Add, delete or retrieve a routing rule. Carries a <i>struct rtmsg</i></dd>
+<dt><b>RTM_NEWQDISC</b>, <b>RTM_DELQDISC</b>, <b>RTM_GETQDISC</b></dt>
+<dd>Add, remove or get a queueing discipline. The message contains a <i>struct tcmsg</i> and may be followed by a series of attributes.
+<pre>
+struct tcmsg {
+    unsigned char    tcm_family;
+    int              tcm_ifindex;   /* interface index */
+    __u32            tcm_handle;    /* Qdisc handle */
+    __u32            tcm_parent;    /* Parent qdisc */
+    __u32            tcm_info;
+};
+</pre>
+<table>
+<tr valign="top">
+<td align="center">Attributes<br /></td>
+</tr>
+<tr valign="top">
+<td>rta_type<br /></td>
+<td>value type<br /></td>
+<td>Description<br /></td>
+</tr>
+<tr valign="top">
+<td>
+<hr /></td>
+</tr>
+<tr valign="top">
+<td>TCA_UNSPEC<br /></td>
+<td>-<br /></td>
+<td>unspecified<br /></td>
+</tr>
+<tr valign="top">
+<td>TCA_KIND<br /></td>
+<td>asciiz string<br /></td>
+<td>Name of queueing discipline<br /></td>
+</tr>
+<tr valign="top">
+<td>TCA_OPTIONS<br /></td>
+<td>byte sequence<br /></td>
+<td>Qdisc-specific options follow<br /></td>
+</tr>
+<tr valign="top">
+<td>TCA_STATS<br /></td>
+<td>struct tc_stats<br /></td>
+<td>Qdisc statistics.<br /></td>
+</tr>
+<tr valign="top">
+<td>TCA_XSTATS<br /></td>
+<td>qdisc specific<br /></td>
+<td>Module-specific statistics.<br /></td>
+</tr>
+<tr valign="top">
+<td>TCA_RATE<br /></td>
+<td>struct tc_estimator<br /></td>
+<td>Rate limit.<br /></td>
+</tr>
+</table>
+<p>In addition various other qdisc module specific attributes are allowed. For more information see the appropriate include files.</p>
+</dd>
+<dt><b>RTM_NEWTCLASS</b>, <b>RTM_DELTCLASS</b>, <b>RTM_GETTCLASS</b></dt>
+<dd>Add, remove or get a traffic class. These messages contain a <i>struct tcmsg</i> as described above.</dd>
+<dt><b>RTM_NEWTFILTER</b>, <b>RTM_DELTFILTER</b>, <b>RTM_GETTFILTER</b></dt>
+<dd>Add, remove or receive information about a traffic filter. These messages contain a <i>struct tcmsg</i> as described above.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>rtnetlink</b> is a new feature of Linux 2.2. <a id="lbAH">&nbsp;</a>
+<h2>BUGS</h2>
+This manual page is incomplete. <a id="lbAI">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/cmsg.3.html">cmsg</a></b>(3), <b><a href="../man3/rtnetlink.3.html">rtnetlink</a></b>(3), <b><a href="../man7/ip.7.html">ip</a></b>(7), <b><a href="../man7/netlink.7.html">netlink</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Routing Attributes</a></dt>
+<dt><a href="#lbAF">Messages</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">BUGS</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

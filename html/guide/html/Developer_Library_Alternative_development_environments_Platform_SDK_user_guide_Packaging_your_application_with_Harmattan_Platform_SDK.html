@@ -1,0 +1,348 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Packaging your application with Harmattan Platform SDK</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 14]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Packaging your application with Harmattan Platform SDK</h1>
+<div id="bodyContent">
+<p>In the Harmattan platform, applications are packaged according to the Debian policy. However, Harmattan enables you to use some additional metadata fields in the control file of the application. For a detailed description of the Harmattan-specific metadata fields, see <a href="Developer_Library_Reference_documentation_Harmattan_Appendix_to_the_Debian_Policy_Manual.html" title="Developer Library/Reference documentation/Harmattan Appendix to the Debian Policy Manual">Harmattan Appendix to the Debian Policy Manual</a>. For information on the Debian policy, see the <a href="http://www.debian.org/doc/maint-guide/" class="external text" title="http://www.debian.org/doc/maint-guide/" rel="nofollow" target="_blank">Debian New Maintainer's Guide</a>.</p>
+<p>The easiest way to create a Debian package is to use Debian's build helpers. When you create a project for the Harmattan target, MeeGo 1.2 Harmattan Platform SDK automatically sets up the following packaging files for the Debian package in the <tt>debian</tt> directory of your application:</p>
+<ul>
+<li><tt>copyright</tt> contains the information about copyright and license information.</li>
+<li><tt>compat</tt> contains the debhelper compatibility level.</li>
+<li><tt>README</tt> can be used to document any extra details or discrepancies between the original package and your Debian version.</li>
+<li><tt>rules</tt> contains the exact rules for different targets specifying how to the create the packages.</li>
+<li><tt>control</tt> includes the packaging metadata for your application.</li>
+<li><tt>changelog</tt> includes the package name, version, distribution, urgency, and changes made in the package revision.</li>
+<li><tt>manifest.aegis</tt> defines the credentials that your application needs to access protected Harmattan resources.</li>
+</ul>
+<a id="Packaging_Harmattan_applications_before_publishing_in_Nokia_Store"></a>
+<h2><span class="mw-headline">Packaging Harmattan applications before publishing in Nokia Store</span></h2>
+<p>To package your Harmattan application for publishing in Nokia Store:</p>
+<ol>
+<li><a href="#Creating_a_Debian_package" title="">Create a Debian package of your application</a>.</li>
+<li><a href="#Adding_a_desktop_file" title="">Create a desktop file with the required information</a>.</li>
+<li><a href="#Adding_an_application_launcher_icon" title="">Add a launcher icon for your application</a>.</li>
+<li><a href="#Adding_a_Package_Manager_icon" title="">Add a Package Manager icon for your application</a>.</li>
+<li>Edit the following files in the Debian package:
+<ul>
+<li>In the README and README.debian files, update the information or remove the files if they are empty.</li>
+<li>In the copyright file, add copyright and license information for your application.</li>
+<li>In the control file, <a href="#Adding_metadata_in_the_control_file" title="">add the required descriptions for your application</a>.</li>
+</ul>
+</li>
+<li><a href="#Localising_metadata_of_your_application" title="">Add the localised metadata</a> in the control and .desktop files of your application, if necessary.</li>
+</ol>
+<a id="Creating_a_Debian_package"></a>
+<h3><span class="mw-headline">Creating a Debian package</span></h3>
+<p>To package your Harmattan application for publishing in Nokia Store, package it as you would distribute it in a .tar.gz file. For example, when using autotools, this is done with <tt>make distcheck</tt> command.</p>
+<p><b>Note</b>: If you are using the <tt>c++-qml</tt> or <tt>meegotouch</tt> template included in the Harmattan target, you can proceed directly to step 9. For more information on the project templates, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_and_running_your_first_application_with_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating and running your first application with Harmattan Platform SDK">Creating and running your first application with Harmattan Platform SDK</a>.</p>
+<ol>
+<li>To uncompress your package, enter the following command:
+<dl>
+<dd><tt>tar xfz &lt;your_package_name&gt;.tar.gz</tt></dd>
+<dd>The <tt>&lt;your_package_name&gt;</tt> directory is created.</dd>
+</dl>
+</li>
+<li>Go to the <tt>&lt;your_package_name&gt;</tt> directory and enter the <tt>dh_make</tt> command.</li>
+<li>To initialise the Debian package management file structure, enter the following command:
+<dl>
+<dd><tt>dh_make -e &lt;your email address&gt; -f ../&lt;your_package_name&gt;.tar.gz -c GPL</tt></dd>
+<dd><b>Note:</b> You can, of course, choose a different license for your package.</dd>
+</dl>
+</li>
+<li>Answer the resulting questions. In this case, you are packaging a single binary.</li>
+<li>You can now edit the files in the <tt>debian/</tt> directory which has been created to their desired values before packaging the software. You can delete many of the automatically generated files. All of the files ending in <tt>.ex</tt> or <tt>.EX</tt> are example files, intended to help you package different types of software. Usually you do not need to modify any files except <tt>debian/control</tt>.</li>
+<li>Before creating a Debian package, set a <tt>changelog</tt> entry.
+<dl>
+<dd>The <tt>.deb</tt> changelogs follow a special format, so be attentive when editing them. The changelog is an important file because it sets the version and revision of the source and binary packages. The file format is completely documented in the <a href="http://www.debian.org/doc/maint-guide/" class="external text" title="http://www.debian.org/doc/maint-guide/" rel="nofollow" target="_blank">Debian New Maintainer's Guide</a>.</dd>
+</dl>
+</li>
+<li>To generate a Debian package from the source code, enter the following command:
+<dl>
+<dd><tt>dpkg-buildpackage -sa -rfakeroot -k&lt;your email address&gt;</tt></dd>
+</dl>
+</li>
+<li>The following files are created in the parent directory in which you unpacked the source code:
+<ul>
+<li><tt>&lt;your_package_name&gt;.orig.tar.gz</tt></li>
+<li><tt>&lt;your_package_name&gt;_i386.deb</tt></li>
+<li><tt>&lt;your_package_name&gt;.diff.gz</tt></li>
+<li><tt>&lt;your_package_name&gt;.dsc</tt></li>
+<li><tt>&lt;your_package_name&gt;_i386.changes</tt></li>
+</ul>
+</li>
+<li>To change the target architecture to <tt>ARMEL</tt>, enter the following command:
+<dl>
+<dd><tt>sb-conf se HARMATTAN_ARMEL</tt></dd>
+</dl>
+</li>
+<li>Rebuild the package for ARM architecture to generate <tt>&lt;your_package_name&gt;_arm.deb</tt>. Enter the following command:
+<dl>
+<dd><tt>dpkg-buildpackage -sa -rfakeroot</tt></dd>
+<dd><b>Note:</b> If <tt>sb-conf</tt> command fails because the current target is in use, you can change it with the <tt>sb-menu</tt> command.</dd>
+</dl>
+</li>
+</ol>
+<a id="Adding_a_desktop_file"></a>
+<h3><span class="mw-headline">Adding a desktop file</span></h3>
+<p>To allow the application to show up in the application launcher, it needs to have a desktop file in <tt>/usr/share/applications</tt>. You must add at least the following information in the desktop file:</p>
+<ul>
+<li><tt>Type</tt>: type of the item
+<ul>
+<li><tt>Application</tt>: item that starts an application</li>
+</ul>
+</li>
+<li><tt>Name</tt>: name displayed for your application in the Applications view on the device</li>
+<li><tt>Exec</tt>: command to execute when you choose the item from the menu</li>
+</ul>
+<p>For example:</p>
+<pre>
+[Desktop Entry]
+Type=Application
+Name=My calculator
+Exec=/usr/bin/mygreatcalculator
+</pre>
+<p>For more information about the desktop files, see <a href="http://standards.freedesktop.org/desktop-entry-spec/1.0/" class="external text" title="http://standards.freedesktop.org/desktop-entry-spec/1.0/" rel="nofollow" target="_blank">Desktop Entry Specification</a>.</p>
+<a id="Adding_application_icons"></a>
+<h3><span class="mw-headline">Adding application icons</span></h3>
+<p>There are two kinds of icons for an application:</p>
+<ul>
+<li>The icon displayed in the Applications view of the Harmattan device.</li>
+<li>The icon displayed by the Package Manager when the application is installed or removed, or an update is available for the application.</li>
+</ul>
+<a id="Adding_an_application_launcher_icon"></a>
+<h4><span class="mw-headline">Adding an application launcher icon</span></h4>
+<p>To add an application launcher icon:</p>
+<ol>
+<li>Create an icon that meets the following criteria:
+<ul>
+<li>SVG format</li>
+<li>80 x 80 pixels in size</li>
+</ul>
+</li>
+<li>Store the application icon in <tt>/usr/share/themes/base/meegotouch/icons/</tt> .</li>
+<li>Add a line to the application's desktop file that links to this icon file.
+<dl>
+<dd>For example, the built-in Terminal application's icon is <tt>/usr/share/themes/base/meegotouch/icons/meego-terminal.svg</tt>. This means that the corresponding entry in the meego-terminal.desktop file is <tt>Icon=/usr/share/themes/base/meegotouch/icons/meego-terminal.svg</tt>.</dd>
+</dl>
+</li>
+</ol>
+<a id="Adding_a_Package_Manager_icon"></a>
+<h4><span class="mw-headline">Adding a Package Manager icon</span></h4>
+<p>To add a Package Manager icon:</p>
+<ol>
+<li>Create an icon that meets the following criteria:
+<dl>
+<dd>
+<ul>
+<li>PNG format</li>
+<li>between 26 x 26 and 64 x 64 pixels in size
+<ul>
+<li>64 x 64 pixels is recommended.</li>
+</ul>
+</li>
+<li>Reasonably minimal file size</li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>To convert the PNG file into a base64 encoded format, enter the following command:
+<dl>
+<dd><tt>base64 icon.png &gt; icon.txt</tt></dd>
+</dl>
+</li>
+<li>Add the contents of the converted file to the package's <tt>debian/control</tt> file under the <tt>XB-Maemo-Icon-26</tt> section. For example:</li>
+</ol>
+<pre>
+[...]
+Description: Terminal emulator for MeeGo.
+XB-Maemo-Display-Name: MeeGo Terminal
+XB-Maemo-Icon-26:
+ iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgI
+ fAhkiAAAAAlwSFlzAAALEwAACxMBAJqcGAAAABl0RVh0U29mdHdhcmUAd3d3
+[...]
+</pre>
+<a id="Adding_metadata_in_the_control_file"></a>
+<h3><span class="mw-headline">Adding metadata in the control file</span></h3>
+<p>When publishing applications in Nokia Store, you must include certain metadata values in the package's <tt>debian/control</tt> file. The following table presents the mandatory packaging metadata.</p>
+<table class="maintable">
+<caption><b>Mandatory metadata to add manually</b></caption>
+<tr>
+<th class="coltitle">Field name</th>
+<th class="coltitle">Accepted value</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>Package</td>
+<td>String that meets the following requirements:
+<ul>
+<li>starts with an alphanumeric character.</li>
+<li>does not contain more than 100 characters</li>
+<li>includes only lower-case letters (a-z), digits (0-9), periods, plus (+) or minus (-) signs.</li>
+<li>does not contain underscores.</li>
+</ul>
+</td>
+<td>Package name
+<p><b>Note</b>: To make sure that the package name is unique in Nokia Store, it is recommended that you add a distinctive developer name or ID in the package name, such as a name or nickname of the developer or the company.</p>
+</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>#.#.# or #.# or #, where #= string {0-9}, &lt;50 characters
+<p>If you wish to publish your application in Nokia Store, do not use the debian revision in the version number.</p>
+</td>
+<td>Version number
+<p><b>Note</b>: If the content has already been tested and published in Nokia Store:</p>
+<ul>
+<li>You cannot decrease the major version.</li>
+<li>You can only decrease the minor version if you increase the major version.</li>
+<li>You can only decrease the patch version if you increase either the major or minor version.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Free text</td>
+<td>Description of the application. Add a short description of less than 60 characters on the first line after <tt>Description</tt> in the control file. If you want to provide more details on the package, start this description on the next line. You need to leave Column 1 of each line empty. Do not leave more than one blank line after the long description.
+<p><b>Note</b>: When adding a longer description for our application, you can use HTML-formatted Rich Text. This means that you can add links and tables to the description, if necessary. For more information on the supported HTML subset, see Qt documentation online.</p>
+</td>
+</tr>
+<tr>
+<td>XSBC-Maemo-Display-Name</td>
+<td>One-line string</td>
+<td>Name for the package displayed in the Package Manager UI instead of the value given in the <tt>Package</tt> field.</td>
+</tr>
+<tr>
+<td>XB-Maemo-Icon-26</td>
+<td>base64 coded icon</td>
+<td>Icon to be shown by the Package Manager. When adding the text, you need to leave Column 1 of each line empty.</td>
+</tr>
+</table>
+<a id="Localising_metadata_of_your_application"></a>
+<h3><span class="mw-headline">Localising metadata of your application</span></h3>
+<p>You can provide the following metadata of your Harmattan application in more than one language:</p>
+<ul>
+<li>application description displayed by the Package Manager</li>
+<li>application name displayed by the Package Manager</li>
+<li>application name displayed in the launcher</li>
+</ul>
+<p>The displayed metadata depends on the Harmattan device language settings. For example, if the selected language is Finnish, the metadata value with the Finnish language code is shown. If this does not exist, the default value is shown instead.</p>
+<p><b>Note</b>: In addition to the localised metadata fields in the control and desktop files, you must also include the default metadata that has not been localised.</p>
+<a id="Localising_the_description_and_name_displayed_in_the_Package_Manager"></a>
+<h4><span class="mw-headline">Localising the description and name displayed in the Package Manager</span></h4>
+<ol>
+<li>Open the control file of your application.</li>
+<li>To localise the name displayed for your application in the Package Manager, add a new line with the two-letter language code:
+<dl>
+<dd><tt>XSBC-Maemo-Display-Name-&lt;uncapitalised language code&gt;_&lt;capitalised language code&gt;: &lt;localised name&gt;</tt></dd>
+</dl>
+</li>
+<li>To localise the description of your application, add a new line with the two-letter language code:
+<dl>
+<dd><tt>XB-Description-&lt;uncapitalised language code&gt;_&lt;capitalised language code&gt;: &lt;localised short description&gt;</tt></dd>
+</dl>
+</li>
+<li>If you want to provide more details on the application in the target language, start this description on the next line. You need to leave Column 1 of the line empty.</li>
+</ol>
+<p><b>Example of localised metadata values in the control file</b>:</p>
+<p>In this example, the short description and the name displayed in the Package Manager are provided in the default language (English) and Finnish.</p>
+<pre>
+Description: An application for storing your favourite photos.
+XB-Description-fi_FI: Tällä sovelluksella voit tallentaa suosikkikuvasi.
+XSBC-Maemo-Display-Name: Photo Album
+XSBC-Maemo-Display-Name-fi_FI: Valokuva-albumi
+</pre>
+<a id="Localising_the_name_displayed_in_the_launcher"></a>
+<h4><span class="mw-headline">Localising the name displayed in the launcher</span></h4>
+<ol>
+<li>Open the <tt>.desktop</tt> file of your application.</li>
+<li>Add a new line with the two-letter language code:
+<dl>
+<dd><tt>Name[&lt;language code&gt;]=&lt;localised application name&gt;</tt></dd>
+</dl>
+</li>
+</ol>
+<p><b>Example of localised metadata values in the desktop file</b>:</p>
+<p>In this example, the name displayed in the launcher is provided in the default language (English) and Finnish.</p>
+<pre>
+Name=Photo Album
+Name[fi]=Valokuva-albumi
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

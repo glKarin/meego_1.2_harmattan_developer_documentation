@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>if_ether.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * INET         An implementation of the TCP/IP protocol suite for the LINUX
+ *              operating system.  INET is implemented using the  BSD Socket
+ *              interface as the means of communication with the user level.
+ *
+ *              Global definitions for the Ethernet IEEE 802.3 interface.
+ *
+ * Version:     @(#)if_ether.h  1.0.1a  02/08/94
+ *
+ * Author:      Fred N. van Kempen, &lt;waltje@uWalt.NL.Mugnet.ORG&gt;
+ *              Donald Becker, &lt;becker@super.org&gt;
+ *              Alan Cox, &lt;alan@lxorguk.ukuu.org.uk&gt;
+ *              Steve Whitehouse, &lt;gw7rrm@eeshack3.swan.ac.uk&gt;
+ *
+ *              This program is free software; you can redistribute it and/or
+ *              modify it under the terms of the GNU General Public License
+ *              as published by the Free Software Foundation; either version
+ *              2 of the License, or (at your option) any later version.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LINUX_IF_ETHER_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_IF_ETHER_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ *      IEEE 802.3 Ethernet magic constants.  The frame sizes omit the preamble
+ *      and FCS/CRC (frame check sequence).
+ */</font>
+
+<font color="#0000FF"><strong>#define ETH_ALEN   6       <font color="#444444">  /* Octets in one ethernet addr   */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_HLEN   14      <font color="#444444">  /* Total octets in header.       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_ZLEN   60      <font color="#444444">  /* Min. octets in frame sans FCS */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_DATA_LEN       1500    <font color="#444444">  /* Max. octets in payload        */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_FRAME_LEN      1514    <font color="#444444">  /* Max. octets in frame sans FCS */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_FCS_LEN        4       <font color="#444444">  /* Octets in the FCS             */</font></strong></font>
+
+<font color="#444444">/*
+ *      These are the defined Ethernet Protocol ID's.
+ */</font>
+
+<font color="#0000FF"><strong>#define ETH_P_LOOP 0x0060  <font color="#444444">  /* Ethernet Loopback packet     */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PUP  0x0200  <font color="#444444">  /* Xerox PUP packet             */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PUPAT        0x0201  <font color="#444444">  /* Xerox PUP Addr Trans packet  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IP   0x0800  <font color="#444444">  /* Internet Protocol packet     */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_X25  0x0805  <font color="#444444">  /* CCITT X.25                   */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ARP  0x0806  <font color="#444444">  /* Address Resolution packet    */</font></strong></font>
+<font color="#0000FF"><strong>#define    ETH_P_BPQ       0x08FF  <font color="#444444">  /* G8BPQ AX.25 Ethernet Packet  [ NOT AN OFFICIALLY REGISTERED ID ] */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IEEEPUP      0x0a00  <font color="#444444">  /* Xerox IEEE802.3 PUP packet */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IEEEPUPAT    0x0a01  <font color="#444444">  /* Xerox IEEE802.3 PUP Addr Trans packet */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DEC       0x6000         <font color="#444444"> /* DEC Assigned proto           */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DNA_DL    0x6001         <font color="#444444"> /* DEC DNA Dump/Load            */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DNA_RC    0x6002         <font color="#444444"> /* DEC DNA Remote Console       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DNA_RT    0x6003         <font color="#444444"> /* DEC DNA Routing              */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_LAT       0x6004         <font color="#444444"> /* DEC LAT                      */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DIAG      0x6005         <font color="#444444"> /* DEC Diagnostics              */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_CUST      0x6006         <font color="#444444"> /* DEC Customer use             */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_SCA       0x6007         <font color="#444444"> /* DEC Systems Comms Arch       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_TEB  0x6558  <font color="#444444">  /* Trans Ether Bridging         */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_RARP      0x8035     <font color="#444444">  /* Reverse Addr Res packet      */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ATALK        0x809B  <font color="#444444">  /* Appletalk DDP                */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_AARP 0x80F3  <font color="#444444">  /* Appletalk AARP               */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_8021Q        0x8100         <font color="#444444"> /* 802.1Q VLAN Extended Header  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IPX  0x8137  <font color="#444444">  /* IPX over DIX                 */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IPV6 0x86DD  <font color="#444444">  /* IPv6 over bluebook           */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PAUSE        0x8808  <font color="#444444">  /* IEEE Pause frames. See 802.3 31B */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_SLOW 0x8809  <font color="#444444">  /* Slow Protocol. See 802.3ad 43B */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_WCCP 0x883E          /* Web-cache coordination protocol</strong></font>
+                                         <font color="#4444FF">*</font> <font color="#2040A0">defined</font> <font color="#2040A0">in</font> <font color="#2040A0">draft</font><font color="#4444FF">-</font><font color="#2040A0">wilson</font><font color="#4444FF">-</font><font color="#2040A0">wrec</font><font color="#4444FF">-</font><font color="#2040A0">wccp</font><font color="#4444FF">-</font><font color="#2040A0">v2</font><font color="#4444FF">-</font><font color="#FF0000">00.</font><font color="#2040A0">txt</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define ETH_P_PPP_DISC     0x8863  <font color="#444444">  /* PPPoE discovery messages     */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PPP_SES      0x8864  <font color="#444444">  /* PPPoE session messages       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_MPLS_UC      0x8847  <font color="#444444">  /* MPLS Unicast traffic         */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_MPLS_MC      0x8848  <font color="#444444">  /* MPLS Multicast traffic       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ATMMPOA      0x884c  <font color="#444444">  /* MultiProtocol Over ATM       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ATMFATE      0x8884          /* Frame-based ATM Transport</strong></font>
+                                         <font color="#4444FF">*</font> <font color="#2040A0">over</font> <font color="#2040A0">Ethernet</font>
+                                         <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define ETH_P_PAE  0x888E  <font color="#444444">  /* Port Access Entity (IEEE 802.1X) */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_AOE  0x88A2  <font color="#444444">  /* ATA over Ethernet            */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_TIPC 0x88CA  <font color="#444444">  /* TIPC                         */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_1588 0x88F7  <font color="#444444">  /* IEEE 1588 Timesync */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_FCOE 0x8906  <font color="#444444">  /* Fibre Channel over Ethernet  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_FIP  0x8914  <font color="#444444">  /* FCoE Initialization Protocol */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_EDSA 0xDADA  <font color="#444444">  /* Ethertype DSA [ NOT AN OFFICIALLY REGISTERED ID ] */</font></strong></font>
+
+<font color="#444444">/*
+ *      Non DIX types. Won't clash for 1500 types.
+ */</font>
+
+<font color="#0000FF"><strong>#define ETH_P_802_3        0x0001  <font color="#444444">  /* Dummy type for 802.3 frames  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_AX25 0x0002  <font color="#444444">  /* Dummy protocol id for AX.25  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ALL  0x0003  <font color="#444444">  /* Every packet (be careful!!!) */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_802_2        0x0004  <font color="#444444">  /* 802.2 frames                 */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_SNAP 0x0005  <font color="#444444">  /* Internal only                */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DDCMP     0x0006         <font color="#444444"> /* DEC DDCMP: Internal only     */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_WAN_PPP   0x0007         <font color="#444444"> /* Dummy type for WAN PPP frames*/</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PPP_MP    0x0008         <font color="#444444"> /* Dummy type for PPP MP frames */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_LOCALTALK 0x0009     <font color="#444444">  /* Localtalk pseudo type        */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_CAN  0x000C  <font color="#444444">  /* Controller Area Network      */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PPPTALK      0x0010  <font color="#444444">  /* Dummy type for Atalk over PPP*/</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_TR_802_2     0x0011  <font color="#444444">  /* 802.2 frames                 */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_MOBITEX      0x0015  <font color="#444444">  /* Mobitex (kaz@cafe.net)       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_CONTROL      0x0016  <font color="#444444">  /* Card specific control frames */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IRDA 0x0017  <font color="#444444">  /* Linux-IrDA                   */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ECONET       0x0018  <font color="#444444">  /* Acorn Econet                 */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_HDLC 0x0019  <font color="#444444">  /* HDLC frames                  */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_ARCNET       0x001A  <font color="#444444">  /* 1A for ArcNet :-)            */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_DSA  0x001B  <font color="#444444">  /* Distributed Switch Arch.     */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_TRAILER      0x001C  <font color="#444444">  /* Trailer switch tagging       */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_PHONET       0x00F5  <font color="#444444">  /* Nokia Phonet frames          */</font></strong></font>
+<font color="#0000FF"><strong>#define ETH_P_IEEE802154 0x00F6    <font color="#444444">  /* IEEE802.15.4 frame           */</font></strong></font>
+
+<font color="#444444">/*
+ *      This is an Ethernet frame header.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">ethhdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">h_dest</font><font color="#4444FF">[</font><font color="#2040A0">ETH_ALEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* destination eth addr   */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">h_source</font><font color="#4444FF">[</font><font color="#2040A0">ETH_ALEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>       <font color="#444444">/* source ether addr      */</font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">h_proto</font><font color="#4444FF">;</font>               <font color="#444444">/* packet type ID field   */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__attribute__</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">packed</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_IF_ETHER_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

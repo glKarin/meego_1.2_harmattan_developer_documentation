@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SHMGET</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 64], [0, 1, 1, 0, 5, 64], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SHMGET</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+shmget - allocates a shared memory segment <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/ipc.html">sys/ipc.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/sys/shm.html">sys/shm.h</a>&gt;</b>
+<p><b>int shmget(key_t</b> <i>key</i><b>, size_t</b> <i>size</i><b>, int</b> <i>shmflg</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>shmget</b>() returns the identifier of the shared memory segment associated with the value of the argument <i>key</i>. A new shared memory segment, with size equal to the value of <i>size</i> rounded up to a multiple of <b>PAGE_SIZE</b>, is created if <i>key</i> has the value <b>IPC_PRIVATE</b> or <i>key</i> isn't <b>IPC_PRIVATE</b>, no shared memory segment corresponding to <i>key</i> exists, and <b>IPC_CREAT</b> is specified in <i>shmflg</i>.
+<p>If <i>shmflg</i> specifies both <b>IPC_CREAT</b> and <b>IPC_EXCL</b> and a shared memory segment already exists for <i>key</i>, then <b>shmget</b>() fails with <i>errno</i> set to <b>EEXIST</b>. (This is analogous to the effect of the combination <b>O_CREAT | O_EXCL</b> for <b><a href="../man2/open.2.html">open</a></b>(2).)</p>
+<p>The value <i>shmflg</i> is composed of:</p>
+<dl compact="compact">
+<dt><b>IPC_CREAT</b></dt>
+<dd>to create a new segment. If this flag is not used, then <b>shmget</b>() will find the segment associated with <i>key</i> and check to see if the user has permission to access the segment.</dd>
+<dt><b>IPC_EXCL</b></dt>
+<dd>used with <b>IPC_CREAT</b> to ensure failure if the segment already exists.</dd>
+<dt><i>mode_flags</i></dt>
+<dd>(least significant 9 bits) specifying the permissions granted to the owner, group, and world. These bits have the same format, and the same meaning, as the <i>mode</i> argument of <b><a href="../man2/open.2.html">open</a></b>(2). Presently, the execute permissions are not used by the system.</dd>
+<dt><b>SHM_HUGETLB</b> (since Linux 2.6)</dt>
+<dd>Allocate the segment using &quot;huge pages.&quot; See the kernel source file <i>Documentation/vm/hugetlbpage.txt</i> for further information.</dd>
+<dt><b>SHM_NORESERVE</b> (since Linux 2.6.15)</dt>
+<dd>This flag serves the same purpose as the <b><a href="../man2/mmap.2.html">mmap</a></b>(2) <b>MAP_NORESERVE</b> flag. Do not reserve swap space for this segment. When swap space is reserved, one has the guarantee that it is possible to modify the segment. When swap space is not reserved one might get <b>SIGSEGV</b> upon a write if no physical memory is available. See also the discussion of the file <i>/proc/sys/vm/overcommit_memory</i> in <b>proc</b>(5).</dd>
+</dl>
+<p>When a new shared memory segment is created, its contents are initialized to zero values, and its associated data structure, <i>shmid_ds</i> (see <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2)), is initialized as follows:</p>
+<dl compact="compact">
+<dd><i>shm_perm.cuid</i> and <i>shm_perm.uid</i> are set to the effective user ID of the calling process.</dd>
+<dd><i>shm_perm.cgid</i> and <i>shm_perm.gid</i> are set to the effective group ID of the calling process.</dd>
+<dd>The least significant 9 bits of <i>shm_perm.mode</i> are set to the least significant 9 bit of <i>shmflg</i>.</dd>
+<dd><i>shm_segsz</i> is set to the value of <i>size</i>.</dd>
+<dd><i>shm_lpid</i>, <i>shm_nattch</i>, <i>shm_atime</i> and <i>shm_dtime</i> are set to 0.</dd>
+<dd><i>shm_ctime</i> is set to the current time.</dd>
+</dl>
+<p>If the shared memory segment already exists, the permissions are verified, and a check is made to see if it is marked for destruction. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+A valid segment identifier, <i>shmid</i>, is returned on success, -1 on error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+On failure, <i>errno</i> is set to one of the following:
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>The user does not have permission to access the shared memory segment, and does not have the <b>CAP_IPC_OWNER</b> capability.</dd>
+<dt><b>EEXIST</b></dt>
+<dd><b>IPC_CREAT | IPC_EXCL</b> was specified and the segment exists.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>A new segment was to be created and <i>size</i> &lt; <b>SHMMIN</b> or <i>size</i> &gt; <b>SHMMAX</b>, or no new segment was to be created, a segment with given key existed, but <i>size</i> is greater than the size of that segment.</dd>
+<dt><b>ENFILE</b></dt>
+<dd>The system limit on the total number of open files has been reached.</dd>
+<dt><b>ENOENT</b></dt>
+<dd>No segment exists for the given <i>key</i>, and <b>IPC_CREAT</b> was not specified.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>No memory could be allocated for segment overhead.</dd>
+<dt><b>ENOSPC</b></dt>
+<dd>All possible shared memory IDs have been taken (<b>SHMMNI</b>), or allocating a segment of the requested <i>size</i> would cause the system to exceed the system-wide limit on shared memory (<b>SHMALL</b>).</dd>
+<dt><b>EPERM</b></dt>
+<dd>The <b>SHM_HUGETLB</b> flag was specified, but the caller was not privileged (did not have the <b>CAP_IPC_LOCK</b> capability).</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, POSIX.1-2001.
+<p><b>SHM_HUGETLB</b> is a nonportable Linux extension. <a id="lbAH">&nbsp;</a></p>
+<h2>NOTES</h2>
+<b>IPC_PRIVATE</b> isn't a flag field but a <i>key_t</i> type. If this special value is used for <i>key</i>, the system call ignores everything but the least significant 9 bits of <i>shmflg</i> and creates a new shared memory segment (on success).
+<p>The following limits on shared memory segment resources affect the <b>shmget</b>() call:</p>
+<dl compact="compact">
+<dt><b>SHMALL</b></dt>
+<dd>System wide maximum of shared memory pages (on Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmall</i>).</dd>
+<dt><b>SHMMAX</b></dt>
+<dd>Maximum size in bytes for a shared memory segment: policy dependent (on Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmax</i>).</dd>
+<dt><b>SHMMIN</b></dt>
+<dd>Minimum size in bytes for a shared memory segment: implementation dependent (currently 1 byte, though <b>PAGE_SIZE</b> is the effective minimum size).</dd>
+<dt><b>SHMMNI</b></dt>
+<dd>System wide maximum number of shared memory segments: implementation dependent (currently 4096, was 128 before Linux 2.3.99; on Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmni</i>).</dd>
+</dl>
+<p>The implementation has no specific limits for the per-process maximum number of shared memory segments (<b>SHMSEG</b>). <a id="lbAI">&nbsp;</a></p>
+<h3>Linux Notes</h3>
+Until version 2.3.30 Linux would return <b>EIDRM</b> for a <b>shmget</b>() on a shared memory segment scheduled for deletion. <a id="lbAJ">&nbsp;</a>
+<h2>BUGS</h2>
+The name choice <b>IPC_PRIVATE</b> was perhaps unfortunate, <b>IPC_NEW</b> would more clearly show its function. <a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/shmat.2.html">shmat</a></b>(2), <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2), <b><a href="../man2/shmdt.2.html">shmdt</a></b>(2), <b><a href="../man3/ftok.3.html">ftok</a></b>(3), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/shm_overview.7.html">shm_overview</a></b>(7), <b><a href="../man7/svipc.7.html">svipc</a></b>(7) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAI">Linux Notes</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAJ">BUGS</a></dt>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of UMOUNT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 6, 18], [0, 1, 1, 0, 6, 18], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>UMOUNT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+umount, umount2 - unmount file system <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/mount.html">sys/mount.h</a>&gt;</b>
+
+<b>int umount(const char *</b><i>target</i><b>);</b>
+
+<b>int umount2(const char *</b><i>target</i><b>, int </b><i>flags</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>umount</b>() and <b>umount2</b>() remove the attachment of the (topmost) file system mounted on <i>target</i>.
+<p>Appropriate privilege (Linux: the <b>CAP_SYS_ADMIN</b> capability) is required to unmount file systems.</p>
+<p>Linux 2.1.116 added the <b>umount2</b>() system call, which, like <b>umount</b>(), unmounts a target, but allows additional <i>flags</i> controlling the behavior of the operation:</p>
+<dl compact="compact">
+<dt><b>MNT_FORCE</b> (since Linux 2.1.116)</dt>
+<dd>Force unmount even if busy. This can cause data loss. (Only for NFS mounts.)</dd>
+<dt><b>MNT_DETACH</b> (since Linux 2.4.11)</dt>
+<dd>Perform a lazy unmount: make the mount point unavailable for new accesses, and actually perform the unmount when the mount point ceases to be busy.</dd>
+<dt><b>MNT_EXPIRE</b> (since Linux 2.6.8)</dt>
+<dd>Mark the mount point as expired. If a mount point is not currently in use, then an initial call to <b>umount2</b>() with this flag fails with the error <b>EAGAIN</b>, but marks the mount point as expired. The mount point remains expired as long as it isn't accessed by any process. A second <b>umount2</b>() call specifying <b>MNT_EXPIRE</b> unmounts an expired mount point. This flag cannot be specified with either <b>MNT_FORCE</b> or <b>MNT_DETACH</b>.</dd>
+<dt><b>UMOUNT_NOFOLLOW</b> (since Linux 2.6.34)</dt>
+<dd>Don't dereference <i>target</i> if it is a symbolic link. This flag allows security problems to be avoided in set-user-ID-<i>root</i> programs that allow unprivileged users to unmount file systems.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+The error values given below result from file-system type independent errors. Each file system type may have its own special errors and its own special behavior. See the kernel source code for details.
+<dl compact="compact">
+<dt><b>EAGAIN</b></dt>
+<dd>A call to <b>umount2</b>() specifying <b>MNT_EXPIRE</b> successfully marked an unbusy file system as expired.</dd>
+<dt><b>EBUSY</b></dt>
+<dd><i>target</i> could not be unmounted because it is busy.</dd>
+<dt><b>EFAULT</b></dt>
+<dd><i>target</i> points outside the user address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>target</i> is not a mount point. Or, <b>umount2</b>() was called with <b>MNT_EXPIRE</b> and either <b>MNT_DETACH</b> or <b>MNT_FORCE</b>.</dd>
+<dt><b>ENAMETOOLONG</b></dt>
+<dd>A pathname was longer than <b>MAXPATHLEN</b>.</dd>
+<dt><b>ENOENT</b></dt>
+<dd>A pathname was empty or had a nonexistent component.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>The kernel could not allocate a free page to copy filenames or data into.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The caller does not have the required privileges.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>MNT_DETACH</b> and <b>MNT_EXPIRE</b> are only available in glibc since version 2.11. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+These functions are Linux-specific and should not be used in programs intended to be portable. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+The original <b>umount</b>() function was called as <i>umount(device)</i> and would return <b>ENOTBLK</b> when called with something other than a block device. In Linux 0.98p4 a call <i>umount(dir)</i> was added, in order to support anonymous devices. In Linux 2.3.99-pre7 the call <i>umount(device)</i> was removed, leaving only <i>umount(dir)</i> (since now devices can be mounted in more than one place, so specifying the device does not suffice). <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/mount.2.html">mount</a></b>(2), <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7), <b>mount</b>(8), <b>umount</b>(8) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

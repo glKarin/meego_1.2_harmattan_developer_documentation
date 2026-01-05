@@ -1,0 +1,251 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of INSQUE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 8, 25], [0, 1, 1, 1, 8, 25], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>INSQUE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+insque, remque - insert/remove an item from a queue <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/search.html">search.h</a>&gt;</b>
+
+<b>void insque(void *</b><i>elem</i><b>, void *</b><i>prev</i><b>);</b>
+
+<b>void remque(void *</b><i>elem</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>insque</b>(), <b>remque</b>():</p>
+<dl compact="compact">
+<dd>_SVID_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 || _XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED</dd>
+</dl>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>insque</b>() and <b>remque</b>() functions manipulate doubly-linked lists. Each element in the list is a structure of which the first two elements are a forward and a backward pointer. The linked list may be linear (i.e., NULL forward pointer at the end of the list and NULL backward pointer at the start of the list) or circular.
+<p>The <b>insque</b>() function inserts the element pointed to by <i>elem</i> immediately after the element pointed to by <i>prev</i>.</p>
+<p>If the list is linear, then the call <i>insque(elem, NULL)</i> can be used to insert the initial list element, and the call sets the forward and backward pointers of <i>elem</i> to NULL.</p>
+<p>If the list is circular, the caller should ensure that the forward and backward pointers of the first element are initialized to point to that element, and the <i>prev</i> argument of the <b>insque</b>() call should also point to the element.</p>
+<p>The <b>remque</b>() function removes the element pointed to by <i>elem</i> from the doubly-linked list. <a id="lbAE">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. <a id="lbAF">&nbsp;</a>
+<h2>NOTES</h2>
+Traditionally (e.g., SunOS, Linux libc 4 and libc 5), the arguments of these functions were of type <i>struct qelem *</i>, defined as:
+<pre>
+struct qelem {
+    struct qelem *q_forw;
+    struct qelem *q_back;
+    char          q_data[1];
+};
+</pre>
+<p>This is still what you will get if <b>_GNU_SOURCE</b> is defined before including <i>&lt;<a href="../headers/search.html">search.h</a>&gt;</i>.</p>
+<p>The location of the prototypes for these functions differs among several versions of Unix. The above is the POSIX version. Some systems place them in <i>&lt;<a href="../headers/string.html">string.h</a>&gt;</i>. Linux libc4 and libc 5 placed them in <i>&lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;</i>. <a id="lbAG">&nbsp;</a></p>
+<h2>BUGS</h2>
+In glibc 2.4 and earlier, it was not possible to specify <i>prev</i> as NULL. Consequently, to build a linear list, the caller had to build a list using an initial call that contained the first two elements of the list, with the forward and backward pointers in each element suitably initialized. <a id="lbAH">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The program below demonstrates the use of <b>insque</b>(). Here is an example run of the program:
+<pre>
+
+$ <b>./a.out -c a b c</b>
+Traversing completed list:
+    a
+    b
+    c
+That was a circular list
+</pre>
+<a id="lbAI">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/search.html">search.h</a>&gt;
+
+struct element {
+    struct element *forward;
+    struct element *backward;
+    char *name;
+};
+
+static struct element *
+new_element(void)
+{
+    struct element *e;
+
+    e = malloc(sizeof(struct element));
+    if (e == NULL) {
+        fprintf(stderr, &quot;malloc() failed\n&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    return e;
+}
+
+int
+main(int argc, char *argv[])
+{
+    struct element *first, *elem, *prev;
+    int circular, opt, errfnd;
+
+    /* The &quot;-c&quot; command-line option can be used to specify that the
+       list is circular */
+
+    errfnd = 0;
+    circular = 0;
+    while ((opt = getopt(argc, argv, &quot;c&quot;)) != -1) {
+        switch (opt) {
+        case 'c':
+            circular = 1;
+            break;
+        default:
+            errfnd = 1;
+            break;
+        }
+    }
+
+    if (errfnd || optind &gt;= argc) {
+        fprintf(stderr,  &quot;Usage: %s [-c] string...\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    /* Create first element and place it in the linked list */
+
+    elem = new_element();
+    first = elem;
+
+    elem-&gt;name = argv[optind];
+
+    if (circular) {
+        elem-&gt;forward = elem;
+        elem-&gt;backward = elem;
+        insque(elem, elem);
+    } else {
+        insque(elem, NULL);
+    }
+
+    /* Add remaining command-line arguments as list elements */
+
+    while (++optind &lt; argc) {
+        prev = elem;
+
+        elem = new_element();
+        elem-&gt;name = argv[optind];
+        insque(elem, prev);
+    }
+
+    /* Traverse the list from the start, printing element names */
+
+    printf(&quot;Traversing completed list:\n&quot;);
+    elem = first;
+    do {
+        printf(&quot;    %s\n&quot;, elem-&gt;name);
+        elem = elem-&gt;forward;
+    } while (elem != NULL &amp;&amp; elem != first);
+
+    if (elem == first)
+        printf(&quot;That was a circular list\n&quot;);
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">CONFORMING TO</a></dt>
+<dt><a href="#lbAF">NOTES</a></dt>
+<dt><a href="#lbAG">BUGS</a></dt>
+<dt><a href="#lbAH">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAI">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

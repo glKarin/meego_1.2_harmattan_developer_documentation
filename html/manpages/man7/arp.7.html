@@ -1,0 +1,219 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of ARP</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>ARP</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+arp - Linux ARP kernel module. <a id="lbAC">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+This kernel protocol module implements the Address Resolution Protocol defined in RFC&nbsp;826. It is used to convert between Layer2 hardware addresses and IPv4 protocol addresses on directly connected networks. The user normally doesn't interact directly with this module except to configure it; instead it provides a service for other protocols in the kernel.
+<p>A user process can receive ARP packets by using <b><a href="../man7/packet.7.html">packet</a></b>(7) sockets. There is also a mechanism for managing the ARP cache in user-space by using <b><a href="../man7/netlink.7.html">netlink</a></b>(7) sockets. The ARP table can also be controlled via <b><a href="../man2/ioctl.2.html">ioctl</a></b>(2) on any <b>AF_INET</b> socket.</p>
+<p>The ARP module maintains a cache of mappings between hardware addresses and protocol addresses. The cache has a limited size so old and less frequently used entries are garbage-collected. Entries which are marked as permanent are never deleted by the garbage-collector. The cache can be directly manipulated by the use of ioctls and its behavior can be tuned by the <i>/proc</i> interfaces described below.</p>
+<p>When there is no positive feedback for an existing mapping after some time (see the <i>/proc</i> interfaces below), a neighbor cache entry is considered stale. Positive feedback can be gotten from a higher layer; for example from a successful TCP ACK. Other protocols can signal forward progress using the <b>MSG_CONFIRM</b> flag to <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2). When there is no forward progress, ARP tries to reprobe. It first tries to ask a local arp daemon <b>app_solicit</b> times for an updated MAC address. If that fails and an old MAC address is known, a unicast probe is sent <b>ucast_solicit</b> times. If that fails too, it will broadcast a new ARP request to the network. Requests are only sent when there is data queued for sending.</p>
+<p>Linux will automatically add a nonpermanent proxy arp entry when it receives a request for an address it forwards to and proxy arp is enabled on the receiving interface. When there is a reject route for the target, no proxy arp entry is added. <a id="lbAD">&nbsp;</a></p>
+<h3>Ioctls</h3>
+Three ioctls are available on all <b>AF_INET</b> sockets. They take a pointer to a <i>struct arpreq</i> as their argument.
+<pre>
+struct arpreq {
+    struct sockaddr arp_pa;      /* protocol address */
+    struct sockaddr arp_ha;      /* hardware address */
+    int             arp_flags;   /* flags */
+    struct sockaddr arp_netmask; /* netmask of protocol address */
+    char            arp_dev[16];
+};
+</pre>
+<p><b>SIOCSARP</b>, <b>SIOCDARP</b> and <b>SIOCGARP</b> respectively set, delete and get an ARP mapping. Setting and deleting ARP maps are privileged operations and may only be performed by a process with the <b>CAP_NET_ADMIN</b> capability or an effective UID of 0.</p>
+<p><i>arp_pa</i> must be an <b>AF_INET</b> socket and <i>arp_ha</i> must have the same type as the device which is specified in <i>arp_dev</i>. <i>arp_dev</i> is a zero-terminated string which names a device.</p>
+<dl compact="compact">
+<dd>
+<table border="1">
+<tr valign="top">
+<td align="center" colspan="2"><i>arp_flags</i><br /></td>
+</tr>
+<tr valign="top">
+<td>flag</td>
+<td>meaning<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_COM</td>
+<td>Lookup complete<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_PERM</td>
+<td>Permanent entry<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_PUBL</td>
+<td>Publish entry<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_USETRAILERS</td>
+<td>Trailers requested<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_NETMASK</td>
+<td>Use a netmask<br /></td>
+</tr>
+<tr valign="top">
+<td>ATF_DONTPUB</td>
+<td>Don't answer<br /></td>
+</tr>
+</table>
+</dd>
+</dl>
+<p>If the <b>ATF_NETMASK</b> flag is set, then <i>arp_netmask</i> should be valid. Linux 2.2 does not support proxy network ARP entries, so this should be set to 0xffffffff, or 0 to remove an existing proxy arp entry. <b>ATF_USETRAILERS</b> is obsolete and should not be used. <a id="lbAE">&nbsp;</a></p>
+<h3>/proc interfaces</h3>
+ARP supports a range of <i>/proc</i> interfaces to configure parameters on a global or per-interface basis. The interfaces can be accessed by reading or writing the <i>/proc/sys/net/ipv4/neigh/*/*</i> files. Each interface in the system has its own directory in <i>/proc/sys/net/ipv4/neigh/</i>. The setting in the &quot;default&quot; directory is used for all newly created devices. Unless otherwise specified, time-related interfaces are specified in seconds.
+<dl compact="compact">
+<dt><i>anycast_delay</i> (since Linux 2.2)</dt>
+<dd>The maximum number of jiffies to delay before replying to a IPv6 neighbor solicitation message. Anycast support is not yet implemented. Defaults to 1 second.</dd>
+<dt><i>app_solicit</i> (since Linux 2.2)</dt>
+<dd>The maximum number of probes to send to the user space ARP daemon via netlink before dropping back to multicast probes (see <i>mcast_solicit</i>). Defaults to 0.</dd>
+<dt><i>base_reachable_time</i> (since Linux 2.2)</dt>
+<dd>Once a neighbor has been found, the entry is considered to be valid for at least a random value between <i>base_reachable_time</i>/2 and 3*<i>base_reachable_time</i>/2. An entry's validity will be extended if it receives positive feedback from higher level protocols. Defaults to 30 seconds. This file is now obsolete in favor of <i>base_reachable_time_ms</i>.</dd>
+<dt><i>base_reachable_time_ms</i> (since Linux 2.6.12)</dt>
+<dd>As for <i>base_reachable_time</i>, but measures time in milliseconds. Defaults to 30000 milliseconds.</dd>
+<dt><i>delay_first_probe_time</i> (since Linux 2.2)</dt>
+<dd>Delay before first probe after it has been decided that a neighbor is stale. Defaults to 5 seconds.</dd>
+<dt><i>gc_interval</i> (since Linux 2.2)</dt>
+<dd>How frequently the garbage collector for neighbor entries should attempt to run. Defaults to 30 seconds.</dd>
+<dt><i>gc_stale_time</i> (since Linux 2.2)</dt>
+<dd>Determines how often to check for stale neighbor entries. When a neighbor entry is considered stale, it is resolved again before sending data to it. Defaults to 60 seconds.</dd>
+<dt><i>gc_thresh1</i> (since Linux 2.2)</dt>
+<dd>The minimum number of entries to keep in the ARP cache. The garbage collector will not run if there are fewer than this number of entries in the cache. Defaults to 128.</dd>
+<dt><i>gc_thresh2</i> (since Linux 2.2)</dt>
+<dd>The soft maximum number of entries to keep in the ARP cache. The garbage collector will allow the number of entries to exceed this for 5 seconds before collection will be performed. Defaults to 512.</dd>
+<dt><i>gc_thresh3</i> (since Linux 2.2)</dt>
+<dd>The hard maximum number of entries to keep in the ARP cache. The garbage collector will always run if there are more than this number of entries in the cache. Defaults to 1024.</dd>
+<dt><i>locktime</i> (since Linux 2.2)</dt>
+<dd>The minimum number of jiffies to keep an ARP entry in the cache. This prevents ARP cache thrashing if there is more than one potential mapping (generally due to network misconfiguration). Defaults to 1 second.</dd>
+<dt><i>mcast_solicit</i> (since Linux 2.2)</dt>
+<dd>The maximum number of attempts to resolve an address by multicast/broadcast before marking the entry as unreachable. Defaults to 3.</dd>
+<dt><i>proxy_delay</i> (since Linux 2.2)</dt>
+<dd>When an ARP request for a known proxy-ARP address is received, delay up to <i>proxy_delay</i> jiffies before replying. This is used to prevent network flooding in some cases. Defaults to 0.8 seconds.</dd>
+<dt><i>proxy_qlen</i> (since Linux 2.2)</dt>
+<dd>The maximum number of packets which may be queued to proxy-ARP addresses. Defaults to 64.</dd>
+<dt><i>retrans_time</i> (since Linux 2.2)</dt>
+<dd>The number of jiffies to delay before retransmitting a request. Defaults to 1 second. This file is now obsolete in favor of <i>retrans_time_ms</i>.</dd>
+<dt><i>retrans_time_ms</i> (since Linux 2.6.12)</dt>
+<dd>The number of milliseconds to delay before retransmitting a request. Defaults to 1000 milliseconds.</dd>
+<dt><i>ucast_solicit</i> (since Linux 2.2)</dt>
+<dd>The maximum number of attempts to send unicast probes before asking the ARP daemon (see <i>app_solicit</i>). Defaults to 3.</dd>
+<dt><i>unres_qlen</i> (since Linux 2.2)</dt>
+<dd>The maximum number of packets which may be queued for each unresolved address by other network layers. Defaults to 3.</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h2>VERSIONS</h2>
+The <i>struct arpreq</i> changed in Linux 2.0 to include the <i>arp_dev</i> member and the ioctl numbers changed at the same time. Support for the old ioctls was dropped in Linux 2.2.
+<p>Support for proxy arp entries for networks (netmask not equal 0xffffffff) was dropped in Linux 2.2. It is replaced by automatic proxy arp setup by the kernel for all reachable hosts on other interfaces (when forwarding and proxy arp is enabled for the interface).</p>
+<p>The <i>neigh/*</i> interfaces did not exist before Linux 2.2. <a id="lbAG">&nbsp;</a></p>
+<h2>BUGS</h2>
+Some timer settings are specified in jiffies, which is architecture- and kernel version-dependent; see <b><a href="../man7/time.7.html">time</a></b>(7).
+<p>There is no way to signal positive feedback from user space. This means connection-oriented protocols implemented in user space will generate excessive ARP traffic, because ndisc will regularly reprobe the MAC address. The same problem applies for some kernel protocols (e.g., NFS over UDP).</p>
+<p>This man page mashes IPv4 specific and shared between IPv4 and IPv6 functionality together. <a id="lbAH">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/ip.7.html">ip</a></b>(7)
+<p>RFC&nbsp;826 for a description of ARP.<br />
+RFC&nbsp;2461 for a description of IPv6 neighbor discovery and the base algorithms used.</p>
+<p>Linux 2.2+ IPv4 ARP uses the IPv6 algorithms when applicable. <a id="lbAI">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">Ioctls</a></dt>
+<dt><a href="#lbAE">/proc interfaces</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAF">VERSIONS</a></dt>
+<dt><a href="#lbAG">BUGS</a></dt>
+<dt><a href="#lbAH">SEE ALSO</a></dt>
+<dt><a href="#lbAI">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

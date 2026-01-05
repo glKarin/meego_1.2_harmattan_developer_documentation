@@ -1,0 +1,321 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- qt-components-example-scalability.qdoc -->
+<title>qt-components : Scalability: Loading Separate Layouts Based on Screen Configuration</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="qt-components.html" class="qtref"><span>MeeGo Components Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="qt-components.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li><a href="../qt4/all-examples.html">Examples</a></li>
+<li>Scalability: Loading Separate Layouts Based on Screen Configuration</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<div class="toc">
+<h3><a id="toc">Contents</a></h3>
+<ul>
+<li class="level1"><a href="#selecting-the-top-level-layout-according-to-resolution-and-dots-per-inch-dpi">Selecting The Top-Level Layout According to Resolution and Dots Per Inch (DPI)</a></li>
+<li class="level1"><a href="#reusing-components-in-top-level-layouts">Reusing Components in Top Level Layouts</a></li>
+<li class="level1"><a href="#reacting-to-orientation-changes">Reacting to Orientation Changes</a></li>
+<li class="level1"><a href="#discussion">Discussion</a></li>
+</ul>
+</div>
+<h1 class="title">Scalability: Loading Separate Layouts Based on Screen Configuration</h1>
+<!-- $$$examples/native/scalability/separatelayouts-description -->
+<div class="descr"><a id="details"></a>
+<p>The Using Separate Layouts example shows how to use separate top level layout definitions to support different screen configurations or device form factors with QML Components.</p>
+<p class="centerAlign"><font color="red">[Missing image example-scalability-separatelayouts-landscape.jpg]</font></p>
+<a id="selecting-the-top-level-layout-according-to-resolution-and-dots-per-inch-dpi"></a>
+<h2>Selecting The Top-Level Layout According to Resolution and Dots Per Inch (DPI)</h2>
+<p>The example uses the file MainView.qml as its top-level layout definition. There are several versions of MainView.qml in a directory structure where the paths follow the pattern &lt;path&gt;/&lt;resolution&gt;/&lt;DPI&gt;/&lt;fileName&gt;. The loading of the MainView.qml is handled by the CustomLoader component, which inherits from <a href="../qt4/qml-loader.html">Loader</a>. The &lt;path&gt; is the root directory of the structure, the CustomLoader property <tt>path</tt> defines the value of &lt;path&gt;, in the example the directory is named <tt>layouts</tt>. The part &lt;fileName&gt; represents the file that should be loaded, the CustomLoader property <tt>fileName</tt> stores this value, which is set to MainView.qml in example code.</p>
+<p>The &lt;resolution&gt; part of the path can be expressed in two ways. The most specific way to express &lt;resolution&gt; is to follow the pattern &lt;max(width,height)&gt;x&lt;min(width,height)&gt;, which uses properties <tt>screen.displayWidth</tt> and <tt>screen.displayHeight</tt> to parse a directory name. Note that the larger of the two values is always used first, the CustomLoader does not support loading different files for different orientations. The alternative way to define &lt;resolution&gt; is to use one of the screen size categories Small, Normal, Large, or ExtraLarge. The CustomLoader defines the screen size categories in the function <tt>displayCategory()</tt> by using display size category information provided by <tt>screen.displayCategory</tt> and Screen.</p>
+<pre class="qml">
+ <span class="keyword">function</span> <span class="name">displayCategory</span>() {
+     <span class="keyword">switch</span> (<span class="name">screen</span>.<span class="name">displayCategory</span>) {
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">Small</span>:
+         <span class="keyword">return</span> <span class="string">&quot;Small&quot;</span>;
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">Normal</span>:
+         <span class="keyword">return</span> <span class="string">&quot;Normal&quot;</span>;
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">Large</span>:
+         <span class="keyword">return</span> <span class="string">&quot;Large&quot;</span>;
+     <span class="keyword">default</span>:
+         <span class="keyword">return</span> <span class="string">&quot;ExtraLarge&quot;</span>;
+     }
+ }
+</pre>
+<p>The &lt;DPI&gt; part of the path represents the dots per inch value of the display, the &lt;DPI&gt; can be an integer DPI value or one of the density categories defined in the CustomLoader function <tt>densityCategory()</tt>. Similarly to the display size category, the <tt>screen.density</tt> property and the Screen object provides DPI information.</p>
+<pre class="qml">
+ <span class="keyword">function</span> <span class="name">densityCategory</span>() {
+     <span class="keyword">switch</span> (<span class="name">screen</span>.<span class="name">density</span>) {
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">Low</span>:
+         <span class="keyword">return</span> <span class="string">&quot;Low&quot;</span>;
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">Medium</span>:
+         <span class="keyword">return</span> <span class="string">&quot;Medium&quot;</span>;
+     <span class="keyword">case</span> <span class="name">Screen</span>.<span class="name">High</span>:
+         <span class="keyword">return</span> <span class="string">&quot;High&quot;</span>;
+     <span class="keyword">default</span>:
+         <span class="keyword">return</span> <span class="string">&quot;ExtraHigh&quot;</span>;
+     }
+ }
+</pre>
+<p>The path that the CustomLoader is trying to load is maintained in the property <tt>mySource</tt>. Note that the CustomLoader rounds the DPI value that it obtains from <tt>screen.dpi</tt> to the nearest 10 and stores the value in <tt>roundedDpi</tt>.</p>
+<pre class="qml">
+ property <span class="type">int</span> <span class="name">attempt</span>: <span class="number">0</span>
+ property <span class="type">int</span> <span class="name">largerDimension</span>: <span class="name">Math</span>.<span class="name">max</span>(<span class="name">screen</span>.<span class="name">displayWidth</span>, <span class="name">screen</span>.<span class="name">displayHeight</span>)
+ property <span class="type">int</span> <span class="name">smallerDimension</span>: <span class="name">Math</span>.<span class="name">min</span>(<span class="name">screen</span>.<span class="name">displayWidth</span>, <span class="name">screen</span>.<span class="name">displayHeight</span>)
+ property <span class="type">int</span> <span class="name">roundedDpi</span>: <span class="name">Math</span>.<span class="name">round</span>(<span class="name">screen</span>.<span class="name">dpi</span> <span class="operator">/</span> <span class="number">10</span>) <span class="operator">*</span> <span class="number">10</span>
+ property <span class="type">string</span> <span class="name">mySource</span>: <span class="name">path</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">largerDimension</span> <span class="operator">+</span> <span class="string">&quot;x&quot;</span> <span class="operator">+</span> <span class="name">smallerDimension</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">roundedDpi</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">fileName</span>;
+</pre>
+<p>The actual loading starts when the <tt>onMySourceChanged</tt> signal handler is triggered as the CustomLoader component is initialized. The CustomLoader tries first to create an object from the most specific path. If the path does not exist, then CustomLoader starts to generalize the path by first replacing screen dimension and DPI information with corresponding categories, then by dropping DPI information, and finally the resolution part of the path, see <tt>onStatusChanged</tt> in the following snippet.</p>
+<pre class="qml">
+ <span class="name">onMySourceChanged</span>: {
+     <span class="name">attempt</span> <span class="operator">=</span> <span class="number">0</span>;
+     <span class="keyword">if</span> (<span class="name">customLoader</span>.<span class="name">smallerDimension</span> <span class="operator">&gt;</span> <span class="number">0</span> <span class="operator">&amp;&amp;</span> <span class="name">customLoader</span>.<span class="name">largerDimension</span> <span class="operator">&gt;</span> <span class="number">0</span>)
+         <span class="name">source</span> <span class="operator">=</span> <span class="name">mySource</span>;
+ }
+
+ <span class="name">onStatusChanged</span>: {
+     <span class="keyword">if</span> (<span class="name">customLoader</span>.<span class="name">status</span> <span class="operator">==</span> <span class="name">Loader</span>.<span class="name">Error</span>) {
+         customLoader.attempt++;
+         <span class="keyword">switch</span> (<span class="name">customLoader</span>.<span class="name">attempt</span>) {
+         <span class="keyword">case</span> <span class="number">1</span>:
+             <span class="name">source</span> <span class="operator">=</span> <span class="name">path</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">largerDimension</span> <span class="operator">+</span> <span class="string">&quot;x&quot;</span> <span class="operator">+</span> <span class="name">smallerDimension</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">fileName</span>;
+             <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">2</span>:
+             <span class="name">source</span> <span class="operator">=</span> <span class="name">path</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">displayCategory</span>() <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">densityCategory</span>() <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">fileName</span>;
+             <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">3</span>:
+             <span class="name">source</span> <span class="operator">=</span> <span class="name">path</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">displayCategory</span>() <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">fileName</span>;
+             <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">4</span>:
+             <span class="name">source</span> <span class="operator">=</span> <span class="name">path</span> <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> <span class="name">fileName</span>;
+             <span class="keyword">break</span>;
+         <span class="keyword">default</span>:
+             <span class="name">customLoader</span>.<span class="name">loadError</span>();
+             <span class="name">source</span> <span class="operator">=</span> <span class="string">&quot;&quot;</span>;
+         }
+     } else {
+         <span class="keyword">if</span> (<span class="name">debug</span>) <span class="name">console</span>.<span class="name">log</span>(<span class="string">&quot;CustomLoader: successfully loaded file: &quot;</span> <span class="operator">+</span> <span class="name">source</span>);
+     }
+ }
+</pre>
+<p>If the CustomLoader would look for the file MainView.qml with the <tt>path</tt> value set to &quot;layouts&quot; in an environment with the resolution 800x600 at 103 DPI it would attempt to create the object from files in the following places.</p>
+<ol class="1">
+<li>layouts/800x600/100/MainView.qml</li>
+<li>layouts/800x600/MainView.qml</li>
+<li>layouts/Large/Low/MainView.qml</li>
+<li>layouts/Large/MainView.qml</li>
+<li>layouts/MainView.qml</li>
+</ol>
+<p>The purpose of the search pattern is to enable specific layout definitions, layouts for broader screen categories, and catch-all layouts.</p>
+<p>The CustomLoader will emit the signal <tt>loaded</tt> if the loading of the specified file succeeds, this functionality is inherited from <a href="../qt4/qml-loader.html">Loader</a>. If the CustomLoader fails to load the specified file, then it emits the signal <tt>loadError</tt>. There is an handler for the <tt>loadError</tt> signal in separatelayouts.qml, which displays an error message.</p>
+<pre class="qml">
+ import QtQuick 1.1
+ <span class="comment">// Note: This example imports the Qt.labs.components.native 1.0&quot; module that allows the same</span>
+ <span class="comment">// Qt Quick Components example code to run as is in both MeeGo 1.2 Harmattan and Symbian platforms</span>
+ <span class="comment">// during the application development. However, real published applications should not import this</span>
+ <span class="comment">// module but one of the following platform-specific modules instead:</span>
+ <span class="comment">// import com.nokia.symbian 1.1    // Symbian components</span>
+ <span class="comment">// import com.nokia.meego 1.1      // MeeGo components</span>
+ import Qt.labs.components.native 1.0
+
+ <span class="type"><a href="qt-components-meego-window.html">Window</a></span> {
+     <span class="name">id</span>: <span class="name">window</span>
+
+     <span class="type"><a href="../qt4/qml-item.html">Item</a></span> {
+         <span class="name">anchors</span>.fill: <span class="name">parent</span>
+
+         <span class="type">CustomLoader</span> {
+             <span class="name">id</span>: <span class="name">customLoader</span>
+
+             <span class="name">anchors</span>.fill: <span class="name">parent</span>
+             <span class="name">path</span>: <span class="string">&quot;layouts&quot;</span>
+             <span class="name">fileName</span>: <span class="string">&quot;MainView.qml&quot;</span>
+             <span class="name">onLoadError</span>: <span class="name">errorText</span>.<span class="name">text</span> <span class="operator">=</span> <span class="string">&quot;Error: unable to load UI\nTap to quit.&quot;</span>;
+         }
+
+         <span class="type"><a href="../qt4/qml-text.html">Text</a></span> {
+             <span class="name">id</span>: <span class="name">errorText</span>
+
+             <span class="name">color</span>: <span class="string">&quot;white&quot;</span>
+             <span class="name">anchors</span>.centerIn: <span class="name">parent</span>
+             <span class="name">visible</span>: <span class="name">text</span>
+         }
+
+         <span class="type"><a href="../qt4/qml-mousearea.html">MouseArea</a></span> {
+             <span class="name">anchors</span>.fill: <span class="name">parent</span>
+             <span class="name">enabled</span>: <span class="name">errorText</span>.<span class="name">visible</span>
+             <span class="name">onClicked</span>: <span class="name">Qt</span>.<span class="name">quit</span>();
+         }
+     }
+ }
+</pre>
+<a id="reusing-components-in-top-level-layouts"></a>
+<h2>Reusing Components in Top Level Layouts</h2>
+<p>The top level layout files, named MainView.qml, use the component GradientRectangle. The MainView.qml files define the location of where the file GradientRectangle.qml resides as Root, and then simply refer to the corresponding component as Root.GradientRectangle.</p>
+<pre class="qml">
+ import QtQuick 1.1
+ import &quot;../&quot; as Root
+
+ <span class="type"><a href="../qt4/qml-rectangle.html">Rectangle</a></span> {
+     <span class="name">id</span>: <span class="name">rect</span>
+
+     property <span class="type">string</span> <span class="name">sourceInfo</span>: <span class="string">&quot;layouts/MainView.qml&quot;</span>
+     property <span class="type">string</span> <span class="name">displayInfo</span>: <span class="name">Math</span>.<span class="name">max</span>(<span class="name">rect</span>.<span class="name">width</span>, <span class="name">rect</span>.<span class="name">height</span>) <span class="operator">+</span> <span class="string">&quot;x&quot;</span>
+                                  <span class="operator">+</span> <span class="name">Math</span>.<span class="name">min</span>(<span class="name">rect</span>.<span class="name">width</span>, <span class="name">rect</span>.<span class="name">height</span>) <span class="operator">+</span> <span class="string">&quot;, &quot;</span>
+                                  <span class="operator">+</span> <span class="name">Math</span>.<span class="name">round</span>(<span class="name">screen</span>.<span class="name">dpi</span>) <span class="operator">+</span> <span class="string">&quot; DPI&quot;</span>
+
+     <span class="name">anchors</span>.fill: <span class="name">parent</span>
+
+     <span class="type">Root</span>.GradientRectangle {
+         <span class="name">anchors</span>.fill: <span class="name">parent</span>
+
+         <span class="type"><a href="../qt4/qml-text.html">Text</a></span> {
+             <span class="name">anchors</span>.centerIn: <span class="name">parent</span>
+             <span class="name">horizontalAlignment</span>: <span class="name">Text</span>.<span class="name">AlignHCenter</span>
+             <span class="name">text</span>: <span class="name">rect</span>.<span class="name">sourceInfo</span> <span class="operator">+</span> <span class="string">&quot;\n&quot;</span> <span class="operator">+</span> <span class="name">rect</span>.<span class="name">displayInfo</span>
+         }
+     }
+ }
+</pre>
+<a id="reacting-to-orientation-changes"></a>
+<h2>Reacting to Orientation Changes</h2>
+<p>The algorithm that selects the correct top-level layout does not take orientation to account. Therefore, the top-level layout file has to specify if/how orientation is a factor in the layout.</p>
+<p>The default layout in the example, layouts/MainView.qml does not react to orientation changes, but the layout for the category Normal/High has different states for landscape and portrait. Note the use of <a href="../qt4/qml-anchorchanges.html">AnchorChanges</a>.</p>
+<pre class="qml">
+ <span class="name">states</span>: <span class="name">State</span> {
+     <span class="name">name</span>: <span class="string">&quot;Landscape&quot;</span>
+     <span class="name">when</span>: <span class="name">screen</span>.<span class="name">width</span> <span class="operator">&gt;</span> <span class="name">screen</span>.<span class="name">height</span>
+
+     <span class="type"><a href="../qt4/qml-anchorchanges.html">AnchorChanges</a></span> {
+         <span class="name">target</span>: <span class="name">output</span>
+         <span class="type">anchors</span> {
+             <span class="name">left</span>: <span class="name">rect</span>.<span class="name">left</span>
+             <span class="name">right</span>: <span class="name">button1</span>.<span class="name">left</span>
+             <span class="name">bottom</span>: <span class="name">rect</span>.<span class="name">bottom</span>
+         }
+     }
+
+     <span class="type"><a href="../qt4/qml-anchorchanges.html">AnchorChanges</a></span> {
+         <span class="name">target</span>: <span class="name">button1</span>
+         <span class="type">anchors</span> {
+             <span class="name">top</span>: <span class="name">rect</span>.<span class="name">top</span>
+             <span class="name">bottom</span>: <span class="name">undefined</span>
+             <span class="name">left</span>: <span class="name">undefined</span>
+             <span class="name">right</span>: <span class="name">rect</span>.<span class="name">right</span>
+         }
+     }
+
+     <span class="type"><a href="../qt4/qml-anchorchanges.html">AnchorChanges</a></span> {
+         <span class="name">target</span>: <span class="name">button2</span>
+         <span class="type">anchors</span> {
+             <span class="name">verticalCenter</span>: <span class="name">rect</span>.<span class="name">verticalCenter</span>
+             <span class="name">horizontalCenter</span>: <span class="name">undefined</span>
+             <span class="name">right</span>: <span class="name">rect</span>.<span class="name">right</span>
+             <span class="name">bottom</span>: <span class="name">undefined</span>
+         }
+     }
+
+     <span class="type"><a href="../qt4/qml-propertychanges.html">PropertyChanges</a></span> {
+         <span class="name">target</span>: <span class="name">output</span>
+         <span class="name">width</span>: <span class="name">rect</span>.<span class="name">width</span> <span class="operator">/</span> <span class="number">4</span> <span class="operator">*</span> <span class="number">3</span>
+         <span class="name">height</span>: <span class="name">rect</span>.<span class="name">height</span>
+     }
+
+     <span class="type"><a href="../qt4/qml-propertychanges.html">PropertyChanges</a></span> {
+         <span class="name">target</span>: <span class="name">rect</span>
+         <span class="name">buttonSide</span>: <span class="name">rect</span>.<span class="name">height</span> <span class="operator">/</span> <span class="number">3</span>
+     }
+ }
+</pre>
+<a id="discussion"></a>
+<h2>Discussion</h2>
+<p>It is possible to combine the idea of loading different configuration files with the selection of different top-level layouts based on screen size, see <a href="examples-native-scalability-scalableconfiguration.html">Scalable Configuration</a>.</p>
+</div>
+<!-- @@@examples/native/scalability/separatelayouts -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

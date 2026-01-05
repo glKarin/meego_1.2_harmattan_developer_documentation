@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using sp-smaps</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 9]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using sp-smaps</h1>
+<div id="bodyContent">
+<p>The SMAPS data shows how much process data is clean or read-only, how much is shared, and, most importantly, how much of it is private for the process.</p>
+<p>The sp-smaps-measure package contains the sp_smaps_snapshot tool for saving the whole device memory usage SMAPS data from <tt>/proc/PID/smaps</tt> files, with some additional information about the corresponding processes.</p>
+<p>The sp-smaps-visualize package contains the following utilities for analysing smaps data captured by sp-smaps-measure:</p>
+<ul>
+<li>sp_smaps_analyze: Reads raw (.cap) sp_smaps_snapshot captured data and provides a detailed view of the system, process, and object memory usage in the HTML format.</li>
+<li>sp_smaps_appvals: Reads raw (.cap) sp_smaps_snapshot captured data and produces a CSV memory usage table for all applications that are described there.</li>
+<li>sp_smaps_diff: Displays differences in application memory usage between smaps capture files. The verbosity of generated diff data can be controlled by the diff level and the minimum difference settings.</li>
+<li>sp_smaps_filter: Processes captured smaps files in different ways.</li>
+<li>sp_smaps_flatten: Reads raw capture files generated with sp_smaps_snapshot and tries to detect and remove duplicate entries due to multiple threads.</li>
+<li>sp_smaps_normalize: Reads smaps snapshots and writes CSV format data that can be imported to spreadsheet programs or sp_smaps_analyze and similar tools.</li>
+</ul>
+<p>In addition, you can use the sp_smaps_sorted_totals script to show totals for given SMAPS field values of memory mappings that match a given regular expression.</p>
+<p><b>Note</b>: The <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-endurance.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-endurance">sp-endurance</a> tool also uses sp_smaps_snapshot. The <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-endurance-postproc.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-endurance-postproc">sp-endurance-postproc</a> parses the private and dirty memory from the generated <tt>smaps.cap</tt> files.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: sp-smaps</p>
+<p><b>binary</b>: sp-smaps-measure , sp-smaps-visualize</p>
+<a id="Installing_sp-smaps-measure_and_sp-smaps-visualize_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing sp-smaps-measure and sp-smaps-visualize on the Harmattan device</span></h2>
+<p>Install the tools through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Resource usage analysis</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_tools"></a>
+<h2><span class="mw-headline">Using the tools</span></h2>
+<p><b>Note</b>: For more detailed instructions and usage examples, enter the following command:</p>
+<dl>
+<dd><tt>sp_smaps_filter --help</tt></dd>
+<dd>You can also refer to the manual pages of each utility.</dd>
+</dl>
+<p>You can use the sp-maps utilities to capture memory consumption information and analyse the data. This section provides examples of using the sp-maps utilities with an example log file called <tt>after_boot.cap</tt>.</p>
+<a id="Saving_data_to_a_log_file"></a>
+<h3><span class="mw-headline">Saving data to a log file</span></h3>
+<p>To save data to a log file called <tt>after_boot.cap</tt>, enter the following command:</p>
+<pre>
+# sp_smaps_snapshot &gt; after_boot.cap
+</pre>
+<p>The tool writes the output (such as <tt>head -2000 /proc/[1-9]*/smaps</tt>) to the file.</p>
+<a id="Displaying_the_data_in_HTML_format"></a>
+<h3><span class="mw-headline">Displaying the data in HTML format</span></h3>
+<p>To create an HTML file of the example data, enter the following commands on the host workstation:</p>
+<pre>
+$ sp_smaps_analyze after_boot.cap
+$ firefox after_boot.html
+</pre>
+<a id="Displaying_the_data_as_a_CSV_table"></a>
+<h3><span class="mw-headline">Displaying the data as a CSV table</span></h3>
+<p>To create a CSV memory usage table of the example data, enter the following command:</p>
+<pre>
+$ sp_smaps_appvals after_boot.cap
+</pre>
+<p>The output <tt>after_boot.apps</tt> file can then be opened, for example, with the OpenOffice.org Calc software.</p>
+<a id="Displaying_differences_in_application_memory_usage"></a>
+<h3><span class="mw-headline">Displaying differences in application memory usage</span></h3>
+<p>To compare private, shared and clean memory for all snapshots in the current directory, enter the following command:</p>
+<pre>
+$ sp_smaps_diff *.cap -o diff.csv
+</pre>
+<a id="Displaying_totals_for_given_processes"></a>
+<h3><span class="mw-headline">Displaying totals for given processes</span></h3>
+<p>To show much each of the processes listed in <tt>after_boot.cap</tt> is swapped out, enter the following command:</p>
+<pre>
+$ sp_smaps_sorted_totals '.*' Swap after_boot.cap
+</pre>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tools, see the following links:</p>
+<ul>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_snapshot/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_snapshot/" rel="nofollow" target="_blank">sp_smaps_snapshot manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_analyze/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_analyze/" rel="nofollow" target="_blank">sp_smaps_analyze manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_appvals/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_appvals/" rel="nofollow" target="_blank">sp_smaps_appvals manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_diff/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_diff/" rel="nofollow" target="_blank">sp_smaps_diff manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_filter/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_filter/" rel="nofollow" target="_blank">sp_smaps_filter manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_flatten/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_flatten/" rel="nofollow" target="_blank">sp_smaps_flatten manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/sp_smaps_normalize/" class="external text" title="http://maemo.org/development/documentation/man_pages/sp_smaps_normalize/" rel="nofollow" target="_blank">sp_smaps_normalize manual reference page</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-endurance.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-endurance">sp-endurance</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-endurance-postproc.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-endurance-postproc">sp-endurance-postproc</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

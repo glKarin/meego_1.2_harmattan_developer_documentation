@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using GDB</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 2, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using GDB</h1>
+<div id="bodyContent">
+<p><br />
+The GNU Project Debugger (GDB) allows you to see what is going on inside an application while it executes, or what an application was doing at the moment it crashed.</p>
+<p>To detect bugs, use the following main functions provided by GDB:</p>
+<ul>
+<li>Start your program and specify anything that can affect its behaviour.</li>
+<li>Make your program stop on specified conditions.</li>
+<li>Examine what has happened when your program has stopped.</li>
+<li>Change things in your program, so you can experiment with correcting the effects of one bug and go on to learn about another.</li>
+</ul>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: gdb</p>
+<p><b>binary</b>: gdb</p>
+<a id="Installing_GDB_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing GDB on the Harmattan device</span></h2>
+<p>Install GDB through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Debugging</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Installing_debug_symbols"></a>
+<h3><span class="mw-headline">Installing debug symbols</span></h3>
+<p>In order to view any useful profiling information at functions level, you have to install debugging symbols. Debug symbols normally come with debugging (-dbg) packages. The easiest way to install all dbg packages required for a given binary is to use <code>debug-dep-install</code> script which comes with the maemo-debug-scripts package. Install maemo-debug-scripts with the developer mode applet. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_maemo-debug-scripts.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/maemo-debug-scripts">maemo-debug-scripts</a>.</p>
+<a id="Using_the_tool"></a>
+<h2><span class="mw-headline">Using the tool</span></h2>
+<p>You can use the GDB tool both in Qt Creator and Scratchbox environments.</p>
+<p>Qt Creator has a debugger plugin that acts as an interface between Qt Creator and GDB. For instructions on debugging in Qt Creator, see <a href="http://doc.qt.nokia.com/qtcreator-snapshot/creator-debugging.html" class="external text" title="http://doc.qt.nokia.com/qtcreator-snapshot/creator-debugging.html" rel="nofollow" target="_blank">Qt documentation.</a></p>
+<p>For instructions on how to debug Harmattan applications in the Scratchbox environment, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Debugging_with_GDB_in_Scratchbox.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Debugging with GDB in Scratchbox">Debugging with GDB in Scratchbox</a>.</p>
+<ul>
+<li>To trace how many calls to a specific function or method have occurred and their origin, set a breakpoint on the function or method and ask GDB to show backtrace and continue whenever that breakpoint is hit. Enter the following command:</li>
+</ul>
+<pre>
+ (gdb) set pagination 0              # do not stop after every screenful
+ (gdb) break QObject::deleteLater
+ Breakpoint 1, QObject::deleteLater (this=0x2c6040) at kernel/qobject.cpp:2129
+ (gdb) commands 1                    # commands to execute on hitting breakpoint 1
+ Type commands for breakpoint(s) 1, one per line.
+ End with a line saying just "end".
+ &gt;bt 3                               # show only topmost 3 callers for breakpoint
+ &gt;cont                               # ...then continue
+ &gt;end
+ (gdb) cont
+</pre>
+<p><b>Note</b>: If you also need call graphs, use, for example, <tt>functracer</tt> <i>-a</i> option and post-process the result with <tt>sp-rtrace</tt> utilities.</p>
+<ul>
+<li>To print out arbitrary information on a given function entry points:</li>
+</ul>
+<dl>
+<dd>1. Enter the following command:</dd>
+</dl>
+<pre>
+  (gdb) commands 1
+  Type commands for breakpoint(s) 1, one per line.
+  End with a line saying just &quot;end&quot;.
+  &gt;silent
+  &gt;shell pmap -x $(pidof widgetsgallery)|grep heap
+  &gt;cont
+  &gt;end
+  (gdb) cont
+</pre>
+<dl>
+<dd>2. Complete a use case and look at the relevant information.</dd>
+<dd>3. Press <b>Enter</b> on the console to separate the output from different use cases:</dd>
+</dl>
+<pre>
+ 000af000    2624    2336    2336       0  rw-p  [heap]
+ 000af000    2624    2360    2360       0  rw-p  [heap]
+ 
+ 000af000    2624    2360    2360       0  rw-p  [heap]
+ 000af000    2624    2380    2380       0  rw-p  [heap]
+ 000af000    2624    2380    2380       0  rw-p  [heap]
+ 000af000    2624    2404    2404       0  rw-p  [heap]
+ 
+ 000af000    2624    2400    2400       4  rw-p  [heap]
+</pre>
+<ul>
+<li>To view the information when returning to the GDB prompt, enter the following command:</li>
+</ul>
+<pre>
+ (gdb) define hookpost-next
+ Type commands for definition of "hookpost-next".
+ End with a line saying just "end".
+ &gt;shell pmap -x $(pidof widgetsgallery)|grep heap
+ ^D
+</pre>
+<p>If you want to set breakpoints on all functions matching a regular expression, use <tt>rbreak</tt>.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tool, see the following links:</p>
+<ul>
+<li><a href="http://maemo.org/development/documentation/man_pages/gdb/" class="external text" title="http://maemo.org/development/documentation/man_pages/gdb/" rel="nofollow" target="_blank">GDB manual reference page</a></li>
+<li><a href="http://maemo.org/development/documentation/man_pages/gdbserver/" class="external text" title="http://maemo.org/development/documentation/man_pages/gdbserver/" rel="nofollow" target="_blank">gdb server manual reference page</a></li>
+<li><a href="http://www.gnu.org/software/gdb/" class="external text" title="http://www.gnu.org/software/gdb/" rel="nofollow" target="_blank">GDB: The GNU Project Debugger</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

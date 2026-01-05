@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- linguist-manual.qdoc -->
+<title>Qt 4.7: Qt Linguist Manual: TS File Format</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+<link rel="prev" href="linguist-programmers.html" />
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>Qt Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Qt Linguist Manual: TS File Format</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<p class="naviNextPrevious headerNavi">[Previous: <a href="linguist-programmers.html">Qt Linguist Manual: Programmers</a>]</p>
+<h1 class="title">Qt Linguist Manual: TS File Format</h1>
+<!-- $$$linguist-ts-file-format.html-description -->
+<div class="descr"><a id="details"></a>
+<p>The TS file format used by <i>Qt Linguist</i> is described by the <a href="http://www.w3.org/TR/1998/REC-xml-19980210" target="_blank">DTD</a> presented below, which we include for your convenience. Be aware that the format may change in future Qt releases.</p>
+<pre class="cpp">
+ &lt;!--
+  !
+  ! Some notes to the DTD:
+  !
+  ! The location element is set as optional since it was introduced first in Qt 4.2.
+  ! The userdata element is set as optional since it was introduced first in Qt 4.4.
+  !
+   --&gt;
+ &lt;!--
+  ! Macro used in order to escape byte entities not allowed in an xml document
+  ! for instance, only #x9, #xA and #xD are allowed characters below #x20.
+  --&gt;
+ &lt;!ENTITY % evilstring '(#PCDATA | byte)*' &gt;
+ &lt;!ELEMENT byte EMPTY&gt;
+ &lt;!-- value contains decimal (e.g. 1000) or hex (e.g. x3e8) unicode encoding of one char --&gt;
+ &lt;!ATTLIST byte
+           value CDATA #REQUIRED&gt;
+ &lt;!--
+  ! This element wildcard is no valid DTD. No better solution available.
+  ! extra elements may appear in TS and message elements. Each element may appear
+  ! only once within each scope. The contents are preserved verbatim; any
+  ! attributes are dropped. Currently recognized extra tags include:
+  !   extra-po-msgid_plural, extra-po-old_msgid_plural
+  !   extra-po-flags (comma-space separated list)
+  !   extra-loc-layout_id
+  !   extra-loc-feature
+  !   extra-loc-blank
+   --&gt;
+ &lt;!ELEMENT extra-* %evilstring; &gt;
+ &lt;!ELEMENT TS (defaultcodec?, extra-**, (context|message)+) &gt;
+ &lt;!ATTLIST TS
+           version CDATA #IMPLIED
+           sourcelanguage CDATA #IMPLIED
+           language CDATA #IMPLIED&gt;
+ &lt;!-- The encoding to use in the QM file by default. Default is ISO-8859-1. --&gt;
+ &lt;!ELEMENT defaultcodec (#PCDATA) &gt;
+ &lt;!ELEMENT context (name, comment?, (context|message)+) &gt;
+ &lt;!ATTLIST context
+           encoding CDATA #IMPLIED&gt;
+ &lt;!ELEMENT name %evilstring; &gt;
+ &lt;!-- This is &quot;disambiguation&quot; in the (new) API, or &quot;msgctxt&quot; in gettext speak --&gt;
+ &lt;!ELEMENT comment %evilstring; &gt;
+ &lt;!-- Previous content of comment (result of merge) --&gt;
+ &lt;!ELEMENT oldcomment %evilstring; &gt;
+ &lt;!-- The real comment (added by developer/designer) --&gt;
+ &lt;!ELEMENT extracomment %evilstring; &gt;
+ &lt;!-- Comment added by translator --&gt;
+ &lt;!ELEMENT translatorcomment %evilstring; &gt;
+ &lt;!ELEMENT message (location*, source?, oldsource?, comment?, oldcomment?, extracomment?, translatorcomment?, translation?, userdata?, extra-**) &gt;
+ &lt;!--
+  ! If utf8 is &quot;true&quot;, the defaultcodec is overridden and the message is encoded
+  ! in UTF-8 in the QM file. If it is &quot;both&quot;, both source encodings are stored
+  ! in the QM file.
+   --&gt;
+ &lt;!ATTLIST message
+           id CDATA #IMPLIED
+           utf8 (true|false|both) &quot;false&quot;
+           numerus (yes|no) &quot;no&quot;&gt;
+ &lt;!ELEMENT location EMPTY&gt;
+ &lt;!--
+  ! If the line is omitted, the location specifies only a file.
+  !
+  ! location supports relative specifications as well. Line numbers are
+  ! relative (explicitly positive or negative) to the last reference to a
+  ! given filename; each file starts with current line 0. If the filename
+  ! is omitted, the &quot;current&quot; one is used. For the 1st location in a message,
+  ! &quot;current&quot; is the filename used for the 1st location of the previous message.
+  ! For subsequent locations, it is the filename used for the previous location.
+  ! A single TS file has either all absolute or all relative locations.
+   --&gt;
+ &lt;!ATTLIST location
+           filename CDATA #IMPLIED
+           line CDATA #IMPLIED&gt;
+ &lt;!ELEMENT source %evilstring;&gt;
+ &lt;!-- Previous content of source (result of merge) --&gt;
+ &lt;!ELEMENT oldsource %evilstring;&gt;
+ &lt;!--
+  ! The following should really say one evilstring macro or several
+  ! numerusform or lengthvariant elements, but the DTD can't express this.
+   --&gt;
+ &lt;!ELEMENT translation (#PCDATA|byte|numerusform|lengthvariant)* &gt;
+ &lt;!--
+  ! If no type is set, the message is &quot;finished&quot;.
+  ! Length variants must be ordered by falling display length.
+  ! variants may not be yes if the message has numerus yes.
+   --&gt;
+ &lt;!ATTLIST translation
+           type (unfinished|obsolete) #IMPLIED
+           variants (yes|no) &quot;no&quot;&gt;
+ &lt;!-- Deprecated. Use extra-* --&gt;
+ &lt;!ELEMENT userdata (#PCDATA)* &gt;
+ &lt;!--
+  ! The following should really say one evilstring macro or several
+  ! lengthvariant elements, but the DTD can't express this.
+  ! Length variants must be ordered by falling display length.
+   --&gt;
+ &lt;!ELEMENT numerusform (#PCDATA|byte|lengthvariant)* &gt;
+ &lt;!ATTLIST numerusform
+           variants (yes|no) &quot;no&quot;&gt;
+ &lt;!ELEMENT lengthvariant %evilstring; &gt;
+</pre></div>
+<!-- @@@linguist-ts-file-format.html -->
+<p class="naviNextPrevious footerNavi">[Previous: <a href="linguist-programmers.html">Qt Linguist Manual: Programmers</a>]</p>
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

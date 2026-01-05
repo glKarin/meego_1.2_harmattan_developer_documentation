@@ -1,0 +1,439 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glBlendEquationSeparate</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.74.0" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 2, 9], [0, 0, 3, 9], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" lang="en" xml:lang="en"><a id="glBlendEquationSeparate" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glBlendEquationSeparate — set the RGB blend equation and the alpha blend equation separately</p>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glBlendEquationSeparate</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">modeRGB</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">modeAlpha</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>modeRGB</code></em></span></dt>
+<dd>
+<p>specifies the RGB blend equation, how the red, green, and blue components of the source and destination colors are combined. It must be <code class="constant">GL_FUNC_ADD</code>, <code class="constant">GL_FUNC_SUBTRACT</code>, or <code class="constant">GL_FUNC_REVERSE_SUBTRACT</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>modeAlpha</code></em></span></dt>
+<dd>
+<p>specifies the alpha blend equation, how the alpha component of the source and destination colors are combined. It must be <code class="constant">GL_FUNC_ADD</code>, <code class="constant">GL_FUNC_SUBTRACT</code>, or <code class="constant">GL_FUNC_REVERSE_SUBTRACT</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p>The blend equations determines how a new pixel (the ''source'' color) is combined with a pixel already in the framebuffer (the ''destination'' color). This function specifies one blend equation for the RGB-color components and one blend equation for the alpha component.</p>
+<p>The blend equations use the source and destination blend factors specified by either <a class="citerefentry" href="glBlendFunc.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFunc</span></span></a> or <a class="citerefentry" href="glBlendFuncSeparate.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFuncSeparate</span></span></a>. See <a class="citerefentry" href="glBlendFunc.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFunc</span></span></a> or <a class="citerefentry" href="glBlendFuncSeparate.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFuncSeparate</span></span></a> for a description of the various blend factors.</p>
+<p>In the equations that follow, source and destination color components are referred to as <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id243777" class="mrow"><span id="id243781L">(</span><span id="id243781M"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id243787X1">,</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id243800X2">,</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id243812X3">,</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub></span><span id="id243781R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id243781M.offsetHeight;
+mrowStretch(id243781L,"æ","ç","ç","è");
+mrowStretch(id243781R,"ö","÷","÷","ø");
+//]]>
+</script></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id243839" class="mrow"><span id="id243844L">(</span><span id="id243844M"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id243850X1">,</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id243862X2">,</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id243875X3">,</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub></span><span id="id243844R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id243844M.offsetHeight;
+mrowStretch(id243844L,"æ","ç","ç","è");
+mrowStretch(id243844R,"ö","÷","÷","ø");
+//]]>
+</script></span>, respectively. The result color is referred to as <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id243903" class="mrow"><span id="id243907L">(</span><span id="id243907M"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub><span id="id243913X1">,</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub><span id="id243926X2">,</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub><span id="id243938X3">,</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">r</span></sub></span><span id="id243907R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id243907M.offsetHeight;
+mrowStretch(id243907L,"æ","ç","ç","è");
+mrowStretch(id243907R,"ö","÷","÷","ø");
+//]]>
+</script></span>. The source and destination blend factors are denoted <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id243966" class="mrow"><span id="id243970L">(</span><span id="id243970M"><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub><span id="id243976X1">,</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub><span id="id243989X2">,</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub><span id="id244001X3">,</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub></span><span id="id243970R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id243970M.offsetHeight;
+mrowStretch(id243970L,"æ","ç","ç","è");
+mrowStretch(id243970R,"ö","÷","÷","ø");
+//]]>
+</script></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244029" class="mrow"><span id="id244033L">(</span><span id="id244033M"><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub><span id="id244039X1">,</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub><span id="id244051X2">,</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub><span id="id244064X3">,</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub></span><span id="id244033R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id244033M.offsetHeight;
+mrowStretch(id244033L,"æ","ç","ç","è");
+mrowStretch(id244033R,"ö","÷","÷","ø");
+//]]>
+</script></span>, respectively. For these equations all color components are understood to have values in the range <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244092" class="mrow"><span id="id244097L">[</span><span id="id244097M"><span class="mn">0</span><span id="id244103X1">,</span><span class="mn">1</span></span><span id="id244097R">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id244097M.offsetHeight;
+mrowStretch(id244097L,"é","ê","ê","ë");
+mrowStretch(id244097R,"ù","ú","ú","û");
+//]]>
+</script></span>.</p>
+<div class="informaltable">
+<table border="0">
+<colgroup span="1">
+<col align="left" span="1" />
+<col align="left" span="1" />
+<col align="left" span="1" /></colgroup>
+<thead>
+<tr>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong>Mode</strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong>RGB Components</strong></span></th>
+<th align="left" rowspan="1" colspan="1"><span class="bold"><strong>Alpha Component</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_FUNC_ADD</code></td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244206" class="mrow"><span id="id244210" class="mrow"><span class="mi" style="font-style: italic;">Rr</span><span id="id244217" class="mo">=</span><span id="id244220" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244235" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub><span id="id244251" class="mo">+</span><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244266" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244421" class="mrow"><span id="id244425" class="mrow"><span class="mi" style="font-style: italic;">Gr</span><span id="id244432" class="mo">=</span><span id="id244436" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244450" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub><span id="id244466" class="mo">+</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244482" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244504" class="mrow"><span id="id244508" class="mrow"><span class="mi" style="font-style: italic;">Br</span><span id="id244515" class="mo">=</span><span id="id244518" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244533" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub><span id="id244549" class="mo">+</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244565" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub></span></span></span></div>
+</td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244595" class="mrow"><span id="id244599" class="mrow"><span class="mi" style="font-style: italic;">Ar</span><span id="id244606" class="mo">=</span><span id="id244609" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244624" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub><span id="id244640" class="mo">+</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244656" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub></span></span></span></div>
+</td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_FUNC_SUBTRACT</code></td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244700" class="mrow"><span id="id244704" class="mrow"><span class="mi" style="font-style: italic;">Rr</span><span id="id244712" class="mo">=</span><span id="id244715" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244729" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub><span id="id244745" class="mo">−</span><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244761" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244783" class="mrow"><span id="id244787" class="mrow"><span class="mi" style="font-style: italic;">Gr</span><span id="id244794" class="mo">=</span><span id="id244798" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244812" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub><span id="id244828" class="mo">−</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244844" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244866" class="mrow"><span id="id244870" class="mrow"><span class="mi" style="font-style: italic;">Br</span><span id="id244877" class="mo">=</span><span id="id244880" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244895" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub><span id="id244911" class="mo">−</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id244926" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub></span></span></span></div>
+</td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id244957" class="mrow"><span id="id244961" class="mrow"><span class="mi" style="font-style: italic;">Ar</span><span id="id244968" class="mo">=</span><span id="id244971" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id244986" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub><span id="id245002" class="mo">−</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id245017" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub></span></span></span></div>
+</td>
+</tr>
+<tr>
+<td align="left" rowspan="1" colspan="1"><code class="constant">GL_FUNC_REVERSE_SUBTRACT</code></td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id245062" class="mrow"><span id="id245067" class="mrow"><span class="mi" style="font-style: italic;">Rr</span><span id="id245074" class="mo">=</span><span id="id245077" class="mrow"><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id245092" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub><span id="id245108" class="mo">−</span><span><span class="mi1" style="font-style: italic;">R</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id245123" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">R</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id245145" class="mrow"><span id="id245150" class="mrow"><span class="mi" style="font-style: italic;">Gr</span><span id="id245158" class="mo">=</span><span id="id245161" class="mrow"><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id245175" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub><span id="id245191" class="mo">−</span><span><span class="mi1" style="font-style: italic;">G</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id245207" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">G</span></sub></span></span></span></div>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id245229" class="mrow"><span id="id245234" class="mrow"><span class="mi" style="font-style: italic;">Br</span><span id="id245241" class="mo">=</span><span id="id245244" class="mrow"><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id245259" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub><span id="id245275" class="mo">−</span><span><span class="mi1" style="font-style: italic;">B</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id245290" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">B</span></sub></span></span></span></div>
+</td>
+<td align="left" rowspan="1" colspan="1">
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id245320" class="mrow"><span id="id245325" class="mrow"><span class="mi" style="font-style: italic;">Ar</span><span id="id245333" class="mo">=</span><span id="id245336" class="mrow"><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">d</span></sub><span id="id245350" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">d</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub><span id="id245366" class="mo">−</span><span><span class="mi1" style="font-style: italic;">A</span></span><sub><span class="mi1" style="font-style: italic;">s</span></sub><span id="id245382" class="mo">﻿</span><span><span class="mi1" style="font-style: italic;">s</span></span><sub><span class="mi1" style="font-style: italic;">A</span></sub></span></span></span></div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The results of these equations are clamped to the range <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id245406" class="mrow"><span id="id245410L">[</span><span id="id245410M"><span class="mn">0</span><span id="id245416X1">,</span><span class="mn">1</span></span><span id="id245410R">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id245410M.offsetHeight;
+mrowStretch(id245410L,"é","ê","ê","ë");
+mrowStretch(id245410R,"ù","ú","ú","û");
+//]]>
+</script></span>.</p>
+<p>The <code class="constant">GL_FUNC_ADD</code> equation is useful for antialiasing and transparency, among other things.</p>
+<p>Initially, both the RGB blend equation and the alpha blend equation are set to <code class="constant">GL_FUNC_ADD</code>.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if either <em class="parameter"><code>modeRGB</code></em> or <em class="parameter"><code>modeAlpha</code></em> is not one of <code class="constant">GL_FUNC_ADD</code>, <code class="constant">GL_FUNC_SUBTRACT</code>, or <code class="constant">GL_FUNC_REVERSE_SUBTRACT</code>.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with an argument of <code class="constant">GL_BLEND_EQUATION_RGB</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with an argument of <code class="constant">GL_BLEND_EQUATION_ALPHA</code></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glGetString.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGetString</span></span></a>, <a class="citerefentry" href="glBlendColor.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendColor</span></span></a>, <a class="citerefentry" href="glBlendEquation.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendEquation</span></span></a>, <a class="citerefentry" href="glBlendFunc.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFunc</span></span></a>, <a class="citerefentry" href="glBlendFuncSeparate.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBlendFuncSeparate</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2006 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. <a class="ulink" href="http://opencontent.org/openpub/" shape="rect" target="_blank">http://opencontent.org/openpub/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

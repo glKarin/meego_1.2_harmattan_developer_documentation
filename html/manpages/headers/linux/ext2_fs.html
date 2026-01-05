@@ -1,0 +1,631 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ext2_fs.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ *  linux/include/linux/ext2_fs.h
+ *
+ * Copyright (C) 1992, 1993, 1994, 1995
+ * Remy Card (card@masi.ibp.fr)
+ * Laboratoire MASI - Institut Blaise Pascal
+ * Universite Pierre et Marie Curie (Paris VI)
+ *
+ *  from
+ *
+ *  linux/include/linux/minix_fs.h
+ *
+ *  Copyright (C) 1991, 1992  Linus Torvalds
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LINUX_EXT2_FS_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_EXT2_FS_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/magic.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * The second extended filesystem constants/structures
+ */</font>
+
+<font color="#444444">/*
+ * Define EXT2FS_DEBUG to produce debug messages
+ */</font>
+<font color="#0000FF"><strong>#undef EXT2FS_DEBUG</strong></font>
+
+<font color="#444444">/*
+ * Define EXT2_RESERVATION to reserve data blocks for expanding files
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_DEFAULT_RESERVE_BLOCKS     8</strong></font>
+<font color="#444444">/*max window size: 1024(direct blocks) + 3([t,d]indirect blocks) */</font>
+<font color="#0000FF"><strong>#define EXT2_MAX_RESERVE_BLOCKS         1027</strong></font>
+<font color="#0000FF"><strong>#define EXT2_RESERVE_WINDOW_NOT_ALLOCATED 0</strong></font>
+<font color="#444444">/*
+ * The second extended file system version
+ */</font>
+<font color="#0000FF"><strong>#define EXT2FS_DATE                <font color="#008000">&quot;95/08/09&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2FS_VERSION             <font color="#008000">&quot;0.5b&quot;</font></strong></font>
+
+<font color="#444444">/*
+ * Debug code
+ */</font>
+<font color="#0000FF"><strong>#ifdef EXT2FS_DEBUG</strong></font>
+<font color="#0000FF"><strong>#  define ext2_debug(f, a...)      { \</strong></font>
+                                        <font color="#2040A0">printk</font> <font color="#4444FF">(</font><font color="#008000">&quot;EXT2-fs DEBUG (%s, %d): %s:&quot;</font>, \
+                                                <font color="#2040A0">__FILE__</font>, <font color="#2040A0">__LINE__</font>, <font color="#2040A0">__func__</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">printk</font> <font color="#4444FF">(</font><font color="#2040A0">f</font>, ## <font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong>#  define ext2_debug(f, a...)<font color="#444444">        /**/</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * Special inode numbers
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_BAD_INO             1<font color="#444444">        /* Bad blocks inode */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_ROOT_INO               2<font color="#444444">        /* Root inode */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_BOOT_LOADER_INO        5<font color="#444444">        /* Boot loader inode */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_UNDEL_DIR_INO  6<font color="#444444">        /* Undelete directory inode */</font></strong></font>
+
+<font color="#444444">/* First non-reserved inode for old ext2 filesystems */</font>
+<font color="#0000FF"><strong>#define EXT2_GOOD_OLD_FIRST_INO    11</strong></font>
+
+<font color="#444444">/* Assume that user mode programs are passing in an ext2fs superblock, not
+ * a kernel struct super_block.  This will allow us to call the feature-test
+ * macros from user land. */</font>
+<font color="#0000FF"><strong>#define EXT2_SB(sb)        (sb)</strong></font>
+
+<font color="#444444">/*
+ * Maximal count of links to a file
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_LINK_MAX              32000</strong></font>
+
+<font color="#444444">/*
+ * Macro-instructions used to manage several block sizes
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_MIN_BLOCK_SIZE                1024</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_MAX_BLOCK_SIZE             4096</strong></font>
+<font color="#0000FF"><strong>#define EXT2_MIN_BLOCK_LOG_SIZE              10</strong></font>
+<font color="#0000FF"><strong># define EXT2_BLOCK_SIZE(s)                (EXT2_MIN_BLOCK_SIZE <font color="#008000">&lt;&lt; (s)-&gt;</font>s_log_block_size)</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_ADDR_PER_BLOCK(s)          (EXT2_BLOCK_SIZE(s) / sizeof (__u32))</strong></font>
+<font color="#0000FF"><strong># define EXT2_BLOCK_SIZE_BITS(s)   ((s)-&gt;s_log_block_size + 10)</strong></font>
+<font color="#0000FF"><strong>#define EXT2_INODE_SIZE(s) (((s)-&gt;s_rev_level == EXT2_GOOD_OLD_REV) ? \</strong></font>
+                                 <font color="#2040A0">EXT2_GOOD_OLD_INODE_SIZE</font> <font color="#4444FF">:</font> \
+                                 <font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_inode_size</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_FIRST_INO(s)  (((s)-&gt;s_rev_level == EXT2_GOOD_OLD_REV) ? \</strong></font>
+                                 <font color="#2040A0">EXT2_GOOD_OLD_FIRST_INO</font> <font color="#4444FF">:</font> \
+                                 <font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_first_ino</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Macro-instructions used to manage fragments
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_MIN_FRAG_SIZE         1024</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_MAX_FRAG_SIZE              4096</strong></font>
+<font color="#0000FF"><strong>#define EXT2_MIN_FRAG_LOG_SIZE               10</strong></font>
+<font color="#0000FF"><strong># define EXT2_FRAG_SIZE(s)         (EXT2_MIN_FRAG_SIZE <font color="#008000">&lt;&lt; (s)-&gt;</font>s_log_frag_size)</strong></font>
+<font color="#0000FF"><strong># define EXT2_FRAGS_PER_BLOCK(s)   (EXT2_BLOCK_SIZE(s) / EXT2_FRAG_SIZE(s))</strong></font>
+
+<font color="#444444">/*
+ * Structure of a blocks group descriptor
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ext2_group_desc</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">bg_block_bitmap</font><font color="#4444FF">;</font>               <font color="#444444">/* Blocks bitmap block */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">bg_inode_bitmap</font><font color="#4444FF">;</font>               <font color="#444444">/* Inodes bitmap block */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">bg_inode_table</font><font color="#4444FF">;</font>                <font color="#444444">/* Inodes table block */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">bg_free_blocks_count</font><font color="#4444FF">;</font>  <font color="#444444">/* Free blocks count */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">bg_free_inodes_count</font><font color="#4444FF">;</font>  <font color="#444444">/* Free inodes count */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">bg_used_dirs_count</font><font color="#4444FF">;</font>    <font color="#444444">/* Directories count */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">bg_pad</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">bg_reserved</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Macro-instructions used to manage group descriptors
+ */</font>
+<font color="#0000FF"><strong># define EXT2_BLOCKS_PER_GROUP(s)  ((s)-&gt;s_blocks_per_group)</strong></font>
+<font color="#0000FF"><strong># define EXT2_DESC_PER_BLOCK(s)            (EXT2_BLOCK_SIZE(s) / sizeof (struct ext2_group_desc))</strong></font>
+<font color="#0000FF"><strong># define EXT2_INODES_PER_GROUP(s)  ((s)-&gt;s_inodes_per_group)</strong></font>
+
+<font color="#444444">/*
+ * Constants relative to the data blocks
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_NDIR_BLOCKS                12</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IND_BLOCK                  EXT2_NDIR_BLOCKS</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_DIND_BLOCK                 (EXT2_IND_BLOCK + 1)</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_TIND_BLOCK                 (EXT2_DIND_BLOCK + 1)</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_N_BLOCKS                   (EXT2_TIND_BLOCK + 1)</strong></font>
+
+<font color="#444444">/*
+ * Inode flags (GETFLAGS/SETFLAGS)
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_SECRM_FL                   FS_SECRM_FL<font color="#444444">       /* Secure deletion */</font></strong></font>
+<font color="#0000FF"><strong>#define    EXT2_UNRM_FL                    FS_UNRM_FL<font color="#444444">        /* Undelete */</font></strong></font>
+<font color="#0000FF"><strong>#define    EXT2_COMPR_FL                   FS_COMPR_FL<font color="#444444">       /* Compress file */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_SYNC_FL                       FS_SYNC_FL<font color="#444444">        /* Synchronous updates */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_IMMUTABLE_FL          FS_IMMUTABLE_FL<font color="#444444">   /* Immutable file */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_APPEND_FL                     FS_APPEND_FL<font color="#444444">      /* writes to file may only append */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_NODUMP_FL                     FS_NODUMP_FL<font color="#444444">      /* do not dump file */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_NOATIME_FL                    FS_NOATIME_FL<font color="#444444">     /* do not update atime */</font></strong></font>
+<font color="#444444">/* Reserved for compression usage... */</font>
+<font color="#0000FF"><strong>#define EXT2_DIRTY_FL                      FS_DIRTY_FL</strong></font>
+<font color="#0000FF"><strong>#define EXT2_COMPRBLK_FL           FS_COMPRBLK_FL<font color="#444444">    /* One or more compressed clusters */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_NOCOMP_FL                     FS_NOCOMP_FL<font color="#444444">      /* Don't compress */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_ECOMPR_FL                     FS_ECOMPR_FL<font color="#444444">      /* Compression error */</font></strong></font>
+<font color="#444444">/* End compression flags --- maybe not all used */</font> 
+<font color="#0000FF"><strong>#define EXT2_BTREE_FL                      FS_BTREE_FL<font color="#444444">       /* btree format dir */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_INDEX_FL                      FS_INDEX_FL<font color="#444444">       /* hash-indexed directory */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_IMAGIC_FL                     FS_IMAGIC_FL<font color="#444444">      /* AFS directory */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_JOURNAL_DATA_FL               FS_JOURNAL_DATA_FL<font color="#444444"> /* Reserved for ext3 */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_NOTAIL_FL                     FS_NOTAIL_FL<font color="#444444">      /* file tail should not be merged */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_DIRSYNC_FL                    FS_DIRSYNC_FL<font color="#444444">     /* dirsync behaviour (directories only) */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_TOPDIR_FL                     FS_TOPDIR_FL<font color="#444444">      /* Top of directory hierarchies*/</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_RESERVED_FL           FS_RESERVED_FL<font color="#444444">    /* reserved for ext2 lib */</font></strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_FL_USER_VISIBLE               FS_FL_USER_VISIBLE<font color="#444444">        /* User visible flags */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_FL_USER_MODIFIABLE            FS_FL_USER_MODIFIABLE<font color="#444444">     /* User modifiable flags */</font></strong></font>
+
+<font color="#444444">/* Flags that should be inherited by new inodes from their parent. */</font>
+<font color="#0000FF"><strong>#define EXT2_FL_INHERITED (EXT2_SECRM_FL | EXT2_UNRM_FL | EXT2_COMPR_FL |\</strong></font>
+                           <font color="#2040A0">EXT2_SYNC_FL</font> <font color="#4444FF">|</font> <font color="#2040A0">EXT2_NODUMP_FL</font> <font color="#4444FF">|</font>\
+                           <font color="#2040A0">EXT2_NOATIME_FL</font> <font color="#4444FF">|</font> <font color="#2040A0">EXT2_COMPRBLK_FL</font> <font color="#4444FF">|</font>\
+                           <font color="#2040A0">EXT2_NOCOMP_FL</font> <font color="#4444FF">|</font> <font color="#2040A0">EXT2_JOURNAL_DATA_FL</font> <font color="#4444FF">|</font>\
+                           <font color="#2040A0">EXT2_NOTAIL_FL</font> <font color="#4444FF">|</font> <font color="#2040A0">EXT2_DIRSYNC_FL</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Flags that are appropriate for regular files (all but dir-specific ones). */</font>
+<font color="#0000FF"><strong>#define EXT2_REG_FLMASK (~(EXT2_DIRSYNC_FL | EXT2_TOPDIR_FL))</strong></font>
+
+<font color="#444444">/* Flags that are appropriate for non-directories/regular files. */</font>
+<font color="#0000FF"><strong>#define EXT2_OTHER_FLMASK (EXT2_NODUMP_FL | EXT2_NOATIME_FL)</strong></font>
+
+<font color="#444444">/* Mask out flags that are inappropriate for the given type of inode. */</font>
+<strong>static</strong> <font color="#2040A0">__inline__</font> <font color="#2040A0">__u32</font> <font color="#2040A0">ext2_mask_flags</font><font color="#4444FF">(</font><font color="#2040A0">umode_t</font> <font color="#2040A0">mode</font>, <font color="#2040A0">__u32</font> <font color="#2040A0">flags</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">S_ISDIR</font><font color="#4444FF">(</font><font color="#2040A0">mode</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+                <strong>return</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+        <strong>else</strong> <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">S_ISREG</font><font color="#4444FF">(</font><font color="#2040A0">mode</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+                <strong>return</strong> <font color="#2040A0">flags</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">EXT2_REG_FLMASK</font><font color="#4444FF">;</font>
+        <strong>else</strong>
+                <strong>return</strong> <font color="#2040A0">flags</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">EXT2_OTHER_FLMASK</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * ioctl commands
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_GETFLAGS               FS_IOC_GETFLAGS</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_SETFLAGS               FS_IOC_SETFLAGS</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_GETVERSION             FS_IOC_GETVERSION</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_SETVERSION             FS_IOC_SETVERSION</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_GETRSVSZ               _IOR('f', 5, long)</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_IOC_SETRSVSZ               _IOW('f', 6, long)</strong></font>
+
+<font color="#444444">/*
+ * ioctl commands in 32 bit emulation
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_IOC32_GETFLAGS                FS_IOC32_GETFLAGS</strong></font>
+<font color="#0000FF"><strong>#define EXT2_IOC32_SETFLAGS                FS_IOC32_SETFLAGS</strong></font>
+<font color="#0000FF"><strong>#define EXT2_IOC32_GETVERSION              FS_IOC32_GETVERSION</strong></font>
+<font color="#0000FF"><strong>#define EXT2_IOC32_SETVERSION              FS_IOC32_SETVERSION</strong></font>
+
+<font color="#444444">/*
+ * Structure of an inode on the disk
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ext2_inode</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">i_mode</font><font color="#4444FF">;</font>                <font color="#444444">/* File mode */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">i_uid</font><font color="#4444FF">;</font>         <font color="#444444">/* Low 16 bits of Owner Uid */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_size</font><font color="#4444FF">;</font>                <font color="#444444">/* Size in bytes */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_atime</font><font color="#4444FF">;</font>       <font color="#444444">/* Access time */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_ctime</font><font color="#4444FF">;</font>       <font color="#444444">/* Creation time */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_mtime</font><font color="#4444FF">;</font>       <font color="#444444">/* Modification time */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_dtime</font><font color="#4444FF">;</font>       <font color="#444444">/* Deletion Time */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">i_gid</font><font color="#4444FF">;</font>         <font color="#444444">/* Low 16 bits of Group Id */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">i_links_count</font><font color="#4444FF">;</font> <font color="#444444">/* Links count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_blocks</font><font color="#4444FF">;</font>      <font color="#444444">/* Blocks count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_flags</font><font color="#4444FF">;</font>       <font color="#444444">/* File flags */</font>
+        <strong>union</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__le32</font>  <font color="#2040A0">l_i_reserved1</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">linux1</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__le32</font>  <font color="#2040A0">h_i_translator</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">hurd1</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__le32</font>  <font color="#2040A0">m_i_reserved1</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">masix1</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">osd1</font><font color="#4444FF">;</font>                           <font color="#444444">/* OS dependent 1 */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_block</font><font color="#4444FF">[</font><font color="#2040A0">EXT2_N_BLOCKS</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* Pointers to blocks */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_generation</font><font color="#4444FF">;</font>  <font color="#444444">/* File version (for NFS) */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_file_acl</font><font color="#4444FF">;</font>    <font color="#444444">/* File ACL */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_dir_acl</font><font color="#4444FF">;</font>     <font color="#444444">/* Directory ACL */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">i_faddr</font><font color="#4444FF">;</font>       <font color="#444444">/* Fragment address */</font>
+        <strong>union</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">l_i_frag</font><font color="#4444FF">;</font>      <font color="#444444">/* Fragment number */</font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">l_i_fsize</font><font color="#4444FF">;</font>     <font color="#444444">/* Fragment size */</font>
+                        <font color="#2040A0">__u16</font>      <font color="#2040A0">i_pad1</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__le16</font>     <font color="#2040A0">l_i_uid_high</font><font color="#4444FF">;</font>  <font color="#444444">/* these 2 fields    */</font>
+                        <font color="#2040A0">__le16</font>     <font color="#2040A0">l_i_gid_high</font><font color="#4444FF">;</font>  <font color="#444444">/* were reserved2[0] */</font>
+                        <font color="#2040A0">__u32</font>      <font color="#2040A0">l_i_reserved2</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">linux2</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">h_i_frag</font><font color="#4444FF">;</font>      <font color="#444444">/* Fragment number */</font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">h_i_fsize</font><font color="#4444FF">;</font>     <font color="#444444">/* Fragment size */</font>
+                        <font color="#2040A0">__le16</font>     <font color="#2040A0">h_i_mode_high</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__le16</font>     <font color="#2040A0">h_i_uid_high</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__le16</font>     <font color="#2040A0">h_i_gid_high</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__le32</font>     <font color="#2040A0">h_i_author</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">hurd2</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">m_i_frag</font><font color="#4444FF">;</font>      <font color="#444444">/* Fragment number */</font>
+                        <font color="#2040A0">__u8</font>       <font color="#2040A0">m_i_fsize</font><font color="#4444FF">;</font>     <font color="#444444">/* Fragment size */</font>
+                        <font color="#2040A0">__u16</font>      <font color="#2040A0">m_pad1</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">__u32</font>      <font color="#2040A0">m_i_reserved2</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">masix2</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">osd2</font><font color="#4444FF">;</font>                           <font color="#444444">/* OS dependent 2 */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define i_size_high        i_dir_acl</strong></font>
+
+<font color="#0000FF"><strong>#if defined(__KERNEL__) || defined(__linux__)</strong></font>
+<font color="#0000FF"><strong>#define i_reserved1        osd1.linux1.l_i_reserved1</strong></font>
+<font color="#0000FF"><strong>#define i_frag             osd2.linux2.l_i_frag</strong></font>
+<font color="#0000FF"><strong>#define i_fsize            osd2.linux2.l_i_fsize</strong></font>
+<font color="#0000FF"><strong>#define i_uid_low  i_uid</strong></font>
+<font color="#0000FF"><strong>#define i_gid_low  i_gid</strong></font>
+<font color="#0000FF"><strong>#define i_uid_high osd2.linux2.l_i_uid_high</strong></font>
+<font color="#0000FF"><strong>#define i_gid_high osd2.linux2.l_i_gid_high</strong></font>
+<font color="#0000FF"><strong>#define i_reserved2        osd2.linux2.l_i_reserved2</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __hurd__</strong></font>
+<font color="#0000FF"><strong>#define i_translator       osd1.hurd1.h_i_translator</strong></font>
+<font color="#0000FF"><strong>#define i_frag             osd2.hurd2.h_i_frag</strong></font>
+<font color="#0000FF"><strong>#define i_fsize            osd2.hurd2.h_i_fsize</strong></font>
+<font color="#0000FF"><strong>#define i_uid_high osd2.hurd2.h_i_uid_high</strong></font>
+<font color="#0000FF"><strong>#define i_gid_high osd2.hurd2.h_i_gid_high</strong></font>
+<font color="#0000FF"><strong>#define i_author   osd2.hurd2.h_i_author</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __masix__</strong></font>
+<font color="#0000FF"><strong>#define i_reserved1        osd1.masix1.m_i_reserved1</strong></font>
+<font color="#0000FF"><strong>#define i_frag             osd2.masix2.m_i_frag</strong></font>
+<font color="#0000FF"><strong>#define i_fsize            osd2.masix2.m_i_fsize</strong></font>
+<font color="#0000FF"><strong>#define i_reserved2        osd2.masix2.m_i_reserved2</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * File system states
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_VALID_FS                   0x0001<font color="#444444">    /* Unmounted cleanly */</font></strong></font>
+<font color="#0000FF"><strong>#define    EXT2_ERROR_FS                   0x0002<font color="#444444">    /* Errors detected */</font></strong></font>
+
+<font color="#444444">/*
+ * Mount flags
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_CHECK           0x000001 <font color="#444444"> /* Do mount-time checks */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_OLDALLOC                0x000002 <font color="#444444"> /* Don't use the new Orlov allocator */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_GRPID           0x000004 <font color="#444444"> /* Create files with directory's group */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_DEBUG           0x000008 <font color="#444444"> /* Some debugging messages */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_ERRORS_CONT             0x000010 <font color="#444444"> /* Continue on errors */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_ERRORS_RO               0x000020 <font color="#444444"> /* Remount fs ro on errors */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_ERRORS_PANIC            0x000040 <font color="#444444"> /* Panic on errors */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_MINIX_DF                0x000080 <font color="#444444"> /* Mimics the Minix statfs */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_NOBH                    0x000100 <font color="#444444"> /* No buffer_heads */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_NO_UID32                0x000200 <font color="#444444"> /* Disable 32-bit UIDs */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_XATTR_USER              0x004000 <font color="#444444"> /* Extended user attributes */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_POSIX_ACL               0x008000 <font color="#444444"> /* POSIX Access Control Lists */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_XIP                     0x010000 <font color="#444444"> /* Execute in place */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_USRQUOTA                0x020000 <font color="#444444"> /* user quota */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_GRPQUOTA                0x040000 <font color="#444444"> /* group quota */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_MOUNT_RESERVATION             0x080000 <font color="#444444"> /* Preallocation */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define clear_opt(o, opt)          o &amp;= ~EXT2_MOUNT_##opt</strong></font>
+<font color="#0000FF"><strong>#define set_opt(o, opt)                    o |= EXT2_MOUNT_##opt</strong></font>
+<font color="#0000FF"><strong>#define test_opt(sb, opt)          (EXT2_SB(sb)-&gt;s_mount_opt &amp; \</strong></font>
+                                         <font color="#2040A0">EXT2_MOUNT_</font>##<font color="#2040A0">opt</font><font color="#4444FF">)</font>
+<font color="#444444">/*
+ * Maximal mount counts between two filesystem checks
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_DFL_MAX_MNT_COUNT             20<font color="#444444">        /* Allow 20 mounts */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_DFL_CHECKINTERVAL             0<font color="#444444"> /* Don't use interval check */</font></strong></font>
+
+<font color="#444444">/*
+ * Behaviour when detecting errors
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_ERRORS_CONTINUE               1<font color="#444444"> /* Continue execution */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_ERRORS_RO                     2<font color="#444444"> /* Remount fs read-only */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_ERRORS_PANIC          3<font color="#444444"> /* Panic */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_ERRORS_DEFAULT                EXT2_ERRORS_CONTINUE</strong></font>
+
+<font color="#444444">/*
+ * Structure of the super block
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ext2_super_block</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_inodes_count</font><font color="#4444FF">;</font>                <font color="#444444">/* Inodes count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_blocks_count</font><font color="#4444FF">;</font>                <font color="#444444">/* Blocks count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_r_blocks_count</font><font color="#4444FF">;</font>      <font color="#444444">/* Reserved blocks count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_free_blocks_count</font><font color="#4444FF">;</font>   <font color="#444444">/* Free blocks count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_free_inodes_count</font><font color="#4444FF">;</font>   <font color="#444444">/* Free inodes count */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_first_data_block</font><font color="#4444FF">;</font>    <font color="#444444">/* First Data Block */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_log_block_size</font><font color="#4444FF">;</font>      <font color="#444444">/* Block size */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_log_frag_size</font><font color="#4444FF">;</font>       <font color="#444444">/* Fragment size */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_blocks_per_group</font><font color="#4444FF">;</font>    <font color="#444444">/* # Blocks per group */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_frags_per_group</font><font color="#4444FF">;</font>     <font color="#444444">/* # Fragments per group */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_inodes_per_group</font><font color="#4444FF">;</font>    <font color="#444444">/* # Inodes per group */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_mtime</font><font color="#4444FF">;</font>               <font color="#444444">/* Mount time */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_wtime</font><font color="#4444FF">;</font>               <font color="#444444">/* Write time */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_mnt_count</font><font color="#4444FF">;</font>           <font color="#444444">/* Mount count */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_max_mnt_count</font><font color="#4444FF">;</font>       <font color="#444444">/* Maximal mount count */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_magic</font><font color="#4444FF">;</font>               <font color="#444444">/* Magic signature */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_state</font><font color="#4444FF">;</font>               <font color="#444444">/* File system state */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_errors</font><font color="#4444FF">;</font>              <font color="#444444">/* Behaviour when detecting errors */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_minor_rev_level</font><font color="#4444FF">;</font>     <font color="#444444">/* minor revision level */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_lastcheck</font><font color="#4444FF">;</font>           <font color="#444444">/* time of last check */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_checkinterval</font><font color="#4444FF">;</font>       <font color="#444444">/* max. time between checks */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_creator_os</font><font color="#4444FF">;</font>          <font color="#444444">/* OS */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_rev_level</font><font color="#4444FF">;</font>           <font color="#444444">/* Revision level */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_def_resuid</font><font color="#4444FF">;</font>          <font color="#444444">/* Default uid for reserved blocks */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_def_resgid</font><font color="#4444FF">;</font>          <font color="#444444">/* Default gid for reserved blocks */</font>
+        <font color="#444444">/*
+         * These fields are for EXT2_DYNAMIC_REV superblocks only.
+         *
+         * Note: the difference between the compatible feature set and
+         * the incompatible feature set is that if there is a bit set
+         * in the incompatible feature set that the kernel doesn't
+         * know about, it should refuse to mount the filesystem.
+         * 
+         * e2fsck's requirements are more strict; if it doesn't know
+         * about a feature in either the compatible or incompatible
+         * feature set, it must abort and not try to meddle with
+         * things it doesn't understand...
+         */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_first_ino</font><font color="#4444FF">;</font>           <font color="#444444">/* First non-reserved inode */</font>
+        <font color="#2040A0">__le16</font>   <font color="#2040A0">s_inode_size</font><font color="#4444FF">;</font>            <font color="#444444">/* size of inode structure */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">s_block_group_nr</font><font color="#4444FF">;</font>      <font color="#444444">/* block group # of this superblock */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_feature_compat</font><font color="#4444FF">;</font>      <font color="#444444">/* compatible feature set */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_feature_incompat</font><font color="#4444FF">;</font>    <font color="#444444">/* incompatible feature set */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_feature_ro_compat</font><font color="#4444FF">;</font>   <font color="#444444">/* readonly-compatible feature set */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_uuid</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>               <font color="#444444">/* 128-bit uuid for volume */</font>
+        <strong>char</strong>   <font color="#2040A0">s_volume_name</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* volume name */</font>
+        <strong>char</strong>   <font color="#2040A0">s_last_mounted</font><font color="#4444FF">[</font><font color="#FF0000">64</font><font color="#4444FF">]</font><font color="#4444FF">;</font>       <font color="#444444">/* directory where last mounted */</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_algorithm_usage_bitmap</font><font color="#4444FF">;</font> <font color="#444444">/* For compression */</font>
+        <font color="#444444">/*
+         * Performance hints.  Directory preallocation should only
+         * happen if the EXT2_COMPAT_PREALLOC flag is on.
+         */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_prealloc_blocks</font><font color="#4444FF">;</font>     <font color="#444444">/* Nr of blocks to try to preallocate*/</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_prealloc_dir_blocks</font><font color="#4444FF">;</font> <font color="#444444">/* Nr to preallocate for dirs */</font>
+        <font color="#2040A0">__u16</font>      <font color="#2040A0">s_padding1</font><font color="#4444FF">;</font>
+        <font color="#444444">/*
+         * Journaling support valid if EXT3_FEATURE_COMPAT_HAS_JOURNAL set.
+         */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_journal_uuid</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>       <font color="#444444">/* uuid of journal superblock */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">s_journal_inum</font><font color="#4444FF">;</font>                <font color="#444444">/* inode number of journal file */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">s_journal_dev</font><font color="#4444FF">;</font>         <font color="#444444">/* device number of journal file */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">s_last_orphan</font><font color="#4444FF">;</font>         <font color="#444444">/* start of list of inodes to delete */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">s_hash_seed</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>           <font color="#444444">/* HTREE hash seed */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_def_hash_version</font><font color="#4444FF">;</font>    <font color="#444444">/* Default hash version to use */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">s_reserved_char_pad</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>      <font color="#2040A0">s_reserved_word_pad</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_default_mount_opts</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">s_first_meta_bg</font><font color="#4444FF">;</font>       <font color="#444444">/* First metablock block group */</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">s_reserved</font><font color="#4444FF">[</font><font color="#FF0000">190</font><font color="#4444FF">]</font><font color="#4444FF">;</font>  <font color="#444444">/* Padding to the end of the block */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Codes for operating systems
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_OS_LINUX              0</strong></font>
+<font color="#0000FF"><strong>#define EXT2_OS_HURD               1</strong></font>
+<font color="#0000FF"><strong>#define EXT2_OS_MASIX              2</strong></font>
+<font color="#0000FF"><strong>#define EXT2_OS_FREEBSD            3</strong></font>
+<font color="#0000FF"><strong>#define EXT2_OS_LITES              4</strong></font>
+
+<font color="#444444">/*
+ * Revision levels
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_GOOD_OLD_REV  0<font color="#444444"> /* The good old (original) format */</font></strong></font>
+<font color="#0000FF"><strong>#define EXT2_DYNAMIC_REV   1 <font color="#444444">        /* V2 format w/ dynamic inode sizes */</font></strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_CURRENT_REV   EXT2_GOOD_OLD_REV</strong></font>
+<font color="#0000FF"><strong>#define EXT2_MAX_SUPP_REV  EXT2_DYNAMIC_REV</strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_GOOD_OLD_INODE_SIZE 128</strong></font>
+
+<font color="#444444">/*
+ * Feature set definitions
+ */</font>
+
+<font color="#0000FF"><strong>#define EXT2_HAS_COMPAT_FEATURE(sb,mask)                   \</strong></font>
+        <font color="#4444FF">(</font> <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_compat</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font> <font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_HAS_RO_COMPAT_FEATURE(sb,mask)                        \</strong></font>
+        <font color="#4444FF">(</font> <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_ro_compat</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font> <font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_HAS_INCOMPAT_FEATURE(sb,mask)                 \</strong></font>
+        <font color="#4444FF">(</font> <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_incompat</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font> <font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_SET_COMPAT_FEATURE(sb,mask)                   \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_compat</font> <font color="#4444FF">|</font><font color="#4444FF">=</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_SET_RO_COMPAT_FEATURE(sb,mask)                        \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_ro_compat</font> <font color="#4444FF">|</font><font color="#4444FF">=</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_SET_INCOMPAT_FEATURE(sb,mask)                 \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_incompat</font> <font color="#4444FF">|</font><font color="#4444FF">=</font> <font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_CLEAR_COMPAT_FEATURE(sb,mask)                 \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_compat</font> <font color="#4444FF">&amp;</font><font color="#4444FF">=</font> ~<font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_CLEAR_RO_COMPAT_FEATURE(sb,mask)                      \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_ro_compat</font> <font color="#4444FF">&amp;</font><font color="#4444FF">=</font> ~<font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_CLEAR_INCOMPAT_FEATURE(sb,mask)                       \</strong></font>
+        <font color="#2040A0">EXT2_SB</font><font color="#4444FF">(</font><font color="#2040A0">sb</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_es</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">s_feature_incompat</font> <font color="#4444FF">&amp;</font><font color="#4444FF">=</font> ~<font color="#2040A0">cpu_to_le32</font><font color="#4444FF">(</font><font color="#2040A0">mask</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_DIR_PREALLOC   0x0001</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_IMAGIC_INODES  0x0002</strong></font>
+<font color="#0000FF"><strong>#define EXT3_FEATURE_COMPAT_HAS_JOURNAL            0x0004</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_EXT_ATTR               0x0008</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_RESIZE_INO             0x0010</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_DIR_INDEX              0x0020</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_ANY                    0xffffffff</strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER        0x0001</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_LARGE_FILE  0x0002</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_BTREE_DIR   0x0004</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_ANY         0xffffffff</strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_COMPRESSION  0x0001</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_FILETYPE             0x0002</strong></font>
+<font color="#0000FF"><strong>#define EXT3_FEATURE_INCOMPAT_RECOVER              0x0004</strong></font>
+<font color="#0000FF"><strong>#define EXT3_FEATURE_INCOMPAT_JOURNAL_DEV  0x0008</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_META_BG              0x0010</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_ANY          0xffffffff</strong></font>
+
+<font color="#0000FF"><strong>#define EXT2_FEATURE_COMPAT_SUPP   EXT2_FEATURE_COMPAT_EXT_ATTR</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_SUPP (EXT2_FEATURE_INCOMPAT_FILETYPE| \</strong></font>
+                                         <font color="#2040A0">EXT2_FEATURE_INCOMPAT_META_BG</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_SUPP        (EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER| \</strong></font>
+                                         <font color="#2040A0">EXT2_FEATURE_RO_COMPAT_LARGE_FILE</font><font color="#4444FF">|</font> \
+                                         <font color="#2040A0">EXT2_FEATURE_RO_COMPAT_BTREE_DIR</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_RO_COMPAT_UNSUPPORTED ~EXT2_FEATURE_RO_COMPAT_SUPP</strong></font>
+<font color="#0000FF"><strong>#define EXT2_FEATURE_INCOMPAT_UNSUPPORTED  ~EXT2_FEATURE_INCOMPAT_SUPP</strong></font>
+
+<font color="#444444">/*
+ * Default values for user and/or group using reserved blocks
+ */</font>
+<font color="#0000FF"><strong>#define    EXT2_DEF_RESUID         0</strong></font>
+<font color="#0000FF"><strong>#define    EXT2_DEF_RESGID         0</strong></font>
+
+<font color="#444444">/*
+ * Default mount options
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_DEFM_DEBUG            0x0001</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DEFM_BSDGROUPS        0x0002</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DEFM_XATTR_USER       0x0004</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DEFM_ACL              0x0008</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DEFM_UID16            0x0010</strong></font>
+    <font color="#444444">/* Not used by ext2, but reserved for use by ext3 */</font>
+<font color="#0000FF"><strong>#define EXT3_DEFM_JMODE            0x0060 </strong></font>
+<font color="#0000FF"><strong>#define EXT3_DEFM_JMODE_DATA       0x0020</strong></font>
+<font color="#0000FF"><strong>#define EXT3_DEFM_JMODE_ORDERED    0x0040</strong></font>
+<font color="#0000FF"><strong>#define EXT3_DEFM_JMODE_WBACK      0x0060</strong></font>
+
+<font color="#444444">/*
+ * Structure of a directory entry
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_NAME_LEN 255</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">ext2_dir_entry</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">inode</font><font color="#4444FF">;</font>                 <font color="#444444">/* Inode number */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">rec_len</font><font color="#4444FF">;</font>               <font color="#444444">/* Directory entry length */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">name_len</font><font color="#4444FF">;</font>              <font color="#444444">/* Name length */</font>
+        <strong>char</strong>   <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#2040A0">EXT2_NAME_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>      <font color="#444444">/* File name */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * The new version of the directory entry.  Since EXT2 structures are
+ * stored in intel byte order, and the name_len field could never be
+ * bigger than 255 chars, it's safe to reclaim the extra byte for the
+ * file_type field.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">ext2_dir_entry_2</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__le32</font>     <font color="#2040A0">inode</font><font color="#4444FF">;</font>                 <font color="#444444">/* Inode number */</font>
+        <font color="#2040A0">__le16</font>     <font color="#2040A0">rec_len</font><font color="#4444FF">;</font>               <font color="#444444">/* Directory entry length */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">name_len</font><font color="#4444FF">;</font>              <font color="#444444">/* Name length */</font>
+        <font color="#2040A0">__u8</font>       <font color="#2040A0">file_type</font><font color="#4444FF">;</font>
+        <strong>char</strong>   <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#2040A0">EXT2_NAME_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>      <font color="#444444">/* File name */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Ext2 directory file types.  Only the low 3 bits are used.  The
+ * other bits are reserved for now.
+ */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">EXT2_FT_UNKNOWN</font>,
+        <font color="#2040A0">EXT2_FT_REG_FILE</font>,
+        <font color="#2040A0">EXT2_FT_DIR</font>,
+        <font color="#2040A0">EXT2_FT_CHRDEV</font>,
+        <font color="#2040A0">EXT2_FT_BLKDEV</font>,
+        <font color="#2040A0">EXT2_FT_FIFO</font>,
+        <font color="#2040A0">EXT2_FT_SOCK</font>,
+        <font color="#2040A0">EXT2_FT_SYMLINK</font>,
+        <font color="#2040A0">EXT2_FT_MAX</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * EXT2_DIR_PAD defines the directory entries boundaries
+ *
+ * NOTE: It must be a multiple of 4
+ */</font>
+<font color="#0000FF"><strong>#define EXT2_DIR_PAD                       4</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DIR_ROUND                     (EXT2_DIR_PAD - 1)</strong></font>
+<font color="#0000FF"><strong>#define EXT2_DIR_REC_LEN(name_len) (((name_len) + 8 + EXT2_DIR_ROUND) &amp; \</strong></font>
+                                         ~<font color="#2040A0">EXT2_DIR_ROUND</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EXT2_MAX_REC_LEN           ((1&lt;&lt;16)-1)</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_EXT2_FS_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

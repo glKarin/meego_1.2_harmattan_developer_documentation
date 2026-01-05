@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>termios.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991,92,93,94,96,97,98,99, 2003 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      POSIX Standard: 7.1-2 General Terminal Interface        &lt;termios.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _TERMIOS_H</strong></font>
+<font color="#0000FF"><strong>#define    _TERMIOS_H      1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* We need `pid_t'.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># ifndef __pid_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">pid_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __pid_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Get the system-dependent definitions of `struct termios', `tcflag_t',
+   `cc_t', `speed_t', and all the macros specifying the flag bits.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/termios.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Compare a character C to a value VAL from the `c_cc' array in a
+   `struct termios'.  If VAL is _POSIX_VDISABLE, no character can match it.  */</font>
+<font color="#0000FF"><strong># define CCEQ(val, c)      ((c) == (val) &amp;&amp; (val) != _POSIX_VDISABLE)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Return the output baud rate stored in *TERMIOS_P.  */</font>
+<strong>extern</strong> <font color="#2040A0">speed_t</font> <font color="#2040A0">cfgetospeed</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the input baud rate stored in *TERMIOS_P.  */</font>
+<strong>extern</strong> <font color="#2040A0">speed_t</font> <font color="#2040A0">cfgetispeed</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the output baud rate stored in *TERMIOS_P to SPEED.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">cfsetospeed</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font>, <font color="#2040A0">speed_t</font> <font color="#2040A0">__speed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the input baud rate stored in *TERMIOS_P to SPEED.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">cfsetispeed</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font>, <font color="#2040A0">speed_t</font> <font color="#2040A0">__speed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* Set both the input and output baud rates in *TERMIOS_OP to SPEED.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">cfsetspeed</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font>, <font color="#2040A0">speed_t</font> <font color="#2040A0">__speed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Put the state of FD into *TERMIOS_P.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcgetattr</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the state of FD to *TERMIOS_P.
+   Values for OPTIONAL_ACTIONS (TCSA*) are in &lt;bits/termios.h&gt;.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcsetattr</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__optional_actions</font>,
+                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* Set *TERMIOS_P to indicate raw mode.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">cfmakeraw</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">termios</font> <font color="#4444FF">*</font><font color="#2040A0">__termios_p</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Send zero bits on FD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcsendbreak</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__duration</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait for pending output to be written on FD.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcdrain</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Flush pending data on FD.
+   Values for QUEUE_SELECTOR (TC{I,O,IO}FLUSH) are in &lt;bits/termios.h&gt;.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcflush</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__queue_selector</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Suspend or restart transmission on FD.
+   Values for ACTION (TC[IO]{OFF,ON}) are in &lt;bits/termios.h&gt;.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">tcflow</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__action</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* Get process group ID for session leader for controlling terminal FD.  */</font>
+<strong>extern</strong> <font color="#2040A0">__pid_t</font> <font color="#2040A0">tcgetsid</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/ttydefaults.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* termios.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

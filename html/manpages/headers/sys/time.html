@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>time.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-1994,1996-2003,2005,2006,2009
+        Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _SYS_TIME_H</strong></font>
+<font color="#0000FF"><strong>#define _SYS_TIME_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define __need_time_t</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define __need_timeval</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/time.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/select.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __suseconds_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__suseconds_t</font> <font color="#2040A0">suseconds_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define __suseconds_t_defined</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Macros for converting between `struct timeval' and `struct timespec'.  */</font>
+<font color="#0000FF"><strong># define TIMEVAL_TO_TIMESPEC(tv, ts) {                                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">ts</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">tv</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">(</font><font color="#2040A0">ts</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_nsec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">tv</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">*</font> <font color="#FF0000">1000</font><font color="#4444FF">;</font>                           \
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># define TIMESPEC_TO_TIMEVAL(tv, ts) {                                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">tv</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">ts</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">(</font><font color="#2040A0">tv</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">ts</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_nsec</font> / <font color="#FF0000">1000</font><font color="#4444FF">;</font>                           \
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Structure crudely representing a timezone.
+   This is obsolete and should never be used.  */</font>
+<strong>struct</strong> <font color="#2040A0">timezone</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>int</strong> <font color="#2040A0">tz_minuteswest</font><font color="#4444FF">;</font>               <font color="#444444">/* Minutes west of GMT.  */</font>
+    <strong>int</strong> <font color="#2040A0">tz_dsttime</font><font color="#4444FF">;</font>           <font color="#444444">/* Nonzero if DST is ever in effect.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">timezone</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timezone_ptr_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>typedef</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timezone_ptr_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Get the current time of day and timezone information,
+   putting it into *TV and *TZ.  If TZ is NULL, *TZ is not filled.
+   Returns 0 on success, -1 on errors.
+   NOTE: This form of timezone information is obsolete.
+   Use the functions and variables declared in &lt;time.h&gt; instead.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">gettimeofday</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tv</font>,
+                         <font color="#2040A0">__timezone_ptr_t</font> <font color="#2040A0">__tz</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Set the current time of day and timezone information.
+   This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">settimeofday</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__tv</font>,
+                         <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timezone</font> <font color="#4444FF">*</font><font color="#2040A0">__tz</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Adjust the current time of day by the amount in DELTA.
+   If OLDDELTA is not NULL, it is filled in with the amount
+   of time adjustment remaining to be done from the last `adjtime' call.
+   This call is restricted to the super-user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">adjtime</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__delta</font>,
+                    <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__olddelta</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Values for the first argument to `getitimer' and `setitimer'.  */</font>
+<strong>enum</strong> <font color="#2040A0">__itimer_which</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Timers run in real time.  */</font>
+    <font color="#2040A0">ITIMER_REAL</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+<font color="#0000FF"><strong>#define ITIMER_REAL ITIMER_REAL</strong></font>
+    <font color="#444444">/* Timers run only when the process is executing.  */</font>
+    <font color="#2040A0">ITIMER_VIRTUAL</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+<font color="#0000FF"><strong>#define ITIMER_VIRTUAL ITIMER_VIRTUAL</strong></font>
+    <font color="#444444">/* Timers run when the process is executing and when
+       the system is executing on behalf of the process.  */</font>
+    <font color="#2040A0">ITIMER_PROF</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>
+<font color="#0000FF"><strong>#define ITIMER_PROF ITIMER_PROF</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Type of the second argument to `getitimer' and
+   the second and third arguments `setitimer'.  */</font>
+<strong>struct</strong> <font color="#2040A0">itimerval</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Value to put into `it_value' when the timer expires.  */</font>
+    <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">it_interval</font><font color="#4444FF">;</font>
+    <font color="#444444">/* Time to the next timer expiration.  */</font>
+    <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">it_value</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_GNU &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#444444">/* Use the nicer parameter type only in GNU mode and not for C++ since the
+   strict C++ rules prevent the automatic promotion.  */</font>
+<strong>typedef</strong> <strong>enum</strong> <font color="#2040A0">__itimer_which</font> <font color="#2040A0">__itimer_which_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>typedef</strong> <strong>int</strong> <font color="#2040A0">__itimer_which_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Set *VALUE to the current setting of timer WHICH.
+   Return 0 on success, -1 on errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getitimer</font> <font color="#4444FF">(</font><font color="#2040A0">__itimer_which_t</font> <font color="#2040A0">__which</font>,
+                      <strong>struct</strong> <font color="#2040A0">itimerval</font> <font color="#4444FF">*</font><font color="#2040A0">__value</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the timer WHICH to *NEW.  If OLD is not NULL,
+   set *OLD to the old value of timer WHICH.
+   Returns 0 on success, -1 on errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setitimer</font> <font color="#4444FF">(</font><font color="#2040A0">__itimer_which_t</font> <font color="#2040A0">__which</font>,
+                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">itimerval</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__new</font>,
+                      <strong>struct</strong> <font color="#2040A0">itimerval</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__old</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Change the access time of FILE to TVP[0] and the modification time of
+   FILE to TVP[1].  If TVP is a null pointer, use the current time instead.
+   Returns 0 on success, -1 on errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">utimes</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">__tvp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Same as `utimes', but does not follow symbolic links.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lutimes</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">__tvp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Same as `utimes', but takes an open file descriptor instead of a name.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">futimes</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">__tvp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Change the access time of FILE relative to FD to TVP[0] and the
+   modification time of FILE to TVP[1].  If TVP is a null pointer, use
+   the current time instead.  Returns 0 on success, -1 on errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">futimesat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>,
+                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timeval</font> <font color="#2040A0">__tvp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Convenience macros for operations on timevals.
+   NOTE: `timercmp' does not work for &gt;= or &lt;=.  */</font>
+<font color="#0000FF"><strong># define timerisset(tvp)   ((tvp)-&gt;tv_sec || (tvp)-&gt;tv_usec)</strong></font>
+<font color="#0000FF"><strong># define timerclear(tvp)   ((tvp)-&gt;tv_sec = (tvp)-&gt;tv_usec = 0)</strong></font>
+<font color="#0000FF"><strong># define timercmp(a, b, CMP)                                                     \</strong></font>
+  <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">)</font> ?                                               \
+   <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#2040A0">CMP</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font><font color="#4444FF">)</font> <font color="#4444FF">:</font>                                               \
+   <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#2040A0">CMP</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define timeradd(a, b, result)                                                  \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                          \
+    <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font><font color="#4444FF">;</font>                       \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#FF0000">1000000</font><font color="#4444FF">)</font>                                           \
+      <font color="#4444FF"><strong>{</strong></font>                                                                          \
+        <font color="#4444FF">+</font><font color="#4444FF">+</font><font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                                                  \
+        <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">-</font><font color="#4444FF">=</font> <font color="#FF0000">1000000</font><font color="#4444FF">;</font>                                           \
+      <font color="#4444FF"><strong>}</strong></font>                                                                          \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define timersub(a, b, result)                                                  \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font> <font color="#4444FF">-</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                          \
+    <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">-</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font><font color="#4444FF">;</font>                       \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">0</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                                       \
+      <font color="#4444FF">-</font><font color="#4444FF">-</font><font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>                                                    \
+      <font color="#4444FF">(</font><font color="#2040A0">result</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tv_usec</font> <font color="#4444FF">+</font><font color="#4444FF">=</font> <font color="#FF0000">1000000</font><font color="#4444FF">;</font>                                             \
+    <font color="#4444FF"><strong>}</strong></font>                                                                            \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* BSD */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/time.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

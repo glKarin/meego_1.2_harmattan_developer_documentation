@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of TIMER_GETTIME</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 6, 6], [0, 1, 1, 0, 6, 6], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>TIMER_GETTIME</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+timer_settime, timer_gettime - arm/disarm and fetch state of POSIX per-process timer <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/time.html">time.h</a>&gt;</b>
+
+<b>int timer_settime(timer_t </b><i>timerid</i><b>, int </b><i>flags</i><b>,</b>
+<b>                  const struct itimerspec *</b><i>new_value</i><b>,</b>
+<b>                  struct itimerspec * </b><i>old_value</i><b>);</b>
+<b>int timer_gettime(timer_t </b><i>timerid</i><b>, struct itimerspec *</b><i>curr_value</i><b>);</b>
+</pre>
+<p>Link with <i>-lrt</i>.</p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>timer_settime</b>(), <b>timer_gettime</b>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>timer_settime</b>() arms or disarms the timer identified by <i>timerid</i>. The <i>new_value</i> argument is an <i>itimerspec</i> structure that specifies the new initial value and the new interval for the timer. The <i>itimerspec</i> structure is defined as follows:
+<pre>
+struct timespec {
+    time_t tv_sec;                /* Seconds */
+    long   tv_nsec;               /* Nanoseconds */
+};
+
+struct itimerspec {
+    struct timespec it_interval;  /* Timer interval */
+    struct timespec it_value;     /* Initial expiration */
+};
+</pre>
+<p>Each of the substructures of the <i>itimerspec</i> structure is a <i>timespec</i> structure that allows a time value to be specified in seconds and nanoseconds. These time values are measured according to the clock that was specified when the timer was created by <b>timer_create</b>()</p>
+<p>If <i>new_value-&gt;it_value</i> specifies a nonzero value (i.e., either subfield is nonzero), then <b>timer_settime</b>() arms (starts) the timer, setting it to initially expire at the given time. (If the timer was already armed, then the previous settings are overwritten.) If <i>new_value-&gt;it_value</i> specifies a zero value (i.e., both subfields are zero), then the timer is disarmed.</p>
+<p>The <i>new_value-&gt;it_interval</i> field specifies the period of the timer, in seconds and nanoseconds. If this field is nonzero, then each time that an armed timer expires, the timer is reloaded from the value specified in <i>new_value-&gt;it_interval</i>. If <i>new_value-&gt;it_interval</i> specifies a zero value then the timer expires just once, at the time specified by <i>it_value</i>.</p>
+<p>By default, the initial expiration time specified in <i>new_value-&gt;it_value</i> is interpreted relative to the current time on the timer's clock at the time of the call. This can be modified by specifying <b>TIMER_ABSTIME</b> in <i>flags</i>, in which case <i>new_value-&gt;it_value</i> is interpreted as an absolute value as measured on the timer's clock; that is, the timer will expire when the clock value reaches the value specified by <i>new_value-&gt;it_value</i>. If the specified absolute time has already passed, then the timer expires immediately, and the overrun count (see <b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2)) will be set correctly.</p>
+<p>If the value of the <b>CLOCK_REALTIME</b> clock is adjusted while an absolute timer based on that clock is armed, then the expiration of the timer will be appropriately adjusted. Adjustments to the <b>CLOCK_REALTIME</b> clock have no effect on relative timers based on that clock.</p>
+<p>If <i>old_value</i> is not NULL, then it returns the previous interval of the timer (in <i>old_value-&gt;it_interval</i>) and the amount of time until the timer would previously have next expired (in <i>old_value-&gt;it_value</i>).</p>
+<p><b>timer_gettime</b>() returns the time until next expiration, and the interval, for the timer specified by <i>timerid</i>, in the buffer pointed to by <i>curr_value</i>. The time remaining until the next timer expiration is returned in <i>curr_value-&gt;it_value</i>; this is always a relative value, regardless of whether the <b>TIMER_ABSTIME</b> flag was used when arming the timer. If the value returned in <i>curr_value-&gt;it_value</i> is zero, then the timer is currently disarmed. The timer interval is returned in <i>curr_value-&gt;it_interval</i>. If the value returned in <i>curr_value-&gt;it_interval</i> is zero, then this is a &quot;one-shot&quot; timer. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>timer_settime</b>() and <b>timer_gettime</b>() return 0. On error, -1 is returned, and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+These functions may fail with the following errors:
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd><i>new_value</i>, <i>old_value</i>, or <i>curr_value</i> is not a valid pointer.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>timerid</i> is invalid.</dd>
+</dl>
+<p><b>timer_settime</b>() may fail with the following errors:</p>
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd><i>new_value.it_value</i> is negative; or <i>new_value.it_value.tv_nsec</i> is negative or greater than 999,999,999.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+These system calls are available since Linux 2.6. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001 <a id="lbAI">&nbsp;</a>
+<h2>EXAMPLE</h2>
+See <b><a href="../man2/timer_create.2.html">timer_create</a></b>(2). <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/timer_create.2.html">timer_create</a></b>(2), <b><a href="../man2/timer_settime.2.html">timer_settime</a></b>(2), <b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2), <b><a href="../man7/time.7.html">time</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

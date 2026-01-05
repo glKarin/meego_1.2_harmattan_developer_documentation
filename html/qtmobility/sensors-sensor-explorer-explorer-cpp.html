@@ -1,0 +1,553 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Qt Mobility 1.2: explorer.cpp Example File (sensors/sensor_explorer/explorer.cpp)</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>QtMobility Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here --></ul>
+</div>
+</div>
+<div class="content mainContent">
+<h1 class="title">explorer.cpp Example File</h1>
+<span class="small-subtitle">sensors/sensor_explorer/explorer.cpp</span> <!-- $$$sensors/sensor_explorer/explorer.cpp-description -->
+<div class="descr"><a id="details"></a>
+<pre class="cpp">
+ <span class="comment">/****************************************************************************
+ **
+ ** Copyright (C) 2010 Nokia Corporation and/or its subsidiary(-ies).
+ ** All rights reserved.
+ ** Contact: Nokia Corporation (qt-info@nokia.com)
+ **
+ ** This file is part of the examples of the Qt Mobility Components.
+ **
+ ** $QT_BEGIN_LICENSE:BSD$
+ ** You may use this file under the terms of the BSD license as follows:
+ **
+ ** &quot;Redistribution and use in source and binary forms, with or without
+ ** modification, are permitted provided that the following conditions are
+ ** met:
+ **   * Redistributions of source code must retain the above copyright
+ **     notice, this list of conditions and the following disclaimer.
+ **   * Redistributions in binary form must reproduce the above copyright
+ **     notice, this list of conditions and the following disclaimer in
+ **     the documentation and/or other materials provided with the
+ **     distribution.
+ **   * Neither the name of Nokia Corporation and its Subsidiary(-ies) nor
+ **     the names of its contributors may be used to endorse or promote
+ **     products derived from this software without specific prior written
+ **     permission.
+ **
+ ** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ ** &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ ** LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ ** A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ ** OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ ** SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ ** LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ ** DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ ** THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ ** (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ ** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.&quot;
+ ** $QT_END_LICENSE$
+ **
+ ****************************************************************************/</span>
+
+ <span class="preprocessor">#include &quot;explorer.h&quot;</span>
+ <span class="preprocessor">#include &lt;QTimer&gt;</span>
+ <span class="preprocessor">#include &lt;QDebug&gt;</span>
+ <span class="preprocessor">#include &lt;qsensor.h&gt;</span>
+ <span class="preprocessor">#include &lt;QMetaObject&gt;</span>
+ <span class="preprocessor">#include &lt;QMetaProperty&gt;</span>
+
+ QTM_USE_NAMESPACE
+
+ Explorer<span class="operator">::</span>Explorer(<span class="type"><a href="../qt4/qwidget.html">QWidget</a></span> <span class="operator">*</span>parent)
+     : <span class="type"><a href="../qt4/qmainwindow.html">QMainWindow</a></span>(parent)
+     <span class="operator">,</span> m_sensor(<span class="number">0</span>)
+     <span class="operator">,</span> ignoreItemChanged(<span class="keyword">false</span>)
+ {
+     ui<span class="operator">.</span>setupUi(<span class="keyword">this</span>);
+ <span class="preprocessor">#ifdef MAEMO5</span>
+     ui<span class="operator">.</span>label<span class="operator">-</span><span class="operator">&gt;</span>hide();
+ <span class="preprocessor">#endif</span>
+     <span class="comment">// Clear out example data from the .ui file</span>
+     ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>clear();
+     clearSensorProperties();
+     clearReading();
+
+     <span class="comment">// Force types to be registered</span>
+     (<span class="type">void</span>)<span class="type"><a href="qsensor.html">QSensor</a></span><span class="operator">::</span>sensorTypes();
+     <span class="comment">// Listen for changes to the registered types</span>
+     <span class="type"><a href="qsensor.html">QSensor</a></span> <span class="operator">*</span>sensor <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="qsensor.html">QSensor</a></span>(<span class="type"><a href="../qt4/qbytearray.html">QByteArray</a></span>()<span class="operator">,</span> <span class="keyword">this</span>);
+     connect(sensor<span class="operator">,</span> SIGNAL(availableSensorsChanged())<span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(loadSensors()));
+ }
+
+ Explorer<span class="operator">::</span><span class="operator">~</span>Explorer()
+ {
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>loadSensors()
+ {
+     <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Explorer::loadSensors&quot;</span>;
+
+     <span class="comment">// Clear out anything that's in there now</span>
+     ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>clear();
+
+     foreach (<span class="keyword">const</span> <span class="type"><a href="../qt4/qbytearray.html">QByteArray</a></span> <span class="operator">&amp;</span>type<span class="operator">,</span> <span class="type"><a href="qsensor.html">QSensor</a></span><span class="operator">::</span>sensorTypes()) {
+         <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Found type&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> type;
+         foreach (<span class="keyword">const</span> <span class="type"><a href="../qt4/qbytearray.html">QByteArray</a></span> <span class="operator">&amp;</span>identifier<span class="operator">,</span> <span class="type"><a href="qsensor.html">QSensor</a></span><span class="operator">::</span>sensorsForType(type)) {
+             <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Found identifier&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> identifier;
+             <span class="comment">// Don't put in sensors we can't connect to</span>
+             <span class="type"><a href="qsensor.html">QSensor</a></span> sensor(type);
+             sensor<span class="operator">.</span>setIdentifier(identifier);
+             <span class="keyword">if</span> (<span class="operator">!</span>sensor<span class="operator">.</span>connectToBackend()) {
+                 <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Couldn't connect to&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> identifier;
+                 <span class="keyword">continue</span>;
+             }
+
+             <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Adding identifier&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> identifier;
+             <span class="type"><a href="../qt4/qtreewidgetitem.html">QTreeWidgetItem</a></span> <span class="operator">*</span>item <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtreewidgetitem.html">QTreeWidgetItem</a></span>(<span class="type"><a href="../qt4/qstringlist.html">QStringList</a></span>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span><span class="operator">::</span>fromLatin1(identifier));
+             item<span class="operator">-</span><span class="operator">&gt;</span>setData(<span class="number">0</span><span class="operator">,</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>UserRole<span class="operator">,</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span><span class="operator">::</span>fromLatin1(type));
+             ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>addTopLevelItem(item);
+         }
+     }
+
+     <span class="keyword">if</span> (ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>topLevelItemCount() <span class="operator">=</span><span class="operator">=</span> <span class="number">0</span>) {
+         <span class="type"><a href="../qt4/qtreewidgetitem.html">QTreeWidgetItem</a></span> <span class="operator">*</span>item <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtreewidgetitem.html">QTreeWidgetItem</a></span>(<span class="type"><a href="../qt4/qstringlist.html">QStringList</a></span>() <span class="operator">&lt;</span><span class="operator">&lt;</span> tr(<span class="string">&quot;No Sensors Found&quot;</span>));
+         item<span class="operator">-</span><span class="operator">&gt;</span>setData(<span class="number">0</span><span class="operator">,</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>UserRole<span class="operator">,</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span>());
+         ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>addTopLevelItem(item);
+     }
+
+     ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>setCurrentItem(<span class="number">0</span>);
+     ui<span class="operator">.</span>scrollArea<span class="operator">-</span><span class="operator">&gt;</span>hide();
+
+     resizeSensors();
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>resizeSensors()
+ {
+     ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>resizeColumnToContents(<span class="number">0</span>);
+     <span class="type">int</span> length <span class="operator">=</span> ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>header()<span class="operator">-</span><span class="operator">&gt;</span>length() <span class="operator">+</span> <span class="number">4</span>;
+     ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>setFixedWidth(length);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>on_sensors_currentItemChanged()
+ {
+     <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Explorer::sensorSelected&quot;</span>;
+
+     <span class="comment">// Clear out anything that's in there now</span>
+     <span class="keyword">if</span> (m_sensor) {
+         <span class="keyword">delete</span> m_sensor;
+         m_sensor <span class="operator">=</span> <span class="number">0</span>;
+     }
+     clearSensorProperties();
+     clearReading();
+     ui<span class="operator">.</span>scrollArea<span class="operator">-</span><span class="operator">&gt;</span>hide();
+
+     <span class="comment">// Check that we've selected an item</span>
+     <span class="type"><a href="../qt4/qtreewidgetitem.html">QTreeWidgetItem</a></span> <span class="operator">*</span>item <span class="operator">=</span> ui<span class="operator">.</span>sensors<span class="operator">-</span><span class="operator">&gt;</span>currentItem();
+     <span class="keyword">if</span> (<span class="operator">!</span>item) {
+         <a href="../qt4/qtglobal.html#qWarning">qWarning</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Didn't select an item!&quot;</span>;
+         <span class="keyword">return</span>;
+     }
+
+     <span class="type"><a href="../qt4/qbytearray.html">QByteArray</a></span> type <span class="operator">=</span> item<span class="operator">-</span><span class="operator">&gt;</span>data(<span class="number">0</span><span class="operator">,</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>UserRole)<span class="operator">.</span>toString()<span class="operator">.</span>toLatin1();
+     <span class="type"><a href="../qt4/qbytearray.html">QByteArray</a></span> identifier <span class="operator">=</span> item<span class="operator">-</span><span class="operator">&gt;</span>data(<span class="number">0</span><span class="operator">,</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>DisplayRole)<span class="operator">.</span>toString()<span class="operator">.</span>toLatin1();
+
+     <span class="keyword">if</span> (type<span class="operator">.</span>isEmpty()) {
+         <span class="comment">// Uh oh, there aren't any sensors.</span>
+         <span class="comment">// The user has clicked the dummy list entry so just ignore it.</span>
+         <span class="keyword">return</span>;
+     }
+
+     <span class="comment">// Connect to the sensor so we can probe it</span>
+     m_sensor <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="qsensor.html">QSensor</a></span>(type<span class="operator">,</span> <span class="keyword">this</span>);
+     connect(m_sensor<span class="operator">,</span> SIGNAL(readingChanged())<span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(sensor_changed()));
+     m_sensor<span class="operator">-</span><span class="operator">&gt;</span>setIdentifier(identifier);
+     <span class="keyword">if</span> (<span class="operator">!</span>m_sensor<span class="operator">-</span><span class="operator">&gt;</span>connectToBackend()) {
+         <span class="keyword">delete</span> m_sensor;
+         m_sensor <span class="operator">=</span> <span class="number">0</span>;
+         <a href="../qt4/qtglobal.html#qWarning">qWarning</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Can't connect to the sensor!&quot;</span>;
+         <span class="keyword">return</span>;
+     }
+
+     ui<span class="operator">.</span>scrollArea<span class="operator">-</span><span class="operator">&gt;</span>show();
+     loadSensorProperties();
+     loadReading();
+
+     adjustTableColumns(ui<span class="operator">.</span>sensorprops);
+     adjustTableColumns(ui<span class="operator">.</span>reading);
+     <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">100</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(adjustSizes()));
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>clearReading()
+ {
+     ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setRowCount(<span class="number">0</span>);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>loadReading()
+ {
+     <span class="comment">// Probe the reading using Qt's meta-object facilities</span>
+     <span class="type"><a href="qsensorreading.html">QSensorReading</a></span> <span class="operator">*</span>reading <span class="operator">=</span> m_sensor<span class="operator">-</span><span class="operator">&gt;</span>reading();
+     <span class="keyword">const</span> <span class="type"><a href="../qt4/qmetaobject.html">QMetaObject</a></span> <span class="operator">*</span>mo <span class="operator">=</span> reading<span class="operator">-</span><span class="operator">&gt;</span>metaObject();
+     <span class="type">int</span> firstProperty <span class="operator">=</span> <span class="type"><a href="qsensorreading.html">QSensorReading</a></span><span class="operator">::</span>staticMetaObject<span class="operator">.</span>propertyOffset();
+
+     ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setRowCount(mo<span class="operator">-</span><span class="operator">&gt;</span>propertyCount() <span class="operator">-</span> firstProperty);
+
+     <span class="keyword">for</span>(<span class="type">int</span> i <span class="operator">=</span> firstProperty; i <span class="operator">&lt;</span> mo<span class="operator">-</span><span class="operator">&gt;</span>propertyCount(); <span class="operator">+</span><span class="operator">+</span>i) {
+         <span class="type">int</span> row <span class="operator">=</span> i <span class="operator">-</span> firstProperty;
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>index;
+         <span class="keyword">if</span> (row <span class="operator">=</span><span class="operator">=</span> <span class="number">0</span>)
+             <span class="comment">// timestamp is not available via index</span>
+             index <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(QLatin1String(<span class="string">&quot;N/A&quot;</span>));
+         <span class="keyword">else</span>
+             index <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(<span class="type"><a href="../qt4/qvariant.html">QVariant</a></span>(row <span class="operator">-</span> <span class="number">1</span>)<span class="operator">.</span>toString());
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>prop <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>name());
+         <span class="type"><a href="../qt4/qstring.html">QString</a></span> typeName <span class="operator">=</span> QLatin1String(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>typeName());
+         <span class="type">int</span> crap <span class="operator">=</span> typeName<span class="operator">.</span>lastIndexOf(<span class="string">&quot;::&quot;</span>);
+         <span class="keyword">if</span> (crap <span class="operator">!</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>)
+             typeName <span class="operator">=</span> typeName<span class="operator">.</span>mid(crap <span class="operator">+</span> <span class="number">2</span>);
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>type <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(typeName);
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>value <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>();
+
+         index<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         prop<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         type<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         value<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+
+         ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">0</span><span class="operator">,</span> index);
+         ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">1</span><span class="operator">,</span> prop);
+         ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">2</span><span class="operator">,</span> type);
+         ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">3</span><span class="operator">,</span> value);
+     }
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>clearSensorProperties()
+ {
+     ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setRowCount(<span class="number">0</span>);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>loadSensorProperties()
+ {
+     ignoreItemChanged <span class="operator">=</span> <span class="keyword">true</span>;
+
+     <span class="comment">// Probe the sensor using Qt's meta-object facilities</span>
+     <span class="keyword">const</span> <span class="type"><a href="../qt4/qmetaobject.html">QMetaObject</a></span> <span class="operator">*</span>mo <span class="operator">=</span> m_sensor<span class="operator">-</span><span class="operator">&gt;</span>metaObject();
+     <span class="type">int</span> firstProperty <span class="operator">=</span> <span class="type"><a href="qsensor.html">QSensor</a></span><span class="operator">::</span>staticMetaObject<span class="operator">.</span>propertyOffset();
+
+     <span class="type">int</span> rows <span class="operator">=</span> mo<span class="operator">-</span><span class="operator">&gt;</span>propertyCount() <span class="operator">-</span> firstProperty;
+     ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setRowCount(rows);
+
+     <span class="type">int</span> offset <span class="operator">=</span> <span class="number">0</span>;
+     <span class="keyword">for</span>(<span class="type">int</span> i <span class="operator">=</span> firstProperty; i <span class="operator">&lt;</span> mo<span class="operator">-</span><span class="operator">&gt;</span>propertyCount(); <span class="operator">+</span><span class="operator">+</span>i) {
+         <span class="type">int</span> row <span class="operator">=</span> i <span class="operator">-</span> firstProperty <span class="operator">-</span> offset;
+         QLatin1String name(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>name());
+         <span class="keyword">if</span> (name <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;sensorid&quot;</span> <span class="operator">|</span><span class="operator">|</span>
+             <span class="comment">//name == &quot;type&quot; ||</span>
+             name <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;reading&quot;</span> <span class="operator">|</span><span class="operator">|</span>
+             name <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;connected&quot;</span> <span class="operator">|</span><span class="operator">|</span>
+             name <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;running&quot;</span> <span class="operator">|</span><span class="operator">|</span>
+             name <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;supportsPolling&quot;</span>) {
+             <span class="operator">+</span><span class="operator">+</span>offset;
+             <span class="keyword">continue</span>;
+         }
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>prop <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(name);
+         <span class="type"><a href="../qt4/qstring.html">QString</a></span> typeName <span class="operator">=</span> QLatin1String(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>typeName());
+         <span class="type">int</span> crap <span class="operator">=</span> typeName<span class="operator">.</span>lastIndexOf(<span class="string">&quot;::&quot;</span>);
+         <span class="keyword">if</span> (crap <span class="operator">!</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>)
+             typeName <span class="operator">=</span> typeName<span class="operator">.</span>mid(crap <span class="operator">+</span> <span class="number">2</span>);
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>type <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(typeName);
+         <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span> v <span class="operator">=</span> mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>read(m_sensor);
+         <span class="type"><a href="../qt4/qstring.html">QString</a></span> val;
+         <span class="keyword">if</span> (typeName <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;qrangelist&quot;</span>) {
+             qrangelist rl <span class="operator">=</span> v<span class="operator">.</span>value<span class="operator">&lt;</span>qrangelist<span class="operator">&gt;</span>();
+             <span class="type"><a href="../qt4/qstringlist.html">QStringList</a></span> out;
+             foreach (<span class="keyword">const</span> qrange <span class="operator">&amp;</span>r<span class="operator">,</span> rl) {
+                 <span class="keyword">if</span> (r<span class="operator">.</span>first <span class="operator">=</span><span class="operator">=</span> r<span class="operator">.</span>second)
+                     out <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span>(<span class="string">&quot;%1 Hz&quot;</span>)<span class="operator">.</span>arg(r<span class="operator">.</span>first);
+                 <span class="keyword">else</span>
+                     out <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span>(<span class="string">&quot;%1-%2 Hz&quot;</span>)<span class="operator">.</span>arg(r<span class="operator">.</span>first)<span class="operator">.</span>arg(r<span class="operator">.</span>second);
+             }
+             val <span class="operator">=</span> out<span class="operator">.</span>join(<span class="string">&quot;, &quot;</span>);
+         } <span class="keyword">else</span> <span class="keyword">if</span> (typeName <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;qoutputrangelist&quot;</span>) {
+             qoutputrangelist rl <span class="operator">=</span> v<span class="operator">.</span>value<span class="operator">&lt;</span>qoutputrangelist<span class="operator">&gt;</span>();
+             <span class="type"><a href="../qt4/qstringlist.html">QStringList</a></span> out;
+             foreach (<span class="keyword">const</span> qoutputrange <span class="operator">&amp;</span>r<span class="operator">,</span> rl) {
+                 out <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span>(<span class="string">&quot;(%1, %2) += %3&quot;</span>)<span class="operator">.</span>arg(r<span class="operator">.</span>minimum)<span class="operator">.</span>arg(r<span class="operator">.</span>maximum)<span class="operator">.</span>arg(r<span class="operator">.</span>accuracy);
+             }
+             val <span class="operator">=</span> out<span class="operator">.</span>join(<span class="string">&quot;, &quot;</span>);
+         } <span class="keyword">else</span> {
+             val <span class="operator">=</span> v<span class="operator">.</span>toString();
+         }
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>value <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span>(val);
+
+         prop<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         type<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         <span class="keyword">if</span> (<span class="operator">!</span>mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>isWritable()) {
+             <span class="comment">// clear the editable flag</span>
+             value<span class="operator">-</span><span class="operator">&gt;</span>setFlags(value<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">^</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable);
+         }
+
+         ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">0</span><span class="operator">,</span> prop);
+         ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">1</span><span class="operator">,</span> type);
+         ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setItem(row<span class="operator">,</span> <span class="number">2</span><span class="operator">,</span> value);
+     }
+
+     <span class="comment">// We don't add all properties</span>
+     ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>setRowCount(rows <span class="operator">-</span> offset);
+
+     ignoreItemChanged <span class="operator">=</span> <span class="keyword">false</span>;
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>showEvent(<span class="type"><a href="../qt4/qshowevent.html">QShowEvent</a></span> <span class="operator">*</span>event)
+ {
+     <span class="comment">// Once we're visible, load the sensors</span>
+     <span class="comment">// (don't delay showing the UI while we load plugins, connect to backends, etc.)</span>
+     <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(loadSensors()));
+
+     <span class="type"><a href="../qt4/qmainwindow.html">QMainWindow</a></span><span class="operator">::</span>showEvent(event);
+ }
+
+ <span class="comment">// Resize columns to fit the space.</span>
+ <span class="comment">// This shouldn't be so hard!</span>
+ <span class="type">void</span> Explorer<span class="operator">::</span>adjustTableColumns(<span class="type"><a href="../qt4/qtablewidget.html">QTableWidget</a></span> <span class="operator">*</span>table)
+ {
+     <span class="keyword">if</span> (table<span class="operator">-</span><span class="operator">&gt;</span>rowCount() <span class="operator">=</span><span class="operator">=</span> <span class="number">0</span>) {
+         table<span class="operator">-</span><span class="operator">&gt;</span>setFixedHeight(<span class="number">0</span>);
+         <span class="keyword">return</span>;
+     }
+
+     <span class="comment">// At least this is easy to do</span>
+     table<span class="operator">-</span><span class="operator">&gt;</span>resizeColumnsToContents();
+     <span class="type">int</span> length <span class="operator">=</span> table<span class="operator">-</span><span class="operator">&gt;</span>verticalHeader()<span class="operator">-</span><span class="operator">&gt;</span>length();
+     length <span class="operator">+</span><span class="operator">=</span> (length <span class="operator">/</span> <span class="keyword">static_cast</span><span class="operator">&lt;</span><span class="type"><a href="../qt4/qtglobal.html#qreal-typedef">qreal</a></span><span class="operator">&gt;</span>(table<span class="operator">-</span><span class="operator">&gt;</span>verticalHeader()<span class="operator">-</span><span class="operator">&gt;</span>count())); <span class="comment">// Add 1 more (the header itself)</span>
+ <span class="preprocessor">#ifdef MAEMO5</span>
+     length <span class="operator">+</span><span class="operator">=</span> <span class="number">10</span>; <span class="comment">// required for N900 UI</span>
+ <span class="preprocessor">#endif</span>
+     table<span class="operator">-</span><span class="operator">&gt;</span>setFixedHeight(length);
+
+     <span class="type">int</span> columns <span class="operator">=</span> table<span class="operator">-</span><span class="operator">&gt;</span>columnCount();
+     <span class="type"><a href="../qt4/qlist.html">QList</a></span><span class="operator">&lt;</span><span class="type">int</span><span class="operator">&gt;</span> width;
+     <span class="type">int</span> suggestedWidth <span class="operator">=</span> <span class="number">0</span>;
+     <span class="keyword">for</span> (<span class="type">int</span> i <span class="operator">=</span> <span class="number">0</span>; i <span class="operator">&lt;</span> columns; <span class="operator">+</span><span class="operator">+</span>i) {
+         <span class="type">int</span> cwidth <span class="operator">=</span> table<span class="operator">-</span><span class="operator">&gt;</span>columnWidth(i);
+         width <span class="operator">&lt;</span><span class="operator">&lt;</span> cwidth;
+         suggestedWidth <span class="operator">+</span><span class="operator">=</span> cwidth;
+     }
+
+     <span class="type">int</span> actualWidth <span class="operator">=</span> table<span class="operator">-</span><span class="operator">&gt;</span>size()<span class="operator">.</span>width();
+     <span class="comment">//qDebug() &lt;&lt; &quot;suggestedWidth&quot; &lt;&lt; suggestedWidth &lt;&lt; &quot;actualWidth&quot; &lt;&lt; actualWidth;</span>
+
+     <span class="comment">// We only scale the columns up, we don't scale down</span>
+     <span class="keyword">if</span> (actualWidth <span class="operator">&lt;</span><span class="operator">=</span> suggestedWidth)
+         <span class="keyword">return</span>;
+
+     <span class="type"><a href="../qt4/qtglobal.html#qreal-typedef">qreal</a></span> multiplier <span class="operator">=</span> actualWidth <span class="operator">/</span> <span class="keyword">static_cast</span><span class="operator">&lt;</span><span class="type"><a href="../qt4/qtglobal.html#qreal-typedef">qreal</a></span><span class="operator">&gt;</span>(suggestedWidth);
+     <span class="type">int</span> currentSpace <span class="operator">=</span> <span class="number">4</span>;
+     <span class="keyword">for</span> (<span class="type">int</span> i <span class="operator">=</span> <span class="number">0</span>; i <span class="operator">&lt;</span> columns; <span class="operator">+</span><span class="operator">+</span>i) {
+         width<span class="operator">[</span>i<span class="operator">]</span> <span class="operator">=</span> multiplier <span class="operator">*</span> width<span class="operator">[</span>i<span class="operator">]</span>;
+         currentSpace <span class="operator">+</span><span class="operator">=</span> width<span class="operator">[</span>i<span class="operator">]</span>;
+     }
+
+     <span class="comment">// It ends up too big due to cell decorations or something.</span>
+     <span class="comment">// Make things smaller one pixel at a time in round robin fashion until we're good.</span>
+     <span class="type">int</span> i <span class="operator">=</span> <span class="number">0</span>;
+     <span class="keyword">while</span> (currentSpace <span class="operator">&gt;</span> actualWidth) {
+         <span class="operator">-</span><span class="operator">-</span>width<span class="operator">[</span>i<span class="operator">]</span>;
+         <span class="operator">-</span><span class="operator">-</span>currentSpace;
+         i <span class="operator">=</span> (i <span class="operator">+</span> <span class="number">1</span>) <span class="operator">%</span> columns;
+     }
+
+     <span class="keyword">for</span> (<span class="type">int</span> i <span class="operator">=</span> <span class="number">0</span>; i <span class="operator">&lt;</span> columns; <span class="operator">+</span><span class="operator">+</span>i) {
+         table<span class="operator">-</span><span class="operator">&gt;</span>setColumnWidth(i<span class="operator">,</span> width<span class="operator">[</span>i<span class="operator">]</span>);
+     }
+
+     table<span class="operator">-</span><span class="operator">&gt;</span>setMinimumWidth(suggestedWidth);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>adjustSizes()
+ {
+     adjustTableColumns(ui<span class="operator">.</span>reading);
+     adjustTableColumns(ui<span class="operator">.</span>sensorprops);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>resizeEvent(<span class="type"><a href="../qt4/qresizeevent.html">QResizeEvent</a></span> <span class="operator">*</span>event)
+ {
+     resizeSensors();
+     adjustSizes();
+
+     <span class="type"><a href="../qt4/qmainwindow.html">QMainWindow</a></span><span class="operator">::</span>resizeEvent(event);
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>on_start_clicked()
+ {
+     m_sensor<span class="operator">-</span><span class="operator">&gt;</span>start();
+     <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(loadSensorProperties()));
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>on_stop_clicked()
+ {
+     m_sensor<span class="operator">-</span><span class="operator">&gt;</span>stop();
+     <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(loadSensorProperties()));
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>sensor_changed()
+ {
+     <span class="type"><a href="qsensorreading.html">QSensorReading</a></span> <span class="operator">*</span>reading <span class="operator">=</span> m_sensor<span class="operator">-</span><span class="operator">&gt;</span>reading();
+     filter(reading);
+ }
+
+ <span class="type">bool</span> Explorer<span class="operator">::</span>filter(<span class="type"><a href="qsensorreading.html">QSensorReading</a></span> <span class="operator">*</span>reading)
+ {
+     <span class="keyword">const</span> <span class="type"><a href="../qt4/qmetaobject.html">QMetaObject</a></span> <span class="operator">*</span>mo <span class="operator">=</span> reading<span class="operator">-</span><span class="operator">&gt;</span>metaObject();
+     <span class="type">int</span> firstProperty <span class="operator">=</span> <span class="type"><a href="qsensorreading.html">QSensorReading</a></span><span class="operator">::</span>staticMetaObject<span class="operator">.</span>propertyOffset();
+
+     <span class="keyword">for</span>(<span class="type">int</span> i <span class="operator">=</span> firstProperty; i <span class="operator">&lt;</span> mo<span class="operator">-</span><span class="operator">&gt;</span>propertyCount(); <span class="operator">+</span><span class="operator">+</span>i) {
+         <span class="type">int</span> row <span class="operator">=</span> i <span class="operator">-</span> firstProperty;
+         <span class="type"><a href="../qt4/qstring.html">QString</a></span> typeName <span class="operator">=</span> QLatin1String(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>typeName());
+         <span class="type">int</span> crap <span class="operator">=</span> typeName<span class="operator">.</span>lastIndexOf(<span class="string">&quot;::&quot;</span>);
+         <span class="keyword">if</span> (crap <span class="operator">!</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>)
+             typeName <span class="operator">=</span> typeName<span class="operator">.</span>mid(crap <span class="operator">+</span> <span class="number">2</span>);
+         QLatin1String name(mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>name());
+         <span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>value <span class="operator">=</span> ui<span class="operator">.</span>reading<span class="operator">-</span><span class="operator">&gt;</span>item(row<span class="operator">,</span> <span class="number">3</span>);
+         <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span> val <span class="operator">=</span> mo<span class="operator">-</span><span class="operator">&gt;</span>property(i)<span class="operator">.</span>read(reading);
+         <span class="keyword">if</span> (typeName <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;qtimestamp&quot;</span>) {
+             value<span class="operator">-</span><span class="operator">&gt;</span>setText(<span class="type"><a href="../qt4/qstring.html">QString</a></span>(<span class="string">&quot;%1&quot;</span>)<span class="operator">.</span>arg(val<span class="operator">.</span>value<span class="operator">&lt;</span>qtimestamp<span class="operator">&gt;</span>()));
+         } <span class="keyword">else</span> <span class="keyword">if</span> (typeName <span class="operator">=</span><span class="operator">=</span> <span class="string">&quot;LightLevel&quot;</span>) {
+             <span class="type"><a href="../qt4/qstring.html">QString</a></span> text;
+             <span class="keyword">switch</span> (val<span class="operator">.</span>toInt()) {
+             <span class="keyword">case</span> <span class="number">1</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Dark&quot;</span>;
+                 <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">2</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Twilight&quot;</span>;
+                 <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">3</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Light&quot;</span>;
+                 <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">4</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Bright&quot;</span>;
+                 <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">5</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Sunny&quot;</span>;
+                 <span class="keyword">break</span>;
+             <span class="keyword">default</span>:
+                 text <span class="operator">=</span> <span class="string">&quot;Undefined&quot;</span>;
+                 <span class="keyword">break</span>;
+             }
+             value<span class="operator">-</span><span class="operator">&gt;</span>setText(text);
+         } <span class="keyword">else</span> {
+             value<span class="operator">-</span><span class="operator">&gt;</span>setText(val<span class="operator">.</span>toString());
+         }
+     }
+
+     adjustTableColumns(ui<span class="operator">.</span>reading);
+     <span class="comment">//QTimer::singleShot(0, this, SLOT(adjustSizes()));</span>
+
+     <span class="keyword">return</span> <span class="keyword">false</span>;
+ }
+
+ <span class="type">void</span> Explorer<span class="operator">::</span>on_sensorprops_itemChanged(<span class="type"><a href="../qt4/qtablewidgetitem.html">QTableWidgetItem</a></span> <span class="operator">*</span>item)
+ {
+     <span class="keyword">if</span> (ignoreItemChanged)
+         <span class="keyword">return</span>;
+     <span class="keyword">if</span> (<span class="operator">!</span>(item<span class="operator">-</span><span class="operator">&gt;</span>flags() <span class="operator">&amp;</span> <span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>ItemIsEditable))
+         <span class="keyword">return</span>;
+
+     <span class="type">int</span> row <span class="operator">=</span> item<span class="operator">-</span><span class="operator">&gt;</span>row();
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> name <span class="operator">=</span> ui<span class="operator">.</span>sensorprops<span class="operator">-</span><span class="operator">&gt;</span>item(row<span class="operator">,</span> <span class="number">0</span>)<span class="operator">-</span><span class="operator">&gt;</span>text();
+     <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span> value <span class="operator">=</span> item<span class="operator">-</span><span class="operator">&gt;</span>text();
+
+     <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;setProperty&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> name <span class="operator">&lt;</span><span class="operator">&lt;</span> value;
+     m_sensor<span class="operator">-</span><span class="operator">&gt;</span>setProperty(name<span class="operator">.</span>toLatin1()<span class="operator">.</span>constData()<span class="operator">,</span> <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span>(value));
+
+     <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(loadSensorProperties()));
+ }
+</pre></div>
+<!-- @@@sensors/sensor_explorer/explorer.cpp -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RT_SIGACTION</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 4, 16], [0, 1, 1, 0, 4, 16], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RT_SIGACTION</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sigaction - examine and change a signal action <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;</b>
+
+<b>int sigaction(int </b><i>signum</i><b>, const struct sigaction *</b><i>act</i><b>,</b>
+<b>              struct sigaction *</b><i>oldact</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>sigaction</b>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;1 || _XOPEN_SOURCE || _POSIX_SOURCE <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The <b>sigaction</b>() system call is used to change the action taken by a process on receipt of a specific signal. (See <b><a href="../man7/signal.7.html">signal</a></b>(7) for an overview of signals.)
+<p><i>signum</i> specifies the signal and can be any valid signal except <b>SIGKILL</b> and <b>SIGSTOP</b>.</p>
+<p>If <i>act</i> is non-NULL, the new action for signal <i>signum</i> is installed from <i>act</i>. If <i>oldact</i> is non-NULL, the previous action is saved in <i>oldact</i>.</p>
+<p>The <i>sigaction</i> structure is defined as something like:</p>
+<pre>
+struct sigaction {
+    void     (*sa_handler)(int);
+    void     (*sa_sigaction)(int, siginfo_t *, void *);
+    sigset_t   sa_mask;
+    int        sa_flags;
+    void     (*sa_restorer)(void);
+};
+</pre>
+<p>On some architectures a union is involved: do not assign to both <i>sa_handler</i> and <i>sa_sigaction</i>.</p>
+<p>The <i>sa_restorer</i> element is obsolete and should not be used. POSIX does not specify a <i>sa_restorer</i> element.</p>
+<p><i>sa_handler</i> specifies the action to be associated with <i>signum</i> and may be <b>SIG_DFL</b> for the default action, <b>SIG_IGN</b> to ignore this signal, or a pointer to a signal handling function. This function receives the signal number as its only argument.</p>
+<p>If <b>SA_SIGINFO</b> is specified in <i>sa_flags</i>, then <i>sa_sigaction</i> (instead of <i>sa_handler</i>) specifies the signal-handling function for <i>signum</i>. This function receives the signal number as its first argument, a pointer to a <i>siginfo_t</i> as its second argument and a pointer to a <i>ucontext_t</i> (cast to <i>void&nbsp;*</i>) as its third argument.</p>
+<p><i>sa_mask</i> specifies a mask of signals which should be blocked (i.e., added to the signal mask of the thread in which the signal handler is invoked) during execution of the signal handler. In addition, the signal which triggered the handler will be blocked, unless the <b>SA_NODEFER</b> flag is used.</p>
+<p><i>sa_flags</i> specifies a set of flags which modify the behavior of the signal. It is formed by the bitwise OR of zero or more of the following:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>SA_NOCLDSTOP</b></dt>
+<dd>If <i>signum</i> is <b>SIGCHLD</b>, do not receive notification when child processes stop (i.e., when they receive one of <b>SIGSTOP</b>, <b>SIGTSTP</b>, <b>SIGTTIN</b> or <b>SIGTTOU</b>) or resume (i.e., they receive <b>SIGCONT</b>) (see <b><a href="../man2/wait.2.html">wait</a></b>(2)). This flag is only meaningful when establishing a handler for <b>SIGCHLD</b>.</dd>
+<dt><b>SA_NOCLDWAIT</b> (since Linux 2.6)</dt>
+<dd>If <i>signum</i> is <b>SIGCHLD</b>, do not transform children into zombies when they terminate. See also <b><a href="../man2/waitpid.2.html">waitpid</a></b>(2). This flag is only meaningful when establishing a handler for <b>SIGCHLD</b>, or when setting that signal's disposition to <b>SIG_DFL</b>.
+<p>If the <b>SA_NOCLDWAIT</b> flag is set when establishing a handler for <b>SIGCHLD</b>, POSIX.1 leaves it unspecified whether a <b>SIGCHLD</b> signal is generated when a child process terminates. On Linux, a <b>SIGCHLD</b> signal is generated in this case; on some other implementations, it is not.</p>
+</dd>
+<dt><b>SA_NODEFER</b></dt>
+<dd>Do not prevent the signal from being received from within its own signal handler. This flag is only meaningful when establishing a signal handler. <b>SA_NOMASK</b> is an obsolete, nonstandard synonym for this flag.</dd>
+<dt><b>SA_ONSTACK</b></dt>
+<dd>Call the signal handler on an alternate signal stack provided by <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2). If an alternate stack is not available, the default stack will be used. This flag is only meaningful when establishing a signal handler.</dd>
+<dt><b>SA_RESETHAND</b></dt>
+<dd>Restore the signal action to the default state once the signal handler has been called. This flag is only meaningful when establishing a signal handler. <b>SA_ONESHOT</b> is an obsolete, nonstandard synonym for this flag.</dd>
+<dt><b>SA_RESTART</b></dt>
+<dd>Provide behavior compatible with BSD signal semantics by making certain system calls restartable across signals. This flag is only meaningful when establishing a signal handler. See <b><a href="../man7/signal.7.html">signal</a></b>(7) for a discussion of system call restarting.</dd>
+<dt><b>SA_SIGINFO</b> (since Linux 2.2)</dt>
+<dd>The signal handler takes 3 arguments, not one. In this case, <i>sa_sigaction</i> should be set instead of <i>sa_handler</i>. This flag is only meaningful when establishing a signal handler.</dd>
+</dl>
+</dd>
+</dl>
+<p>The <i>siginfo_t</i> argument to <i>sa_sigaction</i> is a struct with the following elements:</p>
+<pre>
+siginfo_t {
+    int      si_signo;    /* Signal number */
+    int      si_errno;    /* An errno value */
+    int      si_code;     /* Signal code */
+    int      si_trapno;   /* Trap number that caused
+                             hardware-generated signal
+                             (unused on most architectures) */
+    pid_t    si_pid;      /* Sending process ID */
+    uid_t    si_uid;      /* Real user ID of sending process */
+    int      si_status;   /* Exit value or signal */
+    clock_t  si_utime;    /* User time consumed */
+    clock_t  si_stime;    /* System time consumed */
+    sigval_t si_value;    /* Signal value */
+    int      si_int;      /* POSIX.1b signal */
+    void    *si_ptr;      /* POSIX.1b signal */
+    int      si_overrun;  /* Timer overrun count; POSIX.1b timers */
+    int      si_timerid;  /* Timer ID; POSIX.1b timers */
+    void    *si_addr;     /* Memory location which caused fault */
+    long     si_band;     /* Band event (was <i>int</i> in
+                             glibc 2.3.2 and earlier) */
+    int      si_fd;       /* File descriptor */
+    short    si_addr_lsb; /* Least significant bit of address
+                             (since kernel 2.6.32) */
+}
+</pre>
+<p><i>si_signo</i>, <i>si_errno</i> and <i>si_code</i> are defined for all signals. (<i>si_errno</i> is generally unused on Linux.) The rest of the struct may be a union, so that one should only read the fields that are meaningful for the given signal:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>Signals sent with <b><a href="../man2/kill.2.html">kill</a></b>(2) and <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2) fill in <i>si_pid</i> and <i>si_uid</i>. In addition, signals sent with <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2) fill in <i>si_int</i> and <i>si_ptr</i> with the values specified by the sender the signal; see <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2) for more details.</dd>
+<dt>*</dt>
+<dd>Signals sent by POSIX.1b timers (since Linux 2.6) fill in <i>si_overrun</i> and <i>si_timerid</i>. The <i>si_timerid</i> field is an internal ID used by the kernel to identify the timer; it is not the same as the timer ID returned by <b><a href="../man2/timer_create.2.html">timer_create</a></b>(2). The <i>si_overrun</i> field is the timer overrun count; this is the same information as is obtained by a call to <b><a href="../man2/timer_getoverrun.2.html">timer_getoverrun</a></b>(2). These fields are nonstandard Linux extensions.</dd>
+<dt>*</dt>
+<dd>Signals sent for message queue notification (see the description of <b>SIGEV_SIGNAL</b> in <b><a href="../man3/mq_notify.3.html">mq_notify</a></b>(3)) fill in <i>si_int</i>/<i>si_ptr</i>, with the <i>sigev_value</i> supplied to <b><a href="../man3/mq_notify.3.html">mq_notify</a></b>(3); <i>si_pid</i>, with the process ID of the message sender; and <i>si_uid</i>, with the real user ID of the message sender.</dd>
+<dt>*</dt>
+<dd><b>SIGCHLD</b> fills in <i>si_pid</i>, <i>si_uid</i>, <i>si_status</i>, <i>si_utime</i> and <i>si_stime</i>, providing information about the child. The <i>si_pid</i> field is the process ID of the child; <i>si_uid</i> is the child's real user ID. The <i>si_status</i> field contains the exit status of the child (if <i>si_code</i> is <b>CLD_EXITED</b>), or the signal number that caused the process to change state. The <i>si_utime</i> and <i>si_stime</i> contain the user and system CPU time used by the child process; these fields do not include the times used by waited-for children (unlike <b><a href="../man2/getrusage.2.html">getrusage</a></b>(2) and <b><a href="../man2/time.2.html">time</a></b>(2)). In kernels up to 2.6, and since 2.6.27, these fields report CPU time in units of <i>sysconf(_SC_CLK_TCK)</i>. In 2.6 kernels before 2.6.27, a bug meant that these fields reported time in units of the (configurable) system jiffy (see <b><a href="../man7/time.7.html">time</a></b>(7)).</dd>
+<dt>*</dt>
+<dd><b>SIGILL</b>, <b>SIGFPE</b>, <b>SIGSEGV</b>, <b>SIGBUS</b>, and <b>SIGTRAP</b> fill in <i>si_addr</i> with the address of the fault. On some architectures, these signals also fill in the <i>si_trapno</i> filed. Some suberrors of <b>SIGBUS</b>, in particular <b>BUS_MCEERR_AO</b> and <b>BUS_MCEERR_AR</b>, also fill in <i>si_addr_lsb</i>. This field indicates the least significant bit of the reported address and therefore the extent of the corruption. For example, if a full page was corrupted, <i>si_addr_lsb</i> contains <i>log2(sysconf(_SC_PAGESIZE))</i>. <b>BUS_MCERR_*</b> and <i>si_addr_lsb</i> are Linux-specific extensions.</dd>
+<dt>*</dt>
+<dd><b>SIGPOLL</b>/<b>SIGIO</b> fills in <i>si_band</i> and <i>si_fd</i>. The <i>si_band</i> event is a bit mask containing the same values as are filled in the <i>revents</i> field by <b><a href="../man2/poll.2.html">poll</a></b>(2). The <i>si_fd</i> field indicates the file descriptor for which the I/O event occurred.</dd>
+</dl>
+<p><i>si_code</i> is a value (not a bit mask) indicating why this signal was sent. The following list shows the values which can be placed in <i>si_code</i> for any signal, along with reason that the signal was generated.</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>SI_USER</b></dt>
+<dd><b><a href="../man2/kill.2.html">kill</a></b>(2) or <b><a href="../man3/raise.3.html">raise</a></b>(3)</dd>
+<dt><b>SI_KERNEL</b></dt>
+<dd>Sent by the kernel.</dd>
+<dt><b>SI_QUEUE</b></dt>
+<dd><b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2)</dd>
+<dt><b>SI_TIMER</b></dt>
+<dd>POSIX timer expired</dd>
+<dt><b>SI_MESGQ</b></dt>
+<dd>POSIX message queue state changed (since Linux 2.6.6); see <b><a href="../man3/mq_notify.3.html">mq_notify</a></b>(3)</dd>
+<dt><b>SI_ASYNCIO</b></dt>
+<dd>AIO completed</dd>
+<dt><b>SI_SIGIO</b></dt>
+<dd>queued SIGIO</dd>
+<dt><b>SI_TKILL</b></dt>
+<dd><b><a href="../man2/tkill.2.html">tkill</a></b>(2) or <b><a href="../man2/tgkill.2.html">tgkill</a></b>(2) (since Linux 2.4.19)</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGILL</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>ILL_ILLOPC</b></dt>
+<dd>illegal opcode</dd>
+<dt><b>ILL_ILLOPN</b></dt>
+<dd>illegal operand</dd>
+<dt><b>ILL_ILLADR</b></dt>
+<dd>illegal addressing mode</dd>
+<dt><b>ILL_ILLTRP</b></dt>
+<dd>illegal trap</dd>
+<dt><b>ILL_PRVOPC</b></dt>
+<dd>privileged opcode</dd>
+<dt><b>ILL_PRVREG</b></dt>
+<dd>privileged register</dd>
+<dt><b>ILL_COPROC</b></dt>
+<dd>coprocessor error</dd>
+<dt><b>ILL_BADSTK</b></dt>
+<dd>internal stack error</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGFPE</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>FPE_INTDIV</b></dt>
+<dd>integer divide by zero</dd>
+<dt><b>FPE_INTOVF</b></dt>
+<dd>integer overflow</dd>
+<dt><b>FPE_FLTDIV</b></dt>
+<dd>floating-point divide by zero</dd>
+<dt><b>FPE_FLTOVF</b></dt>
+<dd>floating-point overflow</dd>
+<dt><b>FPE_FLTUND</b></dt>
+<dd>floating-point underflow</dd>
+<dt><b>FPE_FLTRES</b></dt>
+<dd>floating-point inexact result</dd>
+<dt><b>FPE_FLTINV</b></dt>
+<dd>floating-point invalid operation</dd>
+<dt><b>FPE_FLTSUB</b></dt>
+<dd>subscript out of range</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGSEGV</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>SEGV_MAPERR</b></dt>
+<dd>address not mapped to object</dd>
+<dt><b>SEGV_ACCERR</b></dt>
+<dd>invalid permissions for mapped object</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGBUS</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>BUS_ADRALN</b></dt>
+<dd>invalid address alignment</dd>
+<dt><b>BUS_ADRERR</b></dt>
+<dd>nonexistent physical address</dd>
+<dt><b>BUS_OBJERR</b></dt>
+<dd>object-specific hardware error</dd>
+<dt><b>BUS_MCEERR_AR</b> (since Linux 2.6.32)</dt>
+<dd>Hardware memory error consumed on a machine check; action required.</dd>
+<dt><b>BUS_MCEERR_AO</b> (since Linux 2.6.32)</dt>
+<dd>Hardware memory error detected in process but not consumed; action optional.</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGTRAP</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>TRAP_BRKPT</b></dt>
+<dd>process breakpoint</dd>
+<dt><b>TRAP_TRACE</b></dt>
+<dd>process trace trap</dd>
+<dt><b>TRAP_BRANCH</b> (since Linux 2.4)</dt>
+<dd>process taken branch trap</dd>
+<dt><b>TRAP_HWBKPT</b> (since Linux 2.4)</dt>
+<dd>hardware breakpoint/watchpoint</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGCHLD</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>CLD_EXITED</b></dt>
+<dd>child has exited</dd>
+<dt><b>CLD_KILLED</b></dt>
+<dd>child was killed</dd>
+<dt><b>CLD_DUMPED</b></dt>
+<dd>child terminated abnormally</dd>
+<dt><b>CLD_TRAPPED</b></dt>
+<dd>traced child has trapped</dd>
+<dt><b>CLD_STOPPED</b></dt>
+<dd>child has stopped</dd>
+<dt><b>CLD_CONTINUED</b></dt>
+<dd>stopped child has continued (since Linux 2.6.9)</dd>
+</dl>
+</dd>
+</dl>
+<p>The following values can be placed in <i>si_code</i> for a <b>SIGPOLL</b> signal:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>POLL_IN</b></dt>
+<dd>data input available</dd>
+<dt><b>POLL_OUT</b></dt>
+<dd>output buffers available</dd>
+<dt><b>POLL_MSG</b></dt>
+<dd>input message available</dd>
+<dt><b>POLL_ERR</b></dt>
+<dd>I/O error</dd>
+<dt><b>POLL_PRI</b></dt>
+<dd>high priority input available</dd>
+<dt><b>POLL_HUP</b></dt>
+<dd>device disconnected</dd>
+</dl>
+</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+<b>sigaction</b>() returns 0 on success and -1 on error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd><i>act</i> or <i>oldact</i> points to memory which is not a valid part of the process address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>An invalid signal was specified. This will also be generated if an attempt is made to change the action for <b>SIGKILL</b> or <b>SIGSTOP</b>, which cannot be caught or ignored.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001, SVr4. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+A child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) inherits a copy of its parent's signal dispositions. During an <b><a href="../man2/execve.2.html">execve</a></b>(2), the dispositions of handled signals are reset to the default; the dispositions of ignored signals are left unchanged.
+<p>According to POSIX, the behavior of a process is undefined after it ignores a <b>SIGFPE</b>, <b>SIGILL</b>, or <b>SIGSEGV</b> signal that was not generated by <b><a href="../man2/kill.2.html">kill</a></b>(2) or <b><a href="../man3/raise.3.html">raise</a></b>(3). Integer division by zero has undefined result. On some architectures it will generate a <b>SIGFPE</b> signal. (Also dividing the most negative integer by -1 may generate <b>SIGFPE</b>.) Ignoring this signal might lead to an endless loop.</p>
+<p>POSIX.1-1990 disallowed setting the action for <b>SIGCHLD</b> to <b>SIG_IGN</b>. POSIX.1-2001 allows this possibility, so that ignoring <b>SIGCHLD</b> can be used to prevent the creation of zombies (see <b><a href="../man2/wait.2.html">wait</a></b>(2)). Nevertheless, the historical BSD and System V behaviors for ignoring <b>SIGCHLD</b> differ, so that the only completely portable method of ensuring that terminated children do not become zombies is to catch the <b>SIGCHLD</b> signal and perform a <b><a href="../man2/wait.2.html">wait</a></b>(2) or similar.</p>
+<p>POSIX.1-1990 only specified <b>SA_NOCLDSTOP</b>. POSIX.1-2001 added <b>SA_NOCLDWAIT</b>, <b>SA_RESETHAND</b>, <b>SA_NODEFER</b>, and <b>SA_SIGINFO</b>. Use of these latter values in <i>sa_flags</i> may be less portable in applications intended for older Unix implementations.</p>
+<p>The <b>SA_RESETHAND</b> flag is compatible with the SVr4 flag of the same name.</p>
+<p>The <b>SA_NODEFER</b> flag is compatible with the SVr4 flag of the same name under kernels 1.3.9 and newer. On older kernels the Linux implementation allowed the receipt of any signal, not just the one we are installing (effectively overriding any <i>sa_mask</i> settings).</p>
+<p><b>sigaction</b>() can be called with a NULL second argument to query the current signal handler. It can also be used to check whether a given signal is valid for the current machine by calling it with NULL second and third arguments.</p>
+<p>It is not possible to block <b>SIGKILL</b> or <b>SIGSTOP</b> (by specifying them in <i>sa_mask</i>). Attempts to do so are silently ignored.</p>
+<p>See <b><a href="../man3/sigsetops.3.html">sigsetops</a></b>(3) for details on manipulating signal sets.</p>
+<p>See <b><a href="../man7/signal.7.html">signal</a></b>(7) for a list of the async-signal-safe functions that can be safely called inside from inside a signal handler. <a id="lbAI">&nbsp;</a></p>
+<h3>Undocumented</h3>
+Before the introduction of <b>SA_SIGINFO</b> it was also possible to get some additional information, namely by using a <i>sa_handler</i> with second argument of type <i>struct sigcontext.</i> See the relevant kernel sources for details. This use is obsolete now. <a id="lbAJ">&nbsp;</a>
+<h2>BUGS</h2>
+In kernels up to and including 2.6.13, specifying <b>SA_NODEFER</b> in <i>sa_flags</i> prevents not only the delivered signal from being masked during execution of the handler, but also the signals specified in <i>sa_mask</i>. This bug was fixed in kernel 2.6.14. <a id="lbAK">&nbsp;</a>
+<h2>EXAMPLE</h2>
+See <b><a href="../man2/mprotect.2.html">mprotect</a></b>(2). kill(1), <b><a href="../man2/kill.2.html">kill</a></b>(2), <b><a href="../man2/killpg.2.html">killpg</a></b>(2), <b><a href="../man2/pause.2.html">pause</a></b>(2), <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2), <b><a href="../man2/signal.2.html">signal</a></b>(2), <b><a href="../man2/signalfd.2.html">signalfd</a></b>(2), <b><a href="../man2/sigpending.2.html">sigpending</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2), <b><a href="../man2/sigsuspend.2.html">sigsuspend</a></b>(2), <b><a href="../man2/wait.2.html">wait</a></b>(2), <b><a href="../man3/raise.3.html">raise</a></b>(3), <b><a href="../man3/siginterrupt.3.html">siginterrupt</a></b>(3), <b><a href="../man3/sigsetops.3.html">sigsetops</a></b>(3), <b><a href="../man3/sigvec.3.html">sigvec</a></b>(3), <b>core</b>(5), <b><a href="../man7/signal.7.html">signal</a></b>(7) <a id="lbAM">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAI">Undocumented</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAJ">BUGS</a></dt>
+<dt><a href="#lbAK">EXAMPLE</a></dt>
+<dt><a href="#lbAL">SEE ALSO</a></dt>
+<dt><a href="#lbAM">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

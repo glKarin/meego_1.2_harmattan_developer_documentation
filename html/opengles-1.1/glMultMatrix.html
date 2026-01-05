@@ -1,0 +1,540 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glMultMatrix</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 64], [0, 0, 2, 64], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glMultMatrix"><a id="glMultMatrix" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glMultMatrix — multiply the current matrix with the specified matrix</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glMultMatrixf</b>(</code></td>
+<td rowspan="1" colspan="1">const GLfloat * <var class="pdparam">m</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glMultMatrixx</b>(</code></td>
+<td rowspan="1" colspan="1">const GLfixed * <var class="pdparam">m</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>m</code></em></span></dt>
+<dd>
+<p>Points to 16 consecutive values that are used as the elements of a <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id71023" class="mrow"><span class="mn">4</span><span id="id79903" class="mo">x</span><span class="mn">4</span></span> column-major matrix.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glMultMatrix</code> multiplies the current matrix with the one specified using <em class="parameter"><code>m</code></em>, and replaces the current matrix with the product.</p>
+<p>The current matrix is determined by the current matrix mode (see <a class="citerefentry" href="glMatrixMode.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glMatrixMode</span></span></a>). It is either the projection matrix, modelview matrix, or the texture matrix.</p>
+</div>
+<div class="refsect1" title="Examples"><a id="examples" shape="rect"></a>
+<h2>Examples</h2>
+<p>If the current matrix is <em class="replaceable"><code>C</code></em>, and the coordinates to be transformed are, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id79974" class="mrow"><span class="mi1">v</span><span id="id79980" class="mo">=</span><span id="id79983L">(</span><span id="id79983M"><span id="id79985" class="mrow"><span class="mi1">v</span><span id="id79988" class="mo">[</span><span class="mn">0</span><span id="id79993" class="mo">]</span></span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id79985.offsetHeight;
+
+mrowStretch(id79988,"é","ê","ê","ë");
+mrowStretch(id79993,"ù","ú","ú","û");
+//]]>
+</script><span id="id79985X1">,</span><span id="id79996" class="mrow"><span class="mi1">v</span><span id="id79999" class="mo">[</span><span class="mn">1</span><span id="id80003" class="mo">]</span></span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id79996.offsetHeight;
+
+mrowStretch(id79999,"é","ê","ê","ë");
+mrowStretch(id80003,"ù","ú","ú","û");
+//]]>
+</script><span id="id79996X2">,</span><span id="id80006" class="mrow"><span class="mi1">v</span><span id="id80010" class="mo">[</span><span class="mn">2</span><span id="id80014" class="mo">]</span></span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80006.offsetHeight;
+
+mrowStretch(id80010,"é","ê","ê","ë");
+mrowStretch(id80014,"ù","ú","ú","û");
+//]]>
+</script><span id="id80006X3">,</span><span id="id80017" class="mrow"><span class="mi1">v</span><span id="id80020" class="mo">[</span><span class="mn">3</span><span id="id80025" class="mo">]</span></span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80017.offsetHeight;
+
+mrowStretch(id80020,"é","ê","ê","ë");
+mrowStretch(id80025,"ù","ú","ú","û");
+//]]>
+</script></span><span id="id79983R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id79983M.offsetHeight;
+mrowStretch(id79983L,"æ","ç","ç","è");
+mrowStretch(id79983R,"ö","÷","÷","ø");
+//]]>
+</script></span>, then the current transformation is <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80030" class="mrow"><span class="mi1">C</span><span id="id80036" class="mo">x</span><span class="mi1">v</span></span>, or</p>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80046" class="mrow"><span id="id80049" class="mrow"><span id="id80051" class="mo">(</span></span></span>
+<table class="mtable">
+<tr>
+<td><span class="mi1">c</span><span id="id80066" class="mo">[</span><span class="mn">0</span><span id="id80071" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80077" class="mo">[</span><span class="mn">4</span><span id="id80081" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80088" class="mo">[</span><span class="mn">8</span><span id="id80092" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80098" class="mo">[</span><span class="mn">12</span><span id="id80103" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80112" class="mo">[</span><span class="mn">1</span><span id="id80117" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80123" class="mo">[</span><span class="mn">5</span><span id="id80127" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80134" class="mo">[</span><span class="mn">9</span><span id="id80138" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80144" class="mo">[</span><span class="mn">13</span><span id="id80149" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80158" class="mo">[</span><span class="mn">2</span><span id="id80162" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80169" class="mo">[</span><span class="mn">6</span><span id="id80173" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80180" class="mo">[</span><span class="mn">10</span><span id="id80184" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80190" class="mo">[</span><span class="mn">14</span><span id="id80194" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80204" class="mo">[</span><span class="mn">3</span><span id="id80208" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80215" class="mo">[</span><span class="mn">7</span><span id="id80219" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80225" class="mo">[</span><span class="mn">11</span><span id="id80230" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80236" class="mo">[</span><span class="mn">15</span><span id="id80240" class="mo">]</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+</script><span id="id80246" class="mo">)</span><span id="id80249" class="mo">x</span><span id="id80252" class="mo">(</span>
+<table class="mtable">
+<tr>
+<td><span class="mi1">v</span><span id="id80264" class="mo">[</span><span class="mn">0</span><span id="id80268" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80275" class="mo">[</span><span class="mn">1</span><span id="id80280" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80287" class="mo">[</span><span class="mn">2</span><span id="id80291" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80299" class="mo">[</span><span class="mn">3</span><span id="id80303" class="mo">]</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+</script><span id="id80307" class="mo">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80049.offsetHeight;
+
+mrowStretch(id80051,"æ","ç","ç","è");
+mrowStretch(id80246,"ö","÷","÷","ø");
+mrowStretch(id80252,"æ","ç","ç","è");
+mrowStretch(id80307,"ö","÷","÷","ø");
+//]]>
+</script></div>
+<p>Calling <code class="function">glMultMatrix</code> with an argument of <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80318" class="mrow"><span id="id80322" class="mrow"><span class="mi1">m</span><span id="id80326" class="mo">=</span><span class="mi1">m</span><span id="id80332" class="mo">[</span><span class="mn">0</span><span id="id80336" class="mo">]</span><span class="mi1">m</span><span id="id80341" class="mo">[</span><span class="mn">1</span><span id="id80346" class="mo">]</span><span id="id80349" class="mo">...</span><span class="mi1">m</span><span id="id80354" class="mo">[</span><span class="mn">15</span><span id="id80358" class="mo">]</span></span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80322.offsetHeight;
+
+mrowStretch(id80332,"é","ê","ê","ë");
+mrowStretch(id80336,"ù","ú","ú","û");
+mrowStretch(id80341,"é","ê","ê","ë");
+mrowStretch(id80346,"ù","ú","ú","û");
+mrowStretch(id80354,"é","ê","ê","ë");
+mrowStretch(id80358,"ù","ú","ú","û");
+//]]>
+</script></span> replaces the current transformation with <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80364" class="mrow"><span id="id80368L">(</span><span id="id80368M"><span id="id80369" class="mrow"><span class="mi1">C</span><span id="id80372" class="mo">x</span><span class="mi1">M</span></span></span><span id="id80368R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80368M.offsetHeight;
+mrowStretch(id80368L,"æ","ç","ç","è");
+mrowStretch(id80368R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id80377" class="mo">x</span><span class="mi1">v</span></span>, or</p>
+<div class="informalequation"><span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80387" class="mrow"><span id="id80390" class="mrow"><span id="id80392" class="mo">(</span></span></span>
+<table class="mtable">
+<tr>
+<td><span class="mi1">c</span><span id="id80405" class="mo">[</span><span class="mn">0</span><span id="id80409" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80415" class="mo">[</span><span class="mn">4</span><span id="id80420" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80426" class="mo">[</span><span class="mn">8</span><span id="id80430" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80437" class="mo">[</span><span class="mn">12</span><span id="id80441" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80451" class="mo">[</span><span class="mn">1</span><span id="id80455" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80461" class="mo">[</span><span class="mn">5</span><span id="id80466" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80472" class="mo">[</span><span class="mn">9</span><span id="id80476" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80483" class="mo">[</span><span class="mn">13</span><span id="id80487" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80496" class="mo">[</span><span class="mn">2</span><span id="id80501" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80507" class="mo">[</span><span class="mn">6</span><span id="id80511" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80518" class="mo">[</span><span class="mn">10</span><span id="id80522" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80528" class="mo">[</span><span class="mn">14</span><span id="id80533" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">c</span><span id="id80542" class="mo">[</span><span class="mn">3</span><span id="id80547" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80553" class="mo">[</span><span class="mn">7</span><span id="id80557" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80564" class="mo">[</span><span class="mn">11</span><span id="id80568" class="mo">]</span></td>
+<td><span class="mi1">c</span><span id="id80574" class="mo">[</span><span class="mn">15</span><span id="id80579" class="mo">]</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+</script><span id="id80584" class="mo">)</span><span id="id80587" class="mo">x</span><span id="id80590" class="mo">(</span>
+<table class="mtable">
+<tr>
+<td><span class="mi1">m</span><span id="id80603" class="mo">[</span><span class="mn">0</span><span id="id80607" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80614" class="mo">[</span><span class="mn">4</span><span id="id80618" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80624" class="mo">[</span><span class="mn">8</span><span id="id80629" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80635" class="mo">[</span><span class="mn">12</span><span id="id80639" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">m</span><span id="id80649" class="mo">[</span><span class="mn">1</span><span id="id80653" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80660" class="mo">[</span><span class="mn">5</span><span id="id80664" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80670" class="mo">[</span><span class="mn">9</span><span id="id80674" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80681" class="mo">[</span><span class="mn">13</span><span id="id80685" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">m</span><span id="id80695" class="mo">[</span><span class="mn">2</span><span id="id80699" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80705" class="mo">[</span><span class="mn">6</span><span id="id80710" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80716" class="mo">[</span><span class="mn">10</span><span id="id80720" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80727" class="mo">[</span><span class="mn">14</span><span id="id80731" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">m</span><span id="id80741" class="mo">[</span><span class="mn">3</span><span id="id80745" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80751" class="mo">[</span><span class="mn">7</span><span id="id80756" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80762" class="mo">[</span><span class="mn">11</span><span id="id80766" class="mo">]</span></td>
+<td><span class="mi1">m</span><span id="id80773" class="mo">[</span><span class="mn">15</span><span id="id80777" class="mo">]</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+</script><span id="id80782" class="mo">)</span><span id="id80785" class="mo">x</span><span id="id80789" class="mo">(</span>
+<table class="mtable">
+<tr>
+<td><span class="mi1">v</span><span id="id80800" class="mo">[</span><span class="mn">0</span><span id="id80804" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80812" class="mo">[</span><span class="mn">1</span><span id="id80816" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80824" class="mo">[</span><span class="mn">2</span><span id="id80828" class="mo">]</span></td>
+</tr>
+<tr>
+<td><span class="mi1">v</span><span id="id80835" class="mo">[</span><span class="mn">3</span><span id="id80840" class="mo">]</span></td>
+</tr>
+</table>
+<script type="text/javascript">
+</script><span id="id80844" class="mo">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id80390.offsetHeight;
+
+mrowStretch(id80392,"æ","ç","ç","è");
+mrowStretch(id80584,"ö","÷","÷","ø");
+mrowStretch(id80590,"æ","ç","ç","è");
+mrowStretch(id80782,"ö","÷","÷","ø");
+mrowStretch(id80789,"æ","ç","ç","è");
+mrowStretch(id80844,"ö","÷","÷","ø");
+//]]>
+</script></div>
+<p>Where ``<span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80849" class="mrow"><span id="id80852" class="mo">x</span></span>'' denotes matrix multiplication, and <em class="replaceable"><code>v</code></em> is represented as a <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80862" class="mrow"><span class="mn">4</span><span id="id80868" class="mo">x</span><span class="mn">1</span></span> matrix.</p>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>While the elements of the matrix may be specified with fixed point or single precision, the GL may store or operate on these values in less than single precision.</p>
+<p>In many computer languages <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id80892" class="mrow"><span class="mn">4</span><span id="id80899" class="mo">x</span><span class="mn">4</span></span> arrays are represented in row-major order. The transformations just described represent these matrices in column-major order. The order of the multiplication is important. For example, if the current transformation is a rotation, and <code class="function">glMultMatrix</code> is called with a translation matrix, the translation is done directly on the coordinates to be transformed, while the rotation is done on the results of that translation.</p>
+</div>
+<div class="refsect1" title="Associated Gets"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_MATRIX_MODE</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_MODELVIEW_MATRIX</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_PROJECTION_MATRIX</code></p>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_TEXTURE_MATRIX</code></p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glLoadIdentity.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLoadIdentity</span></span></a>, <a class="citerefentry" href="glLoadMatrix.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLoadMatrix</span></span></a>, <a class="citerefentry" href="glMatrixMode.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glMatrixMode</span></span></a>, <a class="citerefentry" href="glPushMatrix.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glPushMatrix</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

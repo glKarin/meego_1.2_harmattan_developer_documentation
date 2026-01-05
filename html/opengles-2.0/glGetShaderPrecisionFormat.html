@@ -1,0 +1,420 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glGetShaderPrecisionFormat</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.74.0" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 2, 66], [0, 0, 3, 66], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" lang="en" xml:lang="en"><a id="glGetShaderPrecisionFormat" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glGetShaderPrecisionFormat — return the range and precision for different shader numeric formats</p>
+</div>
+<div class="refsynopsisdiv">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glGetShaderPrecisionFormat</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">shaderType</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">precisionType</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint *<var class="pdparam">range</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint *<var class="pdparam">precision</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>shaderType</code></em></span></dt>
+<dd>
+<p>Specifies the type of shader to query. Must be either <code class="constant">GL_VERTEX_SHADER</code> or <code class="constant">GL_FRAGMENT_SHADER</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>precisionType</code></em></span></dt>
+<dd>
+<p>Specifies the numeric format to query, corresponding to a shader precision qualifier and variable type. Must be one of <code class="constant">GL_LOW_FLOAT</code>, <code class="constant">GL_MEDIUM_FLOAT</code>, <code class="constant">GL_HIGH_FLOAT</code>, <code class="constant">GL_LOW_INT</code>, <code class="constant">GL_MEDIUM_INT</code>, or <code class="constant">GL_HIGH_INT</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>range</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to the two-element array in which the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72191" class="mrow"><span id="id72195" class="mrow"><span><span class="mi" style="font-style: italic;">log</span></span><sub><span class="mn">2</span></sub></span></span> of the minimum and maximum representable magnitudes of the format are returned.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>precision</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to the location in which the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72225" class="mrow"><span id="id72230" class="mrow"><span><span class="mi" style="font-style: italic;">log</span></span><sub><span class="mn">2</span></sub></span></span> of the precision of the format is returned.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glGetShaderPrecisionFormat</code> returns range and precision limits for floating-point and integer shader variable formats with low, medium, and high precision qualifiers. When <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72266" class="mrow"><span class="mi" style="font-style: italic;">minRep</span></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72274" class="mrow"><span class="mi" style="font-style: italic;">maxRep</span></span> are the minimum and maximum representable values of the format, <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72284" class="mrow"><span id="id72288" class="mrow"><span class="mi" style="font-style: italic;">floor</span><span id="id72295" class="mo">﻿</span><span id="id72298L">(</span><span id="id72298M"><span id="id72304" class="mrow"><span><span class="mi" style="font-style: italic;">log</span></span><sub><span class="mn">2</span></sub><span id="id72317" class="mo">﻿</span><span id="id72320L">(</span><span id="id72320M"><span id="id72326" class="mrow"><span id="id72328L">|</span><span id="id72328M"><span id="id72335" class="mrow"><span class="mi" style="font-style: italic;">minRep</span></span></span><span id="id72328R">|</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72328M.offsetHeight;
+mrowStretch(id72328L,"ç","ç","ç","ç");
+mrowStretch(id72328R,"ç","ç","ç","ç");
+//]]>
+</script></span></span><span id="id72320R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72320M.offsetHeight;
+mrowStretch(id72320L,"æ","ç","ç","è");
+mrowStretch(id72320R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id72298R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72298M.offsetHeight;
+mrowStretch(id72298L,"æ","ç","ç","è");
+mrowStretch(id72298R,"ö","÷","÷","ø");
+//]]>
+</script></span></span> and <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72350" class="mrow"><span id="id72355" class="mrow"><span class="mi" style="font-style: italic;">floor</span><span id="id72362" class="mo">﻿</span><span id="id72365L">(</span><span id="id72365M"><span id="id72371" class="mrow"><span><span class="mi" style="font-style: italic;">log</span></span><sub><span class="mn">2</span></sub><span id="id72384" class="mo">﻿</span><span id="id72387L">(</span><span id="id72387M"><span id="id72393" class="mrow"><span id="id72395L">|</span><span id="id72395M"><span id="id72402" class="mrow"><span class="mi" style="font-style: italic;">maxRep</span></span></span><span id="id72395R">|</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72395M.offsetHeight;
+mrowStretch(id72395L,"ç","ç","ç","ç");
+mrowStretch(id72395R,"ç","ç","ç","ç");
+//]]>
+</script></span></span><span id="id72387R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72387M.offsetHeight;
+mrowStretch(id72387L,"æ","ç","ç","è");
+mrowStretch(id72387R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id72365R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72365M.offsetHeight;
+mrowStretch(id72365L,"æ","ç","ç","è");
+mrowStretch(id72365R,"ö","÷","÷","ø");
+//]]>
+</script></span></span> are returned in <em class="parameter"><code>range</code></em> as the first and second elements, respectively.</p>
+<p>If the smallest representable value greater than 1 is <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72426" class="mrow"><span id="id72430L">(</span><span id="id72430M"><span id="id72436" class="mrow"><span class="mn">1</span><span id="id72441" class="mo">+</span><span class="mn">∊</span></span></span><span id="id72430R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72430M.offsetHeight;
+mrowStretch(id72430L,"æ","ç","ç","è");
+mrowStretch(id72430R,"ö","÷","÷","ø");
+//]]>
+</script></span> then <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id72451" class="mrow"><span id="id72455" class="mrow"><span class="mi" style="font-style: italic;">floor</span><span id="id72462" class="mo">﻿</span><span id="id72466L">(</span><span id="id72466M"><span id="id72472" class="mrow"><span id="id72474" class="mo">−</span><span><span class="mi" style="font-style: italic;">log</span></span><sub><span class="mn">2</span></sub><span id="id72488" class="mo">﻿</span><span id="id72491L">(</span><span id="id72491M"><span id="id72497" class="mrow"><span class="mn">∊</span></span></span><span id="id72491R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72491M.offsetHeight;
+mrowStretch(id72491L,"æ","ç","ç","è");
+mrowStretch(id72491R,"ö","÷","÷","ø");
+//]]>
+</script></span></span><span id="id72466R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id72466M.offsetHeight;
+mrowStretch(id72466L,"æ","ç","ç","è");
+mrowStretch(id72466R,"ö","÷","÷","ø");
+//]]>
+</script></span></span> is returned in <em class="parameter"><code>precision</code></em>. An integer format will have an ∊ of 1, and thus will return 0. Floating-point formats will return values greater than 0.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>The minimum range and precision required for different formats is described in the <span class="emphasis"><em>OpenGL ES Shading Language Specification.</em></span></p>
+<p>If a high precision floating-point format is not supported for fragment shaders, calling <code class="function">glGetShaderPrecisionFormat</code> with arguments <code class="constant">GL_FRAGMENT_SHADER</code> and <code class="constant">GL_HIGH_FLOAT</code> will return 0 for both <em class="parameter"><code>range</code></em> and <em class="parameter"><code>precision</code></em>. Support for a high precision floating-point format is mandatory for vertex shaders.</p>
+<p>Shader compiler support is optional, and thus must be queried before use by calling <a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_SHADER_COMPILER</code>. <a class="citerefentry" href="glShaderSource.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glShaderSource</span></span></a>, <a class="citerefentry" href="glCompileShader.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCompileShader</span></span></a>, <code class="function">glGetShaderPrecisionFormat</code>, and <a class="citerefentry" href="glReleaseShaderCompiler.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glReleaseShaderCompiler</span></span></a> will each generate <code class="constant">GL_INVALID_OPERATION</code> on implementations that do not support a shader compiler. Such implementations instead offer the <a class="citerefentry" href="glShaderBinary.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glShaderBinary</span></span></a> alternative for supplying a pre-compiled shader binary.</p>
+<p>If an error is generated, no change is made to the contents of <em class="parameter"><code>range</code></em> or <em class="parameter"><code>precision</code></em>.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_OPERATION</code> is generated if a shader compiler is not supported.</p>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>shaderType</code></em> or <em class="parameter"><code>precisionType</code></em> is not an accepted value.</p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="associatedgets" shape="rect"></a>
+<h2>Associated Gets</h2>
+<p><a class="citerefentry" href="glGet.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glGet</span></span></a> with argument <code class="constant">GL_SHADER_COMPILER</code></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glCompileShader.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCompileShader</span></span></a>, <a class="citerefentry" href="glShaderSource.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glShaderSource</span></span></a></p>
+</div>
+<div class="refsect1" lang="en" xml:lang="en"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2008 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. <a class="ulink" href="http://opencontent.org/openpub/" shape="rect" target="_blank">http://opencontent.org/openpub/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

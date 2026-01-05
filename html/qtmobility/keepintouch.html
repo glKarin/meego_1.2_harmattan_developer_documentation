@@ -1,0 +1,388 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- keepintouch.qdoc -->
+<title>Qt Mobility 1.2: 'Keep in Touch' Example</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>QtMobility Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li><a href="../qt4/all-examples.html">Examples</a></li>
+<li>'Keep in Touch' Example</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<h1 class="title">'Keep in Touch' Example</h1>
+<!-- $$$keepintouch-description -->
+<div class="descr"><a id="details"></a>
+<p>Files:</p>
+<ul>
+<li><a href="keepintouch-addressfinder-cpp.html">keepintouch/addressfinder.cpp</a></li>
+<li><a href="keepintouch-addressfinder-h.html">keepintouch/addressfinder.h</a></li>
+<li><a href="keepintouch-main-cpp.html">keepintouch/main.cpp</a></li>
+<li><a href="keepintouch-keepintouch-pro.html">keepintouch/keepintouch.pro</a></li>
+</ul>
+<p>This example demonstrates using the QtMobility Messaging API to extract useful information from the messages stored by the system.</p>
+<p class="centerAlign"><img src="images/keepintouch-example.png" /></p>
+<p>The 'Keep in Touch' application locates people you have sent messages to in the past, but with whom you have not communicated recently. It defines a user-selected date range in the past, beginning a certain amount of time ago and finishing more recently. Any address that you sent a message to in this period is located. Any address that you sent a message to more recently than this period will not be displayed. So, now might be a good time to say hello to the people whose addresses are reported!</p>
+<p>We find addresses when the user clicks the Search button. First of all we find the dates that define the period that the user has selected.</p>
+<pre class="cpp">
+     <span class="type"><a href="../qt4/qdatetime.html">QDateTime</a></span> now(<span class="type"><a href="../qt4/qdatetime.html">QDateTime</a></span><span class="operator">::</span>currentDateTime());
+     <span class="type">bool</span> useExclusionPeriod(excludeCheckBox<span class="operator">-</span><span class="operator">&gt;</span>isChecked());
+
+     <span class="comment">// Determine the dates that demarcate the selected range</span>
+     <span class="type"><a href="../qt4/qdatetime.html">QDateTime</a></span> minimumDate(now);
+     <span class="keyword">switch</span> (includePeriod<span class="operator">-</span><span class="operator">&gt;</span>currentIndex()) {
+         <span class="keyword">case</span> <span class="number">0</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">12</span>); <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">1</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">9</span>); <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">2</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">6</span>); <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">3</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">3</span>); <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">4</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">1</span>); <span class="keyword">break</span>;
+         <span class="keyword">case</span> <span class="number">5</span>: minimumDate <span class="operator">=</span> minimumDate<span class="operator">.</span>addDays(<span class="operator">-</span><span class="number">7</span>); <span class="keyword">break</span>;
+         <span class="keyword">default</span>: <span class="keyword">break</span>;
+     }
+
+     <span class="type"><a href="../qt4/qdatetime.html">QDateTime</a></span> maximumDate(now);
+     <span class="keyword">if</span> (useExclusionPeriod) {
+         <span class="comment">// We have an exclusion period to apply</span>
+         <span class="keyword">switch</span> (excludePeriod<span class="operator">-</span><span class="operator">&gt;</span>currentIndex()) {
+             <span class="keyword">case</span> <span class="number">0</span>: maximumDate <span class="operator">=</span> maximumDate<span class="operator">.</span>addDays(<span class="operator">-</span><span class="number">7</span>); <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">1</span>: maximumDate <span class="operator">=</span> maximumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">1</span>); <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">2</span>: maximumDate <span class="operator">=</span> maximumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">3</span>); <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">3</span>: maximumDate <span class="operator">=</span> maximumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">6</span>); <span class="keyword">break</span>;
+             <span class="keyword">case</span> <span class="number">4</span>: maximumDate <span class="operator">=</span> maximumDate<span class="operator">.</span>addMonths(<span class="operator">-</span><span class="number">9</span>); <span class="keyword">break</span>;
+             <span class="keyword">default</span>: <span class="keyword">break</span>;
+         }
+     }
+</pre>
+<p>We create filter objects that will constrain our message search to the date range that the user has selected:</p>
+<pre class="cpp">
+     <span class="comment">// We will include addresses contacted following the minimum date</span>
+     <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span> includeFilter(<span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span><span class="operator">::</span>byTimeStamp(minimumDate<span class="operator">,</span> <span class="type"><a href="qmessagedatacomparator.html">QMessageDataComparator</a></span><span class="operator">::</span>GreaterThanEqual));
+     <span class="comment">// Windows mobile only sets a receptionTimeStamp for sent messsages</span>
+     includeFilter <span class="operator">|</span><span class="operator">=</span> <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span><span class="operator">::</span>byReceptionTimeStamp(minimumDate<span class="operator">,</span> <span class="type"><a href="qmessagedatacomparator.html">QMessageDataComparator</a></span><span class="operator">::</span>GreaterThanEqual);
+
+     <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span> excludeFilter;
+     <span class="keyword">if</span> (useExclusionPeriod) {
+         <span class="comment">// We will exclude addresses contacted following the maximum date</span>
+         excludeFilter <span class="operator">=</span> <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span><span class="operator">::</span>byTimeStamp(maximumDate<span class="operator">,</span> <span class="type"><a href="qmessagedatacomparator.html">QMessageDataComparator</a></span><span class="operator">::</span>GreaterThanEqual);
+         excludeFilter <span class="operator">|</span><span class="operator">=</span> <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span><span class="operator">::</span>byReceptionTimeStamp(maximumDate<span class="operator">,</span> <span class="type"><a href="qmessagedatacomparator.html">QMessageDataComparator</a></span><span class="operator">::</span>GreaterThanEqual);
+     }
+</pre>
+<p>Now we combine our filters to precisely specify the messages that we would like to inspect to perform our address search:</p>
+<pre class="cpp">
+     <span class="comment">// We only want to match messages that we sent</span>
+     <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span> sentFilter(<span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span><span class="operator">::</span>byStandardFolder(<span class="type"><a href="qmessage.html">QMessage</a></span><span class="operator">::</span>SentFolder));
+
+     <span class="comment">// Create the filter needed to locate messages to search for addresses to include</span>
+     <span class="keyword">if</span> (useExclusionPeriod) {
+         inclusionFilter <span class="operator">=</span> (sentFilter <span class="operator">&amp;</span> includeFilter <span class="operator">&amp;</span> <span class="operator">~</span>excludeFilter);
+     } <span class="keyword">else</span> {
+         inclusionFilter <span class="operator">=</span> (sentFilter <span class="operator">&amp;</span> includeFilter);
+     }
+</pre>
+<p>Now that we know what messages to search for, we use an instance of <a href="qmessageservice.html">QMessageService</a> to perform our first search:</p>
+<pre class="cpp">
+     <span class="keyword">if</span> (useExclusionPeriod) {
+         <span class="comment">// Create the filter needed to locate messages whose address we will exclude</span>
+         <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span> exclusionFilter;
+         exclusionFilter <span class="operator">=</span> (sentFilter <span class="operator">&amp;</span> excludeFilter);
+
+         <span class="comment">// Start the search for messages containing addresses to exclude</span>
+         service<span class="operator">.</span>queryMessages(exclusionFilter);
+     } <span class="keyword">else</span> {
+         <span class="comment">// Only search for messages containing addresses to include</span>
+         service<span class="operator">.</span>queryMessages(inclusionFilter);
+
+         <span class="comment">// Clear the inclusion filter to indicate that we have searched for it</span>
+         inclusionFilter <span class="operator">=</span> <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span>();
+     }
+</pre>
+<p>We could have queried the <a href="qmessagemanager.html">QMessageManager</a> instance directly using the <a href="qmessagemanager.html#queryMessages">queryMessages</a> function, but that would keep our UI thread busy, and we wouldn't be able to keep our UI functioning at the same time. Using the <a href="qmessageservice.html">QMessageService</a> interface allows us to process the search asynchronously.</p>
+<p>We receive the notification of matching messages by responding to the <a href="qmessageservice.html#messagesFound">QMessageService::messagesFound</a>() signal:</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>messagesFound(<span class="keyword">const</span> <span class="type"><a href="qmessageid.html#QMessageIdList-typedef">QMessageIdList</a></span> <span class="operator">&amp;</span>ids)
+ {
+     <span class="comment">// Add these IDs to the relevant set</span>
+     <span class="keyword">if</span> (<span class="operator">!</span>inclusionFilter<span class="operator">.</span>isEmpty()) {
+         exclusionMessages <span class="operator">&lt;</span><span class="operator">&lt;</span> ids;
+     } <span class="keyword">else</span> {
+         inclusionMessages <span class="operator">&lt;</span><span class="operator">&lt;</span> ids;
+     }
+ }
+</pre>
+<p>When the search is completed, the <a href="qmessageservice.html#stateChanged">QMessageService::stateChanged</a>() signal is emitted. If the user specified an exclusion period then we have to perform two searches, so when the first finishes our handler initiates the second; when the second finishes, we begin processing the results:</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>stateChanged(<span class="type"><a href="qmessageservice.html">QMessageService</a></span><span class="operator">::</span>State newState)
+ {
+     <span class="keyword">if</span> (searchAction<span class="operator">-</span><span class="operator">&gt;</span>isEnabled() <span class="operator">=</span><span class="operator">=</span> <span class="keyword">false</span>) {
+         <span class="keyword">if</span> (newState <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qmessageservice.html">QMessageService</a></span><span class="operator">::</span>FinishedState) {
+             <span class="keyword">if</span> (service<span class="operator">.</span>error() <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qmessagemanager.html">QMessageManager</a></span><span class="operator">::</span>NoError) {
+                 <span class="keyword">if</span> (<span class="operator">!</span>inclusionFilter<span class="operator">.</span>isEmpty()) {
+                     <span class="comment">// Now find the included messages</span>
+                     service<span class="operator">.</span>queryMessages(inclusionFilter);
+
+                     <span class="comment">// Clear the inclusion filter to indicate that we have searched for it</span>
+                     inclusionFilter <span class="operator">=</span> <span class="type"><a href="qmessagefilter.html">QMessageFilter</a></span>();
+                 } <span class="keyword">else</span> {
+                     <span class="comment">// We have found the exclusion and inclusion message sets</span>
+                     <span class="keyword">if</span> (<span class="operator">!</span>inclusionMessages<span class="operator">.</span>isEmpty()) {
+                         <span class="comment">// Begin processing the message sets</span>
+                         <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(continueSearch()));
+</pre>
+<p>The <tt>continueSearch</tt> function processes the results of our searches, one message at a time. Each address we sent a message to in the excluded time period is added to our exclusion list. For each address we sent a message to in our included time period, and which is not in the exclusion list, we create a set of the messages that we sent to that address.</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>continueSearch()
+ {
+     <span class="keyword">if</span> (<span class="operator">!</span>exclusionMessages<span class="operator">.</span>isEmpty()) {
+         <span class="comment">// Take the first message whose addreses we should exclude</span>
+         <span class="type"><a href="qmessageid.html">QMessageId</a></span> id(exclusionMessages<span class="operator">.</span>takeFirst());
+         <span class="keyword">const</span> <span class="type"><a href="qmessage.html">QMessage</a></span> message(id);
+
+         <span class="comment">// All recipient addresses are to be excluded</span>
+         foreach (<span class="keyword">const</span> <span class="type"><a href="qmessageaddress.html">QMessageAddress</a></span> <span class="operator">&amp;</span>address<span class="operator">,</span> message<span class="operator">.</span>to() <span class="operator">+</span> message<span class="operator">.</span>cc() <span class="operator">+</span> message<span class="operator">.</span>bcc()) {
+             excludedAddresses<span class="operator">.</span>insert(simpleAddress(address));
+         }
+     } <span class="keyword">else</span> <span class="keyword">if</span> (<span class="operator">!</span>inclusionMessages<span class="operator">.</span>isEmpty()) {
+         <span class="comment">// Take the first message to inspect for suitable addresses</span>
+         <span class="type"><a href="qmessageid.html">QMessageId</a></span> id(inclusionMessages<span class="operator">.</span>takeFirst());
+         <span class="keyword">const</span> <span class="type"><a href="qmessage.html">QMessage</a></span> message(id);
+
+         <span class="type"><a href="../qt4/qstring.html">QString</a></span> details;
+
+         <span class="comment">// For each recipient of this message</span>
+         foreach (<span class="keyword">const</span> <span class="type"><a href="qmessageaddress.html">QMessageAddress</a></span> <span class="operator">&amp;</span>address<span class="operator">,</span> message<span class="operator">.</span>to() <span class="operator">+</span> message<span class="operator">.</span>cc() <span class="operator">+</span> message<span class="operator">.</span>bcc()) {
+             <span class="type"><a href="../qt4/qstring.html">QString</a></span> addressOnly(simpleAddress(address));
+
+             <span class="comment">// Ignore recipients whose addresses we have added to the exclusion set</span>
+             <span class="keyword">if</span> (<span class="operator">!</span>excludedAddresses<span class="operator">.</span>contains(addressOnly)) {
+                 <span class="comment">// Link this message to this address</span>
+                 <span class="type"><a href="../qt4/qlist.html">QList</a></span><span class="operator">&lt;</span><span class="type"><a href="../qt4/qpair.html">QPair</a></span><span class="operator">&lt;</span><span class="type"><a href="../qt4/qstring.html">QString</a></span><span class="operator">,</span> <span class="type"><a href="qmessageid.html">QMessageId</a></span><span class="operator">&gt;</span> <span class="operator">&gt;</span> <span class="operator">&amp;</span>messageList(addressMessages<span class="operator">[</span>addressOnly<span class="operator">]</span>);
+                 <span class="keyword">if</span> (messageList<span class="operator">.</span>isEmpty()) {
+                     addressList<span class="operator">.</span>append(addressOnly);
+
+                     <span class="comment">// Add the recipient to our visible list of contacts to keep in touch with</span>
+ <span class="preprocessor">#ifdef USE_CONTACTS_COMBOBOX</span>
+                     contactList<span class="operator">-</span><span class="operator">&gt;</span>addItem(contactDisplayName(address)<span class="operator">,</span> addressOnly);
+ <span class="preprocessor">#else</span>
+                     <span class="type"><a href="../qt4/qlistwidgetitem.html">QListWidgetItem</a></span><span class="operator">*</span> newListWidgetItem <span class="operator">=</span> <span class="keyword">new</span> <span class="type"><a href="../qt4/qlistwidgetitem.html">QListWidgetItem</a></span>(contactDisplayName(address));
+                     newListWidgetItem<span class="operator">-</span><span class="operator">&gt;</span>setData(<span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>UserRole<span class="operator">,</span> addressOnly);
+                     contactList<span class="operator">-</span><span class="operator">&gt;</span>addItem(newListWidgetItem);
+ <span class="preprocessor">#endif</span>
+                 }
+
+                 <span class="keyword">if</span> (details<span class="operator">.</span>isEmpty()) {
+                     <span class="comment">// Determine the properties of the message</span>
+                     details <span class="operator">=</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span>(<span class="string">&quot;[%1] %2&quot;</span>)<span class="operator">.</span>arg(message<span class="operator">.</span>date()<span class="operator">.</span>toString(<span class="string">&quot;MMM d&quot;</span>))<span class="operator">.</span>arg(message<span class="operator">.</span>subject());
+                 }
+                 messageList<span class="operator">.</span>append(<a href="../qt4/qpair.html#qMakePair">qMakePair</a>(details<span class="operator">,</span> id));
+             }
+         }
+     }
+
+     <span class="keyword">if</span> (<span class="operator">!</span>exclusionMessages<span class="operator">.</span>isEmpty() <span class="operator">|</span><span class="operator">|</span> <span class="operator">!</span>inclusionMessages<span class="operator">.</span>isEmpty()) {
+         <span class="comment">// There are more messages to process</span>
+         <span class="type"><a href="../qt4/qtimer.html">QTimer</a></span><span class="operator">::</span>singleShot(<span class="number">0</span><span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(continueSearch()));
+     } <span class="keyword">else</span> {
+         <span class="comment">// We're finished our search</span>
+         setSearchActionEnabled(<span class="keyword">true</span>);
+ <span class="preprocessor">#ifndef USE_SEARCH_BUTTON</span>
+         tabChanged(<span class="number">1</span>);
+ <span class="preprocessor">#endif</span>
+
+ <span class="preprocessor">#ifdef USE_CONTACTS_COMBOBOX</span>
+         addressSelected(contactList<span class="operator">-</span><span class="operator">&gt;</span>currentIndex());
+ <span class="preprocessor">#else</span>
+         addressSelected(contactList<span class="operator">-</span><span class="operator">&gt;</span>currentRow());
+ <span class="preprocessor">#endif</span>
+     }
+ }
+</pre>
+<p>We will display the resulting list of contacts in our Contacts pane. If the system contains a contact definition that matches the address information we extracted, we will display the label for that contact - this matching process can be accomplished using the QtMobility Contacts API. If we can't find a matching contact, we fall back to using the raw address information for display:</p>
+<pre class="cpp">
+ <span class="type"><a href="../qt4/qstring.html">QString</a></span> contactDisplayName(<span class="keyword">const</span> <span class="type"><a href="qmessageaddress.html">QMessageAddress</a></span> <span class="operator">&amp;</span>address)
+ {
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> addressOnly(simpleAddress(address));
+
+     <span class="comment">// See if we can match this address to a contact</span>
+     <span class="type"><a href="qcontactdetailfilter.html">QContactDetailFilter</a></span> filter;
+     <span class="keyword">if</span> (address<span class="operator">.</span>type() <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qmessageaddress.html">QMessageAddress</a></span><span class="operator">::</span>Email) {
+         <span class="comment">// Match contacts on email address data</span>
+         filter<span class="operator">.</span>setDetailDefinitionName(<span class="type"><a href="qcontactemailaddress.html">QContactEmailAddress</a></span><span class="operator">::</span>DefinitionName<span class="operator">,</span> <span class="type"><a href="qcontactemailaddress.html">QContactEmailAddress</a></span><span class="operator">::</span>FieldEmailAddress);
+         filter<span class="operator">.</span>setValue(addressOnly);
+         filter<span class="operator">.</span>setMatchFlags(<span class="type"><a href="qcontactfilter.html">QContactFilter</a></span><span class="operator">::</span>MatchContains);
+     } <span class="keyword">else</span> <span class="keyword">if</span> (address<span class="operator">.</span>type() <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qmessageaddress.html">QMessageAddress</a></span><span class="operator">::</span>Phone) {
+         <span class="comment">// Match contacts on phone number data</span>
+         filter<span class="operator">.</span>setDetailDefinitionName(<span class="type"><a href="qcontactphonenumber.html">QContactPhoneNumber</a></span><span class="operator">::</span>DefinitionName<span class="operator">,</span> <span class="type"><a href="qcontactphonenumber.html">QContactPhoneNumber</a></span><span class="operator">::</span>FieldNumber);
+         filter<span class="operator">.</span>setValue(addressOnly);
+         filter<span class="operator">.</span>setMatchFlags(<span class="type"><a href="qcontactfilter.html">QContactFilter</a></span><span class="operator">::</span>MatchPhoneNumber);
+     }
+
+     <span class="type"><a href="qcontactmanager.html">QContactManager</a></span> manager;
+     foreach (<span class="keyword">const</span> <span class="type"><a href="qcontactid.html#QContactLocalId-typedef">QContactLocalId</a></span> <span class="operator">&amp;</span>contactId<span class="operator">,</span> manager<span class="operator">.</span>contactIds(filter)) {
+         <span class="comment">// Any match is acceptable</span>
+         <span class="keyword">const</span> <span class="type"><a href="qcontact.html">QContact</a></span> <span class="operator">&amp;</span>contact(manager<span class="operator">.</span>contact(contactId));
+         <span class="keyword">return</span> contact<span class="operator">.</span>displayLabel();
+     }
+
+     <span class="comment">// We couldn't match anything, so return the original address</span>
+     <span class="keyword">return</span> address<span class="operator">.</span>addressee();
+ }
+</pre>
+<p>If the user selects one of these contact addresses, we fill the Messages combo box with the list of messages that were previously sent to that contact:</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>addressSelected(<span class="type">int</span> index)
+ {
+     messageCombo<span class="operator">-</span><span class="operator">&gt;</span>clear();
+
+     <span class="keyword">if</span> (index <span class="operator">=</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>)
+         <span class="keyword">return</span>;
+
+ <span class="preprocessor">#ifdef USE_CONTACTS_COMBOBOX</span>
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> address <span class="operator">=</span> contactList<span class="operator">-</span><span class="operator">&gt;</span>itemData(index)<span class="operator">.</span>toString();
+ <span class="preprocessor">#else</span>
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> address <span class="operator">=</span> contactList<span class="operator">-</span><span class="operator">&gt;</span>item(index)<span class="operator">-</span><span class="operator">&gt;</span>data(<span class="type"><a href="../qt4/qt.html">Qt</a></span><span class="operator">::</span>UserRole)<span class="operator">.</span>toString();
+ <span class="preprocessor">#endif</span>
+
+     <span class="type"><a href="../qt4/qstring.html">QString</a></span> addressOnly(simpleAddress(address));
+
+     <span class="comment">// Add the subject of each message to this address to the message pane</span>
+     <span class="keyword">typedef</span> <span class="type"><a href="../qt4/qpair.html">QPair</a></span><span class="operator">&lt;</span><span class="type"><a href="../qt4/qstring.html">QString</a></span><span class="operator">,</span> <span class="type"><a href="qmessageid.html">QMessageId</a></span><span class="operator">&gt;</span> MessageDetails;
+     foreach (<span class="keyword">const</span> MessageDetails <span class="operator">&amp;</span>message<span class="operator">,</span> addressMessages<span class="operator">[</span>addressOnly<span class="operator">]</span>) {
+         messageCombo<span class="operator">-</span><span class="operator">&gt;</span>addItem(message<span class="operator">.</span>first);
+     }
+ }
+</pre>
+<p>When the user has selected a message, two further actions become possible. We can use the <a href="qmessageservice.html">QMessageService</a> facility to either view the message or to compose a new message to the recipient of the earlier message. To view the message we only need to invoke the <a href="qmessageservice.html#show">show</a> function for the relevant <a href="qmessageid.html">QMessageId</a>:</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>showMessage()
+ {
+     <span class="type">int</span> index <span class="operator">=</span> messageCombo<span class="operator">-</span><span class="operator">&gt;</span>currentIndex();
+     <span class="keyword">if</span> (index <span class="operator">!</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>) {
+         <span class="comment">// Find the address currently selected</span>
+         <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> <span class="operator">&amp;</span>selectedAddress(addressList<span class="operator">[</span>
+ <span class="preprocessor">#ifdef USE_CONTACTS_COMBOBOX</span>
+                 contactList<span class="operator">-</span><span class="operator">&gt;</span>currentIndex()
+ <span class="preprocessor">#else</span>
+                 contactList<span class="operator">-</span><span class="operator">&gt;</span>currentRow()
+ <span class="preprocessor">#endif</span>
+                 <span class="operator">]</span>);
+
+         <span class="comment">// Show the message selected</span>
+         <span class="type"><a href="qmessageid.html">QMessageId</a></span> <span class="operator">&amp;</span>messageId((addressMessages<span class="operator">[</span>selectedAddress<span class="operator">]</span>)<span class="operator">[</span>index<span class="operator">]</span><span class="operator">.</span>second);
+         service<span class="operator">.</span>show(messageId);
+     }
+ }
+</pre>
+<p>To compose a response, we will create a new message that forwards the existing message content to the same recipient, and requests that the system display a message composer prepared with the message content we have prepared:</p>
+<pre class="cpp">
+ <span class="type">void</span> AddressFinder<span class="operator">::</span>forwardMessage()
+ {
+     <span class="type">int</span> index <span class="operator">=</span> messageCombo<span class="operator">-</span><span class="operator">&gt;</span>currentIndex();
+     <span class="keyword">if</span> (index <span class="operator">!</span><span class="operator">=</span> <span class="operator">-</span><span class="number">1</span>) {
+         <span class="comment">// Find the address currently selected</span>
+         <span class="keyword">const</span> <span class="type"><a href="../qt4/qstring.html">QString</a></span> <span class="operator">&amp;</span>selectedAddress(addressList<span class="operator">[</span>
+ <span class="preprocessor">#ifdef USE_CONTACTS_COMBOBOX</span>
+                 contactList<span class="operator">-</span><span class="operator">&gt;</span>currentIndex()
+ <span class="preprocessor">#else</span>
+                 contactList<span class="operator">-</span><span class="operator">&gt;</span>currentRow()
+ <span class="preprocessor">#endif</span>
+                 <span class="operator">]</span>);
+
+         <span class="comment">// Find the selected message</span>
+         <span class="type"><a href="qmessageid.html">QMessageId</a></span> <span class="operator">&amp;</span>messageId((addressMessages<span class="operator">[</span>selectedAddress<span class="operator">]</span>)<span class="operator">[</span>index<span class="operator">]</span><span class="operator">.</span>second);
+         <span class="type"><a href="qmessage.html">QMessage</a></span> original(messageId);
+
+         <span class="comment">// Create a message which forwards the selected message to the same recipient</span>
+         <span class="type"><a href="qmessage.html">QMessage</a></span> fwd(original<span class="operator">.</span>createResponseMessage(<span class="type"><a href="qmessage.html">QMessage</a></span><span class="operator">::</span>Forward));
+         fwd<span class="operator">.</span>setTo(original<span class="operator">.</span>to());
+         service<span class="operator">.</span>compose(fwd);
+     }
+ }
+</pre></div>
+<!-- @@@keepintouch -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

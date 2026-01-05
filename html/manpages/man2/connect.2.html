@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of CONNECT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 0, 35], [0, 1, 1, 0, 0, 35], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>CONNECT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+connect - initiate a connection on a socket <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;</b>          /* See NOTES */
+<br /><b>#include &lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</b>
+
+<b>int connect(int </b><i>sockfd</i><b>, const struct sockaddr *</b><i>addr</i><b>,</b>
+<b>            socklen_t </b><i>addrlen</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>connect</b>() system call connects the socket referred to by the file descriptor <i>sockfd</i> to the address specified by <i>addr</i>. The <i>addrlen</i> argument specifies the size of <i>addr</i>. The format of the address in <i>addr</i> is determined by the address space of the socket <i>sockfd</i>; see <b><a href="../man2/socket.2.html">socket</a></b>(2) for further details.
+<p>If the socket <i>sockfd</i> is of type <b>SOCK_DGRAM</b> then <i>addr</i> is the address to which datagrams are sent by default, and the only address from which datagrams are received. If the socket is of type <b>SOCK_STREAM</b> or <b>SOCK_SEQPACKET</b>, this call attempts to make a connection to the socket that is bound to the address specified by <i>addr</i>.</p>
+<p>Generally, connection-based protocol sockets may successfully <b>connect</b>() only once; connectionless protocol sockets may use <b>connect</b>() multiple times to change their association. Connectionless sockets may dissolve the association by connecting to an address with the <i>sa_family</i> member of <i>sockaddr</i> set to <b>AF_UNSPEC</b> (supported on Linux since kernel 2.2). <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+If the connection or binding succeeds, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+The following are general socket errors only. There may be other domain-specific error codes.
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>For Unix domain sockets, which are identified by pathname: Write permission is denied on the socket file, or search permission is denied for one of the directories in the path prefix. (See also <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7).)</dd>
+<dt><b>EACCES</b>, <b>EPERM</b></dt>
+<dd>The user tried to connect to a broadcast address without having the socket broadcast flag enabled or the connection request failed because of a local firewall rule.</dd>
+<dt><b>EADDRINUSE</b></dt>
+<dd>Local address is already in use.</dd>
+<dt><b>EAFNOSUPPORT</b></dt>
+<dd>The passed address didn't have the correct address family in its <i>sa_family</i> field.</dd>
+<dt><b>EAGAIN</b></dt>
+<dd>No more free local ports or insufficient entries in the routing cache. For <b>AF_INET</b> see the description of <i>/proc/sys/net/ipv4/ip_local_port_range</i> <b><a href="../man7/ip.7.html">ip</a></b>(7) for information on how to increase the number of local ports.</dd>
+<dt><b>EALREADY</b></dt>
+<dd>The socket is nonblocking and a previous connection attempt has not yet been completed.</dd>
+<dt><b>EBADF</b></dt>
+<dd>The file descriptor is not a valid index in the descriptor table.</dd>
+<dt><b>ECONNREFUSED</b></dt>
+<dd>No-one listening on the remote address.</dd>
+<dt><b>EFAULT</b></dt>
+<dd>The socket structure address is outside the user's address space.</dd>
+<dt><b>EINPROGRESS</b></dt>
+<dd>The socket is nonblocking and the connection cannot be completed immediately. It is possible to <b><a href="../man2/select.2.html">select</a></b>(2) or <b><a href="../man2/poll.2.html">poll</a></b>(2) for completion by selecting the socket for writing. After <b><a href="../man2/select.2.html">select</a></b>(2) indicates writability, use <b><a href="../man2/getsockopt.2.html">getsockopt</a></b>(2) to read the <b>SO_ERROR</b> option at level <b>SOL_SOCKET</b> to determine whether <b>connect</b>() completed successfully (<b>SO_ERROR</b> is zero) or unsuccessfully (<b>SO_ERROR</b> is one of the usual error codes listed here, explaining the reason for the failure).</dd>
+<dt><b>EINTR</b></dt>
+<dd>The system call was interrupted by a signal that was caught; see <b><a href="../man7/signal.7.html">signal</a></b>(7).</dd>
+<dt><b>EISCONN</b></dt>
+<dd>The socket is already connected.</dd>
+<dt><b>ENETUNREACH</b></dt>
+<dd>Network is unreachable.</dd>
+<dt><b>ENOTSOCK</b></dt>
+<dd>The file descriptor is not associated with a socket.</dd>
+<dt><b>ETIMEDOUT</b></dt>
+<dd>Timeout while attempting connection. The server may be too busy to accept new connections. Note that for IP sockets the timeout may be very long when syncookies are enabled on the server.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.4BSD, (the <b>connect</b>() function first appeared in 4.2BSD), POSIX.1-2001. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+POSIX.1-2001 does not require the inclusion of <i>&lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;</i>, and this header file is not required on Linux. However, some historical (BSD) implementations required this header file, and portable applications are probably wise to include it.
+<p>The third argument of <b>connect</b>() is in reality an <i>int</i> (and this is what 4.x BSD and libc4 and libc5 have). Some POSIX confusion resulted in the present <i>socklen_t</i>, also used by glibc. See also <b><a href="../man2/accept.2.html">accept</a></b>(2). <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+An example of the use of <b>connect</b>() is shown in <b><a href="../man3/getaddrinfo.3.html">getaddrinfo</a></b>(3). <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/accept.2.html">accept</a></b>(2), <b><a href="../man2/bind.2.html">bind</a></b>(2), <b><a href="../man2/getsockname.2.html">getsockname</a></b>(2), <b><a href="../man2/listen.2.html">listen</a></b>(2), <b><a href="../man2/socket.2.html">socket</a></b>(2), <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

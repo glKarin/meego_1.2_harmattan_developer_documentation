@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SETVBUF</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 14, 53], [0, 1, 1, 1, 14, 53], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SETVBUF</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+setbuf, setbuffer, setlinebuf, setvbuf - stream buffering operations <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;</b>
+
+<b>void setbuf(FILE *</b><i>stream</i><b>, char *</b><i>buf</i><b>);</b>
+
+<b>void setbuffer(FILE *</b><i>stream</i><b>, char *</b><i>buf</i><b>, size_t </b><i>size</i><b>);</b>
+
+<b>void setlinebuf(FILE *</b><i>stream</i><b>);</b>
+
+<b>int setvbuf(FILE *</b><i>stream</i><b>, char *</b><i>buf</i><b>, int </b><i>mode</i><b>, size_t </b><i>size</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>setbuffer</b>(), <b>setlinebuf</b>(): _BSD_SOURCE <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The three types of buffering available are unbuffered, block buffered, and line buffered. When an output stream is unbuffered, information appears on the destination file or terminal as soon as written; when it is block buffered many characters are saved up and written as a block; when it is line buffered characters are saved up until a newline is output or input is read from any stream attached to a terminal device (typically <i>stdin</i>). The function <b><a href="../man3/fflush.3.html">fflush</a></b>(3) may be used to force the block out early. (See <b><a href="../man3/fclose.3.html">fclose</a></b>(3).) Normally all files are block buffered. When the first I/O operation occurs on a file, <b><a href="../man3/malloc.3.html">malloc</a></b>(3) is called, and a buffer is obtained. If a stream refers to a terminal (as <i>stdout</i> normally does) it is line buffered. The standard error stream <i>stderr</i> is always unbuffered by default.
+<p>The <b>setvbuf</b>() function may be used on any open stream to change its buffer. The <i>mode</i> argument must be one of the following three macros:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>_IONBF</b></dt>
+<dd>unbuffered</dd>
+<dt><b>_IOLBF</b></dt>
+<dd>line buffered</dd>
+<dt><b>_IOFBF</b></dt>
+<dd>fully buffered</dd>
+</dl>
+</dd>
+</dl>
+<p>Except for unbuffered files, the <i>buf</i> argument should point to a buffer at least <i>size</i> bytes long; this buffer will be used instead of the current buffer. If the argument <i>buf</i> is NULL, only the mode is affected; a new buffer will be allocated on the next read or write operation. The <b>setvbuf</b>() function may only be used after opening a stream and before any other operations have been performed on it.</p>
+<p>The other three calls are, in effect, simply aliases for calls to <b>setvbuf</b>(). The <b>setbuf</b>() function is exactly equivalent to the call</p>
+<p>setvbuf(stream, buf, buf ? _IOFBF : _IONBF, BUFSIZ);</p>
+<p>The <b>setbuffer</b>() function is the same, except that the size of the buffer is up to the caller, rather than being determined by the default <b>BUFSIZ</b>. The <b>setlinebuf</b>() function is exactly equivalent to the call:</p>
+<p>setvbuf(stream, (char *) NULL, _IOLBF, 0); <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+The function <b>setvbuf</b>() returns 0 on success. It returns nonzero on failure (<i>mode</i> is invalid or the request cannot be honored). It may set <i>errno</i> on failure.
+<p>The other functions do not return a value. <a id="lbAF">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+The <b>setbuf</b>() and <b>setvbuf</b>() functions conform to C89 and C99. <a id="lbAG">&nbsp;</a>
+<h2>BUGS</h2>
+The <b>setbuffer</b>() and <b>setlinebuf</b>() functions are not portable to versions of BSD before 4.2BSD, and are available under Linux since libc 4.5.21. On 4.2BSD and 4.3BSD systems, <b>setbuf</b>() always uses a suboptimal buffer size and should be avoided.
+<p>You must make sure that the space that <i>buf</i> points to still exists by the time <i>stream</i> is closed, which also happens at program termination. For example, the following is invalid:</p>
+<pre>
+
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+
+int
+main(void)
+{
+    char buf[BUFSIZ];
+    setbuf(stdin, buf);
+    printf(&quot;Hello, world!\n&quot;);
+    return 0;
+}
+</pre>
+<a id="lbAH">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/fclose.3.html">fclose</a></b>(3), <b><a href="../man3/fflush.3.html">fflush</a></b>(3), <b><a href="../man3/fopen.3.html">fopen</a></b>(3), <b><a href="../man3/fread.3.html">fread</a></b>(3), <b><a href="../man3/malloc.3.html">malloc</a></b>(3), <b><a href="../man3/printf.3.html">printf</a></b>(3), <b><a href="../man3/puts.3.html">puts</a></b>(3) <a id="lbAI">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">CONFORMING TO</a></dt>
+<dt><a href="#lbAG">BUGS</a></dt>
+<dt><a href="#lbAH">SEE ALSO</a></dt>
+<dt><a href="#lbAI">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

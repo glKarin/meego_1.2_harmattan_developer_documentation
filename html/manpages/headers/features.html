@@ -1,0 +1,456 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>features.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-1993,1995-2006,2007,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _FEATURES_H</strong></font>
+<font color="#0000FF"><strong>#define    _FEATURES_H     1</strong></font>
+
+<font color="#444444">/* These are defined by the user (or the compiler)
+   to specify the desired environment:
+
+   __STRICT_ANSI__      ISO Standard C.
+   _ISOC99_SOURCE       Extensions to ISO C89 from ISO C99.
+   _POSIX_SOURCE        IEEE Std 1003.1.
+   _POSIX_C_SOURCE      If ==1, like _POSIX_SOURCE; if &gt;=2 add IEEE Std 1003.2;
+                        if &gt;=199309L, add IEEE Std 1003.1b-1993;
+                        if &gt;=199506L, add IEEE Std 1003.1c-1995;
+                        if &gt;=200112L, all of IEEE 1003.1-2004
+                        if &gt;=200809L, all of IEEE 1003.1-2008
+   _XOPEN_SOURCE        Includes POSIX and XPG things.  Set to 500 if
+                        Single Unix conformance is wanted, to 600 for the
+                        sixth revision, to 700 for the seventh revision.
+   _XOPEN_SOURCE_EXTENDED XPG things and X/Open Unix extensions.
+   _LARGEFILE_SOURCE    Some more functions for correct standard I/O.
+   _LARGEFILE64_SOURCE  Additional functionality from LFS for large files.
+   _FILE_OFFSET_BITS=N  Select default filesystem interface.
+   _BSD_SOURCE          ISO C, POSIX, and 4.3BSD things.
+   _SVID_SOURCE         ISO C, POSIX, and SVID things.
+   _ATFILE_SOURCE       Additional *at interfaces.
+   _GNU_SOURCE          All of the above, plus GNU extensions.
+   _REENTRANT           Select additionally reentrant object.
+   _THREAD_SAFE         Same as _REENTRANT, often used by other systems.
+   _FORTIFY_SOURCE      If set to numeric value &gt; 0 additional security
+                        measures are defined, according to level.
+
+   The `-ansi' switch to the GNU C compiler defines __STRICT_ANSI__.
+   If none of these are defined, the default is to have _SVID_SOURCE,
+   _BSD_SOURCE, and _POSIX_SOURCE set to one and _POSIX_C_SOURCE set to
+   200112L.  If more than one of these are defined, they accumulate.
+   For example __STRICT_ANSI__, _POSIX_SOURCE and _POSIX_C_SOURCE
+   together give you ISO C, 1003.1, and 1003.2, but nothing else.
+
+   These are defined by this file and are used by the
+   header files to decide what to declare or define:
+
+   __USE_ISOC99         Define ISO C99 things.
+   __USE_ISOC95         Define ISO C90 AMD1 (C95) things.
+   __USE_POSIX          Define IEEE Std 1003.1 things.
+   __USE_POSIX2         Define IEEE Std 1003.2 things.
+   __USE_POSIX199309    Define IEEE Std 1003.1, and .1b things.
+   __USE_POSIX199506    Define IEEE Std 1003.1, .1b, .1c and .1i things.
+   __USE_XOPEN          Define XPG things.
+   __USE_XOPEN_EXTENDED Define X/Open Unix things.
+   __USE_UNIX98         Define Single Unix V2 things.
+   __USE_XOPEN2K        Define XPG6 things.
+   __USE_XOPEN2K8       Define XPG7 things.
+   __USE_LARGEFILE      Define correct standard I/O things.
+   __USE_LARGEFILE64    Define LFS things with separate names.
+   __USE_FILE_OFFSET64  Define 64bit interface as default.
+   __USE_BSD            Define 4.3BSD things.
+   __USE_SVID           Define SVID things.
+   __USE_MISC           Define things common to BSD and System V Unix.
+   __USE_ATFILE         Define *at interfaces and AT_* constants for them.
+   __USE_GNU            Define GNU extensions.
+   __USE_REENTRANT      Define reentrant/thread-safe *_r functions.
+   __USE_FORTIFY_LEVEL  Additional security measures used, according to level.
+   __FAVOR_BSD          Favor 4.3BSD things in cases of conflict.
+
+   The macros `__GNU_LIBRARY__', `__GLIBC__', and `__GLIBC_MINOR__' are
+   defined by this file unconditionally.  `__GNU_LIBRARY__' is provided
+   only for compatibility.  All new code should use the other symbols
+   to test for features.
+
+   All macros listed above as possibly being defined by this file are
+   explicitly undefined if they are not explicitly defined.
+   Feature-test macros that are not defined by the user or compiler
+   but are implied by the other feature-test macros defined (or by the
+   lack of any definitions) are defined by the file.  */</font>
+
+
+<font color="#444444">/* Undefine everything, so we get a clean slate.  */</font>
+<font color="#0000FF"><strong>#undef     __USE_ISOC99</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_ISOC95</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_POSIX</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_POSIX2</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_POSIX199309</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_POSIX199506</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_XOPEN_EXTENDED</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_UNIX98</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_XOPEN2K8</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_LARGEFILE</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_LARGEFILE64</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_FILE_OFFSET64</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_BSD</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_SVID</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_MISC</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_ATFILE</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_REENTRANT</strong></font>
+<font color="#0000FF"><strong>#undef     __USE_FORTIFY_LEVEL</strong></font>
+<font color="#0000FF"><strong>#undef     __FAVOR_BSD</strong></font>
+<font color="#0000FF"><strong>#undef     __KERNEL_STRICT_NAMES</strong></font>
+
+<font color="#444444">/* Suppress kernel-name space pollution unless user expressedly asks
+   for it.  */</font>
+<font color="#0000FF"><strong>#ifndef _LOOSE_KERNEL_NAMES</strong></font>
+<font color="#0000FF"><strong># define __KERNEL_STRICT_NAMES</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Always use ISO C things.  */</font>
+<font color="#0000FF"><strong>#define    __USE_ANSI      1</strong></font>
+
+<font color="#444444">/* Convenience macros to test the versions of glibc and gcc.
+   Use them like this:
+   #if __GNUC_PREREQ (2,8)
+   ... code requiring gcc 2.8 or later ...
+   #endif
+   Note - they won't work for gcc1 or glibc1, since the _MINOR macros
+   were not defined then.  */</font>
+<font color="#0000FF"><strong>#if defined __GNUC__ &amp;&amp; defined __GNUC_MINOR__</strong></font>
+<font color="#0000FF"><strong># define __GNUC_PREREQ(maj, min) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__GNUC__</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">16</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#2040A0">__GNUC_MINOR__</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">maj</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">16</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#2040A0">min</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define __GNUC_PREREQ(maj, min) 0</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* If _BSD_SOURCE was defined by the user, favor BSD over POSIX.  */</font>
+<font color="#0000FF"><strong>#if defined _BSD_SOURCE &amp;&amp; \</strong></font>
+    <font color="#4444FF">!</font><font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_SOURCE</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_C_SOURCE</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> \
+      <font color="#2040A0">defined</font> <font color="#2040A0">_XOPEN_SOURCE</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">_XOPEN_SOURCE_EXTENDED</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> \
+      <font color="#2040A0">defined</font> <font color="#2040A0">_GNU_SOURCE</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">_SVID_SOURCE</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __FAVOR_BSD       1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* If _GNU_SOURCE was defined by the user, turn on all the other features.  */</font>
+<font color="#0000FF"><strong>#ifdef _GNU_SOURCE</strong></font>
+<font color="#0000FF"><strong># undef  _ISOC99_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _ISOC99_SOURCE    1</strong></font>
+<font color="#0000FF"><strong># undef  _POSIX_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _POSIX_SOURCE     1</strong></font>
+<font color="#0000FF"><strong># undef  _POSIX_C_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _POSIX_C_SOURCE   200809L</strong></font>
+<font color="#0000FF"><strong># undef  _XOPEN_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_SOURCE     700</strong></font>
+<font color="#0000FF"><strong># undef  _XOPEN_SOURCE_EXTENDED</strong></font>
+<font color="#0000FF"><strong># define _XOPEN_SOURCE_EXTENDED    1</strong></font>
+<font color="#0000FF"><strong># undef     _LARGEFILE64_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _LARGEFILE64_SOURCE       1</strong></font>
+<font color="#0000FF"><strong># undef  _BSD_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _BSD_SOURCE       1</strong></font>
+<font color="#0000FF"><strong># undef  _SVID_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _SVID_SOURCE      1</strong></font>
+<font color="#0000FF"><strong># undef  _ATFILE_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _ATFILE_SOURCE    1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* If nothing (other than _GNU_SOURCE) is defined,
+   define _BSD_SOURCE and _SVID_SOURCE.  */</font>
+<font color="#0000FF"><strong>#if (!defined __STRICT_ANSI__ &amp;&amp; !defined _ISOC99_SOURCE &amp;&amp; \</strong></font>
+     <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_SOURCE</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_C_SOURCE</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> \
+     <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_XOPEN_SOURCE</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_XOPEN_SOURCE_EXTENDED</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> \
+     <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_BSD_SOURCE</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_SVID_SOURCE</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define _BSD_SOURCE       1</strong></font>
+<font color="#0000FF"><strong># define _SVID_SOURCE      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* This is to enable the ISO C99 extension.  Also recognize the old macro
+   which was used prior to the standard acceptance.  This macro will
+   eventually go away and the features enabled by default once the ISO C99
+   standard is widely adopted.  */</font>
+<font color="#0000FF"><strong>#if (defined _ISOC99_SOURCE || defined _ISOC9X_SOURCE \</strong></font>
+     <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#FF0000">199901L</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __USE_ISOC99      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* This is to enable the ISO C90 Amendment 1:1995 extension.  */</font>
+<font color="#0000FF"><strong>#if (defined _ISOC99_SOURCE || defined _ISOC9X_SOURCE \</strong></font>
+     <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#FF0000">199409L</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __USE_ISOC95      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* If none of the ANSI/POSIX macros are defined, use POSIX.1 and POSIX.2
+   (and IEEE Std 1003.1b-1993 unless _XOPEN_SOURCE is defined).  */</font>
+<font color="#0000FF"><strong>#if ((!defined __STRICT_ANSI__ || (_XOPEN_SOURCE - 0) &gt;= 500) &amp;&amp; \</strong></font>
+     <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_SOURCE</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">_POSIX_C_SOURCE</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define _POSIX_SOURCE     1</strong></font>
+<font color="#0000FF"><strong># if defined _XOPEN_SOURCE &amp;&amp; (_XOPEN_SOURCE - 0) &lt; 500</strong></font>
+<font color="#0000FF"><strong>#  define _POSIX_C_SOURCE  2</strong></font>
+<font color="#0000FF"><strong># elif defined _XOPEN_SOURCE &amp;&amp; (_XOPEN_SOURCE - 0) &lt; 600</strong></font>
+<font color="#0000FF"><strong>#  define _POSIX_C_SOURCE  199506L</strong></font>
+<font color="#0000FF"><strong># elif defined _XOPEN_SOURCE &amp;&amp; (_XOPEN_SOURCE - 0) &lt; 700</strong></font>
+<font color="#0000FF"><strong>#  define _POSIX_C_SOURCE  200112L</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define _POSIX_C_SOURCE  200809L</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># define __USE_POSIX_IMPLICITLY    1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _POSIX_SOURCE || _POSIX_C_SOURCE &gt;= 1 || defined _XOPEN_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_POSIX       1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _POSIX_C_SOURCE &amp;&amp; _POSIX_C_SOURCE &gt;= 2 || defined _XOPEN_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_POSIX2      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if (_POSIX_C_SOURCE - 0) &gt;= 199309L</strong></font>
+<font color="#0000FF"><strong># define __USE_POSIX199309 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if (_POSIX_C_SOURCE - 0) &gt;= 199506L</strong></font>
+<font color="#0000FF"><strong># define __USE_POSIX199506 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if (_POSIX_C_SOURCE - 0) &gt;= 200112L</strong></font>
+<font color="#0000FF"><strong># define __USE_XOPEN2K             1</strong></font>
+<font color="#0000FF"><strong># undef __USE_ISOC99</strong></font>
+<font color="#0000FF"><strong># define __USE_ISOC99              1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if (_POSIX_C_SOURCE - 0) &gt;= 200809L</strong></font>
+<font color="#0000FF"><strong># define __USE_XOPEN2K8            1</strong></font>
+<font color="#0000FF"><strong># undef  _ATFILE_SOURCE</strong></font>
+<font color="#0000FF"><strong># define _ATFILE_SOURCE    1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _XOPEN_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_XOPEN       1</strong></font>
+<font color="#0000FF"><strong># if (_XOPEN_SOURCE - 0) &gt;= 500</strong></font>
+<font color="#0000FF"><strong>#  define __USE_XOPEN_EXTENDED     1</strong></font>
+<font color="#0000FF"><strong>#  define __USE_UNIX98     1</strong></font>
+<font color="#0000FF"><strong>#  undef _LARGEFILE_SOURCE</strong></font>
+<font color="#0000FF"><strong>#  define _LARGEFILE_SOURCE        1</strong></font>
+<font color="#0000FF"><strong>#  if (_XOPEN_SOURCE - 0) &gt;= 600</strong></font>
+<font color="#0000FF"><strong>#   if (_XOPEN_SOURCE - 0) &gt;= 700</strong></font>
+<font color="#0000FF"><strong>#    define __USE_XOPEN2K8 1</strong></font>
+<font color="#0000FF"><strong>#   endif</strong></font>
+<font color="#0000FF"><strong>#   define __USE_XOPEN2K   1</strong></font>
+<font color="#0000FF"><strong>#   undef __USE_ISOC99</strong></font>
+<font color="#0000FF"><strong>#   define __USE_ISOC99            1</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef _XOPEN_SOURCE_EXTENDED</strong></font>
+<font color="#0000FF"><strong>#   define __USE_XOPEN_EXTENDED    1</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef _LARGEFILE_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_LARGEFILE   1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef _LARGEFILE64_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_LARGEFILE64 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _FILE_OFFSET_BITS &amp;&amp; _FILE_OFFSET_BITS == 64</strong></font>
+<font color="#0000FF"><strong># define __USE_FILE_OFFSET64       1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _BSD_SOURCE || defined _SVID_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_MISC        1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _BSD_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_BSD 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _SVID_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_SVID        1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _ATFILE_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_ATFILE      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     _GNU_SOURCE</strong></font>
+<font color="#0000FF"><strong># define __USE_GNU 1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _REENTRANT || defined _THREAD_SAFE</strong></font>
+<font color="#0000FF"><strong># define __USE_REENTRANT   1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined _FORTIFY_SOURCE &amp;&amp; _FORTIFY_SOURCE &gt; 0 \</strong></font>
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__GNUC_PREREQ</font> <font color="#4444FF">(</font><font color="#FF0000">4</font>, <font color="#FF0000">1</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__OPTIMIZE__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__OPTIMIZE__</font> <font color="#4444FF">&gt;</font> <font color="#FF0000">0</font>
+<font color="#0000FF"><strong># if _FORTIFY_SOURCE &gt; 1</strong></font>
+<font color="#0000FF"><strong>#  define __USE_FORTIFY_LEVEL 2</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define __USE_FORTIFY_LEVEL 1</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define __USE_FORTIFY_LEVEL 0</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Define __STDC_IEC_559__ and other similar macros.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/predefs.h&gt;</font></strong></font>
+
+<font color="#444444">/* wchar_t uses ISO 10646-1 (2nd ed., published 2000-09-15) / Unicode 3.1.  */</font>
+<font color="#0000FF"><strong>#define __STDC_ISO_10646__         200009L</strong></font>
+
+<font color="#444444">/* This macro indicates that the installed library is the GNU C Library.
+   For historic reasons the value now is 6 and this will stay from now
+   on.  The use of this variable is deprecated.  Use __GLIBC__ and
+   __GLIBC_MINOR__ now (see below) when you want to test for a specific
+   GNU C library version and use the values in &lt;gnu/lib-names.h&gt; to get
+   the sonames of the shared libraries.  */</font>
+<font color="#0000FF"><strong>#undef  __GNU_LIBRARY__</strong></font>
+<font color="#0000FF"><strong>#define __GNU_LIBRARY__ 6</strong></font>
+
+<font color="#444444">/* Major and minor version number of the GNU C library package.  Use
+   these macros to test for features in specific releases.  */</font>
+<font color="#0000FF"><strong>#define    __GLIBC__       2</strong></font>
+<font color="#0000FF"><strong>#define    __GLIBC_MINOR__ 10</strong></font>
+
+<font color="#0000FF"><strong>#define __GLIBC_PREREQ(maj, min) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__GLIBC__</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">16</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#2040A0">__GLIBC_MINOR__</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">maj</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">16</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#2040A0">min</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Decide whether a compiler supports the long long datatypes.  */</font>
+<font color="#0000FF"><strong>#if defined __GNUC__ \</strong></font>
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__PGI</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__i386__</font> <font color="#4444FF">)</font> \
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__INTEL_COMPILER</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__i386__</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__ia64__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> \
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">__STDC_VERSION__</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <font color="#FF0000">199901L</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define __GLIBC_HAVE_LONG_LONG    1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* This is here only because every header file already includes this one.  */</font>
+<font color="#0000FF"><strong>#ifndef __ASSEMBLER__</strong></font>
+<font color="#0000FF"><strong># ifndef _SYS_CDEFS_H</strong></font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;sys/cdefs.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* If we don't have __REDIRECT, prototypes will be missing if
+   __USE_FILE_OFFSET64 but not __USE_LARGEFILE[64]. */</font>
+<font color="#0000FF"><strong># if defined __USE_FILE_OFFSET64 &amp;&amp; !defined __REDIRECT</strong></font>
+<font color="#0000FF"><strong>#  define __USE_LARGEFILE  1</strong></font>
+<font color="#0000FF"><strong>#  define __USE_LARGEFILE64        1</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* !ASSEMBLER */</font></strong></font>
+
+<font color="#444444">/* Decide whether we can define 'extern inline' functions in headers.  */</font>
+<font color="#0000FF"><strong>#if __GNUC_PREREQ (2, 7) &amp;&amp; defined __OPTIMIZE__ \</strong></font>
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__OPTIMIZE_SIZE__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__NO_INLINE__</font> \
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__extern_inline</font>
+<font color="#0000FF"><strong># define __USE_EXTERN_INLINES      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* There are some functions that must be declared 'extern inline' even with
+   -Os when building LIBC, or they'll end up undefined.  */</font>
+<font color="#0000FF"><strong>#if __GNUC_PREREQ (2, 7) &amp;&amp; defined __OPTIMIZE__ \</strong></font>
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">_LIBC</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__OPTIMIZE_SIZE__</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__NO_INLINE__</font> \
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#2040A0">defined</font> <font color="#2040A0">__extern_inline</font>
+<font color="#0000FF"><strong># define __USE_EXTERN_INLINES_IN_LIBC      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* This is here only because every header file already includes this one.
+   Get the definitions of all the appropriate `__stub_FUNCTION' symbols.
+   &lt;gnu/stubs.h&gt; contains `#define __stub_FUNCTION' when FUNCTION is a stub
+   that will always return failure (and set errno to ENOSYS).  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;gnu/stubs.h&gt;</font></strong></font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* features.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

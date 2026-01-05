@@ -1,0 +1,995 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>stdio.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Define ISO C stdio on top of C++ iostreams.
+   Copyright (C) 1991, 1994-2007, 2008, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.19 Input/output     &lt;stdio.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _STDIO_H</strong></font>
+
+<font color="#0000FF"><strong>#if !defined __need_FILE &amp;&amp; !defined __need___FILE</strong></font>
+<font color="#0000FF"><strong># define _STDIO_H  1</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong># define __need_size_t</strong></font>
+<font color="#0000FF"><strong># define __need_NULL</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># define __need_FILE</strong></font>
+<font color="#0000FF"><strong># define __need___FILE</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Don't need FILE.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if !defined __FILE_defined &amp;&amp; defined __need_FILE</strong></font>
+
+<font color="#444444">/* Define outside of namespace so the C++ is happy.  */</font>
+<strong>struct</strong> <font color="#2040A0">_IO_FILE</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* The opaque type of streams.  This is the definition used elsewhere.  */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">_IO_FILE</font> <font color="#2040A0">FILE</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#if defined __USE_LARGEFILE64 || defined __USE_SVID || defined __USE_POSIX \</strong></font>
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_BSD</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_ISOC99</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN</font> \
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_POSIX2</font>
+<font color="#2040A0">__USING_NAMESPACE_STD</font><font color="#4444FF">(</font><font color="#2040A0">FILE</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong># define __FILE_defined    1</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* FILE not defined.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need_FILE</strong></font>
+
+
+<font color="#0000FF"><strong>#if !defined ____FILE_defined &amp;&amp; defined __need___FILE</strong></font>
+
+<font color="#444444">/* The opaque type of streams.  This is the definition used elsewhere.  */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">_IO_FILE</font> <font color="#2040A0">__FILE</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># define ____FILE_defined  1</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* __FILE not defined.  */</font></strong></font>
+<font color="#0000FF"><strong>#undef     __need___FILE</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     _STDIO_H</strong></font>
+<font color="#0000FF"><strong>#define _STDIO_USES_IOSTREAM</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;libio.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># ifdef __GNUC__</strong></font>
+<font color="#0000FF"><strong>#  ifndef _VA_LIST_DEFINED</strong></font>
+<strong>typedef</strong> <font color="#2040A0">_G_va_list</font> <font color="#2040A0">va_list</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define _VA_LIST_DEFINED</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;stdarg.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The type of the second argument to `fgetpos' and `fsetpos'.  */</font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>typedef</strong> <font color="#2040A0">_G_fpos_t</font> <font color="#2040A0">fpos_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>typedef</strong> <font color="#2040A0">_G_fpos64_t</font> <font color="#2040A0">fpos_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>typedef</strong> <font color="#2040A0">_G_fpos64_t</font> <font color="#2040A0">fpos64_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The possibilities for the third argument to `setvbuf'.  */</font>
+<font color="#0000FF"><strong>#define _IOFBF 0   <font color="#444444">  /* Fully buffered.  */</font></strong></font>
+<font color="#0000FF"><strong>#define _IOLBF 1   <font color="#444444">  /* Line buffered.  */</font></strong></font>
+<font color="#0000FF"><strong>#define _IONBF 2   <font color="#444444">  /* No buffering.  */</font></strong></font>
+
+
+<font color="#444444">/* Default buffer size.  */</font>
+<font color="#0000FF"><strong>#ifndef BUFSIZ</strong></font>
+<font color="#0000FF"><strong># define BUFSIZ _IO_BUFSIZ</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* End of file character.
+   Some things throughout the library rely on this being -1.  */</font>
+<font color="#0000FF"><strong>#ifndef EOF</strong></font>
+<font color="#0000FF"><strong># define EOF (-1)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* The possibilities for the third argument to `fseek'.
+   These values should not be changed.  */</font>
+<font color="#0000FF"><strong>#define SEEK_SET   0<font color="#444444"> /* Seek from beginning of file.  */</font></strong></font>
+<font color="#0000FF"><strong>#define SEEK_CUR   1<font color="#444444"> /* Seek from current position.  */</font></strong></font>
+<font color="#0000FF"><strong>#define SEEK_END   2<font color="#444444"> /* Seek from end of file.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<font color="#444444">/* Default path prefix for `tempnam' and `tmpnam'.  */</font>
+<font color="#0000FF"><strong># define P_tmpdir  <font color="#008000">&quot;/tmp&quot;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Get the values:
+   L_tmpnam     How long an array of chars must be to be passed to `tmpnam'.
+   TMP_MAX      The minimum number of unique filenames generated by tmpnam
+                (and tempnam when it uses tmpnam's name space),
+                or tempnam (the two are separate).
+   L_ctermid    How long an array to pass to `ctermid'.
+   L_cuserid    How long an array to pass to `cuserid'.
+   FOPEN_MAX    Minimum number of files that can be open at once.
+   FILENAME_MAX Maximum length of a filename.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/stdio_lim.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* Standard streams.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">_IO_FILE</font> <font color="#4444FF">*</font><font color="#2040A0">stdin</font><font color="#4444FF">;</font>              <font color="#444444">/* Standard input stream.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">_IO_FILE</font> <font color="#4444FF">*</font><font color="#2040A0">stdout</font><font color="#4444FF">;</font>             <font color="#444444">/* Standard output stream.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">_IO_FILE</font> <font color="#4444FF">*</font><font color="#2040A0">stderr</font><font color="#4444FF">;</font>             <font color="#444444">/* Standard error output stream.  */</font>
+<font color="#444444">/* C89/C99 say they're macros.  Make them happy.  */</font>
+<font color="#0000FF"><strong>#define stdin stdin</strong></font>
+<font color="#0000FF"><strong>#define stdout stdout</strong></font>
+<font color="#0000FF"><strong>#define stderr stderr</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Remove file FILENAME.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">remove</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__filename</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Rename file OLD to NEW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rename</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__old</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__new</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ATFILE</strong></font>
+<font color="#444444">/* Rename file OLD relative to OLDFD to NEW relative to NEWFD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">renameat</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__oldfd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__old</font>, <strong>int</strong> <font color="#2040A0">__newfd</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__new</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Create a temporary file and open it read/write.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">tmpfile</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">tmpfile</font>, <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>, <font color="#2040A0">tmpfile64</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define tmpfile tmpfile64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">tmpfile64</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Generate a temporary filename.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">tmpnam</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* This is the reentrant variant of `tmpnam'.  The only difference is
+   that it does not allow S to be NULL.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">tmpnam_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<font color="#444444">/* Generate a unique temporary filename using up to five characters of PFX
+   if it is not NULL.  The directory to put this file in is searched for
+   as follows: First the environment variable &quot;TMPDIR&quot; is checked.
+   If it contains the name of a writable directory, that directory is used.
+   If not and if DIR is not NULL, that value is checked.  If that fails,
+   P_tmpdir is tried and finally &quot;/tmp&quot;.  The storage for the filename
+   is allocated by `malloc'.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">tempnam</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__dir</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__pfx</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Close STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fclose</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Flush STREAM, or all streams if STREAM is NULL.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fflush</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster versions when locking is not required.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fflush_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Close all streams.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fcloseall</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<font color="#444444">/* Open a file and create a new stream for it.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">fopen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Open a file, replacing an existing stream with it.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">freopen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font>,
+                      <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fopen</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                                 <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font><font color="#4444FF">)</font>, <font color="#2040A0">fopen64</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">freopen</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font>,
+                                   <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font>, <font color="#2040A0">freopen64</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define fopen fopen64</strong></font>
+<font color="#0000FF"><strong>#  define freopen freopen64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">fopen64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">freopen64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__filename</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font>,
+                        <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX</strong></font>
+<font color="#444444">/* Create a new stream that refers to an existing system file descriptor.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">fdopen</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__modes</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Create a new stream that refers to the given magic cookie,
+   and uses the given functions for input and output.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">fopencookie</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__magic_cookie</font>,
+                          <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__modes</font>,
+                          <font color="#2040A0">_IO_cookie_io_functions_t</font> <font color="#2040A0">__io_funcs</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Create a new stream that refers to a memory buffer.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">fmemopen</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__modes</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open a stream that writes into a malloc'd buffer that is expanded as
+   necessary.  *BUFLOC and *SIZELOC are updated with the buffer's location
+   and the number of characters written on fflush or fclose.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">open_memstream</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__bufloc</font>, <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__sizeloc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* If BUF is NULL, make STREAM unbuffered.
+   Else make it use buffer BUF, of size BUFSIZ.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setbuf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Make STREAM use buffering mode MODE.
+   If BUF is not NULL, use N bytes of it for buffering;
+   else allocate an internal buffer N bytes long.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setvbuf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                    <strong>int</strong> <font color="#2040A0">__modes</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* If BUF is NULL, make STREAM unbuffered.
+   Else make it use SIZE bytes of BUF for buffering.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setbuffer</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                       <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Make STREAM line-buffered.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setlinebuf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Write formatted output to STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fprintf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to stdout.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">printf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to S.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write formatted output to S from argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vfprintf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                     <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to stdout from argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vprintf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write formatted output to S from argument list ARG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vsprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                     <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_ISOC99 || defined __USE_UNIX98</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Maximum chars of output to write in MAXLEN.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">snprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxlen</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">3</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vsnprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxlen</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">3</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Write formatted output to a string dynamically allocated with `malloc'.
+   Store the address of the string in *PTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vasprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__f</font>,
+                      <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__asprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>,
+                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">asprintf</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Write formatted output to a file descriptor.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vdprintf</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>,
+                     <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dprintf</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__fmt</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Read formatted input from STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fscanf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from stdin.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">scanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Read formatted input from S.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 &amp;&amp; !defined __USE_GNU \</strong></font>
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__LDBL_COMPAT</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__REDIRECT</font><font color="#4444FF">)</font> \
+    <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STRICT_ANSI__</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN2K</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># ifdef __REDIRECT</strong></font>
+<font color="#444444">/* For strict ISO C99 or POSIX compliance disallow %as, %aS and %a[
+   GNU extension which conflicts with valid %a followed by letter
+   s, S or [.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                                <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_fscanf</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">scanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_scanf</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">sscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                                <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_sscanf</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_fscanf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                            <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_scanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_sscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                            <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define fscanf __isoc99_fscanf</strong></font>
+<font color="#0000FF"><strong>#  define scanf __isoc99_scanf</strong></font>
+<font color="#0000FF"><strong>#  define sscanf __isoc99_sscanf</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Read formatted input from S into argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vfscanf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                    <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read formatted input from stdin into argument list ARG.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">1</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read formatted input from S into argument list ARG.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">vsscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if !defined __USE_GNU \</strong></font>
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__LDBL_COMPAT</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__REDIRECT</font><font color="#4444FF">)</font> \
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__STRICT_ANSI__</font> <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN2K</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<font color="#444444">/* For strict ISO C99 or POSIX compliance disallow %as, %aS and %a[
+   GNU extension which conflicts with valid %a followed by letter
+   s, S or [.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vfscanf</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_vfscanf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vscanf</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                                <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <font color="#2040A0">__isoc99_vscanf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">1</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">vsscanf</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">__isoc99_vsscanf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__scanf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vfscanf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                             <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                             <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                            <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__isoc99_vsscanf</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                             <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                             <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define vfscanf __isoc99_vfscanf</strong></font>
+<font color="#0000FF"><strong>#   define vscanf __isoc99_vscanf</strong></font>
+<font color="#0000FF"><strong>#   define vsscanf __isoc99_vsscanf</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use ISO C9x.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Read a character from STREAM.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fgetc</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getc</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read a character from stdin.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getchar</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* The C standard explicitly says this is a macro, so we always do the
+   optimization for it.  */</font>
+<font color="#0000FF"><strong>#define getc(_fp) _IO_getc (_fp)</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* These are defined in POSIX.1:1996.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getchar_unlocked</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX or MISC.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster version when locking is not necessary.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fgetc_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use MISC.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Write a character to STREAM.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.
+
+   These functions is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputc</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putc</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write a character to stdout.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putchar</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* The C standard explicitly says this can be a macro,
+   so we always do the optimization for it.  */</font>
+<font color="#0000FF"><strong>#define putc(_ch, _fp) _IO_putc (_ch, _fp)</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster version when locking is not necessary.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputc_unlocked</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use MISC.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* These are defined in POSIX.1:1996.
+
+   These functions are possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putc_unlocked</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putchar_unlocked</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX or MISC.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_MISC \</strong></font>
+    <font color="#4444FF">|</font><font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__USE_XOPEN2K</font><font color="#4444FF">)</font>
+<font color="#444444">/* Get a word (int) from STREAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getw</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write a word (int) to STREAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putw</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__w</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Get a newline-terminated string of finite length from STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fgets</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__n</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get a newline-terminated string from stdin, removing the newline.
+   DO NOT USE THIS FUNCTION!!  There is no limit on how much it will read.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">gets</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* This function does the same as `fgets' but does not lock the stream.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fgets_unlocked</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__n</font>,
+                             <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Read up to (and including) a DELIMITER from STREAM into *LINEPTR
+   (and null-terminate it). *LINEPTR is a pointer returned from malloc (or
+   NULL), pointing to *N characters of space.  It is realloc'd as
+   necessary.  Returns the number of characters read (not including the
+   null terminator), or -1 on error or EOF.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">_IO_ssize_t</font> <font color="#2040A0">__getdelim</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__lineptr</font>,
+                               <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__n</font>, <strong>int</strong> <font color="#2040A0">__delimiter</font>,
+                               <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">_IO_ssize_t</font> <font color="#2040A0">getdelim</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__lineptr</font>,
+                             <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__n</font>, <strong>int</strong> <font color="#2040A0">__delimiter</font>,
+                             <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like `getdelim', but reads up to a newline.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">_IO_ssize_t</font> <font color="#2040A0">getline</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__lineptr</font>,
+                            <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__n</font>,
+                            <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Write a string to STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputs</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Write a string, followed by a newline, to stdout.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">puts</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Push a character back onto the input buffer of STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ungetc</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Read chunks of generic data from STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">fread</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                     <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Write chunks of generic data to STREAM.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">fwrite</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                      <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* This function does the same as `fputs' but does not lock the stream.
+
+   This function is not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation it is a cancellation point and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fputs_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                           <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster versions when locking is not necessary.
+
+   These functions are not part of POSIX and therefore no official
+   cancellation point.  But due to similarity with an POSIX interface
+   or due to the implementation they are cancellation points and
+   therefore not marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">fread_unlocked</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                              <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">fwrite_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                               <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Seek to a certain position on STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fseek</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <strong>long</strong> <strong>int</strong> <font color="#2040A0">__off</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the current position of STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">ftell</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Rewind to the beginning of STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">rewind</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* The Single Unix Specification, Version 2, specifies an alternative,
+   more adequate interface for the two functions above which deal with
+   file offset.  `long int' is not the right type.  These definitions
+   are originally defined in the Large File Support API.  */</font>
+
+<font color="#0000FF"><strong>#if defined __USE_LARGEFILE || defined __USE_XOPEN2K</strong></font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<font color="#444444">/* Seek to a certain position on STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fseeko</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__off_t</font> <font color="#2040A0">__off</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the current position of STREAM.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">__off_t</font> <font color="#2040A0">ftello</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fseeko</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__off</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">fseeko64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">ftello</font>, <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font>, <font color="#2040A0">ftello64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define fseeko fseeko64</strong></font>
+<font color="#0000FF"><strong>#   define ftello ftello64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<font color="#444444">/* Get STREAM's position.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fgetpos</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>, <font color="#2040A0">fpos_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pos</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Set STREAM's position.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fsetpos</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__const</font> <font color="#2040A0">fpos_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pos</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fgetpos</font>, <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>,
+                                 <font color="#2040A0">fpos_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pos</font><font color="#4444FF">)</font>, <font color="#2040A0">fgetpos64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">fsetpos</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__const</font> <font color="#2040A0">fpos_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pos</font><font color="#4444FF">)</font>, <font color="#2040A0">fsetpos64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define fgetpos fgetpos64</strong></font>
+<font color="#0000FF"><strong>#  define fsetpos fsetpos64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fseeko64</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__off64_t</font> <font color="#2040A0">__off</font>, <strong>int</strong> <font color="#2040A0">__whence</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__off64_t</font> <font color="#2040A0">ftello64</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fgetpos64</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stream</font>, <font color="#2040A0">fpos64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pos</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fsetpos64</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font>, <font color="#2040A0">__const</font> <font color="#2040A0">fpos64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__pos</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Clear the error and EOF indicators for STREAM.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">clearerr</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the EOF indicator for STREAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feof</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the error indicator for STREAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ferror</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster versions when locking is not required.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">clearerr_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feof_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ferror_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Print a message describing the meaning of the value of errno.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">perror</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* Provide the declarations for `sys_errlist' and `sys_nerr' if they
+   are available on this system.  Even if available, these variables
+   should not be used directly.  The `strerror' function provides
+   all the necessary functionality.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/sys_errlist.h&gt;</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX</strong></font>
+<font color="#444444">/* Return the system file descriptor for STREAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fileno</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Faster version when locking is not required.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fileno_unlocked</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if (defined __USE_POSIX2 || defined __USE_SVID  || defined __USE_BSD || \</strong></font>
+     <font color="#2040A0">defined</font> <font color="#2040A0">__USE_MISC</font><font color="#4444FF">)</font>
+<font color="#444444">/* Create a new stream connected to a pipe running the given command.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">popen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__command</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__modes</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Close a stream opened by popen and return the status of its child.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pclose</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX</strong></font>
+<font color="#444444">/* Return the name of the controlling terminal.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ctermid</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use POSIX.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Return the name of the current user.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">cuserid</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use X/Open, but not issue 6.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<strong>struct</strong> <font color="#2040A0">obstack</font><font color="#4444FF">;</font>                       <font color="#444444">/* See &lt;obstack.h&gt;.  */</font>
+
+<font color="#444444">/* Write formatted output to an obstack.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">obstack_printf</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">obstack</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__obstack</font>,
+                           <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>, ...<font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">obstack_vprintf</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">obstack</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__obstack</font>,
+                            <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__format</font>,
+                            <font color="#2040A0">_G_va_list</font> <font color="#2040A0">__args</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__format__</font> <font color="#4444FF">(</font><font color="#2040A0">__printf__</font>, <font color="#FF0000">2</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use GNU.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* These are defined in POSIX.1:1996.  */</font>
+
+<font color="#444444">/* Acquire ownership of STREAM.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">flockfile</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to acquire ownership of STREAM but do not block if it is not
+   possible.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ftrylockfile</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Relinquish the ownership granted for STREAM.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">funlockfile</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__stream</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* POSIX || misc */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_XOPEN &amp;&amp; !defined __USE_XOPEN2K &amp;&amp; !defined __USE_GNU</strong></font>
+<font color="#444444">/* The X/Open standard requires some functions and variables to be
+   declared here which do not belong into this header.  But we have to
+   follow.  In GNU mode we don't do this nonsense.  */</font>
+<font color="#0000FF"><strong># define __need_getopt</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;getopt.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* X/Open, but not issue 6 and not for GNU.  */</font></strong></font>
+
+<font color="#444444">/* If we are compiling with optimizing read this file.  It contains
+   several optimizing inline functions and macros.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_EXTERN_INLINES</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/stdio.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/stdio2.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __LDBL_COMPAT</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/stdio-ldbl.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* &lt;stdio.h&gt; included.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* !_STDIO_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

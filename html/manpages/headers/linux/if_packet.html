@@ -1,0 +1,227 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>if_packet.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef __LINUX_IF_PACKET_H</strong></font>
+<font color="#0000FF"><strong>#define __LINUX_IF_PACKET_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">sockaddr_pkt</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">spkt_family</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">spkt_device</font><font color="#4444FF">[</font><font color="#FF0000">14</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font> <font color="#2040A0">spkt_protocol</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sockaddr_ll</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sll_family</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">sll_protocol</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">sll_ifindex</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sll_hatype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sll_pkttype</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sll_halen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sll_addr</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Packet types */</font>
+
+<font color="#0000FF"><strong>#define PACKET_HOST                0       <font color="#444444">  /* To us                */</font></strong></font>
+<font color="#0000FF"><strong>#define PACKET_BROADCAST   1       <font color="#444444">  /* To all               */</font></strong></font>
+<font color="#0000FF"><strong>#define PACKET_MULTICAST   2       <font color="#444444">  /* To group             */</font></strong></font>
+<font color="#0000FF"><strong>#define PACKET_OTHERHOST   3       <font color="#444444">  /* To someone else      */</font></strong></font>
+<font color="#0000FF"><strong>#define PACKET_OUTGOING            4       <font color="#444444">  /* Outgoing of any type */</font></strong></font>
+<font color="#444444">/* These ones are invisible by user level */</font>
+<font color="#0000FF"><strong>#define PACKET_LOOPBACK            5       <font color="#444444">  /* MC/BRD frame looped back */</font></strong></font>
+<font color="#0000FF"><strong>#define PACKET_FASTROUTE   6       <font color="#444444">  /* Fastrouted frame     */</font></strong></font>
+
+<font color="#444444">/* Packet socket options */</font>
+
+<font color="#0000FF"><strong>#define PACKET_ADD_MEMBERSHIP              1</strong></font>
+<font color="#0000FF"><strong>#define PACKET_DROP_MEMBERSHIP             2</strong></font>
+<font color="#0000FF"><strong>#define PACKET_RECV_OUTPUT         3</strong></font>
+<font color="#444444">/* Value 4 is still used by obsolete turbo-packet. */</font>
+<font color="#0000FF"><strong>#define PACKET_RX_RING                     5</strong></font>
+<font color="#0000FF"><strong>#define PACKET_STATISTICS          6</strong></font>
+<font color="#0000FF"><strong>#define PACKET_COPY_THRESH         7</strong></font>
+<font color="#0000FF"><strong>#define PACKET_AUXDATA                     8</strong></font>
+<font color="#0000FF"><strong>#define PACKET_ORIGDEV                     9</strong></font>
+<font color="#0000FF"><strong>#define PACKET_VERSION                     10</strong></font>
+<font color="#0000FF"><strong>#define PACKET_HDRLEN                      11</strong></font>
+<font color="#0000FF"><strong>#define PACKET_RESERVE                     12</strong></font>
+<font color="#0000FF"><strong>#define PACKET_TX_RING                     13</strong></font>
+<font color="#0000FF"><strong>#define PACKET_LOSS                        14</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">tpacket_stats</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_packets</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_drops</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">tpacket_auxdata</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_status</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_snaplen</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_mac</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_net</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_vlan_tci</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_padding</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Rx ring - header status */</font>
+<font color="#0000FF"><strong>#define TP_STATUS_KERNEL   0x0</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_USER             0x1</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_COPY             0x2</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_LOSING   0x4</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_CSUMNOTREADY     0x8</strong></font>
+
+<font color="#444444">/* Tx ring - header status */</font>
+<font color="#0000FF"><strong>#define TP_STATUS_AVAILABLE        0x0</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_SEND_REQUEST     0x1</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_SENDING  0x2</strong></font>
+<font color="#0000FF"><strong>#define TP_STATUS_WRONG_FORMAT     0x4</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">tpacket_hdr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">tp_status</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_len</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_snaplen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">tp_mac</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">tp_net</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_sec</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_usec</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define TPACKET_ALIGNMENT  16</strong></font>
+<font color="#0000FF"><strong>#define TPACKET_ALIGN(x)   (((x)+TPACKET_ALIGNMENT-1)&amp;~(TPACKET_ALIGNMENT-1))</strong></font>
+<font color="#0000FF"><strong>#define TPACKET_HDRLEN             (TPACKET_ALIGN(sizeof(struct tpacket_hdr)) + sizeof(struct sockaddr_ll))</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">tpacket2_hdr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_status</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_snaplen</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_mac</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_net</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_sec</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">tp_nsec</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_vlan_tci</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tp_padding</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define TPACKET2_HDRLEN            (TPACKET_ALIGN(sizeof(struct tpacket2_hdr)) + sizeof(struct sockaddr_ll))</strong></font>
+
+<strong>enum</strong> <font color="#2040A0">tpacket_versions</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">TPACKET_V1</font>,
+        <font color="#2040A0">TPACKET_V2</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+   Frame structure:
+
+   - Start. Frame must be aligned to TPACKET_ALIGNMENT=16
+   - struct tpacket_hdr
+   - pad to TPACKET_ALIGNMENT=16
+   - struct sockaddr_ll
+   - Gap, chosen so that packet data (Start+tp_net) alignes to TPACKET_ALIGNMENT=16
+   - Start+tp_mac: [ Optional MAC header ]
+   - Start+tp_net: Packet data, aligned to TPACKET_ALIGNMENT=16.
+   - Pad to align to TPACKET_ALIGNMENT=16
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">tpacket_req</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_block_size</font><font color="#4444FF">;</font> <font color="#444444">/* Minimal size of contiguous block */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_block_nr</font><font color="#4444FF">;</font>   <font color="#444444">/* Number of blocks */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_frame_size</font><font color="#4444FF">;</font> <font color="#444444">/* Size of frame */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">tp_frame_nr</font><font color="#4444FF">;</font>   <font color="#444444">/* Total number of frames */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">packet_mreq</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>            <font color="#2040A0">mr_ifindex</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">mr_type</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">mr_alen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">mr_address</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define PACKET_MR_MULTICAST        0</strong></font>
+<font color="#0000FF"><strong>#define PACKET_MR_PROMISC  1</strong></font>
+<font color="#0000FF"><strong>#define PACKET_MR_ALLMULTI 2</strong></font>
+<font color="#0000FF"><strong>#define PACKET_MR_UNICAST  3</strong></font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

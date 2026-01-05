@@ -1,0 +1,365 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Integrating Qt Creator with Scratchbox in Mac OS X environment</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Integrating Qt Creator with Scratchbox in Mac OS X environment</h1>
+<div id="bodyContent">
+<p><br />
+Qt Creator is a cross-platform C++ integrated development environment which includes a visual debugger and an integrated GUI layout and forms designer. The editor's features includes syntax highlighting and autocompletion.</p>
+<p>When you have added support for Scratchbox toolchain:</p>
+<ul>
+<li>You can develop complex applications that use Linux build tools.</li>
+<li>You can run applications under simulated ARM or x86 environment with full MeeGo 1.2 Harmattan library and style support.</li>
+</ul>
+<p><a href="http://www.scratchbox.org/" class="external text" title="http://www.scratchbox.org/" rel="nofollow" target="_blank">Scratchbox</a> can be installed only on Linux systems, a virtualisation environment is needed for Linux installation on other platforms. <a href="http://www.virtualbox.org/" class="external text" title="http://www.virtualbox.org/" rel="nofollow" target="_blank">VirtualBox</a> is a powerful x86 and AMD64/Intel64 virtualisation product which is available for multiple operating systems including <a href="http://en.wikipedia.org/wiki/Mac_OS_X" class="external text" title="http://en.wikipedia.org/wiki/Mac_OS_X" rel="nofollow" target="_blank">Mac OS X</a>.</p>
+<p>This section describes how to set up the Scratchbox target for Qt Creator and how to compile and run an application under Scratchbox from Qt Creator when Scratchbox is running inside the virtualised Linux (Ubuntu) installation on Mac OS X.</p>
+<p>To use Qt Creator with Scratchbox in Mac OS X environment, you must do the following:</p>
+<ol>
+<li><a href="#Installing_Qt_and_Qt_Creator" title="">Install Qt and Qt Creator</a>.</li>
+<li><a href="#Installing_the_virtualisation_environment" title="">Install the virtualisation environment</a>.</li>
+<li><a href="#Installing_Scratchbox" title="">Install Scratchbox</a>.</li>
+<li><a href="#Setting_up_the_connections_between_the_OS_X_and_the_virtualised_Linux_installation" title="">Set up the connections between the workstation and the guest operating system</a>.</li>
+<li><a href="#Creating_Scratchbox_Qt_version_under_Qt_Creator" title="">Create a Scratchbox Qt version in Qt Creator</a>.</li>
+</ol>
+<a id="Installing_Qt_and_Qt_Creator"></a>
+<h2><span class="mw-headline">Installing Qt and Qt Creator</span></h2>
+<p>Download and install Qt environment and Qt Creator from <a href="http://qt.nokia.com/downloads" class="external text" title="http://qt.nokia.com/downloads" rel="nofollow" target="_blank">Qt web site</a>.</p>
+<a id="Installing_the_virtualisation_environment"></a>
+<h2><span class="mw-headline">Installing the virtualisation environment</span></h2>
+<p>1. <a href="http://download.virtualbox.org/virtualbox/4.0.12/VirtualBox-4.0.12-72916-OSX.dmg" class="external text" title="http://download.virtualbox.org/virtualbox/4.0.12/VirtualBox-4.0.12-72916-OSX.dmg" rel="nofollow" target="_blank">Download and install VirtualBox 4.0.12</a>.</p>
+<p><b>Note</b>: You must use VirtualBox version 4.0.12. The commands are used differently in later versions, and they cannot be used for this purpose.</p>
+<p>2. Configure VirtualBox. To configure network settings, do either of the following:</p>
+<ul>
+<li>Select the "bridged" mode for easy remote access.</li>
+<li>Use network address translation (NAT) and port forwarding for SSH by selecting <b>Settings</b> &gt; <b>Network</b> &gt; <b>Advanced</b> &gt; <b>Port Forward from guest 22 to host 22222</b>.</li>
+</ul>
+<p><b>Note</b>: If you use NAT, you also need to modify <code>sbox-make</code>, <code>sbox-qmake</code> and <code>sbox-run</code> scripts (which are created later) to use 127.0.0.1 as IP and add -p22222 to SSH_OPTS.</p>
+<p>For more information on how to set up and use virtualisation using VirtualBox, see <a href="http://www.virtualbox.org/manual/UserManual.html" class="external text" title="http://www.virtualbox.org/manual/UserManual.html" rel="nofollow" target="_blank">Oracle VM VirtualBox manual</a>.</p>
+<p>3. Install the guest operating system. In this section the latest Ubuntu (11.04 / Natty) is used as the guest operating system running in a virtualised environment. To install a Linux guest in VirtualBox, download an ISO installation image for the corresponding distro (for example <a href="http://ftp.funet.fi/pub/Linux/INSTALL/Ubuntu/releases/11.04/ubuntu-11.04-desktop-i386.iso" class="external text" title="http://ftp.funet.fi/pub/Linux/INSTALL/Ubuntu/releases/11.04/ubuntu-11.04-desktop-i386.iso" rel="nofollow" target="_blank">Ubuntu 11.04</a>) and mount the image into the CD-ROM of the created virtual machine.</p>
+<p><b>Note</b>: It is recommended that you use the same name as the user name in Linux and short user name in Mac OS X.</p>
+<p>4. Install a corresponding server package (openssh-server) on the guest system to allow communication between the host and the guest system using SSH.</p>
+<p>5. Install VirtualBox Guest Additions to the guest machine.</p>
+<p><b>Note</b>: If Xephyr crashes on execution inside guest system, you need to <a href="#Replacing_the_video_driver" title="">replace the VirtualBox video driver in xorg.conf with vesa driver</a>.</p>
+<a id="Replacing_the_video_driver"></a>
+<h3><span class="mw-headline">Replacing the video driver</span></h3>
+<p>1. Create an SSH connection to the guest system.</p>
+<p>2. Enter the following commands:</p>
+<pre>
+sudo service gdm stop
+sudo X -configure
+</pre>
+<p>3. Replace <code>vboxvideo</code> with <code>vesa</code> in xorg.conf.new. Enter the following commands:</p>
+<pre>
+sudo cp xorg.conf.new /etc/X11/xorg.conf
+sudo service gdm start
+</pre>
+<a id="Installing_Scratchbox"></a>
+<h2><span class="mw-headline">Installing Scratchbox</span></h2>
+<p>When the Linux guest operating system is up and running, install Scratchbox. For instructions, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK">Installing Harmattan Platform SDK</a>.</p>
+<a id="Setting_up_the_connections_between_the_OS_X_and_the_virtualised_Linux_installation"></a>
+<h2><span class="mw-headline">Setting up the connections between the OS X and the virtualised Linux installation</span></h2>
+<p>SSH is used for executing commands in the Scratchbox installation through Qt Creator. The SSH keys are required for authentication without a password.</p>
+<a id="Generating_and_deploying_SSH_keys"></a>
+<h3><span class="mw-headline">Generating and deploying SSH keys</span></h3>
+<p>To generate SSH keys on the host workstation (OS X) and deploy them to the guest system (Linux):</p>
+<p>1. In host (OS X), generate SSH keys (public and private). Enter the following commands:</p>
+<pre>
+$ ssh-keygen -t rsa -N ''<b><i> -f ~/.ssh/vbox-scratchbox-qtc-rsa</i></b>
+$ ssh-add ~/.ssh/vbox-scratchbox-qtc-rsa
+</pre>
+<p>2. To transfer the created key from host workstation (OS X) to the guest system (Linux), enter the following commands:</p>
+<pre>
+$ scp /Users/&lt;USERNAME&gt;/.ssh/vbox-scratchbox-qtc-rsa.pub &lt;GUEST_USERNAME&gt;@&lt;GUEST_IP&gt;:/home/&lt;USERNAME&gt;/
+</pre>
+<p>3. In the guest system (Linux), append the created public key to the authorized_keys file. Enter the following command:</p>
+<pre>
+$ cat ./vbox-scratchbox-qtc-rsa.pub &gt;&gt; .ssh/authorized_keys
+</pre>
+<a id="Shared_folder_and_symmetric_paths"></a>
+<h3><span class="mw-headline">Shared folder and symmetric paths</span></h3>
+<p>To allow access between the work directories in the guest and host environments, you need to set up a shared folder between the systems.</p>
+<p><b>Prerequisites</b>:</p>
+<p>Shared Folders functionality in VirtualBox requires special drivers that are included in the VirtualBox Guest Additions. To install them, start VirtualBox and do either of the following:</p>
+<ul>
+<li>Select <b>Devices</b> &gt; <b>Install Guest Additions</b>.</li>
+<li>Press &lt;host&gt;+D.</li>
+</ul>
+<p>For more information about folder sharing in VirtualBox, see <a href="http://www.virtualbox.org/manual/ch04.html#sharedfolders" class="external text" title="http://www.virtualbox.org/manual/ch04.html#sharedfolders" rel="nofollow" target="_blank"><i>Shared folders</i> in Oracle VM VirtualBox manual</a>.</p>
+<p>To set up the connection:</p>
+<p>1. Create a folder with same name in your home folder on the host system (OS X) and the Scratchbox inside the guest system (Linux). Enter the following commands:</p>
+<p>In the host system:</p>
+<pre>
+$ mkdir /Users/&lt;USERNAME&gt;/scratchbox
+$ VBoxManage sharedfolder add "VM name" --name "SHARENAME" --hostpath "/Users/&lt;USERNAME&gt;/scratchbox"
+</pre>
+<p>In the guest system:</p>
+<pre>
+$ mkdir /scratchbox/users/&lt;USERNAME&gt;/home/&lt;USERNAME&gt;/scratchbox
+</pre>
+<p>2. Share the folder created in host (OS X) system with the guest (Linux) system. In the guest system, mount the folder to the created folder in Scratchbox. Enter the following command:</p>
+<pre>
+$ sudo mount -t vboxsf "SHARENAME" /scratchbox/users/&lt;USERNAME&gt;/home/&lt;USERNAME&gt;/scratchbox/ -o rw,exec,uid=&lt;USERNAME&gt;,gid=&lt;USERNAME&gt;,dev
+</pre>
+<p><b>Note</b>: It is recommended that you add the mount point to <tt>/etc/fstab</tt>, for example for <tt>SHARENAME=share USERNAME=tester</tt>:</p>
+<pre>
+ share     /scratchbox/users/tester/home/tester/scratchbox vboxsf  rw,exec,uid=tester,gid=tester,dev       0 0
+</pre>
+<p>3. Create a symbolic link called <i>Users</i> to point to Scratchbox's home folder. Enter the following command:</p>
+<pre>
+$ cd /scratchbox/users/&lt;USERNAME&gt;/
+$ ln -s home Users
+</pre>
+<p><b>Note</b>: VirtualBox handles the file ownership according to the host or guest system. Thus, a user who is running the VirtualBox in the host can access the files that you create in the shared folder on the guest system.</p>
+<p><b>Note</b>: The directory structures need to be symmetrical on the host and guest systems.</p>
+<a id="Creating_compiler_shell_scripts_in_the_host_workstation"></a>
+<h3><span class="mw-headline">Creating compiler shell scripts in the host workstation</span></h3>
+<p>To run Scratchbox commands inside your guest system over SSH, you need to create two shell scripts for triggering <code>qmake</code> and <code>make</code> commands in Scratchbox in the host system. Since in most cases the IPs of the systems are not static in the scripts, the IP of the guest is resolved using <a href="http://www.virtualbox.org/manual/ch08.html" class="external text" title="http://www.virtualbox.org/manual/ch08.html" rel="nofollow" target="_blank">VBoxManage</a> command-line interface in VirtualBox.</p>
+<p>When you add the <code>qmake</code> script as a new Qt version in Qt Creator, the script checks the Qt version with <code>qmake --version</code> and <code>qmake -query</code> commands. However, since the host and guest file systems and system paths are slightly different in the script, you need to execute the actual command in the host system whenever <code>qmake --version</code> or <code>qmake -query</code> is triggered through the script.</p>
+<p>1. Create the <code>/Users/$USER/sbox/qmake</code> script with the following contents:</p>
+<p><code>$ sudo vi /Users/$USER/sbox/qmake</code></p>
+<pre>
+#!/bin/sh
+##############
+
+### Change these to match your environment
+VIRTUAL_MACHINE=&quot;VM_NAME&quot;
+VM_USERNAME=&quot;YOUR_USERNAME&quot;
+VM_PASSWORD=&quot;YOUR_USERNAME&quot;
+HOST_USERNAME=&quot;YOUR_USERNAME&quot;
+
+### lets _disable_ the knownhosts warning
+SSH_OPTS=&quot;-q -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i /Users/$HOST_USERNAME/.ssh/vbox-scratchbox-qtc-rsa&quot;
+
+### will execute /sbin/ifconfig on virtual machine
+### and parse the ipv4 address
+IP=`VBoxManage guestcontrol execute $VIRTUAL_MACHINE /sbin/ifconfig --username $VM_USERNAME --password $VM_PASSWORD --timeout 2000 --wait-for stdout|grep &quot;inet addr&quot;|grep -v 127|sed &quot;s/.*addr://&quot;|sed &quot;s/ Bcast:.*//&quot;|sed &quot;s/ //&quot;`
+
+### lets check the command line arguments
+if [[ $1 == &quot;--version&quot; ]]; then
+  
+  ### lets execute the sbox-qmake -version on host machine
+  RES=`qmake $@`
+else
+  if [[ $1 == &quot;-query&quot; ]]; then
+    ### lets execute sbox-qmake -query on host machine
+    RES=`qmake $@`
+  else 
+    ### every other than -query and -version are executed on the remote machine inside scratchbox qmake
+    FILTERED=`echo $@|sed &quot;s/macx\-g\+\+/linux\-g\+\+\-maemo/&quot;`
+    RES=`ssh $SSH_OPTS $VM_USERNAME@$IP &quot;scratchbox -d $PWD qmake $FILTERED&quot;`
+  fi
+fi
+
+### lets split to new line for each &lt;space&gt; and echo it to stdout
+for RE in $RES; do
+ echo $RE
+done 
+</pre>
+<p>2. Create the <code>/Users/$USER/sbox/make</code> script with the following contents:</p>
+<p><code>$ sudo vi /Users/$USER/sbox/make</code></p>
+<pre>
+#!/bin/sh
+##################
+
+## Change these to match your environment
+VIRTUAL_MACHINE=&quot;VM_NAME&quot;
+VM_USERNAME=&quot;YOUR_USERNAME&quot;
+VM_PASSWORD=&quot;YOUR_USERNAME&quot;
+HOST_USERNAME=&quot;YOUR_USERNAME&quot;
+
+
+### lets _disable_ the knownhosts warning
+SSH_OPTS=&quot;-q -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i /Users/$HOST_USERNAME/.ssh/vbox-scratchbox-qtc-rsa&quot;
+
+
+IP=`VBoxManage guestcontrol execute $VIRTUAL_MACHINE /sbin/ifconfig --username $VM_USERNAME --password $VM_PASSWORD --timeout 2000 --wait-for stdout|grep &quot;inet addr&quot;|grep -v 127|sed &quot;s/.*addr://&quot;|sed &quot;s/ Bcast:.*//&quot;|sed &quot;s/ //&quot;`
+
+ssh $SSH_OPTS $VM_USERNAME@$IP &quot;scratchbox -d $PWD make $@&quot;
+</pre>
+<p>3. To set the access and execution rights for the scripts, enter the following command:</p>
+<pre>
+$ chmod +x /Users/$USER/sbox/make /Users/$USER/sbox/qmake
+</pre>
+<a id="Creating_Scratchbox_Qt_version_under_Qt_Creator"></a>
+<h2><span class="mw-headline">Creating Scratchbox Qt version under Qt Creator</span></h2>
+<p>In Qt Creator, create a new project or select an existing one that uses at least the desktop target. Harmattan and Qt Simulator targets do not allow you to choose a custom Qt version.</p>
+<a id="Configuring_Qt_Creator"></a>
+<h3><span class="mw-headline">Configuring Qt Creator</span></h3>
+<p>1. When you have the project open in Qt Creator, select <b>Tools</b> &gt; <b>Options</b> and open the <b>Qt4</b> tab.</p>
+<p>2. Click <b>Add</b> and enter a name for the new Qt version.</p>
+<p>In this example, the name <i>Qt (sbox)</i> is used.</p>
+<p>3. In the <b>qmake location</b> field, click <b>Browse</b> and select the recently created <code>/Users/$USER/sbox/qmake</code> script.</p>
+<p>If everything went right, <i>Qt version for Desktop</i> is displayed in Qt Creator.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:632px;"><a href="../figures/Osx-shot3-tools-options-qt4-add-step2.png" class="image" title="Osx-shot3-tools-options-qt4-add-step2.png"><img alt="" src="../figures/Osx-shot3-tools-options-qt4-add-step2.png" width="630" height="428" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>4. Click <b>OK</b>.</p>
+<a id="Configuring_build_settings_for_the_current_project"></a>
+<h3><span class="mw-headline">Configuring build settings for the current project</span></h3>
+<p>1. Switch to <a href="../figures/Qt_Creator_Projectsbutton.png" class="image" title="Qt Creator Projectsbutton.png"><img alt="Projects mode button" src="../figures/Qt_Creator_Projectsbutton.png" width="63" height="51" border="0" /></a>.</p>
+<p>2. On the target toolbar, select <b>Desktop</b> &gt; <b>Build</b> to configure the build settings.</p>
+<p>3. Select the build configuration from <b>Build Settings</b>.</p>
+<p>4. Select the recently created <b>Qt (sbox)</b> version in <b>Qt Version</b>.</p>
+<p>5. Clear <b>Shadow build</b> check box to ensure better compatibility and select 32-bit toolchain.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:502px;"><a href="../figures/Osx-shot4-project-build-settings-step2.png" class="image" title="Osx-shot4-project-build-settings-step2.png"><img alt="" src="../figures/Osx-shot4-project-build-settings-step2.png" width="500" height="165" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>6. You need to set make to be overridden with the <code>/Users/$USER/sbox/make</code> script. To do this, select <b>Details</b> from Make and browse for <code>/Users/$USER/sbox/make</code> in the <b>Override make</b> field.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:502px;"><a href="../figures/Osx-shot4-project-build-settings-step3.png" class="image" title="Osx-shot4-project-build-settings-step3.png"><img alt="" src="../figures/Osx-shot4-project-build-settings-step3.png" width="500" height="272" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>You now have a working Build Configuration for the current project.</p>
+<p><b>Note</b>: You must execute the above steps for each project that you compile with this setup.</p>
+<a id="Testing_the_new_build_settings"></a>
+<h4><span class="mw-headline">Testing the new build settings</span></h4>
+<p>1. To test the setup, select <b>Build</b> &gt; <b>Rebuild Project: &lt;your project name&gt;</b> from the top menu.</p>
+<p>2. Switch to <b>Edit</b> to view the output.</p>
+<p>The following figure shows an example output:</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:604px;"><a href="../figures/Osx-shot4-project-build-settings-testconfiguration.png" class="image" title="Osx-shot4-project-build-settings-testconfiguration.png"><img alt="" src="../figures/Osx-shot4-project-build-settings-testconfiguration.png" width="602" height="500" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<a id="Executing_your_application_in_Scratchbox_using_Qt_Creator"></a>
+<h2><span class="mw-headline">Executing your application in Scratchbox using Qt Creator</span></h2>
+<a id="Configuring_run_settings_of_the_current_project_in_Qt_Creator"></a>
+<h3><span class="mw-headline">Configuring run settings of the current project in Qt Creator</span></h3>
+<p>1. Switch to <a href="../figures/Qt_Creator_Projectsbutton.png" class="image" title="Qt Creator Projectsbutton.png"><img alt="Projects mode button" src="../figures/Qt_Creator_Projectsbutton.png" width="63" height="51" border="0" /></a>.</p>
+<p>2. On the target toolbar, select <b>Desktop</b> &gt; <b>Run</b> to configure the run settings.</p>
+<p>3. Click <b>Add</b> next to Run configuration.</p>
+<p>4. Select <b>Custom executable</b> from the pop-up menu.</p>
+<p>5. In the <b>Executable</b> field, browse for the <code>/Users/$USER/sbox/run</code> script.</p>
+<p>6. In the <b>Arguments</b> field, add the binary name of your application (usually the project name by default).</p>
+<p><b>Note</b>: You need to use <code>./</code> in front of the application name.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:602px;"><a href="../figures/Osx-shot4-project-run-settings-run-settings-customexecutable-executable.png" class="image" title="Osx-shot4-project-run-settings-run-settings-customexecutable-executable.png"><img alt="" src="../figures/Osx-shot4-project-run-settings-run-settings-customexecutable-executable.png" width="600" height="212" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>You have now successfully configured the run settings for the current project.</p>
+<a id="Configuring_the_environment"></a>
+<h3><span class="mw-headline">Configuring the environment</span></h3>
+<p>To execute your application from Scratchbox using Qt Creator, you must create one more script in <code>/usr/bin/</code> directory of your host.</p>
+<p>Because Qt Creator expands symbolic links, <tt>/home/$USER/scratchbox</tt> becomes <tt>/scratchbox/users/$USER/home/$USER</tt>. Thus, you must remove the prefix to ensure that the <code>scratchbox meego-run</code> script works correctly.</p>
+<p>In the host operating system (OS X), enter the following contents in the <code>/Users/$USER/sbox/run</code> script to remove the prefix:</p>
+<pre>
+#!/bin/sh
+
+## Change these to match your environment
+VIRTUAL_MACHINE="VM_NAME"
+VM_USERNAME="&lt;YOUR_USERNAME&gt;"
+VM_PASSWORD="&lt;YOUR_USERNAME&gt;"
+HOST_USERNAME="&lt;YOUR_USERNAME&gt;"
+
+### lets _disable_ the knownhosts warning
+SSH_OPTS="-q -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i /Users/$HOST_USERNAME/.ssh/vbox-scratchbox-qtc-rsa"
+
+IP=`VBoxManage guestcontrol execute $VIRTUAL_MACHINE /sbin/ifconfig --username $VM_USERNAME --password $VM_PASSWORD --timeout 2000 --wait-for stdout|grep "inet addr"|grep -v 127|sed "s/.*addr://"|sed "s/ Bcast:.*//"|sed "s/ //"`
+
+ssh $SSH_OPTS $VM_USERNAME@$IP "/usr/bin/scratchbox -d `echo $PWD| sed -e "s_/scratchbox/users/[A-Za-z0-9]*/_/_"` meego-run $@"
+</pre>
+<p>After you have created the script, add execution rights for it:</p>
+<p><code>sudo chmod +x /Users/$USER/sbox/run</code></p>
+<a id="Executing_the_application_in_Scratchbox_using_Qt_Creator"></a>
+<h3><span class="mw-headline">Executing the application in Scratchbox using Qt Creator</span></h3>
+<p>1. To start the framebuffer X server (Xephyr), enter the following command inside Virtual Machine:</p>
+<pre>
+<code>Xephyr&nbsp;:2 -host-cursor -screen 480x854x16 -dpi 96 -ac +extension Composite</code>
+</pre>
+<p><b>Note</b> If you get following error, switch to vesa xorg driver.</p>
+<pre>
+ Xephyr: ../../../../include/privates.h:116: dixGetPrivateAddr: Assertion `key-&gt;initialized' failed.
+ Aborted
+</pre>
+<p>2. Now that Xephyr is running, launch meego-sb-session on it. Enter the following commands:</p>
+<pre>
+<code>/scratchbox/login</code>
+<code>[sbox-HARMATTAN_X86: ~]&gt; meego-sb-session start</code>
+</pre>
+<p>3. To run your Qt application, click <a href="../figures/Qt_Creator_runbutton.png" class="image" title="Qt Creator runbutton.png"><img alt="Run" src="../figures/Qt_Creator_runbutton.png" width="55" height="40" border="0" /></a>.</p>
+<p>Your application appears in the Xephyr window.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

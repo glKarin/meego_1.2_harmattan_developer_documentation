@@ -1,0 +1,354 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Creating and running your first application with Harmattan Platform SDK</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 5]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Creating and running your first application with Harmattan Platform SDK</h1>
+<div id="bodyContent">
+<p><br />
+This section explains how you can easily create your first application, a Hello World program, on MeeGo 1.2 Harmattan platform. Creating a Hello World program is an optional step in the set-up process. However, by creating the Hello World application you can ensure that your development environment has been installed successfully.</p>
+<p>MeeGo 1.2 Harmattan Platform SDK provides you with a simple project creator which makes it easy to start developing UI applications with QML or MeeGo Touch Framework. Based on your selection, it creates the project for you along with the Debian packaging files.</p>
+<p><b>Prerequisites</b></p>
+<ul>
+<li><a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK">Harmattan Platform SDK installed</a> on your host workstation.</li>
+<li>Xephyr running on your host workstation, launched with the following command:</li>
+</ul>
+<pre>
+<code>$ Xephyr&nbsp;:2 -host-cursor -screen 480x854x16 -dpi 96 -ac +extension Composite &amp;</code>
+</pre>
+<a id="Creating_a_new_project"></a>
+<h2><span class="mw-headline">Creating a new project</span></h2>
+<p>To log into Scratchbox, enter the following command in the host workstation terminal:</p>
+<pre>
+<code>scratchbox</code>
+</pre>
+<p>Scratchbox installed with Harmattan Platform SDK contains a number of different build targets. In this example, the HARMATTAN_X86 target is used.</p>
+<p>To create a new project with the HARMATTAN_X86 target:</p>
+<p>1. Enter the following command in Scratchbox:</p>
+<pre>
+<code>sb-menu</code>
+</pre>
+<p>The command opens a menu that allows you to manage the build targets. From there, you can activate the required HARMATTAN_X86 target.</p>
+<p>2. After selecting the correct target, install the package that allows you to use the provided templates when creating new projects. Enter the following command:</p>
+<pre>
+<code>[sbox-HARMATTAN_X86: ~] &gt; apt-get install project-templates</code>
+</pre>
+<p>3. To run the project creator script, enter the following command:</p>
+<pre>
+<code>create-project</code> 
+</pre>
+<p>The project creator script offers default values for many of the attribute fields, such as the path for the project to be created. You can modify all other fields as needed, but you must set the <tt>program type to be created</tt> option as: <code>c++-qml/meegotouch</code></p>
+<p>The newly created template application is now available in Scratchbox in the selected directory. All the code is placed in a directory that is named according to the project name that you have given. The template includes enough code to bring up an empty application window and contains the files needed for Debian packaging. The following is an example of the console log:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; create-project 
+Enter path where you want to create new project [/home/tester]:
+Enter program type to create (c++-qml, meegotouch) [c++-qml]:
+Enter program name [MyProgram]:cplusplusqml
+Enter package name [cplusplusqml]:
+Enter main class name [MainWindow]:
+Enter maintainer name (used for debian package):tester
+Enter e-mail address (used for debian package):tester@ovi.com
+
+In the future, you can do the same operation with the following command line:
+create-project -p &quot;/home/tester&quot; -t c++-qml -n &quot;cplusplusqml&quot; -g cplusplusqml -m &quot;tester&quot; -e tester@ovi.com -c MainWindow
+
+Overview
+--------
+Destination path: /home/tester
+Project name: cplusplusqml
+Package name: cplusplusqml
+Icon name: cplusplusqml
+Binary name: cplusplusqml
+Project directory: /home/tester/cplusplusqml-0.1
+Main class name: MainWindow
+Maintainer: tester
+e-mail address: tester@ovi.com
+Is this OK? Enter &quot;y&quot; to confirm, or anything else to abort:y
+
+New project successfully created in /home/tester
+
+Before publishing you should do the following:
+-Add short and long package descriptions to debian/control
+-Add any dependencies and build dependencies to debian/control
+-Create icon for your project, matching the name defined in .desktop file
+-Update debian/README and debian/README.debian files (or remove, if empty)
+-Add suitable license text to project files
+[sbox-HARMATTAN_X86: ~] &gt; cd cplusplusqml-0.1/
+[sbox-HARMATTAN_X86: ~/cplusplusqml-0.1] &gt; ls
+cplusplusqml.pro  debian  src
+[sbox-HARMATTAN_X86: ~/cplusplusqml-0.1] &gt;
+</pre>
+<p>The project directory contains subdirectories <code>debian</code> and <code>src</code>, and the project file <code>[projectname].pro</code>.</p>
+<a id="Compiling_the_template_code"></a>
+<h2><span class="mw-headline">Compiling the template code</span></h2>
+<p>To compile the template application in its default state:</p>
+<ul>
+<li>Enter the following command in the project directory:</li>
+</ul>
+<pre>
+<code>dpkg-buildpackage -rfakeroot</code>
+</pre>
+<p>The compiled package is called <code>[projectname]*[target].deb</code> and it is placed under one level above the project directory.</p>
+<a id="Installing_and_running_the_template_code"></a>
+<h2><span class="mw-headline">Installing and running the template code</span></h2>
+<p>To run the compiled binary:</p>
+<p>1. Go to one level above <code>src</code> directory.</p>
+<p>2. Enter the following command:</p>
+<pre>
+<code>dpkg -i [projectname]*i386.deb</code>
+</pre>
+<p>3. To run the binary, enter the following command:</p>
+<pre>
+<code>meego-run [projectname]</code>
+</pre>
+<p>The <code>meego-run</code> is a script that starts the necessary services before launching any application. The template application appears in the Xephyr window.</p>
+<a id="Enhancing_the_template_code"></a>
+<h2><span class="mw-headline">Enhancing the template code</span></h2>
+<p>To make your application a little more interesting, add a button that can toggle its text between "Hello" and "World" when tapped:</p>
+<p>If you have chosen to create an application using QML, proceed to <a href="#Using_QML" title="">Using QML</a>.</p>
+<p>If you have chosen to create an application using MeeGo Touch Framework, proceed to <a href="#Using_MeeGo_Touch_Framework" title="">Using MeeGo Touch Framework</a>.</p>
+<a id="Using_QML"></a>
+<h3><span class="mw-headline">Using QML</span></h3>
+<p>To extend the QML template above, add a button to the main application in the <code>MainWindow.qml</code>:</p>
+<p>1. Edit the <code>[projectname]</code> source:</p>
+<dl>
+<dd>a. Add the line <code>initialPage: MainWindow {}</code> to <code>[projectname]/src/[projectname].qml</code> file:</dd>
+</dl>
+<pre>
+[sbox-HARMATTAN_X86: ~/cplusplusqml-0.1/src] &gt; cat cplusplusqml.qml 
+import com.meego 1.0
+
+PageStackWindow {
+        initialPage: MainWindow {}
+}
+[sbox-HARMATTAN_X86: ~/cplusplusqml-0.1/src] &gt;
+</pre>
+<dl>
+<dd>b. Add <code>MainWindow.qml</code> file to the <tt>src</tt> folder.</dd>
+</dl>
+<pre>
+vi MainWindow.qml
+</pre>
+<dl>
+<dd>c. Edit the code inside <code>MainWindow.qml</code> file. For example, to add a button that toggles the text between <i>Hello</i> and <i>World</i>, the resulting <code>MainWindow.qml</code> file is:</dd>
+</dl>
+<pre>
+ 
+import QtQuick 1.1
+import com.meego 1.0
+
+Page {
+
+    Button {
+        id: button 
+        width: parent.width
+        text: &quot;Hello&quot;
+        onClicked: button.text == &quot;Hello&quot;&nbsp;? button.text = &quot;World&quot;&nbsp;: button.text = &quot;Hello&quot;
+    }
+
+}
+</pre>
+<p>2. Edit the <code>[projectname]/src/src.pro</code> file as follows under #MAKE INSTALL section:</p>
+<pre>
+qmlgui.files += *.qml 
+</pre>
+<p>The <code>MainWindow.qml</code> is also included when you build the Debian package. For instructions, see the next section.</p>
+<a id="Compiling_and_running_your_QML_application_in_Scratchbox"></a>
+<h4><span class="mw-headline">Compiling and running your QML application in Scratchbox</span></h4>
+<p>To run the QML application in Scratchbox, execute the following commands:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~/[projectname]-0.1/] &gt; dpkg-buildpackage -rfakeroot
+[sbox-HARMATTAN_X86: ~/[projectname]-0.1/] &gt; cd ..
+[sbox-HARMATTAN_X86: ~/[projectname]-0.1/] &gt; dpkg -i [projectname]*deb
+</pre>
+<p>To launch the application, click the application icon in the Applications menu.</p>
+<p>"Hello" appears on the screen:</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:192px;"><a href="../figures/Hello.png" class="image" title="Hello World using plain QML Framework"><img alt="" src="../figures/Hello.png" width="190" height="350" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Hello World using plain QML Framework</div>
+</div>
+</div>
+<p>When you tap the button, the text changes to "World":</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:191px;"><a href="../figures/World.png" class="image" title="Hello World using plain QML Framework"><img alt="" src="../figures/World.png" width="189" height="350" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Hello World using plain QML Framework</div>
+</div>
+</div>
+<p><b>Note</b>: You can also run your application on the Harmattan device. For instructions, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Packaging_and_running_binaries_on_the_device.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Packaging and running binaries on the device">Packaging and running binaries on the device</a>.</p>
+<a id="Using_MeeGo_Touch_Framework"></a>
+<h3><span class="mw-headline">Using MeeGo Touch Framework</span></h3>
+<p>In the MeeGo Touch UI library, you can add a button to the main application window with the class <code>MButton</code> as follows:</p>
+<p>1. Edit the <code>mainwindow.h</code> file:</p>
+<dl>
+<dd>a. Include the needed header file.</dd>
+<dd>b. Declare a variable of type <code>MButton</code>.</dd>
+<dd>c. Add a declaration of the <code>buttonClicked()</code> function that is called when the button is tapped.</dd>
+</dl>
+<p>The resulting <code>mainwindow.h</code> file is:</p>
+<pre>
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include &lt;MApplicationPage&gt;
+#include &lt;MButton&gt;
+
+class MainWindow&nbsp;: public MApplicationPage
+{
+    Q_OBJECT
+
+public:
+    MainWindow();
+    ~MainWindow();
+    virtual void createContent();
+private:
+     MButton *button;
+public Q_SLOTS:
+     void buttonClicked();
+            
+};
+
+#endif // MAINWINDOW_H
+</pre>
+<p>2. In the <code>MainWindow</code> class definition in <code>mainwindow.cpp</code> file, add the code that creates the button and connects the <code>clicked()</code> signal emitted when tapped:</p>
+<pre>
+#include &lt;MApplicationPage&gt;
+
+#include &quot;mainwindow.h&quot;
+
+MainWindow::MainWindow()
+   &nbsp;: MApplicationPage()
+{
+        /*Set the title of our application*/
+        setTitle(&quot;Hello World&quot;);
+                 
+        /*Add a button to the main window and set the text to &quot;Hello&quot; */
+        button = new MButton(&quot;Hello&quot;);
+                         
+        /*Set this newly created button to be the central widget of the main window*/
+        setCentralWidget(button);
+                                 
+        /*Connect the clicked() signal emitted by the push button when clicked by the mouse. */
+        connect(button, SIGNAL(clicked(bool)), this, SLOT(buttonClicked()));                                     
+                                        
+}
+
+void MainWindow::createContent()
+{
+}
+
+/* Toggle the text in the push button when clicked by the mouse*/
+void MainWindow::buttonClicked()
+{
+        if (button-&gt;text().compare(&quot;Hello&quot;) == 0) {
+           button-&gt;setText(&quot;World&quot;);
+        }
+        else {
+               button-&gt;setText(&quot;Hello&quot;);
+        }
+}
+
+MainWindow::~MainWindow()
+{
+}
+</pre>
+<p>Your application is now ready for compiling and running.</p>
+<a id="Compiling_and_running_your_MeeGo_Touch_application_in_Scratchbox"></a>
+<h4><span class="mw-headline">Compiling and running your MeeGo Touch application in Scratchbox</span></h4>
+<p>To compile and run your MeeGo Touch application in Scratchbox, enter the following commands:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~/myprogram-0.1/] &gt; dpkg-buildpackage -rfakeroot
+[sbox-HARMATTAN_X86: ~/myprogram-0.1/] &gt; cd ..
+[sbox-HARMATTAN_X86: ~/] &gt; dpkg -i myprogram*deb
+</pre>
+<p>To launch the application, click the <b>myprogram</b> icon in the Applications menu.</p>
+<p>"Hello" appears on the screen:</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:192px;"><a href="../figures/Hello.png" class="image" title="Hello World using MeeGo Touch Framework"><img alt="" src="../figures/Hello.png" width="190" height="350" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Hello World using MeeGo Touch Framework</div>
+</div>
+</div>
+<p>When you tap the button, the text changes to "World":</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:191px;"><a href="../figures/World.png" class="image" title="Hello World using MeeGo Touch Framework"><img alt="" src="../figures/World.png" width="189" height="350" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Hello World using MeeGo Touch Framework</div>
+</div>
+</div>
+<p><b>Note</b>: You can also run your application on the Harmattan device. For instructions, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Packaging_and_running_binaries_on_the_device.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Packaging and running binaries on the device">Packaging and running binaries on the device</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

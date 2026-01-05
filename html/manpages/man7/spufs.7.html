@@ -1,0 +1,413 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SPUFS</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SPUFS</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+spufs - the SPU file system <a id="lbAC">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The SPU file system is used on PowerPC machines that implement the Cell Broadband Engine Architecture in order to access Synergistic Processor Units (SPUs).
+<p>The file system provides a name space similar to POSIX shared memory or message queues. Users that have write permissions on the file system can use <b><a href="../man2/spu_create.2.html">spu_create</a></b>(2) to establish SPU contexts under the <b>spufs</b> root directory.</p>
+<p>Every SPU context is represented by a directory containing a predefined set of files. These files can be used for manipulating the state of the logical SPU. Users can change permissions on the files, but can't add or remove files. <a id="lbAD">&nbsp;</a></p>
+<h3>Mount Options</h3>
+<dl compact="compact">
+<dt><b>uid=&lt;uid&gt;</b></dt>
+<dd>Set the user owning the mount point; the default is 0 (root).</dd>
+<dt><b>gid=&lt;gid&gt;</b></dt>
+<dd>Set the group owning the mount point; the default is 0 (root).</dd>
+<dt><b>mode=&lt;mode&gt;</b></dt>
+<dd>Set the mode of the top-level directory in <b>spufs</b>, as an octal mode string. The default is 0775.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h3>Files</h3>
+The files in <b>spufs</b> mostly follow the standard behavior for regular system calls like <b><a href="../man2/read.2.html">read</a></b>(2) or <b><a href="../man2/write.2.html">write</a></b>(2), but often support only a subset of the operations supported on regular file systems. This list details the supported operations and the deviations from the standard behavior described in the respective man pages.
+<p>All files that support the <b><a href="../man2/read.2.html">read</a></b>(2) operation also support <b><a href="../man2/readv.2.html">readv</a></b>(2) and all files that support the <b><a href="../man2/write.2.html">write</a></b>(2) operation also support <b><a href="../man2/writev.2.html">writev</a></b>(2). All files support the <b><a href="../man2/access.2.html">access</a></b>(2) and <b><a href="../man2/stat.2.html">stat</a></b>(2) family of operations, but for the latter call, the only fields of the returned <i>stat</i> structure that contain reliable information are <i>st_mode</i>, <i>st_nlink</i>, <i>st_uid</i>, and <i>st_gid</i>.</p>
+<p>All files support the <b><a href="../man2/chmod.2.html">chmod</a></b>(2)/<b><a href="../man2/fchmod.2.html">fchmod</a></b>(2) and <b><a href="../man2/chown.2.html">chown</a></b>(2)/<b><a href="../man2/fchown.2.html">fchown</a></b>(2) operations, but will not be able to grant permissions that contradict the possible operations (e.g., read access on the <i>wbox</i> file).</p>
+<p>The current set of files is:</p>
+<dl compact="compact">
+<dt><i>/capabilities</i></dt>
+<dd>Contains a comma-delimited string representing the capabilities of this SPU context. Possible capabilities are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>sched</b></dt>
+<dd>This context may be scheduled.</dd>
+<dt><b>step</b></dt>
+<dd>This context can be run in single-step mode, for debugging.</dd>
+</dl>
+<p>New capabilities flags may be added in the future.</p>
+</dd>
+</dl>
+</dd>
+<dt><i>/mem</i></dt>
+<dd>the contents of the local storage memory of the SPU. This can be accessed like a regular shared memory file and contains both code and data in the address space of the SPU. The possible operations on an open <i>mem</i> file are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/pread.2.html">pread</a></b>(2), <b><a href="../man2/write.2.html">write</a></b>(2), <b><a href="../man2/pwrite.2.html">pwrite</a></b>(2), <b><a href="../man2/lseek.2.html">lseek</a></b>(2)</dt>
+<dd>These operate as usual, with the exception that <b><a href="../man2/lseek.2.html">lseek</a></b>(2), <b><a href="../man2/write.2.html">write</a></b>(2), and <b><a href="../man2/pwrite.2.html">pwrite</a></b>(2) are not supported beyond the end of the file. The file size is the size of the local storage of the SPU, which is normally 256 kilobytes.</dd>
+<dt><b><a href="../man2/mmap.2.html">mmap</a></b>(2)</dt>
+<dd>Mapping <i>mem</i> into the process address space provides access to the SPU local storage within the process address space. Only <b>MAP_SHARED</b> mappings are allowed.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/regs</i></dt>
+<dd>Contains the saved general-purpose registers of the SPU context. This file contains the 128-bit values of each register, from register 0 to register 127, in order. This allows the general-purpose registers to be inspected for debugging.
+<p>Reading to or writing from this file requires that the context is scheduled out, so use of this file is not recommended in normal program operation.</p>
+<p>The <i>regs</i> file is not present on contexts that have been created with the <b>SPU_CREATE_NOSCHED</b> flag.</p>
+</dd>
+<dt><i>/mbox</i></dt>
+<dd>The first SPU-to-CPU communication mailbox. This file is read-only and can be read in units of 4 bytes. The file can only be used in nonblocking mode - even <b><a href="../man2/poll.2.html">poll</a></b>(2) cannot be used to block on this file. The only possible operation on an open <i>mbox</i> file is:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/read.2.html">read</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. If there is no data available in the mailbox (i.e., the SPU has not sent a mailbox message), the return value is set to -1 and <i>errno</i> is set to <b>EAGAIN</b>. When data has been read successfully, four bytes are placed in the data buffer and the value four is returned.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/ibox</i></dt>
+<dd>The second SPU-to-CPU communication mailbox. This file is similar to the first mailbox file, but can be read in blocking I/O mode, thus calling <b><a href="../man2/read.2.html">read</a></b>(2) on an open <i>ibox</i> file will block until the SPU has written data to its interrupt mailbox channel (unless the file has been opened with <b>O_NONBLOCK</b>, see below). Also, <b><a href="../man2/poll.2.html">poll</a></b>(2) and similar system calls can be used to monitor for the presence of mailbox data.
+<p>The possible operations on an open <i>ibox</i> file are:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/read.2.html">read</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. If there is no data available in the mailbox and the file descriptor has been opened with <b>O_NONBLOCK</b>, the return value is set to -1 and <i>errno</i> is set to <b>EAGAIN</b>.
+<p>If there is no data available in the mailbox and the file descriptor has been opened without <b>O_NONBLOCK</b>, the call will block until the SPU writes to its interrupt mailbox channel. When data has been read successfully, four bytes are placed in the data buffer and the value four is returned.</p>
+</dd>
+<dt><b><a href="../man2/poll.2.html">poll</a></b>(2)</dt>
+<dd>Poll on the <i>ibox</i> file returns <i>(POLLIN | POLLRDNORM)</i> whenever data is available for reading.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/wbox</i></dt>
+<dd>The CPU-to-SPU communication mailbox. It is write-only and can be written in units of four bytes. If the mailbox is full, <b><a href="../man2/write.2.html">write</a></b>(2) will block, and <b><a href="../man2/poll.2.html">poll</a></b>(2) can be used to block until the mailbox is available for writing again. The possible operations on an open <i>wbox</i> file are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/write.2.html">write</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. If there is no space available in the mailbox and the file descriptor has been opened with <b>O_NONBLOCK</b>, the return value is set to -1 and <i>errno</i> is set to <b>EAGAIN</b>.
+<p>If there is no space available in the mailbox and the file descriptor has been opened without <b>O_NONBLOCK</b>, the call will block until the SPU reads from its PPE (PowerPC Processing Element) mailbox channel. When data has been written successfully, the system call returns four as its function result.</p>
+</dd>
+<dt><b><a href="../man2/poll.2.html">poll</a></b>(2)</dt>
+<dd>A poll on the <i>wbox</i> file returns <i>(POLLOUT | POLLWRNORM)</i> whenever space is available for writing.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/mbox_stat</i>, <i>/ibox_stat</i>, <i>/wbox_stat</i></dt>
+<dd>These are read-only files that contain the length of the current queue of each mailbox, i.e., how many words can be read from <i>mbox</i> or <i>ibox</i> or how many words can be written to <i>wbox</i> without blocking. The files can be read only in four-byte units and return a big-endian binary integer number. The only possible operation on an open <i>*box_stat</i> file is:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/read.2.html">read</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. Otherwise, a four-byte value is placed in the data buffer. This value is the number of elements that can be read from (for <i>mbox_stat</i> and <i>ibox_stat</i>) or written to (for <i>wbox_stat</i>) the respective mailbox without blocking or returning an <b>EAGAIN</b> error.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/npc</i>, <i>/decr</i>, <i>/decr_status</i>, <i>/spu_tag_mask</i>, <i>/event_mask</i>, <i>/event_status</i>, <i>/srr0</i>, <i>/lslr</i></dt>
+<dd>Internal registers of the SPU. These files contain an ASCII string representing the hex value of the specified register. Reads and writes on these files (except for <i>npc</i>, see below) require that the SPU context be scheduled out, so frequent access to these files is not recommended for normal program operation.</dd>
+<dd>The contents of these files are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><i>npc</i></dt>
+<dd>Next Program Counter - only valid when the SPU is in a stopped state.</dd>
+<dt><i>decr</i></dt>
+<dd>SPU Decrementer</dd>
+<dt><i>decr_status</i></dt>
+<dd>Decrementer Status</dd>
+<dt><i>spu_tag_mask</i></dt>
+<dd>MFC tag mask for SPU DMA</dd>
+<dt><i>event_mask</i></dt>
+<dd>Event mask for SPU interrupts</dd>
+<dt><i>event_status</i></dt>
+<dd>Number of SPU events pending (read-only)</dd>
+<dt><i>srr0</i></dt>
+<dd>Interrupt Return address register</dd>
+<dt><i>lslr</i></dt>
+<dd>Local Store Limit Register</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dd>The possible operations on these files are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>Reads the current register value. If the register value is larger than the buffer passed to the <b><a href="../man2/read.2.html">read</a></b>(2) system call, subsequent reads will continue reading from the same buffer, until the end of the buffer is reached.
+<p>When a complete string has been read, all subsequent read operations will return zero bytes and a new file descriptor needs to be opened to read a new value.</p>
+</dd>
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>A <b><a href="../man2/write.2.html">write</a></b>(2) operation on the file sets the register to the value given in the string. The string is parsed from the beginning until the first nonnumeric character or the end of the buffer. Subsequent writes to the same file descriptor overwrite the previous setting.
+<p>Except for the <i>npc</i> file, these files are not present on contexts that have been created with the <b>SPU_CREATE_NOSCHED</b> flag.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/fpcr</i></dt>
+<dd>This file provides access to the Floating Point Status and Control Register (fcpr) as a binary, four-byte file. The operations on the <i>fpcr</i> file are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/read.2.html">read</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. Otherwise, a four-byte value is placed in the data buffer; this is the current value of the <i>fpcr</i> register.</dd>
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/write.2.html">write</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. Otherwise, a four-byte value is copied from the data buffer, updating the value of the <i>fpcr</i> register.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/signal1</i>, <i>/signal2</i></dt>
+<dd>The files provide access to the two signal notification channels of an SPU. These are read-write files that operate on four-byte words. Writing to one of these files triggers an interrupt on the SPU. The value written to the signal files can be read from the SPU through a channel read or from host user space through the file. After the value has been read by the SPU, it is reset to zero. The possible operations on an open <i>signal1</i> or <i>signal2</i> file are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/read.2.html">read</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. Otherwise, a four-byte value is placed in the data buffer; this is the current value of the specified signal notification register.</dd>
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>If <i>count</i> is smaller than four, <b><a href="../man2/write.2.html">write</a></b>(2) returns -1 and sets <i>errno</i> to <b>EINVAL</b>. Otherwise, a four-byte value is copied from the data buffer, updating the value of the specified signal notification register. The signal notification register will either be replaced with the input data or will be updated to the bitwise OR operation of the old value and the input data, depending on the contents of the <i>signal1_type</i> or <i>signal2_type</i> files respectively.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/signal1_type</i>, <i>/signal2_type</i></dt>
+<dd>These two files change the behavior of the <i>signal1</i> and <i>signal2</i> notification files. They contain a numeric ASCII string which is read as either &quot;1&quot; or &quot;0&quot;. In mode 0 (overwrite), the hardware replaces the contents of the signal channel with the data that is written to it. In mode 1 (logical OR), the hardware accumulates the bits that are subsequently written to it. The possible operations on an open <i>signal1_type</i> or <i>signal2_type</i> file are:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>When the count supplied to the <b><a href="../man2/read.2.html">read</a></b>(2) call is shorter than the required length for the digit (plus a newline character), subsequent reads from the same file descriptor will complete the string. When a complete string has been read, all subsequent read operations will return zero bytes and a new file descriptor needs to be opened to read the value again.</dd>
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>A <b><a href="../man2/write.2.html">write</a></b>(2) operation on the file sets the register to the value given in the string. The string is parsed from the beginning until the first nonnumeric character or the end of the buffer. Subsequent writes to the same file descriptor overwrite the previous setting.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/mbox_info</i>, <i>/ibox_info</i>, <i>/wbox_info</i>, <i>/dma_into</i>, <i>/proxydma_info</i></dt>
+<dd>Read-only files that contain the saved state of the SPU mailboxes and DMA queues. This allows the SPU status to be inspected, mainly for debugging. The <i>mbox_info</i> and <i>ibox_info</i> files each contain the four-byte mailbox message that has been written by the SPU. If no message has been written to these mailboxes, then contents of these files is undefined. The <i>mbox_stat</i>, <i>ibox_stat</i> and <i>wbox_stat</i> files contain the available message count.
+<p>The <i>wbox_info</i> file contains an array of four-byte mailbox messages, which have been sent to the SPU. With current CBEA machines, the array is four items in length, so up to 4 * 4 = 16 bytes can be read from this file. If any mailbox queue entry is empty, then the bytes read at the corresponding location are undefined.</p>
+<p>The <i>dma_info</i> file contains the contents of the SPU MFC DMA queue, represented as the following structure:</p>
+<pre>
+struct spu_dma_info {
+    uint64_t         dma_info_type;
+    uint64_t         dma_info_mask;
+    uint64_t         dma_info_status;
+    uint64_t         dma_info_stall_and_notify;
+    uint64_t         dma_info_atomic_command_status;
+    struct mfc_cq_sr dma_info_command_data[16];
+};
+</pre>
+<p>The last member of this data structure is the actual DMA queue, containing 16 entries. The <i>mfc_cq_sr</i> structure is defined as:</p>
+<pre>
+struct mfc_cq_sr {
+    uint64_t mfc_cq_data0_RW;
+    uint64_t mfc_cq_data1_RW;
+    uint64_t mfc_cq_data2_RW;
+    uint64_t mfc_cq_data3_RW;
+};
+</pre>
+<p>The <i>proxydma_info</i> file contains similar information, but describes the proxy DMA queue (i.e., DMAs initiated by entities outside the SPU) instead. The file is in the following format:</p>
+<pre>
+struct spu_proxydma_info {
+    uint64_t         proxydma_info_type;
+    uint64_t         proxydma_info_mask;
+    uint64_t         proxydma_info_status;
+    struct mfc_cq_sr proxydma_info_command_data[8];
+};
+</pre>
+<p>Accessing these files requires that the SPU context is scheduled out - frequent use can be inefficient. These files should not be used for normal program operation.</p>
+<p>These files are not present on contexts that have been created with the <b>SPU_CREATE_NOSCHED</b> flag.</p>
+</dd>
+<dt><i>/cntl</i></dt>
+<dd>This file provides access to the SPU Run Control and SPU status registers, as an ASCII string. The following operations are supported:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>Reads from the <i>cntl</i> file will return an ASCII string with the hex value of the SPU Status register.</dd>
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>Writes to the <i>cntl</i> file will set the context's SPU Run Control register.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/mfc</i></dt>
+<dd>Provides access to the Memory Flow Controller of the SPU. Reading from the file returns the contents of the SPU's MFC Tag Status register, and writing to the file initiates a DMA from the MFC. The following operations are supported:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>Writes to this file need to be in the format of a MFC DMA command, defined as follows:
+<pre>
+struct mfc_dma_command {
+    int32_t  pad;    /* reserved */
+    uint32_t lsa;    /* local storage address */
+    uint64_t ea;     /* effective address */
+    uint16_t size;   /* transfer size */
+    uint16_t tag;    /* command tag */
+    uint16_t class;  /* class ID */
+    uint16_t cmd;    /* command opcode */
+};
+</pre>
+<p>Writes are required to be exactly <i>sizeof(struct mfc_dma_command)</i> bytes in size. The command will be sent to the SPU's MFC proxy queue, and the tag stored in the kernel (see below).</p>
+</dd>
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>Reads the contents of the tag status register. If the file is opened in blocking mode (i.e., without <b>O_NONBLOCK</b>), then the read will block until a DMA tag (as performed by a previous write) is complete. In nonblocking mode, the MFC tag status register will be returned without waiting.</dd>
+<dt><b><a href="../man2/poll.2.html">poll</a></b>(2)</dt>
+<dd>Calling <b><a href="../man2/poll.2.html">poll</a></b>(2) on the <i>mfc</i> file will block until a new DMA can be started (by checking for <b>POLLOUT</b>) or until a previously started DMA (by checking for <b>POLLIN</b>) has been completed.
+<p><i>/mss</i> Provides access to the MFC MultiSource Synchronization (MSS) facility. By <b><a href="../man2/mmap.2.html">mmap</a></b>(2)-ing this file, processes can access the MSS area of the SPU.</p>
+<p>The following operations are supported:</p>
+</dd>
+<dt><b><a href="../man2/mmap.2.html">mmap</a></b>(2)</dt>
+<dd>Mapping <b>mss</b> into the process address space gives access to the SPU MSS area within the process address space. Only <b>MAP_SHARED</b> mappings are allowed.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/psmap</i></dt>
+<dd>Provides access to the whole problem-state mapping of the SPU. Applications can use this area to interface to the SPU, rather than writing to individual register files in <b>spufs</b>.
+<p>The following operations are supported:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/mmap.2.html">mmap</a></b>(2)</dt>
+<dd>Mapping <b>psmap</b> gives a process a direct map of the SPU problem state area. Only <b>MAP_SHARED</b> mappings are supported.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>/phys-id</i></dt>
+<dd>Read-only file containing the physical SPU number that the SPU context is running on. When the context is not running, this file contains the string &quot;-1&quot;.
+<p>The physical SPU number is given by an ASCII hex string.</p>
+</dd>
+<dt><i>/object-id</i></dt>
+<dd>Allows applications to store (or retrieve) a single 64-bit ID into the context. This ID is later used by profiling tools to uniquely identify the context.
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b><a href="../man2/write.2.html">write</a></b>(2)</dt>
+<dd>By writing an ASCII hex value into this file, applications can set the object ID of the SPU context. Any previous value of the object ID is overwritten.</dd>
+<dt><b><a href="../man2/read.2.html">read</a></b>(2)</dt>
+<dd>Reading this file gives an ASCII hex string representing the object ID for this SPU context.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h2>EXAMPLE</h2>
+<dl compact="compact">
+<dt><i>/etc/fstab</i> entry</dt>
+<dd>none <tt>&nbsp;</tt>/spu <tt>&nbsp;&nbsp;</tt>spufs <tt>&nbsp;</tt>gid=spu <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0<br /></dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/close.2.html">close</a></b>(2), <b><a href="../man2/spu_create.2.html">spu_create</a></b>(2), <b><a href="../man2/spu_run.2.html">spu_run</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <i>The Cell Broadband Engine Architecture (CBEA) specification</i> <a id="lbAH">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">Mount Options</a></dt>
+<dt><a href="#lbAE">Files</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAF">EXAMPLE</a></dt>
+<dt><a href="#lbAG">SEE ALSO</a></dt>
+<dt><a href="#lbAH">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

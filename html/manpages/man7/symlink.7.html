@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SYMLINK</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SYMLINK</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+symlink - symbolic link handling <a id="lbAC">&nbsp;</a>
+<h2>SYMBOLIC LINK HANDLING</h2>
+Symbolic links are files that act as pointers to other files. To understand their behavior, you must first understand how hard links work.
+<p>A hard link to a file is indistinguishable from the original file because it is a reference to the object underlying the original filename. (To be precise: each of the hard links to a file is a reference to the same <i>i-node number</i>, where an i-node number is an index into the i-node table, which contains metadata about all files on a file system. See <b><a href="../man2/stat.2.html">stat</a></b>(2).) Changes to a file are independent of the name used to reference the file. Hard links may not refer to directories (to prevent the possibility of loops within the file system tree, which would confuse many programs) and may not refer to files on different file systems (because i-node numbers are not unique across file systems).</p>
+<p>A symbolic link is a special type of file whose contents are a string that is the pathname another file, the file to which the link refers. In other words, a symbolic link is a pointer to another name, and not to an underlying object. For this reason, symbolic links may refer to directories and may cross file system boundaries.</p>
+<p>There is no requirement that the pathname referred to by a symbolic link should exist. A symbolic link that refers to a pathname that does not exist is said to be a <i>dangling link</i>.</p>
+<p>Because a symbolic link and its referenced object coexist in the file system name space, confusion can arise in distinguishing between the link itself and the referenced object. On historical systems, commands and system calls adopted their own link-following conventions in a somewhat ad-hoc fashion. Rules for a more uniform approach, as they are implemented on Linux and other systems, are outlined here. It is important that site-local applications also conform to these rules, so that the user interface can be as consistent as possible. <a id="lbAD">&nbsp;</a></p>
+<h3>Symbolic link ownership, permissions, and timestamps</h3>
+The owner and group of an existing symbolic link can be changed using <b><a href="../man2/lchown.2.html">lchown</a></b>(2). The only time that the ownership of a symbolic link matters is when the link is being removed or renamed in a directory that has the sticky bit set (see <b><a href="../man2/stat.2.html">stat</a></b>(2)).
+<p>The last access and last modification timestamps of a symbolic link can be changed using <b><a href="../man2/utimensat.2.html">utimensat</a></b>(2) or <b><a href="../man3/lutimes.3.html">lutimes</a></b>(3).</p>
+<p>On Linux, the permissions of a symbolic link are not used in any operations; the permissions are always 0777 (read, write, and execute for all user categories), and can't be changed. <a id="lbAE">&nbsp;</a></p>
+<h3>Handling of symbolic links by system calls and commands</h3>
+Symbolic links are handled either by operating on the link itself, or by operating on the object referred to by the link. In the latter case, an application or system call is said to <i>follow</i> the link. Symbolic links may refer to other symbolic links, in which case the links are dereferenced until an object that is not a symbolic link is found, a symbolic link that refers to a file which does not exist is found, or a loop is detected. (Loop detection is done by placing an upper limit on the number of links that may be followed, and an error results if this limit is exceeded.)
+<p>There are three separate areas that need to be discussed. They are as follows:</p>
+<dl compact="compact">
+<dt>1.</dt>
+<dd>Symbolic links used as filename arguments for system calls.</dd>
+<dt>2.</dt>
+<dd>Symbolic links specified as command-line arguments to utilities that are not traversing a file tree.</dd>
+<dt>3.</dt>
+<dd>Symbolic links encountered by utilities that are traversing a file tree (either specified on the command line or encountered as part of the file hierarchy walk).</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h3>System calls</h3>
+The first area is symbolic links used as filename arguments for system calls.
+<p>Except as noted below, all system calls follow symbolic links. For example, if there were a symbolic link <i>slink</i> which pointed to a file named <i>afile</i>, the system call <i>open(slink ...)</i> would return a file descriptor referring to the file <i>afile</i>.</p>
+<p>Various system calls do not follow links, and operate on the symbolic link itself. They are: <b><a href="../man2/lchown.2.html">lchown</a></b>(2), <b><a href="../man2/lgetxattr.2.html">lgetxattr</a></b>(2), <b><a href="../man2/llistxattr.2.html">llistxattr</a></b>(2), <b><a href="../man2/lremovexattr.2.html">lremovexattr</a></b>(2), <b><a href="../man2/lsetxattr.2.html">lsetxattr</a></b>(2), <b><a href="../man2/lstat.2.html">lstat</a></b>(2), <b><a href="../man2/readlink.2.html">readlink</a></b>(2), <b><a href="../man2/rename.2.html">rename</a></b>(2), <b><a href="../man2/rmdir.2.html">rmdir</a></b>(2), and <b><a href="../man2/unlink.2.html">unlink</a></b>(2). Certain other system calls optionally follow symbolic links. They are: <b><a href="../man2/faccessat.2.html">faccessat</a></b>(2), <b><a href="../man2/fchownat.2.html">fchownat</a></b>(2), <b><a href="../man2/fstatat.2.html">fstatat</a></b>(2), <b><a href="../man2/linkat.2.html">linkat</a></b>(2), <b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man2/openat.2.html">openat</a></b>(2), and <b><a href="../man2/utimensat.2.html">utimensat</a></b>(2); see their manual pages for details. Because <b><a href="../man3/remove.3.html">remove</a></b>(3) is an alias for <b><a href="../man2/unlink.2.html">unlink</a></b>(2), that library function also does not follow symbolic links. When <b><a href="../man2/rmdir.2.html">rmdir</a></b>(2) is applied to a symbolic link, it fails with the error <b>ENOTDIR</b>. The <b><a href="../man2/link.2.html">link</a></b>(2) warrants special discussion. POSIX.1-2001 specifies that <b><a href="../man2/link.2.html">link</a></b>(2) should dereference <i>oldpath</i> if it is a symbolic link. However, Linux does not do this. (By default Solaris is the same, but the POSIX.1-2001 specified behavior can be obtained with suitable compiler options.) The upcoming POSIX.1 revision changes the specification to allow either behavior in an implementation. mv(1) and <b>rm</b>(1) commands do not follow symbolic links named as arguments, but respectively attempt to rename and delete them. (Note, if the symbolic link references a file via a relative path, moving it to another directory may very well cause it to stop working, since the path may no longer be correct.)</p>
+<dl>
+<dt>*</dt>
+<dd>The <b>ls</b>(1) command is also an exception to this rule. For compatibility with historic systems (when <b>ls</b>(1) is not doing a tree walk, i.e., the <i>-R</i> option is not specified), the <b>ls</b>(1) command follows symbolic links named as arguments if the <i>-H</i> or <i>-L</i> option is specified, or if the <i>-F</i>, <i>-d</i>, or <i>-l</i> options are not specified. (The <b>ls</b>(1) command is the only command where the <i>-H</i> and <i>-L</i> options affect its behavior even though it is not doing a walk of a file tree.)</dd>
+<dt>*</dt>
+<dd>The <b>file</b>(1) command is also an exception to this rule. The <b>file</b>(1) command does not follow symbolic links named as argument by default. The <b>file</b>(1) command does follow symbolic links named as argument if the <i>-L</i> option is specified.</dd>
+</dl>
+chgrp(1), <b>chmod</b>(1), <b>chown</b>(1), <b>cp</b>(1), <b>du</b>(1), <b>find</b>(1), <b>ls</b>(1), <b>pax</b>(1), <b>rm</b>(1), and <b>tar</b>(1).
+<p>It is important to realize that the following rules apply equally to symbolic links encountered during the file tree traversal and symbolic links listed as command-line arguments.</p>
+<p>The <i>first rule</i> applies to symbolic links that reference files other than directories. Operations that apply to symbolic links are performed on the links themselves, but otherwise the links are ignored.</p>
+<p>The command <i>rm&nbsp;-r slink directory</i> will remove <i>slink</i>, as well as any symbolic links encountered in the tree traversal of <i>directory</i>, because symbolic links may be removed. In no case will <b>rm</b>(1) affect the file referred to by <i>slink</i>.</p>
+<p>The <i>second rule</i> applies to symbolic links that refer to directories. Symbolic links that refer to directories are never followed by default. This is often referred to as a &quot;physical&quot; walk, as opposed to a &quot;logical&quot; walk (where symbolic links the refer to directories are followed).</p>
+<p>Certain conventions are (should be) followed as consistently as possible by commands that perform file tree walks:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>A command can be made to follow any symbolic links named on the command line, regardless of the type of file they reference, by specifying the <i>-H</i> (for &quot;half-logical&quot;) flag. This flag is intended to make the command-line name space look like the logical name space. (Note, for commands that do not always do file tree traversals, the <i>-H</i> flag will be ignored if the <i>-R</i> flag is not also specified.)
+<p>For example, the command <i>chown&nbsp;-HR user slink</i> will traverse the file hierarchy rooted in the file pointed to by <i>slink</i>. Note, the <i>-H</i> is not the same as the previously discussed <i>-h</i> flag. The <i>-H</i> flag causes symbolic links specified on the command line to be dereferenced for the purposes of both the action to be performed and the tree walk, and it is as if the user had specified the name of the file to which the symbolic link pointed.</p>
+</dd>
+<dt>*</dt>
+<dd>A command can be made to follow any symbolic links named on the command line, as well as any symbolic links encountered during the traversal, regardless of the type of file they reference, by specifying the <i>-L</i> (for &quot;logical&quot;) flag. This flag is intended to make the entire name space look like the logical name space. (Note, for commands that do not always do file tree traversals, the <i>-L</i> flag will be ignored if the <i>-R</i> flag is not also specified.)
+<p>For example, the command <i>chown&nbsp;-LR user slink</i> will change the owner of the file referred to by <i>slink</i>. If <i>slink</i> refers to a directory, <b>chown</b> will traverse the file hierarchy rooted in the directory that it references. In addition, if any symbolic links are encountered in any file tree that <b>chown</b> traverses, they will be treated in the same fashion as <i>slink</i>.</p>
+</dd>
+<dt>*</dt>
+<dd>A command can be made to provide the default behavior by specifying the <i>-P</i> (for &quot;physical&quot;) flag. This flag is intended to make the entire name space look like the physical name space.</dd>
+</dl>
+<p>For commands that do not by default do file tree traversals, the <i>-H</i>, <i>-L</i>, and <i>-P</i> flags are ignored if the <i>-R</i> flag is not also specified. In addition, you may specify the <i>-H</i>, <i>-L</i>, and <i>-P</i> options more than once; the last one specified determines the command's behavior. This is intended to permit you to alias commands to behave one way or the other, and then override that behavior on the command line.</p>
+<p>The <b>ls</b>(1) and <b>rm</b>(1) commands have exceptions to these rules:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>The <b>rm</b>(1) command operates on the symbolic link, and not the file it references, and therefore never follows a symbolic link. The <b>rm</b>(1) command does not support the <i>-H</i>, <i>-L</i>, or <i>-P</i> options.</dd>
+<dt>*</dt>
+<dd>To maintain compatibility with historic systems, the <b>ls</b>(1) command acts a little differently. If you do not specify the <i>-F</i>, <i>-d</i> or <i>-l</i> options, <b>ls</b>(1) will follow symbolic links specified on the command line. If the <i>-L</i> flag is specified, <b>ls</b>(1) follows all symbolic links, regardless of their type, whether specified on the command line or encountered in the tree walk.</dd>
+</dl>
+chgrp(1), <b>chmod</b>(1), <b>find</b>(1), <b>ln</b>(1), <b>ls</b>(1), <b>mv</b>(1), <b>rm</b>(1), <b><a href="../man2/lchown.2.html">lchown</a></b>(2), <b><a href="../man2/link.2.html">link</a></b>(2), <b><a href="../man2/lstat.2.html">lstat</a></b>(2), <b><a href="../man2/readlink.2.html">readlink</a></b>(2), <b><a href="../man2/rename.2.html">rename</a></b>(2), <b><a href="../man2/symlink.2.html">symlink</a></b>(2), <b><a href="../man2/unlink.2.html">unlink</a></b>(2), <b><a href="../man2/utimensat.2.html">utimensat</a></b>(2), <b><a href="../man3/lutimes.3.html">lutimes</a></b>(3), <b><a href="../man7/path_resolution.7.html">path_resolution</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYMBOLIC LINK HANDLING</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">Symbolic link ownership, permissions, and timestamps</a></dt>
+<dt><a href="#lbAE">Handling of symbolic links by system calls and commands</a></dt>
+<dt><a href="#lbAF">System calls</a></dt>
+<dt><a href="#lbAG">Commands not traversing a file tree</a></dt>
+<dt><a href="#lbAH">Commands traversing a file tree</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

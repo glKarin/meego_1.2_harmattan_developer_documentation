@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>des_crypt.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * @(#)des_crypt.h      2.1 88/08/11 4.0 RPCSRC;        from 1.4 88/02/08 (C) 1986 SMI
+ *
+ * des_crypt.h, des library routine interface
+ * Copyright (C) 1986, Sun Microsystems, Inc.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *     * Redistributions of source code must retain the above copyright
+ *       notice, this list of conditions and the following disclaimer.
+ *     * Redistributions in binary form must reproduce the above
+ *       copyright notice, this list of conditions and the following
+ *       disclaimer in the documentation and/or other materials
+ *       provided with the distribution.
+ *     * Neither the name of Sun Microsystems, Inc. nor the names of its
+ *       contributors may be used to endorse or promote products derived
+ *       from this software without specific prior written permission.
+ *
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *   &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *   LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+ *   FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+ *   COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+ *   GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ *   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ *   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef __DES_CRYPT_H__</strong></font>
+<font color="#0000FF"><strong>#define __DES_CRYPT_H__ 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#define DES_MAXDATA 8192<font color="#444444">     /* max bytes encrypted in one call */</font></strong></font>
+<font color="#0000FF"><strong>#define DES_DIRMASK (1 &lt;&lt; 0)</strong></font>
+<font color="#0000FF"><strong>#define DES_ENCRYPT (0*DES_DIRMASK)<font color="#444444">  /* Encrypt */</font></strong></font>
+<font color="#0000FF"><strong>#define DES_DECRYPT (1*DES_DIRMASK)<font color="#444444">  /* Decrypt */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define DES_DEVMASK (1 &lt;&lt; 1)</strong></font>
+<font color="#0000FF"><strong>#define    DES_HW (0*DES_DEVMASK)<font color="#444444">    /* Use hardware device */</font></strong></font>
+<font color="#0000FF"><strong>#define DES_SW (1*DES_DEVMASK)<font color="#444444">       /* Use software device */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define DESERR_NONE 0<font color="#444444">        /* succeeded */</font></strong></font>
+<font color="#0000FF"><strong>#define DESERR_NOHWDEVICE 1<font color="#444444">  /* succeeded, but hw device not available */</font></strong></font>
+<font color="#0000FF"><strong>#define DESERR_HWERROR 2<font color="#444444">     /* failed, hardware/driver error */</font></strong></font>
+<font color="#0000FF"><strong>#define DESERR_BADPARAM 3<font color="#444444">    /* failed, bad parameter to call */</font></strong></font>
+
+<font color="#0000FF"><strong>#define DES_FAILED(err) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">err</font><font color="#4444FF">)</font> <font color="#4444FF">&gt;</font> <font color="#2040A0">DESERR_NOHWDEVICE</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * cbc_crypt()
+ * ecb_crypt()
+ *
+ * Encrypt (or decrypt) len bytes of a buffer buf.
+ * The length must be a multiple of eight.
+ * The key should have odd parity in the low bit of each byte.
+ * ivec is the input vector, and is updated to the new one (cbc only).
+ * The mode is created by oring together the appropriate parameters.
+ * DESERR_NOHWDEVICE is returned if DES_HW was specified but
+ * there was no hardware to do it on (the data will still be
+ * encrypted though, in software).
+ */</font>
+
+
+<font color="#444444">/*
+ * Cipher Block Chaining mode
+ */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">cbc_crypt</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <strong>unsigned</strong> <font color="#2040A0">__len</font>,
+                      <strong>unsigned</strong> <font color="#2040A0">__mode</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__ivec</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Electronic Code Book mode
+ */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ecb_crypt</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <strong>unsigned</strong> <font color="#2040A0">__len</font>,
+                      <strong>unsigned</strong> <font color="#2040A0">__mode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Set des parity for a key.
+ * DES parity is odd and in the low bit of each byte
+ */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">des_setparity</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SHMAT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 61], [0, 1, 1, 0, 5, 61], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SHMAT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+shmat, shmdt - shared memory operations <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/sys/shm.html">sys/shm.h</a>&gt;</b>
+
+<b>void *shmat(int </b><i>shmid</i><b>, const void *</b><i>shmaddr</i><b>, int </b><i>shmflg</i><b>);</b>
+
+<b>int shmdt(const void *</b><i>shmaddr</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>shmat</b>() attaches the shared memory segment identified by <i>shmid</i> to the address space of the calling process. The attaching address is specified by <i>shmaddr</i> with one of the following criteria:
+<p>If <i>shmaddr</i> is NULL, the system chooses a suitable (unused) address at which to attach the segment.</p>
+<p>If <i>shmaddr</i> isn't NULL and <b>SHM_RND</b> is specified in <i>shmflg</i>, the attach occurs at the address equal to <i>shmaddr</i> rounded down to the nearest multiple of <b>SHMLBA</b>. Otherwise <i>shmaddr</i> must be a page-aligned address at which the attach occurs.</p>
+<p>If <b>SHM_RDONLY</b> is specified in <i>shmflg</i>, the segment is attached for reading and the process must have read permission for the segment. Otherwise the segment is attached for read and write and the process must have read and write permission for the segment. There is no notion of a write-only shared memory segment.</p>
+<p>The (Linux-specific) <b>SHM_REMAP</b> flag may be specified in <i>shmflg</i> to indicate that the mapping of the segment should replace any existing mapping in the range starting at <i>shmaddr</i> and continuing for the size of the segment. (Normally an <b>EINVAL</b> error would result if a mapping already exists in this address range.) In this case, <i>shmaddr</i> must not be NULL.</p>
+<p>The <b><a href="../man2/brk.2.html">brk</a></b>(2) value of the calling process is not altered by the attach. The segment will automatically be detached at process exit. The same segment may be attached as a read and as a read-write one, and more than once, in the process's address space.</p>
+<p>A successful <b>shmat</b>() call updates the members of the <i>shmid_ds</i> structure (see <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2)) associated with the shared memory segment as follows:</p>
+<dl compact="compact">
+<dd><i>shm_atime</i> is set to the current time.</dd>
+<dd><i>shm_lpid</i> is set to the process-ID of the calling process.</dd>
+<dd><i>shm_nattch</i> is incremented by one.</dd>
+</dl>
+<p><b>shmdt</b>() detaches the shared memory segment located at the address specified by <i>shmaddr</i> from the address space of the calling process. The to-be-detached segment must be currently attached with <i>shmaddr</i> equal to the value returned by the attaching <b>shmat</b>() call.</p>
+<p>On a successful <b>shmdt</b>() call the system updates the members of the <i>shmid_ds</i> structure associated with the shared memory segment as follows:</p>
+<dl compact="compact">
+<dd><i>shm_dtime</i> is set to the current time.</dd>
+<dd><i>shm_lpid</i> is set to the process-ID of the calling process.</dd>
+<dd><i>shm_nattch</i> is decremented by one. If it becomes 0 and the segment is marked for deletion, the segment is deleted.</dd>
+</dl>
+<p>After a <b><a href="../man2/fork.2.html">fork</a></b>(2) the child inherits the attached shared memory segments.</p>
+<p>After an <b><a href="../man2/execve.2.html">execve</a></b>(2) all attached shared memory segments are detached from the process.</p>
+<p>Upon <b><a href="../man2/_exit.2.html">_exit</a></b>(2) all attached shared memory segments are detached from the process. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success <b>shmat</b>() returns the address of the attached shared memory segment; on error <i>(void&nbsp;*)&nbsp;-1</i> is returned, and <i>errno</i> is set to indicate the cause of the error.
+<p>On success <b>shmdt</b>() returns 0; on error -1 is returned, and <i>errno</i> is set to indicate the cause of the error. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+When <b>shmat</b>() fails, <i>errno</i> is set to one of the following:
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>The calling process does not have the required permissions for the requested attach type, and does not have the <b>CAP_IPC_OWNER</b> capability.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Invalid <i>shmid</i> value, unaligned (i.e., not page-aligned and <b>SHM_RND</b> was not specified) or invalid <i>shmaddr</i> value, or can't attach segment at <i>shmaddr</i>, or <b>SHM_REMAP</b> was specified and <i>shmaddr</i> was NULL.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Could not allocate memory for the descriptor or for the page tables.</dd>
+</dl>
+<p>When <b>shmdt</b>() fails, <i>errno</i> is set as follows:</p>
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd>There is no shared memory segment attached at <i>shmaddr</i>; or, <i>shmaddr</i> is not aligned on a page boundary.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, POSIX.1-2001.
+<p>In SVID 3 (or perhaps earlier) the type of the <i>shmaddr</i> argument was changed from <i>char *</i> into <i>const void *</i>, and the returned type of <b>shmat</b>() from <i>char *</i> into <i>void *</i>. (Linux libc4 and libc5 have the <i>char *</i> prototypes; glibc2 has <i>void *</i>.) <a id="lbAH">&nbsp;</a></p>
+<h2>NOTES</h2>
+Using <b>shmat</b>() with <i>shmaddr</i> equal to NULL is the preferred, portable way of attaching a shared memory segment. Be aware that the shared memory segment attached in this way may be attached at different addresses in different processes. Therefore, any pointers maintained within the shared memory must be made relative (typically to the starting address of the segment), rather than absolute.
+<p>On Linux, it is possible to attach a shared memory segment even if it is already marked to be deleted. However, POSIX.1-2001 does not specify this behavior and many other implementations do not support it.</p>
+<p>The following system parameter affects <b>shmat</b>():</p>
+<dl compact="compact">
+<dd><b>SHMLBA</b> Segment low boundary address multiple. Must be page aligned. For the current implementation the <b>SHMLBA</b> value is <b>PAGE_SIZE</b>.</dd>
+</dl>
+<p>The implementation places no intrinsic limit on the per-process maximum number of shared memory segments (<b>SHMSEG</b>). <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/brk.2.html">brk</a></b>(2), <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2), <b><a href="../man2/shmget.2.html">shmget</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/shm_overview.7.html">shm_overview</a></b>(7), <b><a href="../man7/svipc.7.html">svipc</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

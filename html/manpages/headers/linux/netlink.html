@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>netlink.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef __LINUX_NETLINK_H</strong></font>
+<font color="#0000FF"><strong>#define __LINUX_NETLINK_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/socket.h&gt;</font><font color="#444444"> /* for sa_family_t */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define NETLINK_ROUTE              0<font color="#444444"> /* Routing/device hook                          */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_UNUSED             1<font color="#444444"> /* Unused number                                */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_USERSOCK   2<font color="#444444"> /* Reserved for user mode socket protocols      */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_FIREWALL   3<font color="#444444"> /* Firewalling hook                             */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_INET_DIAG  4<font color="#444444"> /* INET socket monitoring                       */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_NFLOG              5<font color="#444444"> /* netfilter/iptables ULOG */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_XFRM               6<font color="#444444"> /* ipsec */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_SELINUX            7<font color="#444444"> /* SELinux event notifications */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_ISCSI              8<font color="#444444"> /* Open-iSCSI */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_AUDIT              9<font color="#444444"> /* auditing */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_FIB_LOOKUP 10      </strong></font>
+<font color="#0000FF"><strong>#define NETLINK_CONNECTOR  11</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_NETFILTER  12<font color="#444444">        /* netfilter subsystem */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_IP6_FW             13</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_DNRTMSG            14<font color="#444444">        /* DECnet routing messages */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_KOBJECT_UEVENT     15<font color="#444444">        /* Kernel messages to userspace */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_GENERIC            16</strong></font>
+<font color="#444444">/* leave room for NETLINK_DM (DM Events) */</font>
+<font color="#0000FF"><strong>#define NETLINK_SCSITRANSPORT      18<font color="#444444">        /* SCSI Transports */</font></strong></font>
+<font color="#0000FF"><strong>#define NETLINK_ECRYPTFS   19</strong></font>
+
+<font color="#0000FF"><strong>#define MAX_LINKS 32               </strong></font>
+
+<strong>struct</strong> <font color="#2040A0">net</font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sockaddr_nl</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">sa_family_t</font>        <font color="#2040A0">nl_family</font><font color="#4444FF">;</font>     <font color="#444444">/* AF_NETLINK     */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">nl_pad</font><font color="#4444FF">;</font>                <font color="#444444">/* zero           */</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">nl_pid</font><font color="#4444FF">;</font>                <font color="#444444">/* port ID        */</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">nl_groups</font><font color="#4444FF">;</font>     <font color="#444444">/* multicast groups mask */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">nlmsghdr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">nlmsg_len</font><font color="#4444FF">;</font>     <font color="#444444">/* Length of message including header */</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">nlmsg_type</font><font color="#4444FF">;</font>    <font color="#444444">/* Message content */</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">nlmsg_flags</font><font color="#4444FF">;</font>   <font color="#444444">/* Additional flags */</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">nlmsg_seq</font><font color="#4444FF">;</font>     <font color="#444444">/* Sequence number */</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">nlmsg_pid</font><font color="#4444FF">;</font>     <font color="#444444">/* Sending process port ID */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Flags values */</font>
+
+<font color="#0000FF"><strong>#define NLM_F_REQUEST              1<font color="#444444"> /* It is request message.       */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_MULTI                2<font color="#444444"> /* Multipart message, terminated by NLMSG_DONE */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_ACK          4<font color="#444444"> /* Reply with ack, with zero or error code */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_ECHO         8<font color="#444444"> /* Echo this request            */</font></strong></font>
+
+<font color="#444444">/* Modifiers to GET request */</font>
+<font color="#0000FF"><strong>#define NLM_F_ROOT 0x100<font color="#444444">     /* specify tree root    */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_MATCH        0x200<font color="#444444">     /* return all matching  */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_ATOMIC       0x400<font color="#444444">     /* atomic GET           */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_DUMP (NLM_F_ROOT|NLM_F_MATCH)</strong></font>
+
+<font color="#444444">/* Modifiers to NEW request */</font>
+<font color="#0000FF"><strong>#define NLM_F_REPLACE      0x100<font color="#444444">     /* Override existing            */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_EXCL 0x200<font color="#444444">     /* Do not touch, if it exists   */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_CREATE       0x400<font color="#444444">     /* Create, if it does not exist */</font></strong></font>
+<font color="#0000FF"><strong>#define NLM_F_APPEND       0x800<font color="#444444">     /* Add to end of list           */</font></strong></font>
+
+<font color="#444444">/*
+   4.4BSD ADD           NLM_F_CREATE|NLM_F_EXCL
+   4.4BSD CHANGE        NLM_F_REPLACE
+
+   True CHANGE          NLM_F_CREATE|NLM_F_REPLACE
+   Append               NLM_F_CREATE
+   Check                NLM_F_EXCL
+ */</font>
+
+<font color="#0000FF"><strong>#define NLMSG_ALIGNTO      4</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_ALIGN(len) ( ((len)+NLMSG_ALIGNTO-1) &amp; ~(NLMSG_ALIGNTO-1) )</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_HDRLEN        ((int) NLMSG_ALIGN(sizeof(struct nlmsghdr)))</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_LENGTH(len) ((len)+NLMSG_ALIGN(NLMSG_HDRLEN))</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_SPACE(len) NLMSG_ALIGN(NLMSG_LENGTH(len))</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_DATA(nlh)  ((void*)(((char*)nlh) + NLMSG_LENGTH(0)))</strong></font>
+<font color="#0000FF"><strong>#define NLMSG_NEXT(nlh,len)         ((len) -= NLMSG_ALIGN((nlh)-&gt;nlmsg_len), \</strong></font>
+                                  <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">nlmsghdr</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>char</strong><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">nlh</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#2040A0">NLMSG_ALIGN</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">nlh</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">nlmsg_len</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define NLMSG_OK(nlh,len) ((len) &gt;= (int)sizeof(struct nlmsghdr) &amp;&amp; \</strong></font>
+                           <font color="#4444FF">(</font><font color="#2040A0">nlh</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">nlmsg_len</font> <font color="#4444FF">&gt;</font><font color="#4444FF">=</font> <strong>sizeof</strong><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">nlmsghdr</font><font color="#4444FF">)</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> \
+                           <font color="#4444FF">(</font><font color="#2040A0">nlh</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">nlmsg_len</font> <font color="#4444FF">&lt;</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define NLMSG_PAYLOAD(nlh,len) ((nlh)-&gt;nlmsg_len - NLMSG_SPACE((len)))</strong></font>
+
+<font color="#0000FF"><strong>#define NLMSG_NOOP         0x1<font color="#444444">       /* Nothing.             */</font></strong></font>
+<font color="#0000FF"><strong>#define NLMSG_ERROR                0x2<font color="#444444">       /* Error                */</font></strong></font>
+<font color="#0000FF"><strong>#define NLMSG_DONE         0x3<font color="#444444">       /* End of a dump        */</font></strong></font>
+<font color="#0000FF"><strong>#define NLMSG_OVERRUN              0x4<font color="#444444">       /* Data lost            */</font></strong></font>
+
+<font color="#0000FF"><strong>#define NLMSG_MIN_TYPE             0x10<font color="#444444">      /* &lt; 0x10: reserved control messages */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">nlmsgerr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>            <font color="#2040A0">error</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">nlmsghdr</font> <font color="#2040A0">msg</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define NETLINK_ADD_MEMBERSHIP     1</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_DROP_MEMBERSHIP    2</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_PKTINFO            3</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_BROADCAST_ERROR    4</strong></font>
+<font color="#0000FF"><strong>#define NETLINK_NO_ENOBUFS 5</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">nl_pktinfo</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">group</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define NET_MAJOR 36       <font color="#444444">  /* Major 36 is reserved for networking                                          */</font></strong></font>
+
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">NETLINK_UNCONNECTED</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+        <font color="#2040A0">NETLINK_CONNECTED</font>,
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *  &lt;------- NLA_HDRLEN ------&gt; &lt;-- NLA_ALIGN(payload)--&gt;
+ * +---------------------+- - -+- - - - - - - - - -+- - -+
+ * |        Header       | Pad |     Payload       | Pad |
+ * |   (struct nlattr)   | ing |                   | ing |
+ * +---------------------+- - -+- - - - - - - - - -+- - -+
+ *  &lt;-------------- nlattr-&gt;nla_len --------------&gt;
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">nlattr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u16</font>           <font color="#2040A0">nla_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font>           <font color="#2040A0">nla_type</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * nla_type (16 bits)
+ * +---+---+-------------------------------+
+ * | N | O | Attribute Type                |
+ * +---+---+-------------------------------+
+ * N := Carries nested attributes
+ * O := Payload stored in network byte order
+ *
+ * Note: The N and O flag are mutually exclusive.
+ */</font>
+<font color="#0000FF"><strong>#define NLA_F_NESTED               (1 &lt;&lt; 15)</strong></font>
+<font color="#0000FF"><strong>#define NLA_F_NET_BYTEORDER        (1 &lt;&lt; 14)</strong></font>
+<font color="#0000FF"><strong>#define NLA_TYPE_MASK              ~(NLA_F_NESTED | NLA_F_NET_BYTEORDER)</strong></font>
+
+<font color="#0000FF"><strong>#define NLA_ALIGNTO                4</strong></font>
+<font color="#0000FF"><strong>#define NLA_ALIGN(len)             (((len) + NLA_ALIGNTO - 1) &amp; ~(NLA_ALIGNTO - 1))</strong></font>
+<font color="#0000FF"><strong>#define NLA_HDRLEN         ((int) NLA_ALIGN(sizeof(struct nlattr)))</strong></font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* __LINUX_NETLINK_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

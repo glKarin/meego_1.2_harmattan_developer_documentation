@@ -1,0 +1,374 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Application lifecycle</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 4, 3]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Application lifecycle</h1>
+<div id="bodyContent">
+<p>MeeGo 1.2 Harmattan applications can be started either by the user directly from the Applications view or <a href="Developer_Library_Developing_for_Harmattan_Launching_another_application_from_your_application.html" title="Developer Library/Developing for Harmattan/Launching another application from your application">by other applications</a>.</p>
+<p>Running applications can be either in the Active state (in the foreground) or in the Minimised state (in the background where they cannot be interacted with). The transition between the states takes place as a result of user interaction. State transitions are detected by capturing the change of the property <code>platformWindow.windowState</code>.</p>
+<p><b>Note:</b> Use the <code>platformWindow</code> element when inspecting the visibility state state of an application. The <code>screen.windowState</code> method exists but it has been deprecated. For more information, see the following API documentation:</p>
+<ul>
+<li><a href="../../qt-components/qt-components-meego-platformwindow.html?tab=3&amp;q=platformwindow&amp;sp=all" class="external text" target="_top" title="../../qt-components/qt-components-meego-platformwindow.html?tab=3&amp;q=platformwindow&amp;sp=all" rel="nofollow">QML Screen Element</a></li>
+<li><a href="../../qt-components/qt-components-meego-screen.html?tab=3&amp;q=Screen&amp;sp=all" class="external text" target="_top" title="../../qt-components/qt-components-meego-screen.html?tab=3&amp;q=Screen&amp;sp=all" rel="nofollow">QML PlatformWindow Element</a></li>
+</ul>
+<p>There are several ways to terminate an application when it is in either of these states. All applications are automatically terminated when the device is shut down.</p>
+<p>The <code>windowState</code> properties can return the following information:</p>
+<ul>
+<li><code>windowState.visible</code>: returns <code>true</code> if the window or its thumbnail is shown; otherwise <code>false</code> if the window or its thumbnail has been hidden at least for 1000 ms.</li>
+<li><code>windowState.active</code>: returns <code>true</code> if the window is active (has focus).</li>
+<li><code>windowState.animating</code>: read-write property for the window orientation animation.</li>
+<li><code>windowState.viewMode</code>: returns the current view mode, <code>WindowState.Fullsize</code> for full-screen and <code>WindowState.Thumbnail</code> for thumbnail modes.</li>
+<li><code>windowState.viewModeString</code>: returns the current view mode as a string, <code>Fullsize</code> for full-size and <code>Thumbnail</code> for thumbnail modes.</li>
+</ul>
+<p>The following diagram illustrates application states.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:402px;"><a href="../figures/Application_states.png" class="image" title="Harmattan application state diagram"><img alt="" src="../figures/Application_states.png" width="400" height="495" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Harmattan application state diagram</div>
+</div>
+</div>
+<a id="Application_visibility_and_activity_status"></a>
+<h3><span class="mw-headline">Application visibility and activity status</span></h3>
+<p>Application visibility and activity status is defined by the <code>platformWindow</code> context property. Details of <code>platformWindow</code> can be found in the <a href="http://qt.nokia.com/products/qt-addons/qt-quick-components/" class="external text" title="http://qt.nokia.com/products/qt-addons/qt-quick-components/" rel="nofollow" target="_blank">Qt Quick Components documentation</a>.</p>
+<p>Visibility and activity status are accessible by using the boolean properties <code>platformWindow::visible</code> and <code>platformWindow::active</code>. There are four possible combinations:</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Status</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>visible == true and active == true</td>
+<td>The application is visible to the user and can be interacted with.</td>
+</tr>
+<tr>
+<td>visible == true and active == false</td>
+<td>The application is (at least partly) visible but cannot be interacted with. This can happen when there is, for example, a partly transparent system menu on top of the application, or the application is visible to the user in the task switcher.</td>
+</tr>
+<tr>
+<td>visible == false and active == true</td>
+<td>This combination does not exist.</td>
+</tr>
+<tr>
+<td>visible == false and active == false</td>
+<td>The application is not visible to the user and cannot be interacted with.</td>
+</tr>
+</table>
+<p>Additionally, if you want the application to draw a different UI depending on whether it is full-size or not, you can use <code>platformWindow.viewMode</code>, which has the possible values of <code>WindowState.Fullsize</code> and <code>WindowState.Thumbnail</code>.</p>
+<a id="Active_state"></a>
+<h3><span class="mw-headline">Active state</span></h3>
+<p>Different modes of interaction require different levels of responsiveness. For example, when scrolling lists in an application, smooth operation requires a faster UI response than 16 ms, whereas when pressing a button, 100 ms is typically perceived as instant. If an Active application UI blocks for several seconds, the system notifies the user and asks if the application can be terminated. To avoid this situation and have a responsive UI, potentially blocking operations (such as file and network access) need to be performed in a separate thread or process.</p>
+<p>When an application is in the Active state, it can use more CPU and memory. If an Active application uses an excessive amount of memory and all background applications have already been terminated because of this, the out-of-memory situation can lead to the termination of the Active application.</p>
+<a id="Minimised_state"></a>
+<h3><span class="mw-headline">Minimised state</span></h3>
+<p>When an application is in the Minimised state, the application must not perform any background processing, unless this was explicitly requested by the user. Such exceptions can include, for example, music playback and route tracking. However, applications must not update the UI when it is not visible to the end user. You can monitor application background activity by <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">using strace</a> or by <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_htop.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using htop">using htop</a>. You can also monitor UI updates with <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_xresponse.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using xresponse">xresponse</a>. These tools can be downloaded after <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">activating developer mode</a>.</p>
+<p>When applications are in the Minimised state, they can get closed in two different ways:</p>
+<ul>
+<li>The end user closes the application from the task switcher UI.</li>
+<li>The system terminates the application. This happens if the system runs out of memory available for applications. In practice, the applications to be killed are selected on the basis of the applications' memory consumption and usage patterns. Applications are terminated with the <code>SIGKILL</code> signal, which they cannot catch or block.</li>
+</ul>
+<p>User-friendly applications must be ready to be terminated whenever they are in the Minimised state. When applications detect a transition to the Minimised state they must:</p>
+<ul>
+<li>Store all relevant unsaved data to a persistent storage to prepare for being abruptly terminated by the system.</li>
+<li>Free large resources, such as cached images, to postpone or to completely avoid being terminated by the system in out-of-memory situations.</li>
+</ul>
+<a id="Code_examples"></a>
+<h3><span class="mw-headline">Code examples</span></h3>
+<p>The following code examples illustrate the Active and Minimised states.</p>
+<p><b>Example: Implementing a state machine</b></p>
+<p>The following example shows how to implement a state machine for an application. In this case, the developer is mainly interested in whether the application is full-size and visible. If the application is not visible, it shows a different stand-by UI and shuts down all resources that can consume battery. Examples of such applications are camera applications, games, or applications using sensors.</p>
+<p><b>Note</b>: Two states do not suit the needs of every application, but it is easy to add more states with different rules.</p>
+<p>The example also illustrates how to use the states together with <tt>Page</tt> and <tt>PageStack</tt> Qt Quick Components, which is useful if you want to show a different UI in the non-active state (as thumbnail).</p>
+<p>The <tt>main.qml</tt> file defines pages for the active main view and the stand-by view, which are identified by their <tt>id</tt>s <tt>mainPage</tt> and <tt>standbyPage</tt>.</p>
+<p>Sample code for <tt>main.qml</tt>:</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+PageStackWindow {
+    id: appWindow
+
+    initialPage: mainPage
+
+    MainPage {
+        id: mainPage
+    }
+    StandbyPage {
+        id: standbyPage
+    }
+
+    states: [
+        State {
+            name: &quot;fullsize-visible&quot;
+            when: platformWindow.viewMode == WindowState.Fullsize &amp;&amp; platformWindow.visible
+            StateChangeScript {
+                script: {
+                    if (pageStack.currentPage == standbyPage) { pageStack.pop() }
+                    console.log(&quot;Visibility: Fullsize and visible!&quot;)
+                }
+            }
+        },
+        State {
+            name: &quot;thumbnail-or-invisible&quot;
+            when: platformWindow.viewMode == WindowState.Thumbnail ||&nbsp;!platformWindow.visible
+            StateChangeScript {
+                script: {
+                    if (pageStack.currentPage == mainPage) { pageStack.push(standbyPage) }
+                    console.log(&quot;Visibility: Not fullsize (Thumbnail and/or invisible)&quot;)
+                }
+            }
+        }
+    ]
+}
+</pre>
+<p>Sample code for the main page. Note the state change handling in <tt>onStatusChanged</tt> method.</p>
+<p><b>Note</b>: In the following example, an active page is always visible and an inactive one is not. However, the Active and Inactive states of the <tt>Page</tt> component do not always correspond with the visibility of the <tt>Page</tt>. For more information, see <a href="http://qt.nokia.com/products/qt-addons/qt-quick-components/" class="external text" title="http://qt.nokia.com/products/qt-addons/qt-quick-components/" rel="nofollow" target="_blank">Qt Quick Components documentation</a>.</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+Page {
+    id: mainPage
+
+    Label {
+        id: label
+        y: 200
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: qsTr(&quot;The visible and active page&quot;)
+    }
+    BusyIndicator {
+        id: indicator
+        platformStyle: BusyIndicatorStyle { size: &quot;large&quot; }
+        running: true
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: label.bottom
+    }
+
+    onStatusChanged: {
+        if (status == PageStatus.Active) {
+            // In our example we know that the page is now visible,
+            // activate normal state of operations:
+            // start up whatever is stopped when page becomes inactive
+            indicator.running = true
+        }
+        else if (status == PageStatus.Inactive) {
+            // In this case the page is no longer visible:
+            // Stop all the resource-consuming activities like camera, video playback,
+            // sensors, gps access, and so on. In general, there should be no activity in
+            // case of most of the applications.
+            indicator.running = false
+        }
+    }
+}
+</pre>
+<p>Sample code for the stand-by page:</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+Page {
+    id: standbyPage
+
+    Rectangle {
+        anchors.fill: parent
+        color: &quot;#444444&quot;
+
+        Label {
+            id: standbyLabel
+            anchors.centerIn: parent
+            text: qsTr(&quot;Standby&quot;)
+            color: &quot;white&quot;
+            font.bold: true
+            font.pixelSize: 100
+        }
+    }
+}
+</pre>
+<p><b>Example: Accessing states</b></p>
+<p>The following example shows how to access the Minimised and Active states and how the states handle different situations.</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.0
+
+Page {
+    id: visibilityPage
+    anchors.margins: rootWindow.pageMargin
+    tools: commonTools
+
+    function updateViewMode() {
+        if (platformWindow.viewMode == WindowState.Fullsize) {
+            l1.item.color = &quot;green&quot;;
+        } else {
+            l1.item.color = &quot;red&quot;;
+        }
+
+        l1.item.text = platformWindow.viewModeString;
+    }
+
+    function updateVisible() {
+        if (platformWindow.visible) {
+            l2.item.color = &quot;green&quot;;
+            l2.item.text = &quot;visible&quot;;
+        } else {
+            l2.item.color = &quot;red&quot;;
+            l2.item.text = &quot;invisible&quot;;
+        }
+    }
+
+    function updateActive() {
+        if (platformWindow.active) {
+            l3.item.color = &quot;green&quot;;
+            l3.item.text = &quot;active&quot;;
+        } else {
+            l3.item.color = &quot;red&quot;;
+            l3.item.text = &quot;inactive&quot;;
+        }
+    }
+
+    Connections {
+        target: platformWindow
+
+        onViewModeChanged: updateViewMode()
+        onVisibleChanged: updateVisible()
+        onActiveChanged: updateActive()
+    }
+
+    Component {
+        id: textBox
+
+        Rectangle {
+            property alias text: textItem.text
+
+            width: 200; height: 150
+            color: &quot;yellow&quot;
+            border.color: &quot;black&quot;
+            border.width: 5
+            radius: 10
+
+            Text {
+                id: textItem
+                anchors.centerIn: parent
+                font.pointSize: 32
+                color: &quot;black&quot;
+            }
+        }
+    }
+    
+    Flickable {
+        id: flickable
+        anchors.fill: parent
+        contentWidth: col.width
+        contentHeight: col.height
+        flickableDirection: Flickable.VerticalFlick    
+
+        Column {
+            id: col
+            spacing: 10
+            width: flickable.width
+            
+            Loader {
+                id: l1
+                sourceComponent: textBox
+            }
+    
+            Loader {
+                id: l2
+                sourceComponent: textBox
+            }
+    
+            Loader {
+                id: l3
+                sourceComponent: textBox
+            }
+    
+            Component.onCompleted: {
+                updateViewMode();
+                updateVisible();
+                updateActive();
+                
+                var count = children.length;
+                for (var i = 0; i &lt; count; i++) {
+                    var item = children[i];
+                    item.anchors.horizontalCenter = item.parent.horizontalCenter;
+                }                
+            }
+        }
+    }
+}
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>if_arp.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * INET         An implementation of the TCP/IP protocol suite for the LINUX
+ *              operating system.  INET is implemented using the  BSD Socket
+ *              interface as the means of communication with the user level.
+ *
+ *              Global definitions for the ARP (RFC 826) protocol.
+ *
+ * Version:     @(#)if_arp.h    1.0.1   04/16/93
+ *
+ * Authors:     Original taken from Berkeley UNIX 4.3, (c) UCB 1986-1988
+ *              Portions taken from the KA9Q/NOS (v2.00m PA0GRI) source.
+ *              Ross Biro
+ *              Fred N. van Kempen, &lt;waltje@uWalt.NL.Mugnet.ORG&gt;
+ *              Florian La Roche,
+ *              Jonathan Layes &lt;layes@loran.com&gt;
+ *              Arnaldo Carvalho de Melo &lt;acme@conectiva.com.br&gt; ARPHRD_HWX25
+ *
+ *              This program is free software; you can redistribute it and/or
+ *              modify it under the terms of the GNU General Public License
+ *              as published by the Free Software Foundation; either version
+ *              2 of the License, or (at your option) any later version.
+ */</font>
+<font color="#0000FF"><strong>#ifndef _LINUX_IF_ARP_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_IF_ARP_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/netdevice.h&gt;</font></strong></font>
+
+<font color="#444444">/* ARP protocol HARDWARE identifiers. */</font>
+<font color="#0000FF"><strong>#define ARPHRD_NETROM      0       <font color="#444444">  /* from KA9Q: NET/ROM pseudo    */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ETHER       1       <font color="#444444">  /* Ethernet 10Mbps              */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_EETHER   2       <font color="#444444">  /* Experimental Ethernet        */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_AX25     3       <font color="#444444">  /* AX.25 Level 2                */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_PRONET   4       <font color="#444444">  /* PROnet token ring            */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_CHAOS    5       <font color="#444444">  /* Chaosnet                     */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_IEEE802  6       <font color="#444444">  /* IEEE 802.2 Ethernet/TR/TB    */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_ARCNET   7       <font color="#444444">  /* ARCnet                       */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_APPLETLK 8       <font color="#444444">  /* APPLEtalk                    */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_DLCI        15      <font color="#444444">  /* Frame Relay DLCI             */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ATM 19      <font color="#444444">  /* ATM                          */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_METRICOM    23      <font color="#444444">  /* Metricom STRIP (new IANA id) */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPHRD_IEEE1394 24      <font color="#444444">  /* IEEE 1394 IPv4 - RFC 2734    */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_EUI64       27      <font color="#444444">  /* EUI-64                       */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_INFINIBAND 32       <font color="#444444">  /* InfiniBand                   */</font></strong></font>
+
+<font color="#444444">/* Dummy types for non ARP hardware */</font>
+<font color="#0000FF"><strong>#define ARPHRD_SLIP        256</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_CSLIP       257</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_SLIP6       258</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_CSLIP6      259</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_RSRVD       260     <font color="#444444">  /* Notional KISS type           */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ADAPT       264</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ROSE        270</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_X25 271     <font color="#444444">  /* CCITT X.25                   */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_HWX25       272     <font color="#444444">  /* Boards with X.25 in firmware */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_CAN 280     <font color="#444444">  /* Controller Area Network      */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_PPP 512</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_CISCO       513     <font color="#444444">  /* Cisco HDLC                   */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_HDLC        ARPHRD_CISCO</strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_LAPB        516     <font color="#444444">  /* LAPB                         */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_DDCMP    517        <font color="#444444">  /* Digital's DDCMP protocol     */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_RAWHDLC     518     <font color="#444444">  /* Raw HDLC                     */</font></strong></font>
+
+<font color="#0000FF"><strong>#define ARPHRD_TUNNEL      768     <font color="#444444">  /* IPIP tunnel                  */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_TUNNEL6     769     <font color="#444444">  /* IP6IP6 tunnel                */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_FRAD        770            <font color="#444444"> /* Frame Relay Access Device    */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_SKIP        771     <font color="#444444">  /* SKIP vif                     */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_LOOPBACK    772     <font color="#444444">  /* Loopback device              */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_LOCALTLK 773        <font color="#444444">  /* Localtalk device             */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_FDDI        774     <font color="#444444">  /* Fiber Distributed Data Interface */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_BIF      775            <font color="#444444"> /* AP1000 BIF                   */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_SIT 776     <font color="#444444">  /* sit0 device - IPv6-in-IPv4   */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IPDDP       777     <font color="#444444">  /* IP over DDP tunneller        */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IPGRE       778     <font color="#444444">  /* GRE over IP                  */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_PIMREG      779     <font color="#444444">  /* PIMSM register interface     */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_HIPPI       780     <font color="#444444">  /* High Performance Parallel Interface */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ASH 781     <font color="#444444">  /* Nexus 64Mbps Ash             */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_ECONET      782     <font color="#444444">  /* Acorn Econet                 */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IRDA        783     <font color="#444444">  /* Linux-IrDA                   */</font></strong></font>
+<font color="#444444">/* ARP works differently on different FC media .. so  */</font>
+<font color="#0000FF"><strong>#define ARPHRD_FCPP        784     <font color="#444444">  /* Point to point fibrechannel  */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_FCAL        785     <font color="#444444">  /* Fibrechannel arbitrated loop */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_FCPL        786     <font color="#444444">  /* Fibrechannel public loop     */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_FCFABRIC    787     <font color="#444444">  /* Fibrechannel fabric          */</font></strong></font>
+        <font color="#444444">/* 787-&gt;799 reserved for fibrechannel media types */</font>
+<font color="#0000FF"><strong>#define ARPHRD_IEEE802_TR 800      <font color="#444444">  /* Magic type ident for TR      */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IEEE80211 801       <font color="#444444">  /* IEEE 802.11                  */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IEEE80211_PRISM 802<font color="#444444">   /* IEEE 802.11 + Prism2 header  */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IEEE80211_RADIOTAP 803<font color="#444444">        /* IEEE 802.11 + radiotap header */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_IEEE802154    804</strong></font>
+
+<font color="#0000FF"><strong>#define ARPHRD_PHONET      820     <font color="#444444">  /* PhoNet media type            */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_PHONET_PIPE 821     <font color="#444444">  /* PhoNet pipe header           */</font></strong></font>
+
+<font color="#0000FF"><strong>#define ARPHRD_VOID          0xFFFF<font color="#444444">  /* Void type, nothing is known */</font></strong></font>
+<font color="#0000FF"><strong>#define ARPHRD_NONE          0xFFFE<font color="#444444">  /* zero header length */</font></strong></font>
+
+<font color="#444444">/* ARP protocol opcodes. */</font>
+<font color="#0000FF"><strong>#define    ARPOP_REQUEST   1       <font color="#444444">  /* ARP request                  */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_REPLY     2       <font color="#444444">  /* ARP reply                    */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_RREQUEST  3       <font color="#444444">  /* RARP request                 */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_RREPLY    4       <font color="#444444">  /* RARP reply                   */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_InREQUEST 8       <font color="#444444">  /* InARP request                */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_InREPLY   9       <font color="#444444">  /* InARP reply                  */</font></strong></font>
+<font color="#0000FF"><strong>#define    ARPOP_NAK       10      <font color="#444444">  /* (ATM)ARP NAK                 */</font></strong></font>
+
+
+<font color="#444444">/* ARP ioctl request. */</font>
+<strong>struct</strong> <font color="#2040A0">arpreq</font> <font color="#4444FF"><strong>{</strong></font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">arp_pa</font><font color="#4444FF">;</font>                <font color="#444444">/* protocol address               */</font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">arp_ha</font><font color="#4444FF">;</font>                <font color="#444444">/* hardware address               */</font>
+  <strong>int</strong>                  <font color="#2040A0">arp_flags</font><font color="#4444FF">;</font>     <font color="#444444">/* flags                  */</font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font>       <font color="#2040A0">arp_netmask</font><font color="#4444FF">;</font>    <font color="#444444">/* netmask (only for proxy arps) */</font>
+  <strong>char</strong>                 <font color="#2040A0">arp_dev</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">arpreq_old</font> <font color="#4444FF"><strong>{</strong></font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">arp_pa</font><font color="#4444FF">;</font>                <font color="#444444">/* protocol address               */</font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#2040A0">arp_ha</font><font color="#4444FF">;</font>                <font color="#444444">/* hardware address               */</font>
+  <strong>int</strong>                  <font color="#2040A0">arp_flags</font><font color="#4444FF">;</font>     <font color="#444444">/* flags                  */</font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr</font>       <font color="#2040A0">arp_netmask</font><font color="#4444FF">;</font>    <font color="#444444">/* netmask (only for proxy arps) */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* ARP Flag values. */</font>
+<font color="#0000FF"><strong>#define ATF_COM            0x02    <font color="#444444">  /* completed entry (ha valid)   */</font></strong></font>
+<font color="#0000FF"><strong>#define    ATF_PERM        0x04    <font color="#444444">  /* permanent entry              */</font></strong></font>
+<font color="#0000FF"><strong>#define    ATF_PUBL        0x08    <font color="#444444">  /* publish entry                */</font></strong></font>
+<font color="#0000FF"><strong>#define    ATF_USETRAILERS 0x10    <font color="#444444">  /* has requested trailers       */</font></strong></font>
+<font color="#0000FF"><strong>#define ATF_NETMASK     0x20            /* want to use a netmask (only</strong></font>
+                                           <strong>for</strong> <font color="#2040A0">proxy</font> <font color="#2040A0">entries</font><font color="#4444FF">)</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define ATF_DONTPUB        0x40    <font color="#444444">  /* don't answer this addresses  */</font></strong></font>
+
+<font color="#444444">/*
+ *      This structure defines an ethernet arp header.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">arphdr</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">ar_hrd</font><font color="#4444FF">;</font>                <font color="#444444">/* format of hardware address     */</font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">ar_pro</font><font color="#4444FF">;</font>                <font color="#444444">/* format of protocol address     */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ar_hln</font><font color="#4444FF">;</font>                <font color="#444444">/* length of hardware address     */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ar_pln</font><font color="#4444FF">;</font>                <font color="#444444">/* length of protocol address     */</font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">ar_op</font><font color="#4444FF">;</font>         <font color="#444444">/* ARP opcode (command)           */</font>
+
+<font color="#0000FF"><strong>#if 0</strong></font>
+         <font color="#444444">/*
+          *      Ethernet looks like this : This bit is variable sized however...
+          */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">ar_sha</font><font color="#4444FF">[</font><font color="#2040A0">ETH_ALEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* sender hardware address        */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">ar_sip</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>                <font color="#444444">/* sender IP address              */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">ar_tha</font><font color="#4444FF">[</font><font color="#2040A0">ETH_ALEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* target hardware address        */</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">ar_tip</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>                <font color="#444444">/* target IP address              */</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_IF_ARP_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

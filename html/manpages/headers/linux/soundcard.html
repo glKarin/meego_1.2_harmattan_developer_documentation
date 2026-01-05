@@ -1,0 +1,1351 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>soundcard.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef SOUNDCARD_H</strong></font>
+<font color="#0000FF"><strong>#define SOUNDCARD_H</strong></font>
+<font color="#444444">/*
+ * Copyright by Hannu Savolainen 1993-1997
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met: 1. Redistributions of source code must retain the above copyright
+ * notice, this list of conditions and the following disclaimer. 2.
+ * Redistributions in binary form must reproduce the above copyright notice,
+ * this list of conditions and the following disclaimer in the documentation
+ * and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND ANY
+ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR
+ * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ */</font>
+
+
+<font color="#444444">/*
+ * OSS interface version. With versions earlier than 3.6 this value is
+ * an integer with value less than 361. In versions 3.6 and later
+ * it's a six digit hexadecimal value. For example value
+ * of 0x030600 represents OSS version 3.6.0.
+ * Use ioctl(fd, OSS_GETVERSION, &amp;int) to get the version number of
+ * the currently active driver.
+ */</font>
+<font color="#0000FF"><strong>#define SOUND_VERSION      0x030802</strong></font>
+<font color="#0000FF"><strong>#define OPEN_SOUND_SYSTEM</strong></font>
+
+<font color="#444444">/* In Linux we need to be prepared for cross compiling */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/ioctl.h&gt;</font></strong></font>
+
+<font color="#444444">/* Endian macros. */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;endian.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ *      Supported card ID numbers (Should be somewhere else?)
+ */</font>
+
+<font color="#0000FF"><strong>#define SNDCARD_ADLIB              1</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_SB         2</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_PAS                3</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_GUS                4</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_MPU401             5</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_SB16               6</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_SB16MIDI   7</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_UART6850   8</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_GUS16              9</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_MSS                10</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_PSS        11</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_SSCAPE             12</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_PSS_MPU            13</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_PSS_MSS            14</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_SSCAPE_MSS 15</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_TRXPRO             16</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_TRXPRO_SB  17</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_TRXPRO_MPU 18</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_MAD16              19</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_MAD16_MPU  20</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_CS4232             21</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_CS4232_MPU 22</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_MAUI               23</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_PSEUDO_MSS 24</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_GUSPNP             25</strong></font>
+<font color="#0000FF"><strong>#define SNDCARD_UART401            26</strong></font>
+<font color="#444444">/* Sound card numbers 27 to N are reserved. Don't add more numbers here. */</font>
+
+<font color="#444444"><i>/***********************************
+ * IOCTL Commands for /dev/sequencer
+ */</i></font>
+
+<font color="#0000FF"><strong>#ifndef _SIOWR</strong></font>
+<font color="#0000FF"><strong>#if defined(_IOWR) &amp;&amp; (defined(_AIX) || (!defined(sun) &amp;&amp; !defined(sparc) &amp;&amp; !defined(__sparc__) &amp;&amp; !defined(__INCioctlh) &amp;&amp; !defined(__Lynx__)))</strong></font>
+<font color="#444444">/* Use already defined ioctl defines if they exist (except with Sun or Sparc) */</font>
+<font color="#0000FF"><strong>#define    SIOCPARM_MASK   IOCPARM_MASK</strong></font>
+<font color="#0000FF"><strong>#define    SIOC_VOID       IOC_VOID</strong></font>
+<font color="#0000FF"><strong>#define    SIOC_OUT        IOC_OUT</strong></font>
+<font color="#0000FF"><strong>#define    SIOC_IN         IOC_IN</strong></font>
+<font color="#0000FF"><strong>#define    SIOC_INOUT      IOC_INOUT</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_SIZE _IOC_SIZE</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_DIR  _IOC_DIR</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_NONE _IOC_NONE</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_READ _IOC_READ</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_WRITE        _IOC_WRITE</strong></font>
+<font color="#0000FF"><strong>#define    _SIO            _IO</strong></font>
+<font color="#0000FF"><strong>#define    _SIOR           _IOR</strong></font>
+<font color="#0000FF"><strong>#define    _SIOW           _IOW</strong></font>
+<font color="#0000FF"><strong>#define    _SIOWR          _IOWR</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+
+<font color="#444444">/* Ioctl's have the command encoded in the lower word,
+ * and the size of any in or out parameters in the upper
+ * word.  The high 2 bits of the upper word are used
+ * to encode the in/out status of the parameter; for now
+ * we restrict parameters to at most 8191 bytes.
+ */</font>
+<font color="#444444">/* #define        SIOCTYPE                (0xff&lt;&lt;8) */</font>
+<font color="#0000FF"><strong>#define    SIOCPARM_MASK   0x1fff  <font color="#444444">  /* parameters must be &lt; 8192 bytes */</font></strong></font>
+<font color="#0000FF"><strong>#define    SIOC_VOID       0x00000000<font color="#444444">        /* no parameters */</font></strong></font>
+<font color="#0000FF"><strong>#define    SIOC_OUT        0x20000000<font color="#444444">        /* copy out parameters */</font></strong></font>
+<font color="#0000FF"><strong>#define    SIOC_IN         0x40000000<font color="#444444">        /* copy in parameters */</font></strong></font>
+<font color="#0000FF"><strong>#define    SIOC_INOUT      (SIOC_IN|SIOC_OUT)</strong></font>
+<font color="#444444">/* the 0x20000000 is so we can distinguish new ioctl's from old */</font>
+<font color="#0000FF"><strong>#define    _SIO(x,y)       ((int)(SIOC_VOID|(x&lt;&lt;8)|y))</strong></font>
+<font color="#0000FF"><strong>#define    _SIOR(x,y,t)    ((int)(SIOC_OUT|((sizeof(t)&amp;SIOCPARM_MASK)&lt;&lt;16)|(x&lt;&lt;8)|y))</strong></font>
+<font color="#0000FF"><strong>#define    _SIOW(x,y,t)    ((int)(SIOC_IN|((sizeof(t)&amp;SIOCPARM_MASK)&lt;&lt;16)|(x&lt;&lt;8)|y))</strong></font>
+<font color="#444444">/* this should be _SIORW, but stdio got there first */</font>
+<font color="#0000FF"><strong>#define    _SIOWR(x,y,t)   ((int)(SIOC_INOUT|((sizeof(t)&amp;SIOCPARM_MASK)&lt;&lt;16)|(x&lt;&lt;8)|y))</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_SIZE(x)      ((x&gt;&gt;16)&amp;SIOCPARM_MASK)       </strong></font>
+<font color="#0000FF"><strong>#define _SIOC_DIR(x)       (x &amp; 0xf0000000)</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_NONE SIOC_VOID</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_READ SIOC_OUT</strong></font>
+<font color="#0000FF"><strong>#define _SIOC_WRITE        SIOC_IN</strong></font>
+<font color="#0000FF"><strong>#  endif<font color="#444444"> /* _IOWR */</font></strong></font>
+<font color="#0000FF"><strong>#endif <font color="#444444"> /* !_SIOWR */</font></strong></font>
+
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_RESET           _SIO  ('Q', 0)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_SYNC                    _SIO  ('Q', 1)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SYNTH_INFO          _SIOWR('Q', 2, struct synth_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_CTRLRATE                _SIOWR('Q', 3, int)<font color="#444444">       /* Set/get timer resolution (HZ) */</font></strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_GETOUTCOUNT             _SIOR ('Q', 4, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_GETINCOUNT              _SIOR ('Q', 5, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_PERCMODE                _SIOW ('Q', 6, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_FM_LOAD_INSTR               _SIOW ('Q', 7, struct sbi_instrument)<font color="#444444">     /* Obsolete. Don't use!!!!!! */</font></strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_TESTMIDI                _SIOW ('Q', 8, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_RESETSAMPLES            _SIOW ('Q', 9, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_NRSYNTHS                _SIOR ('Q',10, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_NRMIDIS         _SIOR ('Q',11, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_MIDI_INFO           _SIOWR('Q',12, struct midi_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_THRESHOLD               _SIOW ('Q',13, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SYNTH_MEMAVL                _SIOWR('Q',14, int)<font color="#444444">       /* in=dev#, out=memsize */</font></strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_FM_4OP_ENABLE               _SIOW ('Q',15, int)<font color="#444444">       /* in=dev# */</font></strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_PANIC           _SIO  ('Q',17)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_OUTOFBAND               _SIOW ('Q',18, struct seq_event_rec)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SEQ_GETTIME         _SIOR ('Q',19, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SYNTH_ID                    _SIOWR('Q',20, struct synth_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SYNTH_CONTROL               _SIOWR('Q',21, struct synth_control)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_SYNTH_REMOVESAMPLE  _SIOWR('Q',22, struct remove_sample)</strong></font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">synth_control</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">devno</font><font color="#4444FF">;</font>    <font color="#444444">/* Synthesizer # */</font>
+        <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">4000</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* Device spesific command/data record */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#2040A0">synth_control</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">remove_sample</font>
+<font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">devno</font><font color="#4444FF">;</font>    <font color="#444444">/* Synthesizer # */</font>
+        <strong>int</strong> <font color="#2040A0">bankno</font><font color="#4444FF">;</font>   <font color="#444444">/* MIDI bank # (0=General MIDI) */</font>
+        <strong>int</strong> <font color="#2040A0">instrno</font><font color="#4444FF">;</font>  <font color="#444444">/* MIDI instrument number */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">remove_sample</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">seq_event_rec</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">arr</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">seq_event_rec</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SNDCTL_TMR_TIMEBASE                _SIOWR('T', 1, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_START           _SIO  ('T', 2)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_STOP                    _SIO  ('T', 3)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_CONTINUE                _SIO  ('T', 4)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_TEMPO           _SIOWR('T', 5, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_SOURCE          _SIOWR('T', 6, int)</strong></font>
+<font color="#0000FF"><strong>#  define TMR_INTERNAL             0x00000001</strong></font>
+<font color="#0000FF"><strong>#  define TMR_EXTERNAL             0x00000002</strong></font>
+<font color="#0000FF"><strong>#          define TMR_MODE_MIDI    0x00000010</strong></font>
+<font color="#0000FF"><strong>#          define TMR_MODE_FSK     0x00000020</strong></font>
+<font color="#0000FF"><strong>#          define TMR_MODE_CLS     0x00000040</strong></font>
+<font color="#0000FF"><strong>#          define TMR_MODE_SMPTE   0x00000080</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_METRONOME               _SIOW ('T', 7, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_TMR_SELECT          _SIOW ('T', 8, int)</strong></font>
+
+<font color="#444444">/*
+ * Some big endian/little endian handling macros
+ */</font>
+
+<font color="#0000FF"><strong>#define _LINUX_PATCHKEY_H_INDIRECT</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/patchkey.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#undef _LINUX_PATCHKEY_H_INDIRECT</strong></font>
+
+<font color="#0000FF"><strong>#if   defined(__BYTE_ORDER)</strong></font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#    define AFMT_S16_NE AFMT_S16_BE</strong></font>
+<font color="#0000FF"><strong>#  elif __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#    define AFMT_S16_NE AFMT_S16_LE</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#    error <font color="#008000">&quot;could not determine byte order&quot;</font></strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ *      Sample loading mechanism for internal synthesizers (/dev/sequencer)
+ *      The following patch_info structure has been designed to support
+ *      Gravis UltraSound. It tries to be universal format for uploading
+ *      sample based patches but is probably too limited.
+ *
+ *      (PBD) As Hannu guessed, the GUS structure is too limited for 
+ *      the WaveFront, but this is the right place for a constant definition.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">patch_info</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">key</font><font color="#4444FF">;</font>          <font color="#444444">/* Use WAVE_PATCH here */</font>
+<font color="#0000FF"><strong>#define WAVE_PATCH    _PATCHKEY(0x04)</strong></font>
+<font color="#0000FF"><strong>#define GUS_PATCH     WAVE_PATCH</strong></font>
+<font color="#0000FF"><strong>#define WAVEFRONT_PATCH    _PATCHKEY(0x06)</strong></font>
+
+                <strong>short</strong> <font color="#2040A0">device_no</font><font color="#4444FF">;</font>      <font color="#444444">/* Synthesizer number */</font>
+                <strong>short</strong> <font color="#2040A0">instr_no</font><font color="#4444FF">;</font>               <font color="#444444">/* Midi pgm# */</font>
+
+                <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">mode</font><font color="#4444FF">;</font>
+<font color="#444444">/*
+ * The least significant byte has the same format than the GUS .PAT
+ * files
+ */</font>
+<font color="#0000FF"><strong>#define WAVE_16_BITS       0x01<font color="#444444">      /* bit 0 = 8 or 16 bit wave data. */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_UNSIGNED      0x02<font color="#444444">      /* bit 1 = Signed - Unsigned data. */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_LOOPING       0x04<font color="#444444">      /* bit 2 = looping enabled-1. */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_BIDIR_LOOP    0x08<font color="#444444">      /* bit 3 = Set is bidirectional looping. */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_LOOP_BACK     0x10<font color="#444444">      /* bit 4 = Set is looping backward. */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_SUSTAIN_ON    0x20<font color="#444444">      /* bit 5 = Turn sustaining on. (Env. pts. 3)*/</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_ENVELOPES     0x40<font color="#444444">      /* bit 6 = Enable envelopes - 1 */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_FAST_RELEASE 0x80<font color="#444444">       /* bit 7 = Shut off immediately after note off */</font></strong></font>
+                                <font color="#444444">/*        (use the env_rate/env_offs fields). */</font>
+<font color="#444444">/* Linux specific bits */</font>
+<font color="#0000FF"><strong>#define WAVE_VIBRATO       0x00010000<font color="#444444">        /* The vibrato info is valid */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_TREMOLO       0x00020000<font color="#444444">        /* The tremolo info is valid */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_SCALE 0x00040000<font color="#444444">        /* The scaling info is valid */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_FRACTIONS     0x00080000<font color="#444444">        /* Fraction information is valid */</font></strong></font>
+<font color="#444444">/* Reserved bits */</font>
+<font color="#0000FF"><strong>#define WAVE_ROM   0x40000000<font color="#444444">        /* For future use */</font></strong></font>
+<font color="#0000FF"><strong>#define WAVE_MULAW 0x20000000<font color="#444444">        /* For future use */</font></strong></font>
+<font color="#444444">/* Other bits must be zeroed */</font>
+
+                <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>      <font color="#444444">/* Size of the wave data in bytes */</font>
+                <strong>int</strong> <font color="#2040A0">loop_start</font>, <font color="#2040A0">loop_end</font><font color="#4444FF">;</font> <font color="#444444">/* Byte offsets from the beginning */</font>
+
+<font color="#444444">/* 
+ * The base_freq and base_note fields are used when computing the
+ * playback speed for a note. The base_note defines the tone frequency
+ * which is heard if the sample is played using the base_freq as the
+ * playback speed.
+ *
+ * The low_note and high_note fields define the minimum and maximum note
+ * frequencies for which this sample is valid. It is possible to define
+ * more than one samples for an instrument number at the same time. The
+ * low_note and high_note fields are used to select the most suitable one.
+ *
+ * The fields base_note, high_note and low_note should contain
+ * the note frequency multiplied by 1000. For example value for the
+ * middle A is 440*1000.
+ */</font>
+
+                <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">base_freq</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">base_note</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">high_note</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">low_note</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">panning</font><font color="#4444FF">;</font>  <font color="#444444">/* -128=left, 127=right */</font>
+                <strong>int</strong> <font color="#2040A0">detuning</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*        New fields introduced in version 1.99.5 */</font>
+
+       <font color="#444444">/* Envelope. Enabled by mode bit WAVE_ENVELOPES    */</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">env_rate</font><font color="#4444FF">[</font> <font color="#FF0000">6</font> <font color="#4444FF">]</font><font color="#4444FF">;</font>     <font color="#444444">/* GUS HW ramping rate */</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">env_offset</font><font color="#4444FF">[</font> <font color="#FF0000">6</font> <font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* 255 == 100% */</font>
+
+        <font color="#444444">/* 
+         * The tremolo, vibrato and scale info are not supported yet.
+         * Enable by setting the mode bits WAVE_TREMOLO, WAVE_VIBRATO or
+         * WAVE_SCALE
+         */</font>
+
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tremolo_sweep</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tremolo_rate</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tremolo_depth</font><font color="#4444FF">;</font>
+        
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vibrato_sweep</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vibrato_rate</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vibrato_depth</font><font color="#4444FF">;</font>
+
+                <strong>int</strong>            <font color="#2040A0">scale_frequency</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">scale_factor</font><font color="#4444FF">;</font>          <font color="#444444">/* from 0 to 2048 or 0 to 2 */</font>
+        
+                <strong>int</strong>            <font color="#2040A0">volume</font><font color="#4444FF">;</font>
+                <strong>int</strong>            <font color="#2040A0">fractions</font><font color="#4444FF">;</font>
+                <strong>int</strong>            <font color="#2040A0">reserved1</font><font color="#4444FF">;</font>
+                <strong>int</strong>            <font color="#2040A0">spare</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* The waveform data starts here */</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sysex_info</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>short</strong> <font color="#2040A0">key</font><font color="#4444FF">;</font>            <font color="#444444">/* Use SYSEX_PATCH or MAUI_PATCH here */</font>
+<font color="#0000FF"><strong>#define SYSEX_PATCH        _PATCHKEY(0x05)</strong></font>
+<font color="#0000FF"><strong>#define MAUI_PATCH _PATCHKEY(0x06)</strong></font>
+                <strong>short</strong> <font color="#2040A0">device_no</font><font color="#4444FF">;</font>      <font color="#444444">/* Synthesizer number */</font>
+                <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>      <font color="#444444">/* Size of the sysex data in bytes */</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>  <font color="#444444">/* Sysex data starts here */</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * /dev/sequencer input events.
+ *
+ * The data written to the /dev/sequencer is a stream of events. Events
+ * are records of 4 or 8 bytes. The first byte defines the size. 
+ * Any number of events can be written with a write call. There
+ * is a set of macros for sending these events. Use these macros if you
+ * want to maximize portability of your program.
+ *
+ * Events SEQ_WAIT, SEQ_MIDIPUTC and SEQ_ECHO. Are also input events.
+ * (All input events are currently 4 bytes long. Be prepared to support
+ * 8 byte events also. If you receive any event having first byte &gt;= 128,
+ * it's a 8 byte event.
+ *
+ * The events are documented at the end of this file.
+ *
+ * Normal events (4 bytes)
+ * There is also a 8 byte version of most of the 4 byte events. The
+ * 8 byte one is recommended.
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_NOTEOFF                0</strong></font>
+<font color="#0000FF"><strong>#define SEQ_FMNOTEOFF              SEQ_NOTEOFF<font color="#444444">       /* Just old name */</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_NOTEON         1</strong></font>
+<font color="#0000FF"><strong>#define    SEQ_FMNOTEON            SEQ_NOTEON</strong></font>
+<font color="#0000FF"><strong>#define SEQ_WAIT           TMR_WAIT_ABS</strong></font>
+<font color="#0000FF"><strong>#define SEQ_PGMCHANGE              3</strong></font>
+<font color="#0000FF"><strong>#define SEQ_FMPGMCHANGE            SEQ_PGMCHANGE</strong></font>
+<font color="#0000FF"><strong>#define SEQ_SYNCTIMER              TMR_START</strong></font>
+<font color="#0000FF"><strong>#define SEQ_MIDIPUTC               5</strong></font>
+<font color="#0000FF"><strong>#define SEQ_DRUMON         6<font color="#444444"> /*** OBSOLETE ***/</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_DRUMOFF                7<font color="#444444"> /*** OBSOLETE ***/</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_ECHO           TMR_ECHO<font color="#444444">  /* For synching programs with output */</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_AFTERTOUCH             9</strong></font>
+<font color="#0000FF"><strong>#define SEQ_CONTROLLER             10</strong></font>
+
+<font color="#444444"><i>/*******************************************
+ *      Midi controller numbers
+ *******************************************
+ * Controllers 0 to 31 (0x00 to 0x1f) and
+ * 32 to 63 (0x20 to 0x3f) are continuous
+ * controllers.
+ * In the MIDI 1.0 these controllers are sent using
+ * two messages. Controller numbers 0 to 31 are used
+ * to send the MSB and the controller numbers 32 to 63
+ * are for the LSB. Note that just 7 bits are used in MIDI bytes.
+ */</i></font>
+
+<font color="#0000FF"><strong>#define       CTL_BANK_SELECT              0x00</strong></font>
+<font color="#0000FF"><strong>#define       CTL_MODWHEEL                 0x01</strong></font>
+<font color="#0000FF"><strong>#define    CTL_BREATH                      0x02</strong></font>
+<font color="#444444">/*                undefined               0x03 */</font>
+<font color="#0000FF"><strong>#define    CTL_FOOT                        0x04</strong></font>
+<font color="#0000FF"><strong>#define    CTL_PORTAMENTO_TIME             0x05</strong></font>
+<font color="#0000FF"><strong>#define    CTL_DATA_ENTRY          0x06</strong></font>
+<font color="#0000FF"><strong>#define    CTL_MAIN_VOLUME         0x07</strong></font>
+<font color="#0000FF"><strong>#define    CTL_BALANCE                     0x08</strong></font>
+<font color="#444444">/*                undefined               0x09 */</font>
+<font color="#0000FF"><strong>#define    CTL_PAN                 0x0a</strong></font>
+<font color="#0000FF"><strong>#define    CTL_EXPRESSION          0x0b</strong></font>
+<font color="#444444">/*                undefined               0x0c */</font>
+<font color="#444444">/*                undefined               0x0d */</font>
+<font color="#444444">/*                undefined               0x0e */</font>
+<font color="#444444">/*                undefined               0x0f */</font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE1    0x10</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE2    0x11</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE3    0x12</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE4    0x13</strong></font>
+<font color="#444444">/*                undefined               0x14 - 0x1f */</font>
+
+<font color="#444444">/*                undefined               0x20 */</font>
+<font color="#444444">/* The controller numbers 0x21 to 0x3f are reserved for the */</font>
+<font color="#444444">/* least significant bytes of the controllers 0x00 to 0x1f. */</font>
+<font color="#444444">/* These controllers are not recognised by the driver. */</font>
+
+<font color="#444444">/* Controllers 64 to 69 (0x40 to 0x45) are on/off switches. */</font>
+<font color="#444444">/* 0=OFF and 127=ON (intermediate values are possible) */</font>
+<font color="#0000FF"><strong>#define    CTL_DAMPER_PEDAL                0x40</strong></font>
+<font color="#0000FF"><strong>#define    CTL_SUSTAIN                     0x40<font color="#444444">      /* Alias */</font></strong></font>
+<font color="#0000FF"><strong>#define    CTL_HOLD                        0x40<font color="#444444">      /* Alias */</font></strong></font>
+<font color="#0000FF"><strong>#define    CTL_PORTAMENTO          0x41</strong></font>
+<font color="#0000FF"><strong>#define    CTL_SOSTENUTO           0x42</strong></font>
+<font color="#0000FF"><strong>#define    CTL_SOFT_PEDAL          0x43</strong></font>
+<font color="#444444">/*                undefined               0x44 */</font>
+<font color="#0000FF"><strong>#define    CTL_HOLD2                       0x45</strong></font>
+<font color="#444444">/*                undefined               0x46 - 0x4f */</font>
+
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE5    0x50</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE6    0x51</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE7    0x52</strong></font>
+<font color="#0000FF"><strong>#define    CTL_GENERAL_PURPOSE8    0x53</strong></font>
+<font color="#444444">/*                undefined               0x54 - 0x5a */</font>
+<font color="#0000FF"><strong>#define    CTL_EXT_EFF_DEPTH               0x5b</strong></font>
+<font color="#0000FF"><strong>#define    CTL_TREMOLO_DEPTH               0x5c</strong></font>
+<font color="#0000FF"><strong>#define    CTL_CHORUS_DEPTH                0x5d</strong></font>
+<font color="#0000FF"><strong>#define    CTL_DETUNE_DEPTH                0x5e</strong></font>
+<font color="#0000FF"><strong>#define    CTL_CELESTE_DEPTH               0x5e<font color="#444444">      /* Alias for the above one */</font></strong></font>
+<font color="#0000FF"><strong>#define    CTL_PHASER_DEPTH                0x5f</strong></font>
+<font color="#0000FF"><strong>#define    CTL_DATA_INCREMENT              0x60</strong></font>
+<font color="#0000FF"><strong>#define    CTL_DATA_DECREMENT              0x61</strong></font>
+<font color="#0000FF"><strong>#define    CTL_NONREG_PARM_NUM_LSB 0x62</strong></font>
+<font color="#0000FF"><strong>#define    CTL_NONREG_PARM_NUM_MSB 0x63</strong></font>
+<font color="#0000FF"><strong>#define    CTL_REGIST_PARM_NUM_LSB 0x64</strong></font>
+<font color="#0000FF"><strong>#define    CTL_REGIST_PARM_NUM_MSB 0x65</strong></font>
+<font color="#444444">/*                undefined               0x66 - 0x78 */</font>
+<font color="#444444">/*                reserved                0x79 - 0x7f */</font>
+
+<font color="#444444">/* Pseudo controllers (not midi compatible) */</font>
+<font color="#0000FF"><strong>#define    CTRL_PITCH_BENDER               255</strong></font>
+<font color="#0000FF"><strong>#define    CTRL_PITCH_BENDER_RANGE 254</strong></font>
+<font color="#0000FF"><strong>#define    CTRL_EXPRESSION         253<font color="#444444">       /* Obsolete */</font></strong></font>
+<font color="#0000FF"><strong>#define    CTRL_MAIN_VOLUME                252<font color="#444444">       /* Obsolete */</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_BALANCE                11</strong></font>
+<font color="#0000FF"><strong>#define SEQ_VOLMODE             12</strong></font>
+
+<font color="#444444">/*
+ * Volume mode decides how volumes are used
+ */</font>
+
+<font color="#0000FF"><strong>#define VOL_METHOD_ADAGIO  1</strong></font>
+<font color="#0000FF"><strong>#define VOL_METHOD_LINEAR  2</strong></font>
+
+<font color="#444444">/*
+ * Note! SEQ_WAIT, SEQ_MIDIPUTC and SEQ_ECHO are used also as
+ *       input events.
+ */</font>
+
+<font color="#444444">/*
+ * Event codes 0xf0 to 0xfc are reserved for future extensions.
+ */</font>
+
+<font color="#0000FF"><strong>#define SEQ_FULLSIZE               0xfd<font color="#444444">      /* Long events */</font></strong></font>
+<font color="#444444">/*
+ *      SEQ_FULLSIZE events are used for loading patches/samples to the
+ *      synthesizer devices. These events are passed directly to the driver
+ *      of the associated synthesizer device. There is no limit to the size
+ *      of the extended events. These events are not queued but executed
+ *      immediately when the write() is called (execution can take several
+ *      seconds of time). 
+ *
+ *      When a SEQ_FULLSIZE message is written to the device, it must
+ *      be written using exactly one write() call. Other events cannot
+ *      be mixed to the same write.
+ *      
+ *      For FM synths (YM3812/OPL3) use struct sbi_instrument and write it to the 
+ *      /dev/sequencer. Don't write other data together with the instrument structure
+ *      Set the key field of the structure to FM_PATCH. The device field is used to
+ *      route the patch to the corresponding device.
+ *
+ *      For wave table use struct patch_info. Initialize the key field
+ *      to WAVE_PATCH.
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_PRIVATE                0xfe<font color="#444444">      /* Low level HW dependent events (8 bytes) */</font></strong></font>
+<font color="#0000FF"><strong>#define SEQ_EXTENDED               0xff<font color="#444444">      /* Extended events (8 bytes) OBSOLETE */</font></strong></font>
+
+<font color="#444444">/*
+ * Record for FM patches
+ */</font>
+
+<strong>typedef</strong> <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sbi_instr_data</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sbi_instrument</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">key</font><font color="#4444FF">;</font>   <font color="#444444">/* FM_PATCH or OPL3_PATCH */</font>
+<font color="#0000FF"><strong>#define FM_PATCH   _PATCHKEY(0x01)</strong></font>
+<font color="#0000FF"><strong>#define OPL3_PATCH _PATCHKEY(0x03)</strong></font>
+                <strong>short</strong>          <font color="#2040A0">device</font><font color="#4444FF">;</font>                <font color="#444444">/*        Synth# (0-4)    */</font>
+                <strong>int</strong>            <font color="#2040A0">channel</font><font color="#4444FF">;</font>       <font color="#444444">/*        Program# to be initialized      */</font>
+                <font color="#2040A0">sbi_instr_data</font>     <font color="#2040A0">operators</font><font color="#4444FF">;</font>     <font color="#444444">/*        Register settings for operator cells (.SBI format)      */</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">synth_info</font> <font color="#4444FF"><strong>{</strong></font>  <font color="#444444">/* Read only */</font>
+                <strong>char</strong>   <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">30</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                <strong>int</strong>    <font color="#2040A0">device</font><font color="#4444FF">;</font>                <font color="#444444">/* 0-N. INITIALIZE BEFORE CALLING */</font>
+                <strong>int</strong>    <font color="#2040A0">synth_type</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define SYNTH_TYPE_FM                      0</strong></font>
+<font color="#0000FF"><strong>#define SYNTH_TYPE_SAMPLE          1</strong></font>
+<font color="#0000FF"><strong>#define SYNTH_TYPE_MIDI                    2<font color="#444444"> /* Midi interface */</font></strong></font>
+
+                <strong>int</strong>    <font color="#2040A0">synth_subtype</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define FM_TYPE_ADLIB                      0x00</strong></font>
+<font color="#0000FF"><strong>#define FM_TYPE_OPL3                       0x01</strong></font>
+<font color="#0000FF"><strong>#define MIDI_TYPE_MPU401           0x401</strong></font>
+
+<font color="#0000FF"><strong>#define SAMPLE_TYPE_BASIC          0x10</strong></font>
+<font color="#0000FF"><strong>#define SAMPLE_TYPE_GUS                    SAMPLE_TYPE_BASIC</strong></font>
+<font color="#0000FF"><strong>#define SAMPLE_TYPE_WAVEFRONT           0x11</strong></font>
+
+                <strong>int</strong>    <font color="#2040A0">perc_mode</font><font color="#4444FF">;</font>     <font color="#444444">/* No longer supported */</font>
+                <strong>int</strong>    <font color="#2040A0">nr_voices</font><font color="#4444FF">;</font>
+                <strong>int</strong>    <font color="#2040A0">nr_drums</font><font color="#4444FF">;</font>      <font color="#444444">/* Obsolete field */</font>
+                <strong>int</strong>    <font color="#2040A0">instr_bank_size</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">capabilities</font><font color="#4444FF">;</font>  
+<font color="#0000FF"><strong>#define SYNTH_CAP_PERCMODE         0x00000001<font color="#444444"> /* No longer used */</font></strong></font>
+<font color="#0000FF"><strong>#define SYNTH_CAP_OPL3                     0x00000002<font color="#444444"> /* Set if OPL3 supported */</font></strong></font>
+<font color="#0000FF"><strong>#define SYNTH_CAP_INPUT                    0x00000004<font color="#444444"> /* Input (MIDI) device */</font></strong></font>
+                <strong>int</strong>    <font color="#2040A0">dummies</font><font color="#4444FF">[</font><font color="#FF0000">19</font><font color="#4444FF">]</font><font color="#4444FF">;</font>      <font color="#444444">/* Reserve space */</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">sound_timer_info</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>char</strong> <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">caps</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define MIDI_CAP_MPU401            1       <font color="#444444">  /* MPU-401 intelligent mode */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">midi_info</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>char</strong>           <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">30</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                <strong>int</strong>            <font color="#2040A0">device</font><font color="#4444FF">;</font>                <font color="#444444">/* 0-N. INITIALIZE BEFORE CALLING */</font>
+                <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">capabilities</font><font color="#4444FF">;</font>  <font color="#444444">/* To be defined later */</font>
+                <strong>int</strong>            <font color="#2040A0">dev_type</font><font color="#4444FF">;</font>
+                <strong>int</strong>            <font color="#2040A0">dummies</font><font color="#4444FF">[</font><font color="#FF0000">18</font><font color="#4444FF">]</font><font color="#4444FF">;</font>      <font color="#444444">/* Reserve space */</font>
+        <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444"><i>/********************************************
+ * ioctl commands for the /dev/midi##
+ */</i></font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cmd</font><font color="#4444FF">;</font>
+                <strong>char</strong> <font color="#2040A0">nr_args</font>, <font color="#2040A0">nr_returns</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">30</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">mpu_command_rec</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SNDCTL_MIDI_PRETIME                _SIOWR('m', 0, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_MIDI_MPUMODE                _SIOWR('m', 1, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_MIDI_MPUCMD         _SIOWR('m', 2, mpu_command_rec)</strong></font>
+
+<font color="#444444"><i>/********************************************
+ * IOCTL commands for /dev/dsp and /dev/audio
+ */</i></font>
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_RESET           _SIO  ('P', 0)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SYNC                    _SIO  ('P', 1)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SPEED           _SIOWR('P', 2, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_STEREO          _SIOWR('P', 3, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETBLKSIZE              _SIOWR('P', 4, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SAMPLESIZE              SNDCTL_DSP_SETFMT</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_CHANNELS                _SIOWR('P', 6, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_WRITE_CHANNELS   SNDCTL_DSP_CHANNELS</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_WRITE_FILTER             _SIOWR('P', 7, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_POST                    _SIO  ('P', 8)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SUBDIVIDE               _SIOWR('P', 9, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETFRAGMENT             _SIOWR('P',10, int)</strong></font>
+
+<font color="#444444">/*        Audio data formats (Note! U8=8 and S16_LE=16 for compatibility) */</font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETFMTS         _SIOR ('P',11, int)<font color="#444444"> /* Returns a mask */</font></strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETFMT          _SIOWR('P',5, int)<font color="#444444"> /* Selects ONE fmt*/</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_QUERY               0x00000000<font color="#444444">        /* Return current fmt */</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_MU_LAW              0x00000001</strong></font>
+<font color="#0000FF"><strong>#  define AFMT_A_LAW               0x00000002</strong></font>
+<font color="#0000FF"><strong>#  define AFMT_IMA_ADPCM           0x00000004</strong></font>
+<font color="#0000FF"><strong>#  define AFMT_U8                  0x00000008</strong></font>
+<font color="#0000FF"><strong>#  define AFMT_S16_LE              0x00000010<font color="#444444">        /* Little endian signed 16*/</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_S16_BE              0x00000020<font color="#444444">        /* Big endian signed 16 */</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_S8                  0x00000040</strong></font>
+<font color="#0000FF"><strong>#  define AFMT_U16_LE              0x00000080<font color="#444444">        /* Little endian U16 */</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_U16_BE              0x00000100<font color="#444444">        /* Big endian U16 */</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_MPEG                0x00000200<font color="#444444">        /* MPEG (2) audio */</font></strong></font>
+<font color="#0000FF"><strong>#  define AFMT_AC3         0x00000400<font color="#444444">        /* Dolby Digital AC3 */</font></strong></font>
+
+<font color="#444444">/*
+ * Buffer status queries.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">audio_buf_info</font> <font color="#4444FF"><strong>{</strong></font>
+                        <strong>int</strong> <font color="#2040A0">fragments</font><font color="#4444FF">;</font>        <font color="#444444">/* # of available fragments (partially usend ones not counted) */</font>
+                        <strong>int</strong> <font color="#2040A0">fragstotal</font><font color="#4444FF">;</font>       <font color="#444444">/* Total # of fragments allocated */</font>
+                        <strong>int</strong> <font color="#2040A0">fragsize</font><font color="#4444FF">;</font> <font color="#444444">/* Size of a fragment in bytes */</font>
+
+                        <strong>int</strong> <font color="#2040A0">bytes</font><font color="#4444FF">;</font>    <font color="#444444">/* Available space in bytes (includes partially used fragments) */</font>
+                        <font color="#444444">/* Note! 'bytes' could be more than fragments*fragsize */</font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">audio_buf_info</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETOSPACE               _SIOR ('P',12, audio_buf_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETISPACE               _SIOR ('P',13, audio_buf_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_NONBLOCK                _SIO  ('P',14)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETCAPS         _SIOR ('P',15, int)</strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_REVISION         0x000000ff<font color="#444444">        /* Bits for revision level (0 to 255) */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_DUPLEX           0x00000100<font color="#444444">        /* Full duplex record/playback */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_REALTIME         0x00000200<font color="#444444">        /* Real time capability */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_BATCH            0x00000400<font color="#444444">        /* Device has some kind of */</font></strong></font>
+                                                        <font color="#444444">/* internal buffers which may */</font>
+                                                        <font color="#444444">/* cause some delays and */</font>
+                                                        <font color="#444444">/* decrease precision of timing */</font>
+<font color="#0000FF"><strong>#  define DSP_CAP_COPROC           0x00000800<font color="#444444">        /* Has a coprocessor */</font></strong></font>
+                                                        <font color="#444444">/* Sometimes it's a DSP */</font>
+                                                        <font color="#444444">/* but usually not */</font>
+<font color="#0000FF"><strong>#  define DSP_CAP_TRIGGER          0x00001000<font color="#444444">        /* Supports SETTRIGGER */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_MMAP             0x00002000<font color="#444444">        /* Supports mmap() */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_MULTI            0x00004000<font color="#444444">        /* support multiple open */</font></strong></font>
+<font color="#0000FF"><strong>#  define DSP_CAP_BIND             0x00008000<font color="#444444">        /* channel binding to front/rear/cneter/lfe */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETTRIGGER              _SIOR ('P',16, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETTRIGGER              _SIOW ('P',16, int)</strong></font>
+<font color="#0000FF"><strong>#  define PCM_ENABLE_INPUT         0x00000001</strong></font>
+<font color="#0000FF"><strong>#  define PCM_ENABLE_OUTPUT                0x00000002</strong></font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">count_info</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>int</strong> <font color="#2040A0">bytes</font><font color="#4444FF">;</font>    <font color="#444444">/* Total # of bytes processed */</font>
+                <strong>int</strong> <font color="#2040A0">blocks</font><font color="#4444FF">;</font>   <font color="#444444">/* # of fragment transitions since last time */</font>
+                <strong>int</strong> <font color="#2040A0">ptr</font><font color="#4444FF">;</font>      <font color="#444444">/* Current DMA pointer value */</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">count_info</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETIPTR         _SIOR ('P',17, count_info)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETOPTR         _SIOR ('P',18, count_info)</strong></font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">buffmem_desc</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <font color="#4444FF">*</font><font color="#2040A0">buffer</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">size</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">buffmem_desc</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_MAPINBUF                _SIOR ('P', 19, buffmem_desc)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_MAPOUTBUF               _SIOR ('P', 20, buffmem_desc)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETSYNCRO               _SIO  ('P', 21)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETDUPLEX               _SIO  ('P', 22)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETODELAY               _SIOR ('P', 23, int)</strong></font>
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETCHANNELMASK          _SIOWR('P', 64, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_BIND_CHANNEL            _SIOWR('P', 65, int)</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_QUERY           0x00000000</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_FRONT           0x00000001</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_SURR            0x00000002</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_CENTER_LFE      0x00000004</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_HANDSET         0x00000008</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_MIC             0x00000010</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_MODEM1          0x00000020</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_MODEM2          0x00000040</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_I2S             0x00000080</strong></font>
+<font color="#0000FF"><strong>#  define DSP_BIND_SPDIF           0x00000100</strong></font>
+
+<font color="#0000FF"><strong>#define SNDCTL_DSP_SETSPDIF                _SIOW ('P', 66, int)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_GETSPDIF                _SIOR ('P', 67, int)</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_PRO        0x0001</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_N_AUD      0x0002</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_COPY       0x0004</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_PRE        0x0008</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_CC         0x07f0</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_L          0x0800</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_DRS        0x4000</strong></font>
+<font color="#0000FF"><strong>#  define SPDIF_V          0x8000</strong></font>
+
+<font color="#444444">/*
+ * Application's profile defines the way how playback underrun situations should be handled.
+ * 
+ *      APF_NORMAL (the default) and APF_NETWORK make the driver to cleanup the
+ *      playback buffer whenever an underrun occurs. This consumes some time
+ *      prevents looping the existing buffer.
+ *      APF_CPUINTENS is intended to be set by CPU intensive applications which
+ *      are likely to run out of time occasionally. In this mode the buffer cleanup is
+ *      disabled which saves CPU time but also let's the previous buffer content to
+ *      be played during the &quot;pause&quot; after the underrun.
+ */</font>
+<font color="#0000FF"><strong>#define SNDCTL_DSP_PROFILE         _SIOW ('P', 23, int)</strong></font>
+<font color="#0000FF"><strong>#define      APF_NORMAL    0<font color="#444444"> /* Normal applications */</font></strong></font>
+<font color="#0000FF"><strong>#define      APF_NETWORK   1<font color="#444444"> /* Underruns probably caused by an &quot;external&quot; delay */</font></strong></font>
+<font color="#0000FF"><strong>#define   APF_CPUINTENS 2<font color="#444444">    /* Underruns probably caused by &quot;overheating&quot; the CPU */</font></strong></font>
+
+<font color="#0000FF"><strong>#define SOUND_PCM_READ_RATE                _SIOR ('P', 2, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_READ_CHANNELS            _SIOR ('P', 6, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_READ_BITS                _SIOR ('P', 5, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_READ_FILTER              _SIOR ('P', 7, int)</strong></font>
+
+<font color="#444444">/* Some alias names */</font>
+<font color="#0000FF"><strong>#define SOUND_PCM_WRITE_BITS               SNDCTL_DSP_SETFMT</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_WRITE_RATE               SNDCTL_DSP_SPEED</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_POST                     SNDCTL_DSP_POST</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_RESET                    SNDCTL_DSP_RESET</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SYNC                     SNDCTL_DSP_SYNC</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SUBDIVIDE                SNDCTL_DSP_SUBDIVIDE</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SETFRAGMENT              SNDCTL_DSP_SETFRAGMENT</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETFMTS          SNDCTL_DSP_GETFMTS</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SETFMT           SNDCTL_DSP_SETFMT</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETOSPACE                SNDCTL_DSP_GETOSPACE</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETISPACE                SNDCTL_DSP_GETISPACE</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_NONBLOCK         SNDCTL_DSP_NONBLOCK</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETCAPS          SNDCTL_DSP_GETCAPS</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETTRIGGER               SNDCTL_DSP_GETTRIGGER</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SETTRIGGER               SNDCTL_DSP_SETTRIGGER</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_SETSYNCRO                SNDCTL_DSP_SETSYNCRO</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETIPTR          SNDCTL_DSP_GETIPTR</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_GETOPTR          SNDCTL_DSP_GETOPTR</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_MAPINBUF         SNDCTL_DSP_MAPINBUF</strong></font>
+<font color="#0000FF"><strong>#define SOUND_PCM_MAPOUTBUF                SNDCTL_DSP_MAPOUTBUF</strong></font>
+
+<font color="#444444">/*
+ * ioctl calls to be used in communication with coprocessors and
+ * DSP chips.
+ */</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">copr_buffer</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>int</strong> <font color="#2040A0">command</font><font color="#4444FF">;</font>  <font color="#444444">/* Set to 0 if not used */</font>
+                <strong>int</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define CPF_NONE           0x0000</strong></font>
+<font color="#0000FF"><strong>#define CPF_FIRST          0x0001<font color="#444444">    /* First block */</font></strong></font>
+<font color="#0000FF"><strong>#define CPF_LAST           0x0002<font color="#444444">    /* Last block */</font></strong></font>
+                <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">offs</font><font color="#4444FF">;</font>     <font color="#444444">/* If required by the device (0 if not used) */</font>
+
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">4000</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* NOTE! 4000 is not 4k */</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">copr_buffer</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">copr_debug_buf</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>int</strong> <font color="#2040A0">command</font><font color="#4444FF">;</font>  <font color="#444444">/* Used internally. Set to 0 */</font>
+                <strong>int</strong> <font color="#2040A0">parm1</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">parm2</font><font color="#4444FF">;</font>
+                <strong>int</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>    
+                <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>      <font color="#444444">/* Length of data in bytes */</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">copr_debug_buf</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">copr_msg</font> <font color="#4444FF"><strong>{</strong></font>
+                <strong>int</strong> <font color="#2040A0">len</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">data</font><font color="#4444FF">[</font><font color="#FF0000">4000</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">copr_msg</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SNDCTL_COPR_RESET             _SIO  ('C',  0)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_LOAD         _SIOWR('C',  1, copr_buffer)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_RDATA        _SIOWR('C',  2, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_RCODE        _SIOWR('C',  3, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_WDATA        _SIOW ('C',  4, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_WCODE        _SIOW ('C',  5, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_RUN                  _SIOWR('C',  6, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_HALT         _SIOWR('C',  7, copr_debug_buf)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_SENDMSG              _SIOWR('C',  8, copr_msg)</strong></font>
+<font color="#0000FF"><strong>#define SNDCTL_COPR_RCVMSG       _SIOR ('C',  9, copr_msg)</strong></font>
+
+<font color="#444444"><i>/*********************************************
+ * IOCTL commands for /dev/mixer
+ */</i></font>
+        
+<font color="#444444">/* 
+ * Mixer devices
+ *
+ * There can be up to 20 different analog mixer channels. The
+ * SOUND_MIXER_NRDEVICES gives the currently supported maximum. 
+ * The SOUND_MIXER_READ_DEVMASK returns a bitmask which tells
+ * the devices supported by the particular mixer.
+ */</font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_NRDEVICES      25</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_VOLUME 0</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_BASS   1</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_TREBLE 2</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_SYNTH  3</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PCM            4</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_SPEAKER        5</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_LINE   6</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_MIC            7</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_CD             8</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_IMIX   9<font color="#444444"> /*  Recording monitor  */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_ALTPCM 10</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_RECLEV 11<font color="#444444">        /* Recording level */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_IGAIN  12<font color="#444444">        /* Input gain */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_OGAIN  13<font color="#444444">        /* Output gain */</font></strong></font>
+<font color="#444444">/* 
+ * The AD1848 codec and compatibles have three line level inputs
+ * (line, aux1 and aux2). Since each card manufacturer have assigned
+ * different meanings to these inputs, it's inpractical to assign
+ * specific meanings (line, cd, synth etc.) to them.
+ */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_LINE1  14<font color="#444444">        /* Input source 1  (aux1) */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_LINE2  15<font color="#444444">        /* Input source 2  (aux2) */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_LINE3  16<font color="#444444">        /* Input source 3  (line) */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_DIGITAL1       17<font color="#444444">        /* Digital (input) 1 */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_DIGITAL2       18<font color="#444444">        /* Digital (input) 2 */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_DIGITAL3       19<font color="#444444">        /* Digital (input) 3 */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PHONEIN        20<font color="#444444">        /* Phone input */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PHONEOUT       21<font color="#444444">        /* Phone output */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_VIDEO  22<font color="#444444">        /* Video/TV (audio) in */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_RADIO  23<font color="#444444">        /* Radio in */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_MONITOR        24<font color="#444444">        /* Monitor (usually mic) volume */</font></strong></font>
+
+<font color="#444444">/* Some on/off settings (SOUND_SPECIAL_MIN - SOUND_SPECIAL_MAX) */</font>
+<font color="#444444">/* Not counted to SOUND_MIXER_NRDEVICES, but use the same number space */</font>
+<font color="#0000FF"><strong>#define SOUND_ONOFF_MIN            28</strong></font>
+<font color="#0000FF"><strong>#define SOUND_ONOFF_MAX            30</strong></font>
+
+<font color="#444444">/* Note!  Number 31 cannot be used since the sign bit is reserved */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_NONE   31</strong></font>
+
+<font color="#444444">/*
+ * The following unsupported macros are no longer functional.
+ * Use SOUND_MIXER_PRIVATE# macros in future.
+ */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_ENHANCE        SOUND_MIXER_NONE</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_MUTE   SOUND_MIXER_NONE</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_LOUD   SOUND_MIXER_NONE</strong></font>
+
+
+<font color="#0000FF"><strong>#define SOUND_DEVICE_LABELS        {<font color="#008000">&quot;Vol  &quot;</font>, <font color="#008000">&quot;Bass &quot;</font>, <font color="#008000">&quot;Trebl&quot;</font>, <font color="#008000">&quot;Synth&quot;</font>, <font color="#008000">&quot;Pcm  &quot;</font>, <font color="#008000">&quot;Spkr &quot;</font>, <font color="#008000">&quot;Line &quot;</font>, \</strong></font>
+                                 <font color="#008000">&quot;Mic  &quot;</font>, <font color="#008000">&quot;CD   &quot;</font>, <font color="#008000">&quot;Mix  &quot;</font>, <font color="#008000">&quot;Pcm2 &quot;</font>, <font color="#008000">&quot;Rec  &quot;</font>, <font color="#008000">&quot;IGain&quot;</font>, <font color="#008000">&quot;OGain&quot;</font>, \
+                                 <font color="#008000">&quot;Line1&quot;</font>, <font color="#008000">&quot;Line2&quot;</font>, <font color="#008000">&quot;Line3&quot;</font>, <font color="#008000">&quot;Digital1&quot;</font>, <font color="#008000">&quot;Digital2&quot;</font>, <font color="#008000">&quot;Digital3&quot;</font>, \
+                                 <font color="#008000">&quot;PhoneIn&quot;</font>, <font color="#008000">&quot;PhoneOut&quot;</font>, <font color="#008000">&quot;Video&quot;</font>, <font color="#008000">&quot;Radio&quot;</font>, <font color="#008000">&quot;Monitor&quot;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define SOUND_DEVICE_NAMES {<font color="#008000">&quot;vol&quot;</font>, <font color="#008000">&quot;bass&quot;</font>, <font color="#008000">&quot;treble&quot;</font>, <font color="#008000">&quot;synth&quot;</font>, <font color="#008000">&quot;pcm&quot;</font>, <font color="#008000">&quot;speaker&quot;</font>, <font color="#008000">&quot;line&quot;</font>, \</strong></font>
+                                 <font color="#008000">&quot;mic&quot;</font>, <font color="#008000">&quot;cd&quot;</font>, <font color="#008000">&quot;mix&quot;</font>, <font color="#008000">&quot;pcm2&quot;</font>, <font color="#008000">&quot;rec&quot;</font>, <font color="#008000">&quot;igain&quot;</font>, <font color="#008000">&quot;ogain&quot;</font>, \
+                                 <font color="#008000">&quot;line1&quot;</font>, <font color="#008000">&quot;line2&quot;</font>, <font color="#008000">&quot;line3&quot;</font>, <font color="#008000">&quot;dig1&quot;</font>, <font color="#008000">&quot;dig2&quot;</font>, <font color="#008000">&quot;dig3&quot;</font>, \
+                                 <font color="#008000">&quot;phin&quot;</font>, <font color="#008000">&quot;phout&quot;</font>, <font color="#008000">&quot;video&quot;</font>, <font color="#008000">&quot;radio&quot;</font>, <font color="#008000">&quot;monitor&quot;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*        Device bitmask identifiers      */</font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_RECSRC 0xff<font color="#444444">      /* Arg contains a bit for each recording source */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_DEVMASK        0xfe<font color="#444444">      /* Arg contains a bit for each supported device */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_RECMASK        0xfd<font color="#444444">      /* Arg contains a bit for each supported recording source */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_CAPS   0xfc</strong></font>
+<font color="#0000FF"><strong>#  define SOUND_CAP_EXCL_INPUT     0x00000001<font color="#444444">        /* Only one recording source at a time */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_STEREODEVS     0xfb<font color="#444444">      /* Mixer channels supporting stereo */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_OUTSRC 0xfa<font color="#444444">      /* Arg contains a bit for each input source to output */</font></strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_OUTMASK        0xf9<font color="#444444">      /* Arg contains a bit for each supported input source to output */</font></strong></font>
+
+<font color="#444444">/*        Device mask bits        */</font>
+
+<font color="#0000FF"><strong>#define SOUND_MASK_VOLUME  (1 &lt;&lt; SOUND_MIXER_VOLUME)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_BASS            (1 &lt;&lt; SOUND_MIXER_BASS)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_TREBLE  (1 &lt;&lt; SOUND_MIXER_TREBLE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_SYNTH   (1 &lt;&lt; SOUND_MIXER_SYNTH)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_PCM             (1 &lt;&lt; SOUND_MIXER_PCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_SPEAKER (1 &lt;&lt; SOUND_MIXER_SPEAKER)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_LINE            (1 &lt;&lt; SOUND_MIXER_LINE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_MIC             (1 &lt;&lt; SOUND_MIXER_MIC)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_CD              (1 &lt;&lt; SOUND_MIXER_CD)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_IMIX            (1 &lt;&lt; SOUND_MIXER_IMIX)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_ALTPCM  (1 &lt;&lt; SOUND_MIXER_ALTPCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_RECLEV  (1 &lt;&lt; SOUND_MIXER_RECLEV)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_IGAIN   (1 &lt;&lt; SOUND_MIXER_IGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_OGAIN   (1 &lt;&lt; SOUND_MIXER_OGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_LINE1   (1 &lt;&lt; SOUND_MIXER_LINE1)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_LINE2   (1 &lt;&lt; SOUND_MIXER_LINE2)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_LINE3   (1 &lt;&lt; SOUND_MIXER_LINE3)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_DIGITAL1        (1 &lt;&lt; SOUND_MIXER_DIGITAL1)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_DIGITAL2        (1 &lt;&lt; SOUND_MIXER_DIGITAL2)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_DIGITAL3        (1 &lt;&lt; SOUND_MIXER_DIGITAL3)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_PHONEIN (1 &lt;&lt; SOUND_MIXER_PHONEIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_PHONEOUT        (1 &lt;&lt; SOUND_MIXER_PHONEOUT)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_RADIO   (1 &lt;&lt; SOUND_MIXER_RADIO)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_VIDEO   (1 &lt;&lt; SOUND_MIXER_VIDEO)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_MONITOR (1 &lt;&lt; SOUND_MIXER_MONITOR)</strong></font>
+
+<font color="#444444">/* Obsolete macros */</font>
+<font color="#0000FF"><strong>#define SOUND_MASK_MUTE            (1 &lt;&lt; SOUND_MIXER_MUTE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_ENHANCE (1 &lt;&lt; SOUND_MIXER_ENHANCE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MASK_LOUD            (1 &lt;&lt; SOUND_MIXER_LOUD)</strong></font>
+
+<font color="#0000FF"><strong>#define MIXER_READ(dev)            _SIOR('M', dev, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_VOLUME            MIXER_READ(SOUND_MIXER_VOLUME)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_BASS              MIXER_READ(SOUND_MIXER_BASS)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_TREBLE            MIXER_READ(SOUND_MIXER_TREBLE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_SYNTH             MIXER_READ(SOUND_MIXER_SYNTH)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_PCM               MIXER_READ(SOUND_MIXER_PCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_SPEAKER   MIXER_READ(SOUND_MIXER_SPEAKER)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_LINE              MIXER_READ(SOUND_MIXER_LINE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_MIC               MIXER_READ(SOUND_MIXER_MIC)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_CD                MIXER_READ(SOUND_MIXER_CD)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_IMIX              MIXER_READ(SOUND_MIXER_IMIX)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_ALTPCM            MIXER_READ(SOUND_MIXER_ALTPCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_RECLEV            MIXER_READ(SOUND_MIXER_RECLEV)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_IGAIN             MIXER_READ(SOUND_MIXER_IGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_OGAIN             MIXER_READ(SOUND_MIXER_OGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_LINE1             MIXER_READ(SOUND_MIXER_LINE1)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_LINE2             MIXER_READ(SOUND_MIXER_LINE2)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_LINE3             MIXER_READ(SOUND_MIXER_LINE3)</strong></font>
+
+<font color="#444444">/* Obsolete macros */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_MUTE              MIXER_READ(SOUND_MIXER_MUTE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_ENHANCE   MIXER_READ(SOUND_MIXER_ENHANCE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_LOUD              MIXER_READ(SOUND_MIXER_LOUD)</strong></font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_RECSRC            MIXER_READ(SOUND_MIXER_RECSRC)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_DEVMASK   MIXER_READ(SOUND_MIXER_DEVMASK)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_RECMASK   MIXER_READ(SOUND_MIXER_RECMASK)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_STEREODEVS        MIXER_READ(SOUND_MIXER_STEREODEVS)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_READ_CAPS              MIXER_READ(SOUND_MIXER_CAPS)</strong></font>
+
+<font color="#0000FF"><strong>#define MIXER_WRITE(dev)           _SIOWR('M', dev, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_VOLUME   MIXER_WRITE(SOUND_MIXER_VOLUME)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_BASS             MIXER_WRITE(SOUND_MIXER_BASS)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_TREBLE   MIXER_WRITE(SOUND_MIXER_TREBLE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_SYNTH            MIXER_WRITE(SOUND_MIXER_SYNTH)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_PCM              MIXER_WRITE(SOUND_MIXER_PCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_SPEAKER  MIXER_WRITE(SOUND_MIXER_SPEAKER)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_LINE             MIXER_WRITE(SOUND_MIXER_LINE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_MIC              MIXER_WRITE(SOUND_MIXER_MIC)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_CD               MIXER_WRITE(SOUND_MIXER_CD)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_IMIX             MIXER_WRITE(SOUND_MIXER_IMIX)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_ALTPCM   MIXER_WRITE(SOUND_MIXER_ALTPCM)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_RECLEV   MIXER_WRITE(SOUND_MIXER_RECLEV)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_IGAIN            MIXER_WRITE(SOUND_MIXER_IGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_OGAIN            MIXER_WRITE(SOUND_MIXER_OGAIN)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_LINE1            MIXER_WRITE(SOUND_MIXER_LINE1)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_LINE2            MIXER_WRITE(SOUND_MIXER_LINE2)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_LINE3            MIXER_WRITE(SOUND_MIXER_LINE3)</strong></font>
+
+<font color="#444444">/* Obsolete macros */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_MUTE             MIXER_WRITE(SOUND_MIXER_MUTE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_ENHANCE  MIXER_WRITE(SOUND_MIXER_ENHANCE)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_LOUD             MIXER_WRITE(SOUND_MIXER_LOUD)</strong></font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_WRITE_RECSRC   MIXER_WRITE(SOUND_MIXER_RECSRC)</strong></font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">mixer_info</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#2040A0">id</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <strong>int</strong>  <font color="#2040A0">modify_counter</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">fillers</font><font color="#4444FF">[</font><font color="#FF0000">10</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">mixer_info</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">_old_mixer_info</font> <font color="#444444">/* Obsolete */</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#2040A0">id</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">_old_mixer_info</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_INFO           _SIOR ('M', 101, mixer_info)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_OLD_MIXER_INFO               _SIOR ('M', 101, _old_mixer_info)</strong></font>
+
+<font color="#444444">/*
+ * A mechanism for accessing &quot;proprietary&quot; mixer features. This method
+ * permits passing 128 bytes of arbitrary data between a mixer application
+ * and the mixer driver. Interpretation of the record is defined by
+ * the particular mixer driver.
+ */</font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">mixer_record</font><font color="#4444FF">[</font><font color="#FF0000">128</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_ACCESS         _SIOWR('M', 102, mixer_record)</strong></font>
+
+<font color="#444444">/*
+ * Two ioctls for special souncard function
+ */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_AGC  _SIOWR('M', 103, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_3DSE  _SIOWR('M', 104, int)</strong></font>
+
+<font color="#444444">/*
+ * The SOUND_MIXER_PRIVATE# commands can be redefined by low level drivers.
+ * These features can be used when accessing device specific features.
+ */</font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PRIVATE1               _SIOWR('M', 111, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PRIVATE2               _SIOWR('M', 112, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PRIVATE3               _SIOWR('M', 113, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PRIVATE4               _SIOWR('M', 114, int)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_PRIVATE5               _SIOWR('M', 115, int)</strong></font>
+
+<font color="#444444">/*
+ * SOUND_MIXER_GETLEVELS and SOUND_MIXER_SETLEVELS calls can be used
+ * for querying current mixer settings from the driver and for loading
+ * default volume settings _prior_ activating the mixer (loading
+ * doesn't affect current state of the mixer hardware). These calls
+ * are for internal use only.
+ */</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">mixer_vol_table</font> <font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">num</font><font color="#4444FF">;</font>    <font color="#444444">/* Index to volume table */</font>
+  <strong>char</strong> <font color="#2040A0">name</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">levels</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">mixer_vol_table</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SOUND_MIXER_GETLEVELS              _SIOWR('M', 116, mixer_vol_table)</strong></font>
+<font color="#0000FF"><strong>#define SOUND_MIXER_SETLEVELS              _SIOWR('M', 117, mixer_vol_table)</strong></font>
+
+<font color="#444444">/* 
+ * An ioctl for identifying the driver version. It will return value
+ * of the SOUND_VERSION macro used when compiling the driver.
+ * This call was introduced in OSS version 3.6 and it will not work
+ * with earlier versions (returns EINVAL).
+ */</font>
+<font color="#0000FF"><strong>#define OSS_GETVERSION                     _SIOR ('M', 118, int)</strong></font>
+
+<font color="#444444">/*
+ * Level 2 event types for /dev/sequencer
+ */</font>
+
+<font color="#444444">/*
+ * The 4 most significant bits of byte 0 specify the class of
+ * the event: 
+ *
+ *      0x8X = system level events,
+ *      0x9X = device/port specific events, event[1] = device/port,
+ *              The last 4 bits give the subtype:
+ *                      0x02    = Channel event (event[3] = chn).
+ *                      0x01    = note event (event[4] = note).
+ *                      (0x01 is not used alone but always with bit 0x02).
+ *             event[2] = MIDI message code (0x80=note off etc.)
+ *
+ */</font>
+
+<font color="#0000FF"><strong>#define EV_SEQ_LOCAL               0x80</strong></font>
+<font color="#0000FF"><strong>#define EV_TIMING          0x81</strong></font>
+<font color="#0000FF"><strong>#define EV_CHN_COMMON              0x92</strong></font>
+<font color="#0000FF"><strong>#define EV_CHN_VOICE               0x93</strong></font>
+<font color="#0000FF"><strong>#define EV_SYSEX           0x94</strong></font>
+<font color="#444444">/*
+ * Event types 200 to 220 are reserved for application use.
+ * These numbers will not be used by the driver.
+ */</font>
+
+<font color="#444444">/*
+ * Events for event type EV_CHN_VOICE
+ */</font>
+
+<font color="#0000FF"><strong>#define MIDI_NOTEOFF               0x80</strong></font>
+<font color="#0000FF"><strong>#define MIDI_NOTEON                0x90</strong></font>
+<font color="#0000FF"><strong>#define MIDI_KEY_PRESSURE  0xA0</strong></font>
+
+<font color="#444444">/*
+ * Events for event type EV_CHN_COMMON
+ */</font>
+
+<font color="#0000FF"><strong>#define MIDI_CTL_CHANGE            0xB0</strong></font>
+<font color="#0000FF"><strong>#define MIDI_PGM_CHANGE            0xC0</strong></font>
+<font color="#0000FF"><strong>#define MIDI_CHN_PRESSURE  0xD0</strong></font>
+<font color="#0000FF"><strong>#define MIDI_PITCH_BEND            0xE0</strong></font>
+
+<font color="#0000FF"><strong>#define MIDI_SYSTEM_PREFIX 0xF0</strong></font>
+
+<font color="#444444">/*
+ * Timer event types
+ */</font>
+<font color="#0000FF"><strong>#define TMR_WAIT_REL               1<font color="#444444"> /* Time relative to the prev time */</font></strong></font>
+<font color="#0000FF"><strong>#define TMR_WAIT_ABS               2<font color="#444444"> /* Absolute time since TMR_START */</font></strong></font>
+<font color="#0000FF"><strong>#define TMR_STOP           3</strong></font>
+<font color="#0000FF"><strong>#define TMR_START          4</strong></font>
+<font color="#0000FF"><strong>#define TMR_CONTINUE               5</strong></font>
+<font color="#0000FF"><strong>#define TMR_TEMPO          6</strong></font>
+<font color="#0000FF"><strong>#define TMR_ECHO           8</strong></font>
+<font color="#0000FF"><strong>#define TMR_CLOCK          9<font color="#444444"> /* MIDI clock */</font></strong></font>
+<font color="#0000FF"><strong>#define TMR_SPP                    10<font color="#444444">        /* Song position pointer */</font></strong></font>
+<font color="#0000FF"><strong>#define TMR_TIMESIG                11<font color="#444444">        /* Time signature */</font></strong></font>
+
+<font color="#444444">/*
+ *      Local event types
+ */</font>
+<font color="#0000FF"><strong>#define LOCL_STARTAUDIO            1</strong></font>
+
+<font color="#444444">/*
+ *      Some convenience macros to simplify programming of the
+ *      /dev/sequencer interface
+ *
+ *      This is a legacy interface for applications written against
+ *      the OSSlib-3.8 style interface. It is no longer possible
+ *      to actually link against OSSlib with this header, but we
+ *      still provide these macros for programs using them.
+ *
+ *      If you want to use OSSlib, it is recommended that you get
+ *      the GPL version of OSS-4.x and build against that version
+ *      of the header.
+ *
+ *      We redefine the extern keyword so that make headers_check
+ *      does not complain about SEQ_USE_EXTBUF.
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_DECLAREBUF()           SEQ_USE_EXTBUF()</strong></font>
+
+<strong>void</strong> <font color="#2040A0">seqbuf_dump</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>      <font color="#444444">/* This function must be provided by programs */</font>
+
+<font color="#0000FF"><strong>#define SEQ_PM_DEFINES int __foo_bar___</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_LOAD_GMINSTR(dev, instr)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_LOAD_GMDRUM(dev, drum)</strong></font>
+
+<font color="#0000FF"><strong>#define _SEQ_EXTERN extern</strong></font>
+<font color="#0000FF"><strong>#define SEQ_USE_EXTBUF() \</strong></font>
+                <font color="#2040A0">_SEQ_EXTERN</font> <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">;</font> \
+                <font color="#2040A0">_SEQ_EXTERN</font> <strong>int</strong> <font color="#2040A0">_seqbuflen</font><font color="#4444FF">;</font> <font color="#2040A0">_SEQ_EXTERN</font> <strong>int</strong> <font color="#2040A0">_seqbufptr</font>
+
+<font color="#0000FF"><strong>#ifndef USE_SIMPLE_MACROS</strong></font>
+<font color="#444444">/* Sample seqbuf_dump() implementation:
+ *
+ *      SEQ_DEFINEBUF (2048);   -- Defines a buffer for 2048 bytes
+ *
+ *      int seqfd;              -- The file descriptor for /dev/sequencer.
+ *
+ *      void
+ *      seqbuf_dump ()
+ *      {
+ *        if (_seqbufptr)
+ *          if (write (seqfd, _seqbuf, _seqbufptr) == -1)
+ *            {
+ *              perror (&quot;write /dev/sequencer&quot;);
+ *              exit (-1);
+ *            }
+ *        _seqbufptr = 0;
+ *      }
+ */</font>
+
+<font color="#0000FF"><strong>#define SEQ_DEFINEBUF(len)         unsigned char _seqbuf[len]; int _seqbuflen = len;int _seqbufptr = 0</strong></font>
+<font color="#0000FF"><strong>#define _SEQ_NEEDBUF(len)          if ((_seqbufptr+(len)) &gt; _seqbuflen) seqbuf_dump()</strong></font>
+<font color="#0000FF"><strong>#define _SEQ_ADVBUF(len)           _seqbufptr += len</strong></font>
+<font color="#0000FF"><strong>#define SEQ_DUMPBUF                        seqbuf_dump</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#444444">/*
+ * This variation of the sequencer macros is used just to format one event
+ * using fixed buffer.
+ * 
+ * The program using the macro library must define the following macros before
+ * using this library.
+ *
+ * #define _seqbuf               name of the buffer (unsigned char[]) 
+ * #define _SEQ_ADVBUF(len)      If the applic needs to know the exact
+ *                               size of the event, this macro can be used.
+ *                               Otherwise this must be defined as empty.
+ * #define _seqbufptr            Define the name of index variable or 0 if
+ *                               not required. 
+ */</font>
+<font color="#0000FF"><strong>#define _SEQ_NEEDBUF(len)<font color="#444444">    /* empty */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_VOLUME_MODE(dev, mode) {_SEQ_NEEDBUF(8);\</strong></font>
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">SEQ_EXTENDED</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">SEQ_VOLMODE</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">dev</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">mode</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">5</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">6</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">7</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Midi voice messages
+ */</font>
+
+<font color="#0000FF"><strong>#define _CHN_VOICE(dev, event, chn, note, parm) \</strong></font>
+                                        <font color="#4444FF"><strong>{</strong></font><font color="#2040A0">_SEQ_NEEDBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">EV_CHN_VOICE</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">dev</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">event</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">chn</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">note</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">5</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">parm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">6</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">7</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_START_NOTE(dev, chn, note, vol) \</strong></font>
+                <font color="#2040A0">_CHN_VOICE</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_NOTEON</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">note</font>, <font color="#2040A0">vol</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define SEQ_STOP_NOTE(dev, chn, note, vol) \</strong></font>
+                <font color="#2040A0">_CHN_VOICE</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_NOTEOFF</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">note</font>, <font color="#2040A0">vol</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define SEQ_KEY_PRESSURE(dev, chn, note, pressure) \</strong></font>
+                <font color="#2040A0">_CHN_VOICE</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_KEY_PRESSURE</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">note</font>, <font color="#2040A0">pressure</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Midi channel messages
+ */</font>
+
+<font color="#0000FF"><strong>#define _CHN_COMMON(dev, event, chn, p1, p2, w14) \</strong></font>
+                                        <font color="#4444FF"><strong>{</strong></font><font color="#2040A0">_SEQ_NEEDBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">EV_CHN_COMMON</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">dev</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">event</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">chn</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">p1</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">5</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">p2</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#4444FF">*</font><font color="#4444FF">(</font><strong>short</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">6</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">w14</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+<font color="#444444">/*
+ * SEQ_SYSEX permits sending of sysex messages. (It may look that it permits
+ * sending any MIDI bytes but it's absolutely not possible. Trying to do
+ * so _will_ cause problems with MPU401 intelligent mode).
+ *
+ * Sysex messages are sent in blocks of 1 to 6 bytes. Longer messages must be 
+ * sent by calling SEQ_SYSEX() several times (there must be no other events
+ * between them). First sysex fragment must have 0xf0 in the first byte
+ * and the last byte (buf[len-1] of the last fragment must be 0xf7. No byte
+ * between these sysex start and end markers cannot be larger than 0x7f. Also
+ * lengths of each fragments (except the last one) must be 6.
+ *
+ * Breaking the above rules may work with some MIDI ports but is likely to
+ * cause fatal problems with some other devices (such as MPU401).
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_SYSEX(dev, buf, len) \</strong></font>
+                                        <font color="#4444FF"><strong>{</strong></font><strong>int</strong> <font color="#2040A0">ii</font>, <font color="#2040A0">ll</font><font color="#4444FF">=</font><font color="#4444FF">(</font><font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                         <strong>unsigned</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">bufp</font><font color="#4444FF">=</font><font color="#2040A0">buf</font><font color="#4444FF">;</font>\
+                                         <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">ll</font><font color="#4444FF">&gt;</font><font color="#FF0000">6</font><font color="#4444FF">)</font><font color="#2040A0">ll</font><font color="#4444FF">=</font><font color="#FF0000">6</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_NEEDBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">EV_SYSEX</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">dev</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <strong>for</strong><font color="#4444FF">(</font><font color="#2040A0">ii</font><font color="#4444FF">=</font><font color="#FF0000">0</font><font color="#4444FF">;</font><font color="#2040A0">ii</font><font color="#4444FF">&lt;</font><font color="#2040A0">ll</font><font color="#4444FF">;</font><font color="#2040A0">ii</font><font color="#4444FF">+</font><font color="#4444FF">+</font><font color="#4444FF">)</font>\
+                                           <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#2040A0">ii</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">bufp</font><font color="#4444FF">[</font><font color="#2040A0">ii</font><font color="#4444FF">]</font><font color="#4444FF">;</font>\
+                                        <strong>for</strong><font color="#4444FF">(</font><font color="#2040A0">ii</font><font color="#4444FF">=</font><font color="#2040A0">ll</font><font color="#4444FF">;</font><font color="#2040A0">ii</font><font color="#4444FF">&lt;</font><font color="#FF0000">6</font><font color="#4444FF">;</font><font color="#2040A0">ii</font><font color="#4444FF">+</font><font color="#4444FF">+</font><font color="#4444FF">)</font>\
+                                           <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#2040A0">ii</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0xff</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_CHN_PRESSURE(dev, chn, pressure) \</strong></font>
+                <font color="#2040A0">_CHN_COMMON</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_CHN_PRESSURE</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">pressure</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define SEQ_SET_PATCH SEQ_PGM_CHANGE</strong></font>
+<font color="#0000FF"><strong>#define SEQ_PGM_CHANGE(dev, chn, patch) \</strong></font>
+                <font color="#2040A0">_CHN_COMMON</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_PGM_CHANGE</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">patch</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define SEQ_CONTROL(dev, chn, controller, value) \</strong></font>
+                <font color="#2040A0">_CHN_COMMON</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_CTL_CHANGE</font>, <font color="#2040A0">chn</font>, <font color="#2040A0">controller</font>, <font color="#FF0000">0</font>, <font color="#2040A0">value</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define SEQ_BENDER(dev, chn, value) \</strong></font>
+                <font color="#2040A0">_CHN_COMMON</font><font color="#4444FF">(</font><font color="#2040A0">dev</font>, <font color="#2040A0">MIDI_PITCH_BEND</font>, <font color="#2040A0">chn</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">value</font><font color="#4444FF">)</font>
+
+
+<font color="#0000FF"><strong>#define SEQ_V2_X_CONTROL(dev, voice, controller, value)    {_SEQ_NEEDBUF(8);\</strong></font>
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">SEQ_EXTENDED</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">SEQ_CONTROLLER</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">dev</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">voice</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">controller</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">5</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">value</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#FF0000">0xff</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">6</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">value</font><font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#FF0000">0xff</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">7</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+<font color="#444444">/*
+ * The following 5 macros are incorrectly implemented and obsolete.
+ * Use SEQ_BENDER and SEQ_CONTROL (with proper controller) instead.
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_PITCHBEND(dev, voice, value) SEQ_V2_X_CONTROL(dev, voice, CTRL_PITCH_BENDER, value)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_BENDER_RANGE(dev, voice, value) SEQ_V2_X_CONTROL(dev, voice, CTRL_PITCH_BENDER_RANGE, value)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_EXPRESSION(dev, voice, value) SEQ_CONTROL(dev, voice, CTL_EXPRESSION, value*128)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_MAIN_VOLUME(dev, voice, value) SEQ_CONTROL(dev, voice, CTL_MAIN_VOLUME, (value*16383)/100)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_PANNING(dev, voice, pos) SEQ_CONTROL(dev, voice, CTL_PAN, (pos+128) / 2)</strong></font>
+
+<font color="#444444">/*
+ * Timing and syncronization macros
+ */</font>
+
+<font color="#0000FF"><strong>#define _TIMER_EVENT(ev, parm)             {_SEQ_NEEDBUF(8);\</strong></font>
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">EV_TIMING</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">ev</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#4444FF">*</font><font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">parm</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_START_TIMER()          _TIMER_EVENT(TMR_START, 0)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_STOP_TIMER()           _TIMER_EVENT(TMR_STOP, 0)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_CONTINUE_TIMER()               _TIMER_EVENT(TMR_CONTINUE, 0)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_WAIT_TIME(ticks)               _TIMER_EVENT(TMR_WAIT_ABS, ticks)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_DELTA_TIME(ticks)              _TIMER_EVENT(TMR_WAIT_REL, ticks)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_ECHO_BACK(key)         _TIMER_EVENT(TMR_ECHO, key)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_SET_TEMPO(value)               _TIMER_EVENT(TMR_TEMPO, value)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_SONGPOS(pos)           _TIMER_EVENT(TMR_SPP, pos)</strong></font>
+<font color="#0000FF"><strong>#define SEQ_TIME_SIGNATURE(sig)            _TIMER_EVENT(TMR_TIMESIG, sig)</strong></font>
+
+<font color="#444444">/*
+ * Local control events
+ */</font>
+
+<font color="#0000FF"><strong>#define _LOCAL_EVENT(ev, parm)             {_SEQ_NEEDBUF(8);\</strong></font>
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">EV_SEQ_LOCAL</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">ev</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#4444FF">*</font><font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">4</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">parm</font><font color="#4444FF">)</font><font color="#4444FF">;</font> \
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">8</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define SEQ_PLAYAUDIO(devmask)             _LOCAL_EVENT(LOCL_STARTAUDIO, devmask)</strong></font>
+<font color="#444444">/*
+ * Events for the level 1 interface only 
+ */</font>
+
+<font color="#0000FF"><strong>#define SEQ_MIDIOUT(device, byte)  {_SEQ_NEEDBUF(4);\</strong></font>
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#2040A0">SEQ_MIDIPUTC</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">byte</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">device</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_seqbuf</font><font color="#4444FF">[</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">+</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">;</font>\
+                                        <font color="#2040A0">_SEQ_ADVBUF</font><font color="#4444FF">(</font><font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Patch loading.
+ */</font>
+<font color="#0000FF"><strong>#define SEQ_WRPATCH(patchx, len) \</strong></font>
+                <font color="#4444FF"><strong>{</strong></font><strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">_seqbufptr</font><font color="#4444FF">)</font> <font color="#2040A0">SEQ_DUMPBUF</font><font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">;</font>\
+                 <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">write</font><font color="#4444FF">(</font><font color="#2040A0">seqfd</font>, <font color="#4444FF">(</font><strong>char</strong><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">patchx</font><font color="#4444FF">)</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">=</font><font color="#4444FF">=</font><font color="#4444FF">-</font><font color="#FF0000">1</font><font color="#4444FF">)</font> \
+                    <font color="#2040A0">perror</font><font color="#4444FF">(</font><font color="#008000">&quot;Write patch: /dev/sequencer&quot;</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#define SEQ_WRPATCH2(patchx, len) \</strong></font>
+                <font color="#4444FF">(</font><font color="#2040A0">SEQ_DUMPBUF</font><font color="#4444FF">(</font><font color="#4444FF">)</font>, <font color="#2040A0">write</font><font color="#4444FF">(</font><font color="#2040A0">seqfd</font>, <font color="#4444FF">(</font><strong>char</strong><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">patchx</font><font color="#4444FF">)</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

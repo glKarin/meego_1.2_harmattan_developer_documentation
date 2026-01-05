@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>stdio_ext.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Functions to access FILE structure internals.
+   Copyright (C) 2000, 2001, 2003 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/* This header contains the same definitions as the header of the same name
+   on Sun's Solaris OS.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _STDIO_EXT_H</strong></font>
+<font color="#0000FF"><strong>#define _STDIO_EXT_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#444444">/* Query current state of the locking status.  */</font>
+  <font color="#2040A0">FSETLOCKING_QUERY</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+<font color="#0000FF"><strong>#define FSETLOCKING_QUERY  FSETLOCKING_QUERY</strong></font>
+  <font color="#444444">/* The library protects all uses of the stream functions, except for
+     uses of the *_unlocked functions, by calls equivalent to flockfile().  */</font>
+  <font color="#2040A0">FSETLOCKING_INTERNAL</font>,
+<font color="#0000FF"><strong>#define FSETLOCKING_INTERNAL       FSETLOCKING_INTERNAL</strong></font>
+  <font color="#444444">/* The user will take care of locking.  */</font>
+  <font color="#2040A0">FSETLOCKING_BYCALLER</font>
+<font color="#0000FF"><strong>#define FSETLOCKING_BYCALLER       FSETLOCKING_BYCALLER</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Return the size of the buffer of FP in bytes currently in use by
+   the given stream.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">__fbufsize</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return non-zero value iff the stream FP is opened readonly, or if the
+   last operation on the stream was a read operation.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__freading</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return non-zero value iff the stream FP is opened write-only or
+   append-only, or if the last operation on the stream was a write
+   operation.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__fwriting</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return non-zero value iff stream FP is not opened write-only or
+   append-only.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__freadable</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return non-zero value iff stream FP is not opened read-only.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__fwritable</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return non-zero value iff the stream FP is line-buffered.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__flbf</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Discard all pending buffered I/O on the stream FP.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__fpurge</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return amount of output in bytes pending on a stream FP.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">__fpending</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Flush all line-buffered files.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">_flushlbf</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Set locking status of stream FP to TYPE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__fsetlocking</font> <font color="#4444FF">(</font><font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__fp</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* stdio_ext.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

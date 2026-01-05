@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>fts.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * Copyright (c) 1989, 1993
+ *      The Regents of the University of California.  All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 4. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ *
+ *      @(#)fts.h       8.3 (Berkeley) 8/14/94
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _FTS_H</strong></font>
+<font color="#0000FF"><strong>#define    _FTS_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* The fts interface is incompatible with the LFS interface which
+   transparently uses the 64-bit file access functions.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_FILE_OFFSET64</strong></font>
+<font color="#0000FF"><strong># error <font color="#008000">&quot;&lt;fts.h&gt; cannot be used with -D_FILE_OFFSET_BITS==64&quot;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#2040A0">fts_cur</font><font color="#4444FF">;</font>     <font color="#444444">/* current node */</font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#2040A0">fts_child</font><font color="#4444FF">;</font>   <font color="#444444">/* linked list of children */</font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">fts_array</font><font color="#4444FF">;</font>      <font color="#444444">/* sort array */</font>
+        <font color="#2040A0">dev_t</font> <font color="#2040A0">fts_dev</font><font color="#4444FF">;</font>                    <font color="#444444">/* starting device # */</font>
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fts_path</font><font color="#4444FF">;</font>                   <font color="#444444">/* path for this descent */</font>
+        <strong>int</strong> <font color="#2040A0">fts_rfd</font><font color="#4444FF">;</font>                  <font color="#444444">/* fd for root */</font>
+        <strong>int</strong> <font color="#2040A0">fts_pathlen</font><font color="#4444FF">;</font>              <font color="#444444">/* sizeof(path) */</font>
+        <strong>int</strong> <font color="#2040A0">fts_nitems</font><font color="#4444FF">;</font>                       <font color="#444444">/* elements in the sort array */</font>
+        <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">fts_compar</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>const</strong> <strong>void</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#444444">/* compare fn */</font>
+
+<font color="#0000FF"><strong>#define    FTS_COMFOLLOW   0x0001  <font color="#444444">  /* follow command line symlinks */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_LOGICAL     0x0002  <font color="#444444">  /* logical walk */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_NOCHDIR     0x0004  <font color="#444444">  /* don't change directories */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_NOSTAT      0x0008  <font color="#444444">  /* don't get stat info */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_PHYSICAL    0x0010  <font color="#444444">  /* physical walk */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_SEEDOT      0x0020  <font color="#444444">  /* return dot and dot-dot */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_XDEV        0x0040  <font color="#444444">  /* don't cross devices */</font></strong></font>
+<font color="#0000FF"><strong>#define FTS_WHITEOUT       0x0080  <font color="#444444">  /* return whiteout information */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_OPTIONMASK  0x00ff  <font color="#444444">  /* valid user option mask */</font></strong></font>
+
+<font color="#0000FF"><strong>#define    FTS_NAMEONLY    0x0100  <font color="#444444">  /* (private) child names only */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_STOP        0x0200  <font color="#444444">  /* (private) unrecoverable error */</font></strong></font>
+        <strong>int</strong> <font color="#2040A0">fts_options</font><font color="#4444FF">;</font>              <font color="#444444">/* fts_open options, global flags */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">FTS</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#2040A0">fts_cycle</font><font color="#4444FF">;</font>   <font color="#444444">/* cycle node */</font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#2040A0">fts_parent</font><font color="#4444FF">;</font>  <font color="#444444">/* parent directory */</font>
+        <strong>struct</strong> <font color="#2040A0">_ftsent</font> <font color="#4444FF">*</font><font color="#2040A0">fts_link</font><font color="#4444FF">;</font>    <font color="#444444">/* next file in directory */</font>
+        <strong>long</strong> <font color="#2040A0">fts_number</font><font color="#4444FF">;</font>              <font color="#444444">/* local numeric value */</font>
+        <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">fts_pointer</font><font color="#4444FF">;</font>                <font color="#444444">/* local address value */</font>
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fts_accpath</font><font color="#4444FF">;</font>                <font color="#444444">/* access path */</font>
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fts_path</font><font color="#4444FF">;</font>                   <font color="#444444">/* root path */</font>
+        <strong>int</strong> <font color="#2040A0">fts_errno</font><font color="#4444FF">;</font>                        <font color="#444444">/* errno for this node */</font>
+        <strong>int</strong> <font color="#2040A0">fts_symfd</font><font color="#4444FF">;</font>                        <font color="#444444">/* fd for symlink */</font>
+        <font color="#2040A0">u_short</font> <font color="#2040A0">fts_pathlen</font><font color="#4444FF">;</font>              <font color="#444444">/* strlen(fts_path) */</font>
+        <font color="#2040A0">u_short</font> <font color="#2040A0">fts_namelen</font><font color="#4444FF">;</font>              <font color="#444444">/* strlen(fts_name) */</font>
+
+        <font color="#2040A0">ino_t</font> <font color="#2040A0">fts_ino</font><font color="#4444FF">;</font>                    <font color="#444444">/* inode */</font>
+        <font color="#2040A0">dev_t</font> <font color="#2040A0">fts_dev</font><font color="#4444FF">;</font>                    <font color="#444444">/* device */</font>
+        <font color="#2040A0">nlink_t</font> <font color="#2040A0">fts_nlink</font><font color="#4444FF">;</font>                <font color="#444444">/* link count */</font>
+
+<font color="#0000FF"><strong>#define    FTS_ROOTPARENTLEVEL     -1</strong></font>
+<font color="#0000FF"><strong>#define    FTS_ROOTLEVEL            0</strong></font>
+        <strong>short</strong> <font color="#2040A0">fts_level</font><font color="#4444FF">;</font>              <font color="#444444">/* depth (-1 to N) */</font>
+
+<font color="#0000FF"><strong>#define    FTS_D            1      <font color="#444444">  /* preorder directory */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_DC           2      <font color="#444444">  /* directory that causes cycles */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_DEFAULT      3      <font color="#444444">  /* none of the above */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_DNR          4      <font color="#444444">  /* unreadable directory */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_DOT          5      <font color="#444444">  /* dot or dot-dot */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_DP           6      <font color="#444444">  /* postorder directory */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_ERR          7      <font color="#444444">  /* error; errno is set */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_F            8      <font color="#444444">  /* regular file */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_INIT         9      <font color="#444444">  /* initialized only */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_NS          10      <font color="#444444">  /* stat(2) failed */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_NSOK        11      <font color="#444444">  /* no stat(2) requested */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_SL          12      <font color="#444444">  /* symbolic link */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_SLNONE      13      <font color="#444444">  /* symbolic link without target */</font></strong></font>
+<font color="#0000FF"><strong>#define FTS_W              14      <font color="#444444">  /* whiteout object */</font></strong></font>
+        <font color="#2040A0">u_short</font> <font color="#2040A0">fts_info</font><font color="#4444FF">;</font>         <font color="#444444">/* user flags for FTSENT structure */</font>
+
+<font color="#0000FF"><strong>#define    FTS_DONTCHDIR    0x01   <font color="#444444">  /* don't chdir .. to the parent */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_SYMFOLLOW    0x02   <font color="#444444">  /* followed a symlink to get here */</font></strong></font>
+        <font color="#2040A0">u_short</font> <font color="#2040A0">fts_flags</font><font color="#4444FF">;</font>                <font color="#444444">/* private flags for FTSENT structure */</font>
+
+<font color="#0000FF"><strong>#define    FTS_AGAIN        1      <font color="#444444">  /* read node again */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_FOLLOW       2      <font color="#444444">  /* follow symbolic link */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_NOINSTR      3      <font color="#444444">  /* no instructions */</font></strong></font>
+<font color="#0000FF"><strong>#define    FTS_SKIP         4      <font color="#444444">  /* discard node */</font></strong></font>
+        <font color="#2040A0">u_short</font> <font color="#2040A0">fts_instr</font><font color="#4444FF">;</font>                <font color="#444444">/* fts_set() instructions */</font>
+
+        <strong>struct</strong> <font color="#2040A0">stat</font> <font color="#4444FF">*</font><font color="#2040A0">fts_statp</font><font color="#4444FF">;</font>              <font color="#444444">/* stat(2) information */</font>
+        <strong>char</strong> <font color="#2040A0">fts_name</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>                <font color="#444444">/* file name */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">FTSENT</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+<font color="#2040A0">FTSENT</font>     <font color="#4444FF">*</font><font color="#2040A0">fts_children</font> <font color="#4444FF">(</font><font color="#2040A0">FTS</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>int</strong>     <font color="#2040A0">fts_close</font> <font color="#4444FF">(</font><font color="#2040A0">FTS</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">FTS</font>        <font color="#4444FF">*</font><font color="#2040A0">fts_open</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font> <strong>const</strong> <font color="#4444FF">*</font>, <strong>int</strong>,
+                   <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">FTSENT</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">FTSENT</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">FTSENT</font>     <font color="#4444FF">*</font><font color="#2040A0">fts_read</font> <font color="#4444FF">(</font><font color="#2040A0">FTS</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>int</strong>     <font color="#2040A0">fts_set</font> <font color="#4444FF">(</font><font color="#2040A0">FTS</font> <font color="#4444FF">*</font>, <font color="#2040A0">FTSENT</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* fts.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

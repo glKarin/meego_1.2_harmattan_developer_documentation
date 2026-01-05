@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Porting applications to Harmattan</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 9, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Porting applications to Harmattan</h1>
+<div id="bodyContent">
+<p>This section provides information on how to port applications, which were developed for other platforms, to MeeGo 1.2 Harmattan. The links in this page are either inside the Harmattan Developer Library or they lead elsewhere, for example, Nokia Developer.</p>
+<p>When porting applications to Harmattan, consider if porting or reimplementation is the best approach. For example, it is often feasible to reimplement the user interface (UI), because of differences in UI technologies. The recommended UI framework for Harmattan is <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_development_framework.html#Qt_Quick_Components" title="Developer Library/Essential concepts for Harmattan developers/Application development framework">Qt Quick Components</a> with <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_development_framework.html#Using_QML" title="Developer Library/Essential concepts for Harmattan developers/Application development framework">Qt Meta-Object Language (QML)</a>. If you are unfamiliar with QML, see <a href="../../qt4/gettingstartedqml.html" class="external text" title="../../qt4/gettingstartedqml.html" rel="nofollow">QML documentation</a>.</p>
+<p>For more general issues, especially when porting from Symbian, see the <i>Introduction</i> section of <a href="http://www.developer.nokia.com/Community/Wiki/Porting_Symbian_Qt_Apps_to_Nokia_N9#Introduction" class="external text" title="http://www.developer.nokia.com/Community/Wiki/Porting_Symbian_Qt_Apps_to_Nokia_N9#Introduction" rel="nofollow" target="_blank">Porting Symbian Qt Apps to Nokia N9</a>.</p>
+<p>When porting to Harmattan, the following areas usually require attention:</p>
+<ul>
+<li>Size of the display: See <a href="http://www.developer.nokia.com/Devices/Device_specifications/N9/" class="external text" title="http://www.developer.nokia.com/Devices/Device_specifications/N9/" rel="nofollow" target="_blank">N9 specifications</a>.</li>
+<li>Use of touch-screen: See <a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a>.
+<ul>
+<li>Enable hardware volume keys as instructed in <a href="Developer_Library_Developing_for_Harmattan_Selecting_the_resource_application_class.html#Using_Resource_Policy_to_enhance_games" title="Developer Library/Developing for Harmattan/Selecting the resource application class">Using Resource Policy to enhance games</a>.</li>
+</ul>
+</li>
+<li>Orientation changes and other integration with the UI framework of the system, see the following links:
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation.html" title="Developer Library/Developing for Harmattan/Controlling rotation">Controlling rotation</a></li>
+<li><a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a></li>
+</ul>
+</li>
+<li><a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_fundamentals_Application_lifecycle.html" title="Developer Library/Essential concepts for Harmattan developers/Application fundamentals/Application lifecycle">Application lifecycle and visibility</a></li>
+<li>Differences between Qt Quick Components</li>
+<li>Differences between API content (for example missing symbols)</li>
+<li>Differences between API sets (missing libraries)</li>
+<li><a href="Developer_Library_Publishing_Packaging_your_application.html" title="Developer Library/Publishing/Packaging your application">Packaging and publishing</a> (desktop file, icons)</li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Harmattan_security.html" title="Developer Library/Developing for Harmattan/Harmattan security">Harmattan security</a></li>
+</ul>
+<p>For more information on the available UI frameworks, see <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_development_framework.html" title="Developer Library/Essential concepts for Harmattan developers/Application development framework">Application development framework</a>.</p>
+<a id="Porting_from_Symbian_to_Harmattan"></a>
+<h3><span class="mw-headline">Porting from Symbian to Harmattan</span></h3>
+<p>For instructions on porting Symbian Qt applications to Harmattan, see <a href="http://www.developer.nokia.com/Community/Wiki/Porting_Symbian_Qt_Apps_to_Nokia_N9" class="external text" title="http://www.developer.nokia.com/Community/Wiki/Porting_Symbian_Qt_Apps_to_Nokia_N9" rel="nofollow" target="_blank">Porting Symbian Qt Apps to Nokia N9</a>. Qt documentation also provides a walkthrough guide on porting a Symbian example application to Harmattan. For more information, see <a href="http://qt.nokia.com/learning/guides/" class="external text" title="http://qt.nokia.com/learning/guides/" rel="nofollow" target="_blank">Qt Developer Guides</a>.</p>
+<p>When porting from Symbian to Harmattan, consider the following issues:</p>
+<ul>
+<li>If your Symbian application uses Qt Quick Components, see the <a href="http://www.developer.nokia.com/Resources/Library/Design_and_UX/designing-for-nokia-platforms/designing-for-symbian/comparison-table.html" class="external text" title="http://www.developer.nokia.com/Resources/Library/Design_and_UX/designing-for-nokia-platforms/designing-for-symbian/comparison-table.html" rel="nofollow" target="_blank">MeeGo 1.2 Harmattan and Symbian Qt Quick Components comparison table</a>.</li>
+<li>If your application uses Qt WebKit or plain QML without Qt Quick Components, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation_Example_of_wrapping_a_web_application_into_QML.html" title="Developer Library/Developing for Harmattan/Controlling rotation/Example of wrapping a web application into QML">Example of wrapping a web application into QML</a>.</li>
+<li>If your application uses QWidget-based UI components, the best approach is to rewrite the UI. The use of QWidgets is not recommended in Harmattan applications, because the UI elements are too small and not suitable for touch-screen interaction.</li>
+<li>Harmattan does not support widgets, that is, small applications that are constantly visible on the screen. However, you can <a href="Developer_Library_Developing_for_Harmattan_Integrating_event_feed_into_applications.html" title="Developer Library/Developing for Harmattan/Integrating event feed into applications">integrate events feed</a> into your application to provide information on the device desktop.</li>
+<li>Make sure that your software performs optimally on Harmattan devices and delivers a great user experience. See <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools">Performance testing tools</a>.</li>
+<li>Size of the display: On Symbian devices the resolution is usually smaller than in Nokia N9. In general, you need to make the graphics bigger and optimal for touch-screen use.</li>
+<li>In some cases the sensors and their behaviour is different between Symbian devices and Nokia N9. N9 is a touch-only device with no hardware keys except for audio volume and power, whereas the number and layout of keys on Symbian devices varies a lot.</li>
+<li>Orientation changes and other integration with the UI framework of the system: the Harmattan windowing system does not rotate the application. The application must use Qt Quick Components, for example. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation.html" title="Developer Library/Developing for Harmattan/Controlling rotation">Controlling rotation</a>.</li>
+<li>See <a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a>.
+<ul>
+<li>There are no close buttons in Harmattan applications. Instead, you use the swipe down gesture or close the applications in the task switcher.</li>
+<li>The <a href="http://harmattan-dev.nokia.com/docs/ux/pages/component_library.html" class="external text" title="http://harmattan-dev.nokia.com/docs/ux/pages/component_library.html" rel="nofollow" target="_blank">Component Library</a> in the UX Guidelines gives excellent examples of the available components.</li>
+</ul>
+</li>
+<li><a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_fundamentals_Application_lifecycle.html" title="Developer Library/Essential concepts for Harmattan developers/Application fundamentals/Application lifecycle">Application lifecycle and visibility</a>: Make sure that your application follows the Application lifecycle guidelines.</li>
+<li>Harmattan uses Qt version 4.7.4. Note that there might be differences in Qt Mobility and Qt Webkit between different versions of Qt.</li>
+<li>Packaging and desktop integration of the application is different on Harmattan compared to Symbian. See <a href="Developer_Library_Publishing_Packaging_your_application.html" title="Developer Library/Publishing/Packaging your application">Packaging your application</a> for more information.</li>
+<li>There are differences in platform security between Symbian and Harmattan. See <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security.html" title="Developer Library/Developing for Harmattan/Harmattan security">Harmattan security</a>.</li>
+</ul>
+<a id="Porting_from_Maemo_5_to_Harmattan"></a>
+<h3><span class="mw-headline">Porting from Maemo 5 to Harmattan</span></h3>
+<p>Changes between Maemo 5 and Harmattan are listed in the section <a href="Developer_Library_Reference_documentation_Changes_since_Fremantle.html" title="Developer Library/Reference documentation/Changes since Fremantle">Changes since Fremantle</a>.</p>
+<p>When porting from Maemo 5 to Harmattan, consider the following issues:</p>
+<ul>
+<li>Even though there are several shared APIs between Maemo 5 and Harmattan, Maemo 5 does not support Qt Quick Components.</li>
+<li>Harmattan does not support GTK+. If you are porting a GTK+ application, rewrite the UI.</li>
+<li>If your application uses QWidget-based UI components, the best approach is to rewrite the UI. The use of QWidgets is not recommended in Harmattan applications, because the UI elements are too small and not suitable for touch-screen interaction.</li>
+<li>Harmattan device has a capacitive display, the N900 utilises a stylus and a resistive display. Make sure that the UI elements are large enough to be used with a finger.</li>
+<li>There are differences in sensors, for example, N900 does not have a magnetometer sensor. Also the behaviour of the sensors such as default refresh rates can be different. N9 is a touch-only device with no hardware keys except for audio volume and power.</li>
+<li>See <a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a>.
+<ul>
+<li>There are no close buttons in Harmattan applications. Instead, you use the swipe down gesture or close the applications in the task switcher.</li>
+<li>The <a href="http://harmattan-dev.nokia.com/docs/ux/pages/component_library.html" class="external text" title="http://harmattan-dev.nokia.com/docs/ux/pages/component_library.html" rel="nofollow" target="_blank">Component Library</a> in the UX Guidelines gives excellent examples of the available tools.</li>
+</ul>
+</li>
+<li>Orientation changes and other integration with the UI framework of the system: the Harmattan windowing system does not rotate the application. The application must use Qt Quick Components, for example. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation.html" title="Developer Library/Developing for Harmattan/Controlling rotation">Controlling rotation</a>.</li>
+<li><a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_fundamentals_Application_lifecycle.html" title="Developer Library/Essential concepts for Harmattan developers/Application fundamentals/Application lifecycle">Application lifecycle and visibility</a>: Make sure that your application follows the Harmattan Application lifecycle guidelines.</li>
+<li>Make sure that your software performs optimally on Harmattan devices and delivers a great user experience. See <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools">Performance testing tools</a>.</li>
+<li>Debian packaging and desktop integration is fairly similar on Maemo 5 and Harmattan. However, you need to create a different set of Debian packaging files, desktop files and icon files for both platforms due to the small differences. For example, the Maemo 5 desktop icon size is 64x64, whereas Harmattan size is 80x80 pixels. See <a href="Developer_Library_Publishing_Packaging_your_application.html" title="Developer Library/Publishing/Packaging your application">Packaging your application</a> for more information.</li>
+<li>Maemo 5 does not have a platform security framework. For information on the Harmattan security framework, see section <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security.html" title="Developer Library/Developing for Harmattan/Harmattan security">Harmattan security</a>. The Aegis manifest file is generated automatically in most cases, but sometimes you need to need to add tokens manually when porting.</li>
+</ul>
+<a id="Porting_from_iOS.2C_Android_or_Windows_Phone_to_Harmattan"></a>
+<h3><span class="mw-headline">Porting from iOS, Android or Windows Phone to Harmattan</span></h3>
+<p>Nokia Developer provides the following porting guides:</p>
+<ul>
+<li>For instructions on porting from iOS to Harmattan, see <a href="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/ios-to-qt.html" class="external text" title="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/ios-to-qt.html" rel="nofollow" target="_blank">Porting from iOS to Qt</a>.</li>
+<li>For instructions on porting from Android to Harmattan, see <a href="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/android-to-qt.html" class="external text" title="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/android-to-qt.html" rel="nofollow" target="_blank">Porting from Android to Qt</a>.</li>
+<li>For instructions on porting from Windows Phone to Harmattan, see <a href="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/porting-from-windows-phone-to-qt.html" class="external text" title="http://www.developer.nokia.com/Resources/Library/Porting_to_Qt/porting-from-windows-phone-to-qt.html" rel="nofollow" target="_blank">Porting from Windows Phone to Qt</a>.</li>
+</ul>
+<a id="UI_conventions"></a>
+<h2><span class="mw-headline">UI conventions</span></h2>
+<ul>
+<li>Read through the <a href="http://harmattan-dev.nokia.com/docs/ux" class="external text" title="http://harmattan-dev.nokia.com/docs/ux" rel="nofollow" target="_blank">Nokia N9 UX Guidelines</a>.</li>
+<li>If you want your application to have the Harmattan look and feel, use Qt Quick Components. For more information, see <a href="../../qt-components/qt-components.html?tab=1" class="external text" target="_top" title="../../qt-components/qt-components.html?tab=1" rel="nofollow">Qt Quick Components documentation</a>.</li>
+</ul>
+<a id="Coding_considerations"></a>
+<h2><span class="mw-headline">Coding considerations</span></h2>
+<p>When porting applications to Harmattan, it is recommended that you define the Harmattan scope in the project file. See the <a href="http://projects.developer.nokia.com/rentbook" class="external text" title="http://projects.developer.nokia.com/rentbook" rel="nofollow" target="_blank">RentBook</a> example application.</p>
+<p>QMake defines the following for <tt>.pro</tt> files:</p>
+<pre>
+MEEGO_VERSION_MAJOR     = 1
+MEEGO_VERSION_MINOR     = 2
+MEEGO_VERSION_PATCH     = 0
+MEEGO_EDITION           = harmattan
+</pre>
+<p>Use the flags as follows:</p>
+<pre>
+contains(MEEGO_VERSION_MAJOR,1): ...
+contains(MEEGO_EDITION,harmattan): ...
+</pre>
+<p>For C++ code, the new <tt>#define</tt> directives are in <tt>qplatformdefs.h</tt> (<tt>MEEGO_VERSION_MAJOR</tt>, <tt>MEEGO_VERSION_MINOR</tt>, <tt>MEEGO_VERSION_PATCH</tt>, and <tt>MEEGO_EDITION_HARMATTAN</tt>). For example:</p>
+<pre>
+#include &quot;qplatformdefs.h&quot;
+
+#ifdef MEEGO_EDITION_HARMATTAN
+…
+#endif
+</pre>
+<p>Instead of <code>Qt:WA_*</code> attributes to manage screen orientation, define the orientation with Qt Quick Components (<tt>PageStackWindow</tt>, <tt>Page</tt>). For further information, see <a href="Developer_Library_Developing_for_Harmattan_Controlling_rotation.html" title="Developer Library/Developing for Harmattan/Controlling rotation">Controlling rotation</a>.</p>
+<a id="Security_considerations"></a>
+<h2><span class="mw-headline">Security considerations</span></h2>
+<p>According to MeeGo 1.2 Harmattan security framework, applications must announce the possible protected resources they require and provide. These protected resources are listed in the Aegis manifest XML file. If you use the Qt SDK, the file is generated automatically when you build the application. For further information, see <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security.html" title="Developer Library/Developing for Harmattan/Harmattan security">Harmattan security</a>.</p>
+<a id="Example_applications"></a>
+<h2><span class="mw-headline">Example applications</span></h2>
+<p>Nokia Developer provides cross-platform <a href="http://www.developer.nokia.com/Develop/Qt/Code_examples/Qt_MeeGo.xhtml" class="external text" title="http://www.developer.nokia.com/Develop/Qt/Code_examples/Qt_MeeGo.xhtml" rel="nofollow" target="_blank">Qt example applications</a> that have been ported to Harmattan.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

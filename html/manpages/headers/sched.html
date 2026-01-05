@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>sched.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Definitions for POSIX 1003.1b-1993 (aka POSIX.4) scheduling interface.
+   Copyright (C) 1996,1997,1999,2001-2004,2007 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SCHED_H</strong></font>
+<font color="#0000FF"><strong>#define    _SCHED_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get type definitions.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define __need_size_t</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define __need_timespec</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get system specific constant and data structure definitions.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/sched.h&gt;</font></strong></font>
+<font color="#444444">/* Define the real names for the elements of `struct sched_param'.  */</font>
+<font color="#0000FF"><strong>#define sched_priority     __sched_priority</strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Set scheduling parameters for a process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_setparam</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__param</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Retrieve scheduling parameters for a particular process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_getparam</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__param</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set scheduling algorithm and/or parameters for a process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_setscheduler</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>int</strong> <font color="#2040A0">__policy</font>,
+                               <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__param</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Retrieve scheduling algorithm for a particular purpose.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_getscheduler</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Yield the processor.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_yield</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get maximum priority value for a scheduler.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_get_priority_max</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__algorithm</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get minimum priority value for a scheduler.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_get_priority_min</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__algorithm</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the SCHED_RR interval for the named process.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_rr_get_interval</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Access macros for `cpu_set'.  */</font>
+<font color="#0000FF"><strong># define CPU_SETSIZE __CPU_SETSIZE</strong></font>
+<font color="#0000FF"><strong># define CPU_SET(cpu, cpusetp)      __CPU_SET_S (cpu, sizeof (cpu_set_t), cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_CLR(cpu, cpusetp)      __CPU_CLR_S (cpu, sizeof (cpu_set_t), cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_ISSET(cpu, cpusetp) __CPU_ISSET_S (cpu, sizeof (cpu_set_t), \</strong></font>
+                                                <font color="#2040A0">cpusetp</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_ZERO(cpusetp)  __CPU_ZERO_S (sizeof (cpu_set_t), cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_COUNT(cpusetp)         __CPU_COUNT_S (sizeof (cpu_set_t), cpusetp)</strong></font>
+
+<font color="#0000FF"><strong># define CPU_SET_S(cpu, setsize, cpusetp)   __CPU_SET_S (cpu, setsize, cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_CLR_S(cpu, setsize, cpusetp)   __CPU_CLR_S (cpu, setsize, cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_ISSET_S(cpu, setsize, cpusetp) __CPU_ISSET_S (cpu, setsize, \</strong></font>
+                                                           <font color="#2040A0">cpusetp</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_ZERO_S(setsize, cpusetp)          __CPU_ZERO_S (setsize, cpusetp)</strong></font>
+<font color="#0000FF"><strong># define CPU_COUNT_S(setsize, cpusetp)         __CPU_COUNT_S (setsize, cpusetp)</strong></font>
+
+<font color="#0000FF"><strong># define CPU_EQUAL(cpusetp1, cpusetp2) \</strong></font>
+  <font color="#2040A0">__CPU_EQUAL_S</font> <font color="#4444FF">(</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">cpu_set_t</font><font color="#4444FF">)</font>, <font color="#2040A0">cpusetp1</font>, <font color="#2040A0">cpusetp2</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_EQUAL_S(setsize, cpusetp1, cpusetp2) \</strong></font>
+  <font color="#2040A0">__CPU_EQUAL_S</font> <font color="#4444FF">(</font><font color="#2040A0">setsize</font>, <font color="#2040A0">cpusetp1</font>, <font color="#2040A0">cpusetp2</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong># define CPU_AND(destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">cpu_set_t</font><font color="#4444FF">)</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, <font color="#4444FF">&amp;</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_OR(destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">cpu_set_t</font><font color="#4444FF">)</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, <font color="#4444FF">|</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_XOR(destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">cpu_set_t</font><font color="#4444FF">)</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, ^<font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_AND_S(setsize, destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><font color="#2040A0">setsize</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, <font color="#4444FF">&amp;</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_OR_S(setsize, destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><font color="#2040A0">setsize</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, <font color="#4444FF">|</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># define CPU_XOR_S(setsize, destset, srcset1, srcset2) \</strong></font>
+  <font color="#2040A0">__CPU_OP_S</font> <font color="#4444FF">(</font><font color="#2040A0">setsize</font>, <font color="#2040A0">destset</font>, <font color="#2040A0">srcset1</font>, <font color="#2040A0">srcset2</font>, ^<font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong># define CPU_ALLOC_SIZE(count) __CPU_ALLOC_SIZE (count)</strong></font>
+<font color="#0000FF"><strong># define CPU_ALLOC(count) __CPU_ALLOC (count)</strong></font>
+<font color="#0000FF"><strong># define CPU_FREE(cpuset) __CPU_FREE (cpuset)</strong></font>
+
+
+<font color="#444444">/* Set the CPU affinity for a task */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_setaffinity</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                              <font color="#2040A0">__const</font> <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the CPU affinity for a task */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sched_getaffinity</font> <font color="#4444FF">(</font><font color="#2040A0">__pid_t</font> <font color="#2040A0">__pid</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                              <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sched.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

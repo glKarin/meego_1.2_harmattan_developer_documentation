@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of TIMES</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 6, 11], [0, 1, 1, 0, 6, 11], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>TIMES</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+times - get process times <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/times.html">sys/times.h</a>&gt;</b>
+<p><b>clock_t times(struct tms *</b><i>buf</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>times</b>() stores the current process times in the <i>struct tms</i> that <i>buf</i> points to. The <i>struct tms</i> is as defined in <i>&lt;<a href="../headers/sys/times.html">sys/times.h</a>&gt;</i>:
+<pre>
+struct tms {
+    clock_t tms_utime;  /* user time */
+    clock_t tms_stime;  /* system time */
+    clock_t tms_cutime; /* user time of children */
+    clock_t tms_cstime; /* system time of children */
+};
+</pre>
+<p>The <i>tms_utime</i> field contains the CPU time spent executing instructions of the calling process. The <i>tms_stime</i> field contains the CPU time spent in the system while executing tasks on behalf of the calling process. The <i>tms_cutime</i> field contains the sum of the <i>tms_utime</i> and <i>tms_cutime</i> values for all waited-for terminated children. The <i>tms_cstime</i> field contains the sum of the <i>tms_stime</i> and <i>tms_cstime</i> values for all waited-for terminated children.</p>
+<p>Times for terminated children (and their descendants) are added in at the moment <b><a href="../man2/wait.2.html">wait</a></b>(2) or <b><a href="../man2/waitpid.2.html">waitpid</a></b>(2) returns their process ID. In particular, times of grandchildren that the children did not wait for are never seen.</p>
+<p>All times reported are in clock ticks. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+<b>times</b>() returns the number of clock ticks that have elapsed since an arbitrary point in the past. The return value may overflow the possible range of type <i>clock_t</i>. On error, <i>(clock_t)&nbsp;-1</i> is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.3BSD, POSIX.1-2001. <a id="lbAG">&nbsp;</a>
+<h2>NOTES</h2>
+The number of clock ticks per second can be obtained using:
+<p>sysconf(_SC_CLK_TCK);</p>
+<p>In POSIX.1-1996 the symbol <b>CLK_TCK</b> (defined in <i>&lt;<a href="../headers/time.html">time.h</a>&gt;</i>) is mentioned as obsolescent. It is obsolete now.</p>
+<p>In Linux kernel versions before 2.6.9, if the disposition of <b>SIGCHLD</b> is set to <b>SIG_IGN</b> then the times of terminated children are automatically included in the <i>tms_cstime</i> and <i>tms_cutime</i> fields, although POSIX.1-2001 says that this should only happen if the calling process <b><a href="../man2/wait.2.html">wait</a></b>(2)s on its children. This nonconformance is rectified in Linux 2.6.9 and later.</p>
+<p>On Linux, the <i>buf</i> argument can be specified as NULL, with the result that <b>times</b>() just returns a function result. However, POSIX does not specify this behavior, and most other Unix implementations require a non-NULL value for <i>buf</i>.</p>
+<p>Note that <b><a href="../man3/clock.3.html">clock</a></b>(3) also returns a value of type <i>clock_t</i>, but this value is measured in units of <b>CLOCKS_PER_SEC</b>, not the clock ticks used by <b>times</b>().</p>
+<p>On Linux, the &quot;arbitrary point in the past&quot; from which the return value of <b>times</b>() is measured has varied across kernel versions. On Linux 2.4 and earlier this point is the moment the system was booted. Since Linux 2.6, this point is <i>(2^32/HZ) - 300</i> (i.e., about 429 million) seconds before system boot time. This variability across kernel versions (and across Unix implementations), combined with the fact that the returned value may overflow the range of <i>clock_t</i>, means that a portable application would be wise to avoid using this value. To measure changes in elapsed time, use <b><a href="../man2/gettimeofday.2.html">gettimeofday</a></b>(2) instead. time(1), <b><a href="../man2/getrusage.2.html">getrusage</a></b>(2), <b><a href="../man2/wait.2.html">wait</a></b>(2), <b><a href="../man3/clock.3.html">clock</a></b>(3), <b><a href="../man3/sysconf.3.html">sysconf</a></b>(3), <b><a href="../man7/time.7.html">time</a></b>(7) <a id="lbAK">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">CONFORMING TO</a></dt>
+<dt><a href="#lbAG">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAH">Historical</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAI">BUGS</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

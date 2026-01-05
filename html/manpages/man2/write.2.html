@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of WRITE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 6, 41], [0, 1, 1, 0, 6, 41], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>WRITE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+write - write to a file descriptor <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+<p><b>ssize_t write(int</b> <i>fd</i><b>, const void *</b><i>buf</i><b>, size_t</b> <i>count</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>write</b>() writes up to <i>count</i> bytes from the buffer pointed <i>buf</i> to the file referred to by the file descriptor <i>fd</i>.
+<p>The number of bytes written may be less than <i>count</i> if, for example, there is insufficient space on the underlying physical medium, or the <b>RLIMIT_FSIZE</b> resource limit is encountered (see <b><a href="../man2/setrlimit.2.html">setrlimit</a></b>(2)), or the call was interrupted by a signal handler after having written less than <i>count</i> bytes. (See also <b><a href="../man7/pipe.7.html">pipe</a></b>(7).)</p>
+<p>For a seekable file (i.e., one to which <b><a href="../man2/lseek.2.html">lseek</a></b>(2) may be applied, for example, a regular file) writing takes place at the current file offset, and the file offset is incremented by the number of bytes actually written. If the file was <b><a href="../man2/open.2.html">open</a></b>(2)ed with <b>O_APPEND</b>, the file offset is first set to the end of the file before writing. The adjustment of the file offset and the write operation are performed as an atomic step.</p>
+<p>POSIX requires that a <b><a href="../man2/read.2.html">read</a></b>(2) which can be proved to occur after a <b>write</b>() has returned returns the new data. Note that not all file systems are POSIX conforming. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, the number of bytes written is returned (zero indicates nothing was written). On error, -1 is returned, and <i>errno</i> is set appropriately.
+<p>If <i>count</i> is zero and <i>fd</i> refers to a regular file, then <b>write</b>() may return a failure status if one of the errors below is detected. If no errors are detected, 0 will be returned without causing any other effect. If <i>count</i> is zero and <i>fd</i> refers to a file other than a regular file, the results are not specified. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EAGAIN</b></dt>
+<dd>The file descriptor <i>fd</i> refers to a file other than a socket and has been marked nonblocking (<b>O_NONBLOCK</b>), and the write would block.</dd>
+<dt><b>EAGAIN</b> or <b>EWOULDBLOCK</b></dt>
+<dd>The file descriptor <i>fd</i> refers to a socket and has been marked nonblocking (<b>O_NONBLOCK</b>), and the write would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.</dd>
+<dt><b>EBADF</b></dt>
+<dd><i>fd</i> is not a valid file descriptor or is not open for writing.</dd>
+<dt><b>EDESTADDRREQ</b></dt>
+<dd><i>fd</i> refers to a datagram socket for which a peer address has not been set using <b><a href="../man2/connect.2.html">connect</a></b>(2).</dd>
+<dt><b>EFAULT</b></dt>
+<dd><i>buf</i> is outside your accessible address space.</dd>
+<dt><b>EFBIG</b></dt>
+<dd>An attempt was made to write a file that exceeds the implementation-defined maximum file size or the process's file size limit, or to write at a position past the maximum allowed offset.</dd>
+<dt><b>EINTR</b></dt>
+<dd>The call was interrupted by a signal before any data was written; see <b><a href="../man7/signal.7.html">signal</a></b>(7).</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>fd</i> is attached to an object which is unsuitable for writing; or the file was opened with the <b>O_DIRECT</b> flag, and either the address specified in <i>buf</i>, the value specified in <i>count</i>, or the current file offset is not suitably aligned.</dd>
+<dt><b>EIO</b></dt>
+<dd>A low-level I/O error occurred while modifying the inode.</dd>
+<dt><b>ENOSPC</b></dt>
+<dd>The device containing the file referred to by <i>fd</i> has no room for the data.</dd>
+<dt><b>EPIPE</b></dt>
+<dd><i>fd</i> is connected to a pipe or socket whose reading end is closed. When this happens the writing process will also receive a <b>SIGPIPE</b> signal. (Thus, the write return value is seen only if the program catches, blocks or ignores this signal.)</dd>
+</dl>
+<p>Other errors may occur, depending on the object connected to <i>fd</i>. <a id="lbAG">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+SVr4, 4.3BSD, POSIX.1-2001.
+<p>Under SVr4 a write may be interrupted and return <b>EINTR</b> at any point, not just before any data is written. <a id="lbAH">&nbsp;</a></p>
+<h2>NOTES</h2>
+A successful return from <b>write</b>() does not make any guarantee that data has been committed to disk. In fact, on some buggy implementations, it does not even guarantee that space has successfully been reserved for the data. The only way to be sure is to call <b><a href="../man2/fsync.2.html">fsync</a></b>(2) after you are done writing all your data.
+<p>If a <b>write</b>() is interrupted by a signal handler before any bytes are written, then the call fails with the error <b>EINTR</b>; if it is interrupted after at least one byte has been written, the call succeeds, and returns the number of bytes written. <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/close.2.html">close</a></b>(2), <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2), <b><a href="../man2/fsync.2.html">fsync</a></b>(2), <b><a href="../man2/ioctl.2.html">ioctl</a></b>(2), <b><a href="../man2/lseek.2.html">lseek</a></b>(2), <b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man2/pwrite.2.html">pwrite</a></b>(2), <b><a href="../man2/read.2.html">read</a></b>(2), <b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/writev.2.html">writev</a></b>(2), <b><a href="../man3/fwrite.3.html">fwrite</a></b>(3) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

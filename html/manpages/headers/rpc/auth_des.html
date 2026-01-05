@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>auth_des.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1996, 1997, 1998, 1999 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _RPC_AUTH_DES_H</strong></font>
+<font color="#0000FF"><strong>#define _RPC_AUTH_DES_H    1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/cdefs.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/auth.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* There are two kinds of &quot;names&quot;: fullnames and nicknames */</font>
+<strong>enum</strong> <font color="#2040A0">authdes_namekind</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">ADN_FULLNAME</font>,
+    <font color="#2040A0">ADN_NICKNAME</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* A fullname contains the network name of the client,
+   a conversation key and the window */</font>
+<strong>struct</strong> <font color="#2040A0">authdes_fullname</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">name</font><font color="#4444FF">;</font>           <font color="#444444">/* network name of client, up to MAXNETNAMELEN */</font>
+    <font color="#2040A0">des_block</font> <font color="#2040A0">key</font><font color="#4444FF">;</font>        <font color="#444444">/* conversation key */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">window</font><font color="#4444FF">;</font>      <font color="#444444">/* associated window */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* A credential */</font>
+<strong>struct</strong> <font color="#2040A0">authdes_cred</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>enum</strong> <font color="#2040A0">authdes_namekind</font> <font color="#2040A0">adc_namekind</font><font color="#4444FF">;</font>
+    <strong>struct</strong> <font color="#2040A0">authdes_fullname</font> <font color="#2040A0">adc_fullname</font><font color="#4444FF">;</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">adc_nickname</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* A timeval replacement for !32bit platforms */</font>
+<strong>struct</strong> <font color="#2040A0">rpc_timeval</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">tv_sec</font><font color="#4444FF">;</font>            <font color="#444444">/* Seconds.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">tv_usec</font><font color="#4444FF">;</font>           <font color="#444444">/* Microseconds.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* A des authentication verifier */</font>
+<strong>struct</strong> <font color="#2040A0">authdes_verf</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">rpc_timeval</font> <font color="#2040A0">adv_ctime</font><font color="#4444FF">;</font>    <font color="#444444">/* clear time */</font>
+        <font color="#2040A0">des_block</font> <font color="#2040A0">adv_xtime</font><font color="#4444FF">;</font>              <font color="#444444">/* crypt time */</font>
+      <font color="#4444FF"><strong>}</strong></font>
+    <font color="#2040A0">adv_time_u</font><font color="#4444FF">;</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">adv_int_u</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* des authentication verifier: client variety
+
+   adv_timestamp is the current time.
+   adv_winverf is the credential window + 1.
+   Both are encrypted using the conversation key. */</font>
+<font color="#0000FF"><strong>#define adv_timestamp  adv_time_u.adv_ctime</strong></font>
+<font color="#0000FF"><strong>#define adv_xtimestamp adv_time_u.adv_xtime</strong></font>
+<font color="#0000FF"><strong>#define adv_winverf    adv_int_u</strong></font>
+
+<font color="#444444">/* des authentication verifier: server variety
+
+   adv_timeverf is the client's timestamp + client's window
+   adv_nickname is the server's nickname for the client.
+   adv_timeverf is encrypted using the conversation key. */</font>
+<font color="#0000FF"><strong>#define adv_timeverf   adv_time_u.adv_ctime</strong></font>
+<font color="#0000FF"><strong>#define adv_xtimeverf  adv_time_u.adv_xtime</strong></font>
+<font color="#0000FF"><strong>#define adv_nickname   adv_int_u</strong></font>
+
+<font color="#444444">/* Map a des credential into a unix cred. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">authdes_getucred</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">authdes_cred</font> <font color="#4444FF">*</font> <font color="#2040A0">__adc</font>,
+                             <font color="#2040A0">uid_t</font> <font color="#4444FF">*</font> <font color="#2040A0">__uid</font>, <font color="#2040A0">gid_t</font> <font color="#4444FF">*</font> <font color="#2040A0">__gid</font>,
+                             <strong>short</strong> <font color="#4444FF">*</font><font color="#2040A0">__grouplen</font>, <font color="#2040A0">gid_t</font> <font color="#4444FF">*</font> <font color="#2040A0">__groups</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the public key for NAME and place it in KEY.  NAME can only be
+   up to MAXNETNAMELEN bytes long and the destination buffer KEY should
+   have HEXKEYBYTES + 1 bytes long to fit all characters from the key.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getpublickey</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the secret key for NAME and place it in KEY.  PASSWD is used to
+   decrypt the encrypted key stored in the database.  NAME can only be
+   up to MAXNETNAMELEN bytes long and the destination buffer KEY
+   should have HEXKEYBYTES + 1 bytes long to fit all characters from
+   the key.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getsecretkey</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font>,
+                         <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__passwd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rtime</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font><font color="#2040A0">__addrp</font>, <strong>struct</strong> <font color="#2040A0">rpc_timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__timep</font>,
+                  <strong>struct</strong> <font color="#2040A0">rpc_timeval</font> <font color="#4444FF">*</font><font color="#2040A0">__timeout</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* rpc/auth_des.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

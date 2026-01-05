@@ -1,0 +1,439 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>dirent.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2000, 2003-2005, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      POSIX Standard: 5.1.2 Directory Operations      &lt;dirent.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _DIRENT_H</strong></font>
+<font color="#0000FF"><strong>#define    _DIRENT_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># ifndef __ino_t_defined</strong></font>
+<font color="#0000FF"><strong>#  ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__ino_t</font> <font color="#2040A0">ino_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__ino64_t</font> <font color="#2040A0">ino_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong>#  define __ino_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># if defined __USE_LARGEFILE64 &amp;&amp; !defined __ino64_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__ino64_t</font> <font color="#2040A0">ino64_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define __ino64_t_defined</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* This file defines `struct dirent'.
+
+   It defines the macro `_DIRENT_HAVE_D_NAMLEN' iff there is a `d_namlen'
+   member that gives the length of `d_name'.
+
+   It defines the macro `_DIRENT_HAVE_D_RECLEN' iff there is a `d_reclen'
+   member that gives the size of the entire directory entry.
+
+   It defines the macro `_DIRENT_HAVE_D_OFF' iff there is a `d_off'
+   member that gives the file offset of the next directory entry.
+
+   It defines the macro `_DIRENT_HAVE_D_TYPE' iff there is a `d_type'
+   member that gives the type of the file.
+ */</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/dirent.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#if (defined __USE_BSD || defined __USE_MISC) &amp;&amp; !defined d_fileno</strong></font>
+<font color="#0000FF"><strong># define d_ino     d_fileno                <font color="#444444"> /* Backward compatibility.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* These macros extract size information from a `struct dirent *'.
+   They may evaluate their argument multiple times, so it must not
+   have side effects.  Each of these may involve a relatively costly
+   call to `strlen' on some systems, so these values should be cached.
+
+   _D_EXACT_NAMLEN (DP) returns the length of DP-&gt;d_name, not including
+   its terminating null character.
+
+   _D_ALLOC_NAMLEN (DP) returns a size at least (_D_EXACT_NAMLEN (DP) + 1);
+   that is, the allocation size needed to hold the DP-&gt;d_name string.
+   Use this macro when you don't need the exact length, just an upper bound.
+   This macro is less likely to require calling `strlen' than _D_EXACT_NAMLEN.
+   */</font>
+
+<font color="#0000FF"><strong>#ifdef _DIRENT_HAVE_D_NAMLEN</strong></font>
+<font color="#0000FF"><strong># define _D_EXACT_NAMLEN(d) ((d)-&gt;d_namlen)</strong></font>
+<font color="#0000FF"><strong># define _D_ALLOC_NAMLEN(d) (_D_EXACT_NAMLEN (d) + 1)</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define _D_EXACT_NAMLEN(d) (strlen ((d)-&gt;d_name))</strong></font>
+<font color="#0000FF"><strong># ifdef _DIRENT_HAVE_D_RECLEN</strong></font>
+<font color="#0000FF"><strong>#  define _D_ALLOC_NAMLEN(d) (((char *) (d) + (d)-&gt;d_reclen) - &amp;(d)-&gt;d_name[0])</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define _D_ALLOC_NAMLEN(d) (sizeof (d)-&gt;d_name &gt; 1 ? sizeof (d)-&gt;d_name : \</strong></font>
+                              <font color="#2040A0">_D_EXACT_NAMLEN</font> <font color="#4444FF">(</font><font color="#2040A0">d</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#FF0000">1</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* File types for `d_type'.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">DT_UNKNOWN</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+<font color="#0000FF"><strong># define DT_UNKNOWN        DT_UNKNOWN</strong></font>
+    <font color="#2040A0">DT_FIFO</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+<font color="#0000FF"><strong># define DT_FIFO   DT_FIFO</strong></font>
+    <font color="#2040A0">DT_CHR</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+<font color="#0000FF"><strong># define DT_CHR            DT_CHR</strong></font>
+    <font color="#2040A0">DT_DIR</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+<font color="#0000FF"><strong># define DT_DIR            DT_DIR</strong></font>
+    <font color="#2040A0">DT_BLK</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+<font color="#0000FF"><strong># define DT_BLK            DT_BLK</strong></font>
+    <font color="#2040A0">DT_REG</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,
+<font color="#0000FF"><strong># define DT_REG            DT_REG</strong></font>
+    <font color="#2040A0">DT_LNK</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,
+<font color="#0000FF"><strong># define DT_LNK            DT_LNK</strong></font>
+    <font color="#2040A0">DT_SOCK</font> <font color="#4444FF">=</font> <font color="#FF0000">12</font>,
+<font color="#0000FF"><strong># define DT_SOCK   DT_SOCK</strong></font>
+    <font color="#2040A0">DT_WHT</font> <font color="#4444FF">=</font> <font color="#FF0000">14</font>
+<font color="#0000FF"><strong># define DT_WHT            DT_WHT</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert between stat structure types and directory types.  */</font>
+<font color="#0000FF"><strong># define IFTODT(mode)      (((mode) &amp; 0170000) &gt;&gt; 12)</strong></font>
+<font color="#0000FF"><strong># define DTTOIF(dirtype)   ((dirtype) &lt;&lt; 12)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* This is the data type of directory stream objects.
+   The actual structure is opaque to users.  */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">__dirstream</font> <font color="#2040A0">DIR</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open a directory stream on NAME.
+   Return a DIR stream on the directory, or NULL if it could not be opened.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">opendir</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Same as opendir, but open the stream on the file descriptor FD.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">fdopendir</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Close the directory stream DIRP.
+   Return 0 if successful, -1 if not.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">closedir</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read a directory entry from DIRP.  Return a pointer to a `struct
+   dirent' describing the entry, or NULL for EOF or error.  The
+   storage returned may be overwritten by a later readdir call on the
+   same DIR stream.
+
+   If the Large File Support API is selected we have to use the
+   appropriate interface.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#2040A0">readdir</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">readdir</font>, <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font>, <font color="#2040A0">readdir64</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define readdir readdir64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#2040A0">readdir64</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant version of `readdir'.  Return in RESULT a pointer to the
+   next entry.
+
+   This function is a possible cancellation point and therefore not
+   marked with __THROW.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">readdir_r</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dirp</font>,
+                      <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__entry</font>,
+                      <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">readdir_r</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dirp</font>,
+                        <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__entry</font>,
+                        <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">readdir64_r</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define readdir_r readdir64_r</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">readdir64_r</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dirp</font>,
+                        <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__entry</font>,
+                        <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* POSIX or misc */</font></strong></font>
+
+<font color="#444444">/* Rewind DIRP to the beginning of the directory.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">rewinddir</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_MISC || defined __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* Seek to position POS on DIRP.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">seekdir</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font>, <strong>long</strong> <strong>int</strong> <font color="#2040A0">__pos</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the current position of DIRP.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">telldir</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_MISC || defined __XOPEN_2K8</strong></font>
+
+<font color="#444444">/* Return the file descriptor used by DIRP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dirfd</font> <font color="#4444FF">(</font><font color="#2040A0">DIR</font> <font color="#4444FF">*</font><font color="#2040A0">__dirp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># if defined __OPTIMIZE__ &amp;&amp; defined _DIR_dirfd</strong></font>
+<font color="#0000FF"><strong>#  define dirfd(dirp)      _DIR_dirfd (dirp)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if defined __USE_BSD || defined __USE_MISC</strong></font>
+<font color="#0000FF"><strong>#  ifndef MAXNAMLEN</strong></font>
+<font color="#444444">/* Get the definitions of the POSIX.1 limits.  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;bits/posix1_lim.h&gt;</font></strong></font>
+
+<font color="#444444">/* `MAXNAMLEN' is the BSD name for what POSIX calls `NAME_MAX'.  */</font>
+<font color="#0000FF"><strong>#   ifdef NAME_MAX</strong></font>
+<font color="#0000FF"><strong>#    define MAXNAMLEN      NAME_MAX</strong></font>
+<font color="#0000FF"><strong>#   else</strong></font>
+<font color="#0000FF"><strong>#    define MAXNAMLEN      255</strong></font>
+<font color="#0000FF"><strong>#   endif</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># define __need_size_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* Scan the directory DIR, calling SELECTOR on each directory entry.
+   Entries for which SELECT returns nonzero are individually malloc'd,
+   sorted using qsort with CMP, and collected in a malloc'd array in
+   *NAMELIST.  Returns the number of entries selected, or -1 on error.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">scandir</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dir</font>,
+                    <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__namelist</font>,
+                    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__selector</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">)</font>,
+                    <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cmp</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>,
+                                  <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">scandir</font>,
+                       <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dir</font>,
+                        <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__namelist</font>,
+                        <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__selector</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">)</font>,
+                        <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cmp</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>,
+                                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">)</font>,
+                       <font color="#2040A0">scandir64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define scandir scandir64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if defined __USE_GNU &amp;&amp; defined __USE_LARGEFILE64</strong></font>
+<font color="#444444">/* This function is like `scandir' but it uses the 64bit dirent structure.
+   Please note that the CMP function must now work with struct dirent64 **.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">scandir64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dir</font>,
+                      <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__namelist</font>,
+                      <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__selector</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">)</font>,
+                      <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cmp</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>,
+                                    <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Function to compare two `struct dirent's alphabetically.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">alphasort</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                      <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">alphasort</font>,
+                           <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">alphasort64</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define alphasort alphasort64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if defined __USE_GNU &amp;&amp; defined __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">alphasort64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD or misc or XPG7.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_MISC</strong></font>
+<font color="#444444">/* Read directory entries from FD into BUF, reading at most NBYTES.
+   Reading starts at offset *BASEP, and *BASEP is updated with the new
+   position after reading.  Returns the number of bytes read; zero when at
+   end of directory; or -1 for errors.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">getdirentries</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                                <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                                <font color="#2040A0">__off_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__basep</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">getdirentries</font>,
+                                 <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                                  <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                                  <font color="#2040A0">__off64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__basep</font><font color="#4444FF">)</font>,
+                                 <font color="#2040A0">getdirentries64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define getdirentries getdirentries64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">getdirentries64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                                  <font color="#2040A0">size_t</font> <font color="#2040A0">__nbytes</font>,
+                                  <font color="#2040A0">__off64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__basep</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD or misc.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Function to compare two `struct dirent's by name &amp; version.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">versionsort</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">versionsort</font>,
+                           <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">versionsort64</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define versionsort versionsort64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">versionsort64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e1</font>,
+                          <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">dirent64</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__e2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use GNU.  */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* dirent.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

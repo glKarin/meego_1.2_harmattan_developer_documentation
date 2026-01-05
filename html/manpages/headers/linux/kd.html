@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>kd.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _LINUX_KD_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_KD_H</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* 0x4B is 'K', to avoid collision with termios and vt */</font>
+
+<font color="#0000FF"><strong>#define GIO_FONT   0x4B60<font color="#444444">    /* gets font in expanded form */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_FONT   0x4B61<font color="#444444">    /* use font in expanded form */</font></strong></font>
+
+<font color="#0000FF"><strong>#define GIO_FONTX  0x4B6B<font color="#444444">    /* get font using struct consolefontdesc */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_FONTX  0x4B6C<font color="#444444">    /* set font using struct consolefontdesc */</font></strong></font>
+<strong>struct</strong> <font color="#2040A0">consolefontdesc</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">charcount</font><font color="#4444FF">;</font>    <font color="#444444">/* characters in font (256 or 512) */</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">charheight</font><font color="#4444FF">;</font>   <font color="#444444">/* scan lines per character (1-32) */</font>
+        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">chardata</font><font color="#4444FF">;</font>           <font color="#444444">/* font data in expanded form */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define PIO_FONTRESET   0x4B6D<font color="#444444">       /* reset to default font */</font></strong></font>
+
+<font color="#0000FF"><strong>#define GIO_CMAP   0x4B70<font color="#444444">    /* gets colour palette on VGA+ */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_CMAP   0x4B71<font color="#444444">    /* sets colour palette on VGA+ */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KIOCSOUND  0x4B2F<font color="#444444">    /* start sound generation (0 for off) */</font></strong></font>
+<font color="#0000FF"><strong>#define KDMKTONE   0x4B30<font color="#444444">    /* generate tone */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KDGETLED   0x4B31<font color="#444444">    /* return current led state */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSETLED   0x4B32<font color="#444444">    /* set led state [lights, not flags] */</font></strong></font>
+<font color="#0000FF"><strong>#define    LED_SCR         0x01<font color="#444444">      /* scroll lock led */</font></strong></font>
+<font color="#0000FF"><strong>#define    LED_NUM         0x02<font color="#444444">      /* num lock led */</font></strong></font>
+<font color="#0000FF"><strong>#define    LED_CAP         0x04<font color="#444444">      /* caps lock led */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KDGKBTYPE  0x4B33<font color="#444444">    /* get keyboard type */</font></strong></font>
+<font color="#0000FF"><strong>#define    KB_84           0x01</strong></font>
+<font color="#0000FF"><strong>#define    KB_101          0x02 <font color="#444444">     /* this is what we always answer */</font></strong></font>
+<font color="#0000FF"><strong>#define    KB_OTHER        0x03</strong></font>
+
+<font color="#0000FF"><strong>#define KDADDIO            0x4B34<font color="#444444">    /* add i/o port as valid */</font></strong></font>
+<font color="#0000FF"><strong>#define KDDELIO            0x4B35<font color="#444444">    /* del i/o port as valid */</font></strong></font>
+<font color="#0000FF"><strong>#define KDENABIO   0x4B36<font color="#444444">    /* enable i/o to video board */</font></strong></font>
+<font color="#0000FF"><strong>#define KDDISABIO  0x4B37<font color="#444444">    /* disable i/o to video board */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KDSETMODE  0x4B3A<font color="#444444">    /* set text/graphics mode */</font></strong></font>
+<font color="#0000FF"><strong>#define            KD_TEXT         0x00</strong></font>
+<font color="#0000FF"><strong>#define            KD_GRAPHICS     0x01</strong></font>
+<font color="#0000FF"><strong>#define            KD_TEXT0        0x02<font color="#444444">      /* obsolete */</font></strong></font>
+<font color="#0000FF"><strong>#define            KD_TEXT1        0x03<font color="#444444">      /* obsolete */</font></strong></font>
+<font color="#0000FF"><strong>#define KDGETMODE  0x4B3B<font color="#444444">    /* get current mode */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KDMAPDISP  0x4B3C<font color="#444444">    /* map display into address space */</font></strong></font>
+<font color="#0000FF"><strong>#define KDUNMAPDISP        0x4B3D<font color="#444444">    /* unmap display from address space */</font></strong></font>
+
+<strong>typedef</strong> <strong>char</strong> <font color="#2040A0">scrnmap_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define            E_TABSZ         256</strong></font>
+<font color="#0000FF"><strong>#define GIO_SCRNMAP        0x4B40<font color="#444444">    /* get screen mapping from kernel */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_SCRNMAP        0x4B41<font color="#444444">    /* put screen mapping table in kernel */</font></strong></font>
+<font color="#0000FF"><strong>#define GIO_UNISCRNMAP  0x4B69<font color="#444444">       /* get full Unicode screen mapping */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_UNISCRNMAP  0x4B6A <font color="#444444"> /* set full Unicode screen mapping */</font></strong></font>
+
+<font color="#0000FF"><strong>#define GIO_UNIMAP 0x4B66<font color="#444444">    /* get unicode-to-font mapping from kernel */</font></strong></font>
+<strong>struct</strong> <font color="#2040A0">unipair</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">unicode</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">fontpos</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>struct</strong> <font color="#2040A0">unimapdesc</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">entry_ct</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">unipair</font> <font color="#4444FF">*</font><font color="#2040A0">entries</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define PIO_UNIMAP 0x4B67<font color="#444444">    /* put unicode-to-font mapping in kernel */</font></strong></font>
+<font color="#0000FF"><strong>#define PIO_UNIMAPCLR      0x4B68<font color="#444444">    /* clear table, possibly advise hash algorithm */</font></strong></font>
+<strong>struct</strong> <font color="#2040A0">unimapinit</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">advised_hashsize</font><font color="#4444FF">;</font>  <font color="#444444">/* 0 if no opinion */</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">advised_hashstep</font><font color="#4444FF">;</font>  <font color="#444444">/* 0 if no opinion */</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">advised_hashlevel</font><font color="#4444FF">;</font> <font color="#444444">/* 0 if no opinion */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define UNI_DIRECT_BASE 0xF000<font color="#444444">       /* start of Direct Font Region */</font></strong></font>
+<font color="#0000FF"><strong>#define UNI_DIRECT_MASK 0x01FF<font color="#444444">       /* Direct Font Region bitmask */</font></strong></font>
+
+<font color="#0000FF"><strong>#define            K_RAW           0x00</strong></font>
+<font color="#0000FF"><strong>#define            K_XLATE         0x01</strong></font>
+<font color="#0000FF"><strong>#define            K_MEDIUMRAW     0x02</strong></font>
+<font color="#0000FF"><strong>#define            K_UNICODE       0x03</strong></font>
+<font color="#0000FF"><strong>#define KDGKBMODE  0x4B44<font color="#444444">    /* gets current keyboard mode */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBMODE  0x4B45<font color="#444444">    /* sets current keyboard mode */</font></strong></font>
+
+<font color="#0000FF"><strong>#define            K_METABIT       0x03</strong></font>
+<font color="#0000FF"><strong>#define            K_ESCPREFIX     0x04</strong></font>
+<font color="#0000FF"><strong>#define KDGKBMETA  0x4B62<font color="#444444">    /* gets meta key handling mode */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBMETA  0x4B63<font color="#444444">    /* sets meta key handling mode */</font></strong></font>
+
+<font color="#0000FF"><strong>#define            K_SCROLLLOCK    0x01</strong></font>
+<font color="#0000FF"><strong>#define            K_NUMLOCK       0x02</strong></font>
+<font color="#0000FF"><strong>#define            K_CAPSLOCK      0x04</strong></font>
+<font color="#0000FF"><strong>#define    KDGKBLED        0x4B64<font color="#444444">    /* get led flags (not lights) */</font></strong></font>
+<font color="#0000FF"><strong>#define    KDSKBLED        0x4B65<font color="#444444">    /* set led flags (not lights) */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbentry</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">kb_table</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">kb_index</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">kb_value</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define            K_NORMTAB       0x00</strong></font>
+<font color="#0000FF"><strong>#define            K_SHIFTTAB      0x01</strong></font>
+<font color="#0000FF"><strong>#define            K_ALTTAB        0x02</strong></font>
+<font color="#0000FF"><strong>#define            K_ALTSHIFTTAB   0x03</strong></font>
+
+<font color="#0000FF"><strong>#define KDGKBENT   0x4B46<font color="#444444">    /* gets one entry in translation table */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBENT   0x4B47<font color="#444444">    /* sets one entry in translation table */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbsentry</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">kb_func</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">kb_string</font><font color="#4444FF">[</font><font color="#FF0000">512</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define KDGKBSENT  0x4B48<font color="#444444">    /* gets one function key string entry */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBSENT  0x4B49<font color="#444444">    /* sets one function key string entry */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbdiacr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">diacr</font>, <font color="#2040A0">base</font>, <font color="#2040A0">result</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>struct</strong> <font color="#2040A0">kbdiacrs</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">kb_cnt</font><font color="#4444FF">;</font>    <font color="#444444">/* number of entries in following array */</font>
+        <strong>struct</strong> <font color="#2040A0">kbdiacr</font> <font color="#2040A0">kbdiacr</font><font color="#4444FF">[</font><font color="#FF0000">256</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* MAX_DIACR from keyboard.h */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define KDGKBDIACR      0x4B4A <font color="#444444"> /* read kernel accent table */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBDIACR      0x4B4B <font color="#444444"> /* write kernel accent table */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbdiacruc</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">diacr</font>, <font color="#2040A0">base</font>, <font color="#2040A0">result</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>struct</strong> <font color="#2040A0">kbdiacrsuc</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">kb_cnt</font><font color="#4444FF">;</font>    <font color="#444444">/* number of entries in following array */</font>
+        <strong>struct</strong> <font color="#2040A0">kbdiacruc</font> <font color="#2040A0">kbdiacruc</font><font color="#4444FF">[</font><font color="#FF0000">256</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* MAX_DIACR from keyboard.h */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define KDGKBDIACRUC    0x4BFA <font color="#444444"> /* read kernel accent table - UCS */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSKBDIACRUC    0x4BFB <font color="#444444"> /* write kernel accent table - UCS */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbkeycode</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">scancode</font>, <font color="#2040A0">keycode</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define KDGETKEYCODE       0x4B4C<font color="#444444">    /* read kernel keycode table entry */</font></strong></font>
+<font color="#0000FF"><strong>#define KDSETKEYCODE       0x4B4D<font color="#444444">    /* write kernel keycode table entry */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KDSIGACCEPT        0x4B4E<font color="#444444">    /* accept kbd generated signals */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">kbd_repeat</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">delay</font><font color="#4444FF">;</font>    <font color="#444444">/* in msec; &lt;= 0: don't change */</font>
+        <strong>int</strong> <font color="#2040A0">period</font><font color="#4444FF">;</font>   <font color="#444444">/* in msec; &lt;= 0: don't change */</font>
+                        <font color="#444444">/* earlier this field was misnamed &quot;rate&quot; */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define KDKBDREP        0x4B52  /* set keyboard delay/repeat rate;</strong></font>
+                                 <font color="#4444FF">*</font> <font color="#2040A0">actually</font> <font color="#2040A0">used</font> <font color="#2040A0">values</font> <font color="#2040A0">are</font> <font color="#2040A0">returned</font> <font color="#4444FF">*</font>/
+
+<font color="#0000FF"><strong>#define KDFONTOP   0x4B72<font color="#444444">    /* font operations */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">console_font_op</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">op</font><font color="#4444FF">;</font>     <font color="#444444">/* operation code KD_FONT_OP_* */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">flags</font><font color="#4444FF">;</font>  <font color="#444444">/* KD_FONT_FLAG_* */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">width</font>, <font color="#2040A0">height</font><font color="#4444FF">;</font>     <font color="#444444">/* font size */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">charcount</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">data</font><font color="#4444FF">;</font>     <font color="#444444">/* font data with height fixed to 32 */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">console_font</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">width</font>, <font color="#2040A0">height</font><font color="#4444FF">;</font>     <font color="#444444">/* font size */</font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">charcount</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">data</font><font color="#4444FF">;</font>     <font color="#444444">/* font data with height fixed to 32 */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define KD_FONT_OP_SET             0<font color="#444444"> /* Set font */</font></strong></font>
+<font color="#0000FF"><strong>#define KD_FONT_OP_GET             1<font color="#444444"> /* Get font */</font></strong></font>
+<font color="#0000FF"><strong>#define KD_FONT_OP_SET_DEFAULT     2<font color="#444444"> /* Set font to default, data points to name / NULL */</font></strong></font>
+<font color="#0000FF"><strong>#define KD_FONT_OP_COPY            3<font color="#444444"> /* Copy from another console */</font></strong></font>
+
+<font color="#0000FF"><strong>#define KD_FONT_FLAG_DONT_RECALC   1<font color="#444444"> /* Don't recalculate hw charcell size [compat] */</font></strong></font>
+
+<font color="#444444">/* note: 0x4B00-0x4B4E all have had a value at some time;
+   don't reuse for the time being */</font>
+<font color="#444444">/* note: 0x4B60-0x4B6D, 0x4B70-0x4B72 used above */</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _LINUX_KD_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

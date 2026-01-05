@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of GETCONTEXT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 35], [0, 1, 1, 0, 1, 35], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>GETCONTEXT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+getcontext, setcontext - get or set the user context <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/ucontext.html">ucontext.h</a>&gt;</b>
+<p><b>int getcontext(ucontext_t *</b><i>ucp</i><b>);</b><br />
+<b>int setcontext(const ucontext_t *</b><i>ucp</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+In a System V-like environment, one has the two types <i>mcontext_t</i> and <i>ucontext_t</i> defined in <i>&lt;<a href="../headers/ucontext.html">ucontext.h</a>&gt;</i> and the four functions <b>getcontext</b>(), <b>setcontext</b>(), <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3) and <b><a href="../man3/swapcontext.3.html">swapcontext</a></b>(3) that allow user-level context switching between multiple threads of control within a process.
+<p>The <i>mcontext_t</i> type is machine-dependent and opaque. The <i>ucontext_t</i> type is a structure that has at least the following fields:</p>
+<pre>
+
+typedef struct ucontext {
+    struct ucontext *uc_link;
+    sigset_t         uc_sigmask;
+    stack_t          uc_stack;
+    mcontext_t       uc_mcontext;
+    ...
+} ucontext_t;
+
+</pre>
+with <i>sigset_t</i> and <i>stack_t</i> defined in <i>&lt;<a href="../headers/signal.html">signal.h</a>&gt;</i>. Here <i>uc_link</i> points to the context that will be resumed when the current context terminates (in case the current context was created using <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3)), <i>uc_sigmask</i> is the set of signals blocked in this context (see <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2)), <i>uc_stack</i> is the stack used by this context (see <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2)), and <i>uc_mcontext</i> is the machine-specific representation of the saved context, that includes the calling thread's machine registers.
+<p>The function <b>getcontext</b>() initializes the structure pointed at by <i>ucp</i> to the currently active context.</p>
+<p>The function <b>setcontext</b>() restores the user context pointed at by <i>ucp</i>. A successful call does not return. The context should have been obtained by a call of <b>getcontext</b>(), or <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3), or passed as third argument to a signal handler.</p>
+<p>If the context was obtained by a call of <b>getcontext</b>(), program execution continues as if this call just returned.</p>
+<p>If the context was obtained by a call of <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3), program execution continues by a call to the function <i>func</i> specified as the second argument of that call to <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3). When the function <i>func</i> returns, we continue with the <i>uc_link</i> member of the structure <i>ucp</i> specified as the first argument of that call to <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3). When this member is NULL, the thread exits.</p>
+<p>If the context was obtained by a call to a signal handler, then old standard text says that &quot;program execution continues with the program instruction following the instruction interrupted by the signal&quot;. However, this sentence was removed in SUSv2, and the present verdict is &quot;the result is unspecified&quot;. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+When successful, <b>getcontext</b>() returns 0 and <b>setcontext</b>() does not return. On error, both return -1 and set <i>errno</i> appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+None defined. <a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SUSv2, POSIX.1-2001. POSIX.1-2008 removes the specification of <b>getcontext</b>(), citing portability issues, and recommending that applications be rewritten to use POSIX threads instead. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+The earliest incarnation of this mechanism was the <b><a href="../man3/setjmp.3.html">setjmp</a></b>(3)/<b><a href="../man3/longjmp.3.html">longjmp</a></b>(3) mechanism. Since that does not define the handling of the signal context, the next stage was the <b><a href="../man3/sigsetjmp.3.html">sigsetjmp</a></b>(3)/<b><a href="../man3/siglongjmp.3.html">siglongjmp</a></b>(3) pair. The present mechanism gives much more control. On the other hand, there is no easy way to detect whether a return from <b>getcontext</b>() is from the first call, or via a <b>setcontext</b>() call. The user has to invent her own bookkeeping device, and a register variable won't do since registers are restored.
+<p>When a signal occurs, the current user context is saved and a new context is created by the kernel for the signal handler. Do not leave the handler using <b><a href="../man3/longjmp.3.html">longjmp</a></b>(3): it is undefined what would happen with contexts. Use <b><a href="../man3/siglongjmp.3.html">siglongjmp</a></b>(3) or <b>setcontext</b>() instead. <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), <b><a href="../man3/longjmp.3.html">longjmp</a></b>(3), <b><a href="../man3/makecontext.3.html">makecontext</a></b>(3), <b><a href="../man3/sigsetjmp.3.html">sigsetjmp</a></b>(3) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

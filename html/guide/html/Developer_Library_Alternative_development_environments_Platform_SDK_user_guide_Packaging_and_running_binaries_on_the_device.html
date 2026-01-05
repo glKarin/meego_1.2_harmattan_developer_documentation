@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Packaging and running binaries on the device</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 6]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Packaging and running binaries on the device</h1>
+<div id="bodyContent">
+<p>To run your application on the Harmattan device:</p>
+<dl>
+<dd>1. Set up <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Setting_up_and_using_USB_connection.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Setting up and using USB connection">a USB connection</a> or <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Setting_up_and_using_WLAN_connection.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Setting up and using WLAN connection">a WLAN connection</a> between the development host and the device.</dd>
+<dd>2. Compile your application on the HARMATTAN_ARMEL target.</dd>
+<dd>3. <a href="#Packaging_your_application_into_a_Debian_package" title="">Create a Debian package of your application</a>.</dd>
+<dd>4. <a href="#Running_your_application_on_the_device" title="">Copy and install your application on the device</a>.</dd>
+<dd>5. To launch the application, tap the application icon in the Applications view on the device.</dd>
+</dl>
+<dl>
+<dd><b>Note</b>: You can also run your application on the device without creating a Debian package. For instructions, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Running_stand-alone_binaries_on_the_device.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Running stand-alone binaries on the device">Running stand-alone binaries on the device</a>.</dd>
+</dl>
+<a id="Packaging_your_application_into_a_Debian_package"></a>
+<h2><span class="mw-headline">Packaging your application into a Debian package</span></h2>
+<p>To package your application into a Debian package:</p>
+<p>1. Navigate into the project directory and enter the following command:</p>
+<pre>
+dpkg-buildpackage -rfakeroot
+</pre>
+<p>This creates the following files into the parent directory of the project:</p>
+<ul>
+<li><tt>.dsc</tt> description file</li>
+<li><tt>.tar.gz</tt> zipped package file</li>
+<li><tt>_armel.deb</tt> binary package</li>
+<li><tt>_armel.changes</tt> changelog</li>
+</ul>
+<p>2. To check that the package was created in the parent directory, enter the following commands:</p>
+<pre>
+cd ..
+
+ls &lt;project name&gt;*deb 
+</pre>
+<p>The Debian package for the project is now available for installation.</p>
+<a id="Running_your_application_on_the_device"></a>
+<h2><span class="mw-headline">Running your application on the device</span></h2>
+<p>1. To copy the Debian package to the device, enter the following command:</p>
+<pre>
+ scp &lt;project name&gt;*armel.deb developer@192.168.2.15:/&lt;location for the package&gt;/
+</pre>
+<p>2. On the device terminal, enter the following command:</p>
+<pre>
+ devel-su - root 
+</pre>
+<p>3. Enter the root password.</p>
+<p>4. Enter the following command:</p>
+<pre>
+dpkg -i &lt;location&gt;/&lt;project name&gt;*armel.deb
+</pre>
+<p>You can now launch the application on the device by tapping on the icon in the Applications view on the device.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

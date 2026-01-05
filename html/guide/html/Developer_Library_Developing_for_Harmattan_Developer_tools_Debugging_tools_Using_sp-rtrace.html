@@ -1,0 +1,226 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using sp-rtrace</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 2, 3]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using sp-rtrace</h1>
+<div id="bodyContent">
+<p>The sp-rtrace tool allows you to run programs, and collect resource allocation/free backtraces from a given set of functions, even from optimised binaries. The sp-rtrace tool supports plugins that define the set of functions that the tool traces. Multiple plugins can be used at the same time, but trace toggling affects all of them.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: sp-rtrace</p>
+<p><b>binary</b>: sp-rtrace, sp-rtrace-visualize</p>
+<a id="Installing_sp-rtrace_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing sp-rtrace on the Harmattan device</span></h2>
+<p>Install sp-rtrace through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Tracing</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Features"></a>
+<h2><span class="mw-headline">Features</span></h2>
+<p>The sp-rtrace binary package has several components:</p>
+<ul>
+<li>sp-rtrace: command line front end which outputs/saves the trace data as binary.</li>
+<li>libsp-rtrace-main: with the plugin LD_PRELOAD libraries, they implement the tracing functionality and transfer the traced data to the front end process.</li>
+<li>rtrace-module-gen: included with the sources for generating trace modules from standard templated and traced functions configuration file.</li>
+<li>libsp-rtrace1: API library for marking when a given process context starts and ends (so that, for example, servers can differentiate resources specific to each client).</li>
+<li>sp-rtrace-postproc: converts the binary trace data into ASCII, and optionally:
+<ul>
+<li>Merges identical backtraces in the trace data.</li>
+<li>Removes allocations for already freed resources.</li>
+<li>Calls sp-rtrace-resolve (with <tt>-t elf</tt> option).</li>
+</ul>
+</li>
+<li>sp-rtrace-resolve: fully resolves the symbols (using separate debug symbol files) for the backtrace addresses. Compared to <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Valgrind</a>, the symbol resolving capacity of the sp-rtrace tool is equal or better. The sp-rtrace tool can use both ELF- and BFD-based resolving.</li>
+<li>Several utility scripts for getting trace statistics and so forth, see the following sections.</li>
+</ul>
+<p>Currently, the following trace plugins are available:</p>
+<ul>
+<li>file traces file descriptor operations.</li>
+<li>gobject traces Glib GObject creation and references.</li>
+<li>memory traces C-library memory allocation functions.</li>
+<li>memtransfer traces C-library memory read/write functions, for example, memset.</li>
+<li>pagemap gets processes memory page mapping information at the end of the trace.</li>
+<li>qobject traces Qt QObject creation and destruction.</li>
+<li>shmposix traces POSIX shared memory and mmap operations.</li>
+<li>shmsysv traces SYSV shared memory operations.</li>
+</ul>
+<p>Technical details for sp-rtrace:</p>
+<ul>
+<li>Uses LD_PRELOAD to trace the functions.</li>
+<li>By default, it collects backtraces with the C-library backtrace function, but can optionally do it also with libunwind.</li>
+</ul>
+<p>The <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_sp-rtrace-visualize.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using sp-rtrace-visualize">sp-rtrace-visualize</a> binary package contains resource allocation visualization programs and scripts for producing histograms, call graphs, timelines and memory fragmentation maps.</p>
+<a id="When_to_use_sp-rtrace"></a>
+<h2><span class="mw-headline">When to use sp-rtrace</span></h2>
+<p>The <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-memusage.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-memusage">sp-memusage</a>, <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-endurance.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-endurance">sp-endurance</a>, and sp-smaps tools give you the system view on the process memory usage. This is aligned to page size (4KB) and due to memory fragmentation, the process heap usage can sometimes actually be much larger than what the process itself needs. The sp-trace tool has the <tt>rtrace-allocmap</tt> post-processing tool to visualize (memory) fragmentation.</p>
+<p><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Valgrind</a> Memcheck plugin can detect lost pointers to allocations, so with Valgrind you do not need to repeat use cases to see whether something leaks. Sp-rtrace (and functracer) are intended for analysing non-freed allocations and for the ones which still have valid references sp-rtace, with its post-processing tools, is better than Valgrind. Before performing memory leak analysis with sp-rtrace (and functracer), fix all the memory leaks reported by Valgrind. With sp-rtrace you usually need to repeat your test cases several times and do this separately for each test case.</p>
+<p><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Valgrind</a> Massif plugin shows process memory usage as a function of time (with backtraces) over whole application lifetime whereas sp-rtrace can take a snapshot between any given points in time and do call graph of allocations done during that time interval. Both are useful, and it is recommended to use both (they may show different things). Sp-rtrace is faster than Valgrind as it does not emulate the CPU.</p>
+<p><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_functracer.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using functracer">Functracer</a> is similar to sp-rtrace, the main difference is that it can attach to an already running processes and can catch some things that sp-rtrace (LD_PRELOAD) does not.</p>
+<a id="Using_the_tool"></a>
+<h2><span class="mw-headline">Using the tool</span></h2>
+<p><b>Note</b>: To use this tool with the <i>developer</i> account, run the sp-rtrace tool with the <tt>aegis-exec</tt> command. For example:</p>
+<pre>
+ aegis-exec -u user sp-rtrace -s -e memory -x ls
+</pre>
+<a id="Tracing"></a>
+<h3><span class="mw-headline">Tracing</span></h3>
+<p>To start tracing (<code>-s</code>) of "ls" program's (<code>-x</code>) memory allocations and deallocations (<code>-p memory</code>), enter the following command:</p>
+<pre>
+ sp-rtrace -s -e memory -x ls
+</pre>
+<p>To trace file accesses instead, enter the following command:</p>
+<pre>
+ sp-rtrace -s -e file -x ls
+</pre>
+<p>To additionally make backtraces (<code>-b</code>) eight frames long and store the output to "trace" directory (<code>-o</code>), enter the following command:</p>
+<pre>
+ mkdir trace
+ sp-rtrace -s -e memory -b 8 -o trace/ -x ls
+</pre>
+<a id="Toggling_tracing"></a>
+<h4><span class="mw-headline">Toggling tracing</span></h4>
+<p>If you want to trace some specific use case instead of process startup, just leave the <tt>-s</tt> option out and toggle tracing at runtime. Enter the following command:</p>
+<pre>
+ sp-rtrace -t $(pidof program)
+</pre>
+<p>To do the same directly, enter the following command:</p>
+<pre>
+ kill -SIGUSR1 $(pidof my-application)
+</pre>
+<p>You can also use the latter option in the program itself if you want tracing to start from a specific place.</p>
+<a id="Post-processing"></a>
+<h3><span class="mw-headline">Post-processing</span></h3>
+<p>Trace files are by default in binary format and named <tt>PID[-index].rtrace</tt>. Post-processed files are in text format and named <tt>PID[-index].rtrace.txt</tt>.</p>
+<p>When investigating more complicated programs, merge identical backtraces and remove freed allocations. To do this, enter the following command:</p>
+<pre>
+ cd trace
+ sp-rtrace-postproc -cl  &lt;  14422.rtrace  &gt;  14422.rtrace.txt
+</pre>
+<p>You can use sp-rtrace-resolve to resolve the remaining backtrace addresses. Enter the following command:</p>
+<pre>
+ sp-rtrace-resolve  &lt;  14422.rtrace.txt  &gt;  trace/14422-r.rtrace.txt
+</pre>
+<p>By default, this uses the slow and memory consuming BFD resolver to get the source file names, line numbers and names of non-exported functions. If you are running it on the device, use also the <tt>-m multi-pass</tt> option to reduce the memory usage after making sure that the current directory has a lot of free disk space for temporary files.</p>
+<p>Note that the relevant debug symbol packages need to be installed before the backtrace addresses can be resolved. Additional debug symbols slow down resolving and increase the amount of memory needed, but especially for call graphs it may be better to have all the function names, as nodes without names are not included into call graphs.</p>
+<p>To make <tt>sp-rtrace-postproc</tt> run the resolver automatically, use the <tt>-r</tt> option. Enter the following command:</p>
+<pre>
+  sp-rtrace-postproc -clr  &lt;  14422.rtrace  &gt;  14422.rtrace.txt
+</pre>
+<p>Note that the command asks <tt>sp-rtrace-resolve</tt> to use the faster ELF resolver which also uses less memory, but it does not provide more detailed information, such as line numbers.</p>
+<p><b>Note:</b> With the <tt>-P</tt> option, you can ask <tt>sp-rtrace</tt> itself to do all of the above post-processing when saving the trace output. Enter the following command:</p>
+<pre>
+ sp-rtrace -s -m -e memory -o trace/ -P "-clr" -x ls
+</pre>
+<p>You can do all the post-processing in one step, unless you need separate text data files for the following:</p>
+<ul>
+<li>all the resource allocations as required by the allocation timelines generation</li>
+<li>only non-freed resource allocations as required by the call graph generation</li>
+</ul>
+<p>If ELF resolving referred above does not give enough information, use <tt>sp-rtrace-resolve</tt> explicitly. Enter the following command:</p>
+<pre>
+ sp-rtrace -s -p memory -x ls
+ sp-rtrace-postproc -cl  &lt;  ls-memory.rtrace.txt  |  sp-rtrace-resolve -m multi-pass  &gt;  ls-memory-resolved.rtrace.txt
+</pre>
+<p>The <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_sp-rtrace-visualize.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using sp-rtrace-visualize">sp-rtrace-visualize</a> tools can be used to visualise the trace data.</p>
+<a id="Utilities"></a>
+<h3><span class="mw-headline">Utilities</span></h3>
+<p>The sp-rtrace tool includes the following convenience scripts:</p>
+<ul>
+<li>rtrace-rename renames trace files.</li>
+<li>rtrace-sort lists allocations sorted by address.</li>
+<li>rtrace-stats shows allocation sizes or counts.</li>
+</ul>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tools, see the following links:</p>
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_sp-rtrace-visualize.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using sp-rtrace-visualize">Using sp-rtrace-visualize</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_functracer.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using functracer">Using functracer</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Using Valgrind</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_latrace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using latrace">Using latrace</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_sp-memusage.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using sp-memusage">Using sp-memusage</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Optimising power consumption</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Optimising power consumption</h1>
+<div id="bodyContent">
+<p>To reduce the energy consumption of an application, you must identify what type of behaviour increases the power consumption and modify the code accordingly. This section describes the most common causes for excessive power consumption by an application and gives practical instructions for developing applications for Harmattan devices.</p>
+<a id="Avoid_polling"></a>
+<h2><span class="mw-headline">Avoid polling</span></h2>
+<p>Waiting for something to happen in a busyloop (regardless of the inserted sleeps) or with a timer consumes a lot of power. Instead of polling, ensure that the application waits for events.</p>
+<p><b>Note:</b> Using sleep or a timer reduces energy consumption only slightly.</p>
+<a id="Avoid_unnecessary_activities"></a>
+<h2><span class="mw-headline">Avoid unnecessary activities</span></h2>
+<p>To reduce power consumption of your application, make sure that any code is only executed if the execution is strictly necessary.</p>
+<p><b>Note:</b> This concerns all code, including the code that checks if something is unnecessary.</p>
+<p>Activities that can consume an excessive amount of energy include:</p>
+<ul>
+<li>The application recalculates data if the source data has not changed.</li>
+<li>An application wakes up to check new messages from a server when the device is in flight mode (radios disabled).</li>
+<li>Display is updated when the display is blanked.</li>
+<li>A regular timer wakes up a clock application only to determine that the application is not visible, which consumes a lot of power. Instead, the application can disable the timer when the application is not visible and restart it when the application receives a notification that it is again visible.</li>
+</ul>
+<a id="Avoid_unnecessary_wake-ups"></a>
+<h2><span class="mw-headline">Avoid unnecessary wake-ups</span></h2>
+<p>To maximise battery life, the device enters the deep sleep mode whenever possible. The deeper the sleep mode, the less energy is consumed while sleeping. However, the deeper the sleep, the more time and power the device consumes when entering and exiting the sleep mode. Thus, waking the device up from the sleep mode, in addition to the actual processing of data, consumes a lot of power.</p>
+<p>To minimise power consumption of your application, it must wake the device up as infrequently as possible, particularly if your application is running on the background while the device is otherwise idle.</p>
+<p><b>Note:</b> From the point of view of power consumption, the most important factor is the number of wake-ups, not the number of timers.</p>
+<p><b>Tips:</b></p>
+<ul>
+<li>If you have multiple timers, consider reducing the number of wake-up events by merging some of the timers into a single timer.</li>
+<li>Consider using <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption_Using_heartbeat.html" title="Developer Library/Best practices for application development/Optimising power consumption/Using heartbeat">system heartbeat</a> to wake up the application at the same time as other applications. This reduces the number of global wake-up events.</li>
+<li>Only use timers when it is absolutely necessary. In many applications, the actions can be triggered by only events such as user activity.</li>
+<li>Adjust the timer intervals to be as long as possible.</li>
+</ul>
+<a id="Use_efficient_algorithms_and_data_structures"></a>
+<h2><span class="mw-headline">Use efficient algorithms and data structures</span></h2>
+<p>To minimise power consumption, make sure you use efficient algorithms and data structures in your application. Inefficient application logic can be the dominant factor that causes excessive power consumption. When you are optimising your application for speed, you are also optimising the power consumption of your application.</p>
+<p><b>Example:</b> Searching in a long linked list is much slower than carrying out a binary search in a sorted array, but updating the head of a linked list is much faster. Consider the following:</p>
+<ul>
+<li>Which operation do you have more often?</li>
+<li>Would it be better to implement the functionality with a tree, a hash table or something else?</li>
+</ul>
+<a id="Avoid_inefficient_or_unnecessary_network_accesses"></a>
+<h2><span class="mw-headline">Avoid inefficient or unnecessary network accesses</span></h2>
+<p>Transmitting and receiving data over wireless interfaces uses energy. Even though the consumed amount of energy depends, to some extent, on the length of the message, it is more important to minimise the number of data transfer sessions in general. If possible, combine data transfer sessions carried out by the application. Most network interfaces have similar hidden wake-up/sleep cost as the system sleep has and, for some interfaces, this extra cost is extremely significant. Use <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption_Using_heartbeat.html" title="Developer Library/Best practices for application development/Optimising power consumption/Using heartbeat">system heartbeat</a> to allow applications to synchronise their network accesses.</p>
+<p>Power consumption depends on the connection type (WLAN or 3G). When using 3G, multiple separate data transfer sessions consume a considerable amount of power. To decrease power consumption, ensure that the application monitors the connection type and status. When the connection switches to 3G, the application can retrieve data more seldomly. If there is no network connection available, the application must behave accordingly.</p>
+<p><b>Tip:</b> Consider using system heartbeat to combine data transfer sessions for different applications.</p>
+<a id="Prefer_dark_colours"></a>
+<h2><span class="mw-headline">Prefer dark colours</span></h2>
+<p>Colours shown on the display of the device affect power consumption. Dark colours consume less power than light colours.</p>
+<p><b>Tip:</b> Avoid large areas with light colours in the application, if possible.</p>
+<a id="Avoid_activating_sensors_unnecessarily"></a>
+<h2><span class="mw-headline">Avoid activating sensors unnecessarily</span></h2>
+<p>Since sensors can consume a considerable amount of power, consider carefully when sensors are needed for your application. Sensors have various service levels, so think carefully which is the minimum service level that your application needs. The required service level may vary during the application lifecycle.</p>
+<p><b>Tips:</b></p>
+<ul>
+<li>Always consider which resources you need and when you need them. For example, a tracking application recording both GPS and accelerometer data can switch GPS off when the location has not changed for some time. The application can restart tracking only after the accelerometer indicates the device is accelerating (in other words, being moved again).</li>
+<li>If the application is in the background, consider whether the sensor needs to be used during that time.</li>
+<li>Make sure that the reporting threshold of the accelerometer is not too low; otherwise it will consume a lot of energy with even minimum impact.</li>
+</ul>
+<a id="Important_APIs"></a>
+<h2><span class="mw-headline">Important APIs</span></h2>
+<p>The following table describes the available APIs that can be used in power optimisation.</p>
+<table class="maintable">
+<caption><b>APIs for power optimisation</b></caption>
+<tr>
+<th class="coltitle">API</th>
+<th class="coltitle">Technology</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td><tt>Qt Quick Components: platformWindow</tt></td>
+<td>QML</td>
+<td>Provides information about the following properties of the application window:
+<ul>
+<li>visibility</li>
+<li>active status (whether the application has focus)</li>
+<li>view mode (full size or thumbnail)</li>
+</ul>
+<p>For more information, see <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Application_fundamentals_Application_lifecycle.html" title="Developer Library/Essential concepts for Harmattan developers/Application fundamentals/Application lifecycle">Application lifecycle</a>.</p>
+</td>
+</tr>
+<tr>
+<td><tt>Qt Quick: Qt.application.active</tt></td>
+<td>QML</td>
+<td>Indicates whether the application window is active and can be interactived with.
+<p>For more information, see <a href="../../qt4/qml-qt.html?tab=1#application-prop" class="external text" target="_top" title="../../qt4/qml-qt.html?tab=1#application-prop" rel="nofollow">QML Qt Element</a>.</p>
+</td>
+</tr>
+<tr>
+<td><tt>QmSystem: QmDisplayState</tt></td>
+<td>C++</td>
+<td>Indicates whether the display is on or off.</td>
+</tr>
+<tr>
+<td><tt>QmSystem: QmActivity</tt></td>
+<td>C++</td>
+<td>Indicates whether the user of the device is active or not based on, for example, touch screen events.</td>
+</tr>
+<tr>
+<td><tt>Qt Mobility System Information: QSystemBatteryInfo</tt></td>
+<td>C++ / QML</td>
+<td>Provides information about the battery changing state, allowing power saving behaviour when battery level is low or performing heavy updates when the device is connected to a wall charger.</td>
+</tr>
+<tr>
+<td><tt>QmSystem: QmBattery</tt></td>
+<td>C++</td>
+<td>Same as <tt>QSystemBatteryInfo</tt>.</td>
+</tr>
+<tr>
+<td><tt>Qt Mobility System Information: QSystemAlignedTimer</tt></td>
+<td>C++ / QML</td>
+<td>System heartbeat timer, allows you to synchronise periodic updates and operations with other applications, minimizing the number of overall wakeup calls in the system. For more information, see <a href="Developer_Library_Best_practices_for_application_development_Optimising_power_consumption_Using_heartbeat.html" title="Developer Library/Best practices for application development/Optimising power consumption/Using heartbeat">Using heartbeat</a> section.</td>
+</tr>
+<tr>
+<td><tt>QmSystem: QmHeartBeat</tt></td>
+<td>C++</td>
+<td>Same as <tt>QSystemAlignedTimer</tt></td>
+</tr>
+<tr>
+<td>Synchronization Framework</td>
+<td>C++</td>
+<td>Runs scheduled background activities. Often a better and more battery-friendly option than implementing a daemon that is running all the time. See the <a href="Developer_Library_Developing_for_Harmattan_Integrating_event_feed_into_applications.html" title="Developer Library/Developing for Harmattan/Integrating event feed into applications">Integrating event feed into applications</a> section for an example of using the Synchronization Framework.</td>
+</tr>
+</table>
+<a id="Tools"></a>
+<h2><span class="mw-headline">Tools</span></h2>
+<ul>
+<li>You can analyse the consumption of power and other resources on the device with the Energy Profiler tool. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_Energy_Profiler.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using Energy Profiler">Using Energy Profiler</a>.</li>
+<li>You can track wake-ups and system states with the PowerTOP tool. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Performance_testing_tools_Using_PowerTOP.html" title="Developer Library/Developing for Harmattan/Developer tools/Performance testing tools/Using PowerTOP">Using PowerTOP</a>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

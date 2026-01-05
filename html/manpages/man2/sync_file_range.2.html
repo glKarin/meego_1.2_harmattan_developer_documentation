@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SYNC_FILE_RANGE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 98], [0, 1, 1, 0, 5, 98], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SYNC_FILE_RANGE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sync_file_range - sync a file segment with disk <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#define _GNU_SOURCE</b>
+<b>#include &lt;<a href="../headers/fcntl.html">fcntl.h</a>&gt;</b>
+
+<b>int sync_file_range(int </b><i>fd</i><b>, off64_t </b><i>offset</i><b>, off64_t </b><i>nbytes</i><b>,</b>
+<b>                    unsigned int </b><i>flags</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>sync_file_range</b>() permits fine control when synchronizing the open file referred to by the file descriptor <i>fd</i> with disk.
+<p><i>offset</i> is the starting byte of the file range to be synchronized. <i>nbytes</i> specifies the length of the range to be synchronized, in bytes; if <i>nbytes</i> is zero, then all bytes from <i>offset</i> through to the end of file are synchronized. Synchronization is in units of the system page size: <i>offset</i> is rounded down to a page boundary; <i>(offset+nbytes-1)</i> is rounded up to a page boundary.</p>
+<p>The <i>flags</i> bit-mask argument can include any of the following values:</p>
+<dl compact="compact">
+<dt><b>SYNC_FILE_RANGE_WAIT_BEFORE</b></dt>
+<dd>Wait upon write-out of all pages in the specified range that have already been submitted to the device driver for write-out before performing any write.</dd>
+<dt><b>SYNC_FILE_RANGE_WRITE</b></dt>
+<dd>Initiate write-out of all dirty pages in the specified range which are not presently submitted write-out. Note that even this may block if you attempt to write more than request queue size.</dd>
+<dt><b>SYNC_FILE_RANGE_WAIT_AFTER</b></dt>
+<dd>Wait upon write-out of all pages in the range after performing any write.</dd>
+</dl>
+<p>Specifying <i>flags</i> as 0 is permitted, as a no-op. <a id="lbAE">&nbsp;</a></p>
+<h3>Warning</h3>
+This system call is extremely dangerous and should not be used in portable programs. None of these operations writes out the file's metadata. Therefore, unless the application is strictly performing overwrites of already-instantiated disk blocks, there are no guarantees that the data will be available after a crash. There is no user interface to know if a write is purely an overwrite. On file systems using copy-on-write semantics (e.g., <i>btrfs</i>) an overwrite of existing allocated blocks is impossible. When writing into preallocated space, many file systems also require calls into the block allocator, which this system call does not sync out to disk. This system call does not flush disk write caches and thus does not provide any data integrity on systems with volatile disk write caches. <a id="lbAF">&nbsp;</a>
+<h3>Some details</h3>
+<b>SYNC_FILE_RANGE_WAIT_BEFORE</b> and <b>SYNC_FILE_RANGE_WAIT_AFTER</b> will detect any I/O errors or <b>ENOSPC</b> conditions and will return these to the caller.
+<p>Useful combinations of the <i>flags</i> bits are:</p>
+<dl compact="compact">
+<dt><b>SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE</b></dt>
+<dd>Ensures that all pages in the specified range which were dirty when <b>sync_file_range</b>() was called are placed under write-out. This is a start-write-for-data-integrity operation.</dd>
+<dt><b>SYNC_FILE_RANGE_WRITE</b></dt>
+<dd>Start write-out of all dirty pages in the specified range which are not presently under write-out. This is an asynchronous flush-to-disk operation. This is not suitable for data integrity operations.</dd>
+<dt><b>SYNC_FILE_RANGE_WAIT_BEFORE</b> (or <b>SYNC_FILE_RANGE_WAIT_AFTER</b>)</dt>
+<dd>Wait for completion of write-out of all pages in the specified range. This can be used after an earlier <b>SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE</b> operation to wait for completion of that operation, and obtain its result.</dd>
+<dt><b>SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER</b></dt>
+<dd>This is a write-for-data-integrity operation that will ensure that all pages in the specified range which were dirty when <b>sync_file_range</b>() was called are committed to disk.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, <b>sync_file_range</b>() returns 0; on failure -1 is returned and <i>errno</i> is set to indicate the error. <a id="lbAH">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd><i>fd</i> is not a valid file descriptor.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>flags</i> specifies an invalid bit; or <i>offset</i> or <i>nbytes</i> is invalid.</dd>
+<dt><b>EIO</b></dt>
+<dd>I/O error.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Out of memory.</dd>
+<dt><b>ENOSPC</b></dt>
+<dd>Out of disk space.</dd>
+<dt><b>ESPIPE</b></dt>
+<dd><i>fd</i> refers to something other than a regular file, a block device, a directory, or a symbolic link.</dd>
+</dl>
+<a id="lbAI">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>sync_file_range</b>() appeared on Linux in kernel 2.6.17. <a id="lbAJ">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This system call is Linux-specific, and should be avoided in portable programs. <a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/fdatasync.2.html">fdatasync</a></b>(2), <b><a href="../man2/fsync.2.html">fsync</a></b>(2), <b><a href="../man2/msync.2.html">msync</a></b>(2), <b><a href="../man2/sync.2.html">sync</a></b>(2), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Warning</a></dt>
+<dt><a href="#lbAF">Some details</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAG">RETURN VALUE</a></dt>
+<dt><a href="#lbAH">ERRORS</a></dt>
+<dt><a href="#lbAI">VERSIONS</a></dt>
+<dt><a href="#lbAJ">CONFORMING TO</a></dt>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

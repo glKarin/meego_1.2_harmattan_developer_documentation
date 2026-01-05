@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>socket.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Declarations of socket constants, types, and functions.
+   Copyright (C) 1991,92,1994-2001,2003,2005,2007,2008
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_SOCKET_H</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_SOCKET_H   1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/uio.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define    __need_size_t</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Get the __sigset_t definition.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/sigset.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* This operating system-specific header file defines the SOCK_*, PF_*,
+   AF_*, MSG_*, SOL_*, and SO_* constants, and the `struct sockaddr',
+   `struct msghdr', and `struct linger' types.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/socket.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* This is the 4.3 BSD `struct sockaddr' format, which is used as wire
+   format in the grotty old 4.3 `talk' protocol.  */</font>
+<strong>struct</strong> <font color="#2040A0">osockaddr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">sa_family</font><font color="#4444FF">;</font>
+    <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sa_data</font><font color="#4444FF">[</font><font color="#FF0000">14</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The following constants should be used for the second parameter of
+   `shutdown'.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">SHUT_RD</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,            <font color="#444444">/* No more receptions.  */</font>
+<font color="#0000FF"><strong>#define SHUT_RD            SHUT_RD</strong></font>
+  <font color="#2040A0">SHUT_WR</font>,         <font color="#444444">/* No more transmissions.  */</font>
+<font color="#0000FF"><strong>#define SHUT_WR            SHUT_WR</strong></font>
+  <font color="#2040A0">SHUT_RDWR</font>                <font color="#444444">/* No more receptions or transmissions.  */</font>
+<font color="#0000FF"><strong>#define SHUT_RDWR  SHUT_RDWR</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the type we use for generic socket address arguments.
+
+   With GCC 2.7 and later, the funky union causes redeclarations or
+   uses with any of the listed types to be allowed without complaint.
+   G++ 2.7 does not support transparent unions so there we want the
+   old-style declaration, too.  */</font>
+<font color="#0000FF"><strong>#if defined __cplusplus || !__GNUC_PREREQ (2, 7) || !defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define __SOCKADDR_ARG            struct sockaddr *__restrict</strong></font>
+<font color="#0000FF"><strong># define __CONST_SOCKADDR_ARG      __const struct sockaddr *</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#444444">/* Add more `struct sockaddr_AF' types here as necessary.
+   These are all the ones I found on NetBSD and Linux.  */</font>
+<font color="#0000FF"><strong># define __SOCKADDR_ALLTYPES \</strong></font>
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_at</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_ax25</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_dl</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_eon</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_in</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_in6</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_inarp</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_ipx</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_iso</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_ns</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_un</font><font color="#4444FF">)</font> \
+  <font color="#2040A0">__SOCKADDR_ONETYPE</font> <font color="#4444FF">(</font><font color="#2040A0">sockaddr_x25</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong># define __SOCKADDR_ONETYPE(type) struct type *__restrict __##type##__;</strong></font>
+<strong>typedef</strong> <strong>union</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">__SOCKADDR_ALLTYPES</font>
+              <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__transparent_union__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># undef __SOCKADDR_ONETYPE</strong></font>
+<font color="#0000FF"><strong># define __SOCKADDR_ONETYPE(type) __const struct type *__restrict __##type##__;</strong></font>
+<strong>typedef</strong> <strong>union</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">__SOCKADDR_ALLTYPES</font>
+              <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__CONST_SOCKADDR_ARG</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__transparent_union__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># undef __SOCKADDR_ONETYPE</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Create a new socket of type TYPE in domain DOMAIN, using
+   protocol PROTOCOL.  If PROTOCOL is zero, one is chosen automatically.
+   Returns a file descriptor for the new socket, or -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">socket</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__domain</font>, <strong>int</strong> <font color="#2040A0">__type</font>, <strong>int</strong> <font color="#2040A0">__protocol</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Create two new sockets, of type TYPE in domain DOMAIN and using
+   protocol PROTOCOL, which are connected to each other, and put file
+   descriptors for them in FDS[0] and FDS[1].  If PROTOCOL is zero,
+   one will be chosen automatically.  Returns 0 on success, -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">socketpair</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__domain</font>, <strong>int</strong> <font color="#2040A0">__type</font>, <strong>int</strong> <font color="#2040A0">__protocol</font>,
+                       <strong>int</strong> <font color="#2040A0">__fds</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Give the socket FD the local address ADDR (which is LEN bytes long).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">bind</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__CONST_SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Put the local address of FD into *ADDR and its length in *LEN.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getsockname</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                        <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open a connection on socket FD to peer at ADDR (which LEN bytes long).
+   For connectionless socket types, just set the default address to send to
+   and the only address from which to accept transmissions.
+   Return 0 on success, -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">connect</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__CONST_SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Put the address of the peer connected to socket FD into *ADDR
+   (which is *LEN bytes long), and its actual length into *LEN.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getpeername</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                        <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Send N bytes of BUF to socket FD.  Returns the number sent or -1.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">send</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read N bytes into BUF from socket FD.
+   Returns the number read or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">recv</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Send N bytes of BUF on socket FD to peer at address ADDR (which is
+   ADDR_LEN bytes long).  Returns the number sent, or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">sendto</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                       <strong>int</strong> <font color="#2040A0">__flags</font>, <font color="#2040A0">__CONST_SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                       <font color="#2040A0">socklen_t</font> <font color="#2040A0">__addr_len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read N bytes into BUF through socket FD.
+   If ADDR is not NULL, fill in *ADDR_LEN bytes of it with tha address of
+   the sender, and store the actual size of the address in *ADDR_LEN.
+   Returns the number of bytes read or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">recvfrom</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                         <strong>int</strong> <font color="#2040A0">__flags</font>, <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                         <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__addr_len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Send a message described MESSAGE on socket FD.
+   Returns the number of bytes sent, or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">sendmsg</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">msghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__message</font>,
+                        <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Receive a message as described by MESSAGE from socket FD.
+   Returns the number of bytes read or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <font color="#2040A0">ssize_t</font> <font color="#2040A0">recvmsg</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>struct</strong> <font color="#2040A0">msghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__message</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Put the current value for socket FD's option OPTNAME at protocol level LEVEL
+   into OPTVAL (which is *OPTLEN bytes long), and set *OPTLEN to the value's
+   actual length.  Returns 0 on success, -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getsockopt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__level</font>, <strong>int</strong> <font color="#2040A0">__optname</font>,
+                       <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__optval</font>,
+                       <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__optlen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set socket FD's option OPTNAME at protocol level LEVEL
+   to *OPTVAL (which is OPTLEN bytes long).
+   Returns 0 on success, -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setsockopt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__level</font>, <strong>int</strong> <font color="#2040A0">__optname</font>,
+                       <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__optval</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__optlen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Prepare to accept connections on socket FD.
+   N connection requests will be queued before further requests are refused.
+   Returns 0 on success, -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">listen</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Await a connection on socket FD.
+   When a connection arrives, open a new socket to communicate with it,
+   set *ADDR (which is *ADDR_LEN bytes long) to the address of the connecting
+   peer and *ADDR_LEN to the address's actual length, and return the
+   new socket's descriptor, or -1 for errors.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">accept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                   <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__addr_len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Similar to 'accept' but takes an additional parameter to specify flags.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">accept4</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <font color="#2040A0">__SOCKADDR_ARG</font> <font color="#2040A0">__addr</font>,
+                    <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__addr_len</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Shut down all or part of the connection open on socket FD.
+   HOW determines what to shut down:
+     SHUT_RD   = No more receptions;
+     SHUT_WR   = No more transmissions;
+     SHUT_RDWR = No more receptions or transmissions.
+   Returns 0 on success, -1 for errors.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">shutdown</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__how</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Determine wheter socket is at a out-of-band mark.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">sockatmark</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#444444">/* FDTYPE is S_IFSOCK or another S_IF* macro defined in &lt;sys/stat.h&gt;;
+   returns 1 if FD is open on an object of the indicated type, 0 if not,
+   or -1 for errors (setting errno).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">isfdtype</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__fdtype</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Define some macros helping to catch buffer overflows.  */</font>
+<font color="#0000FF"><strong>#if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/socket2.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/socket.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

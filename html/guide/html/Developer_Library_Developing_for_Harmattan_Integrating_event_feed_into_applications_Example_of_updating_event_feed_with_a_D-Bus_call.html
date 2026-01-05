@@ -1,0 +1,194 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Example of updating event feed with a D-Bus call</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 7, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Example of updating event feed with a D-Bus call</h1>
+<div id="bodyContent">
+<p>The most common scenarios for event feed updates are when user interactions trigger the update or when a scheduled update from the Synchronization Framework plugin occurs. However, the request to refresh feed content can also originate from the Events View, for example, when the device user taps the refresh button.</p>
+<p>When the refresh requests come from the Events View, the Events View and the application that generates the feed communicate over D-Bus. To facilitate this, the application needs to do the following:</p>
+<ul>
+<li><a href="#Implementing_the_D-Bus_service" title="">implement and register a D-Bus service</a></li>
+<li><a href="#Registering_the_service_to_Events_View_refresh_events" title="">register its D-Bus method</a> as <tt>refreshAction</tt> for the Events View with a D-Bus call</li>
+<li>(optional) <a href="#Starting_your_D-Bus_service_automatically" title="">Set the application to launch when a refresh request is received</a></li>
+</ul>
+<p>These steps are described below.</p>
+<a id="Implementing_the_D-Bus_service"></a>
+<h2><span class="mw-headline">Implementing the D-Bus service</span></h2>
+<p>To implement the D-Bus service, follow these steps:</p>
+<p>1. Create an XML file that contains a <tt>refresh</tt> method for a desired interface. This example creates a file called <tt>example.xml</tt> with the following content:</p>
+<pre>
+&lt;!DOCTYPE node PUBLIC &quot;-//freedesktop//DTD D-BUS Object Introspection 1.0//EN&quot; &quot;http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd&quot;&gt;
+ &lt;node&gt;
+ &lt;interface name=&quot;com.mycompany.example&quot;&gt;
+    &lt;method name=&quot;refresh&quot; /&gt;
+ &lt;/interface&gt;
+&lt;/node&gt;
+</pre>
+<p>2. Use the <tt>qdbusxml2cpp</tt> auto-converter included with the Qt SDK to generate a C++ wrapper class based on that with the following command:</p>
+<pre>
+qdbusxml2cpp example.xml -a exampleadaptor -c ExampleAdaptor -l Example -i example.h
+</pre>
+<p>With the above line, <tt>qdbusxml2cpp</tt> generates an <tt>ExampleAdaptor</tt> class that uses <tt>Example</tt> as its parent class and creates an <tt>#include</tt> line for <tt>example.h</tt> header file. The <tt>Example</tt> class and the <tt>example.h</tt> header file are created later.</p>
+<p>The generated file looks like this:</p>
+<pre>
+class ExampleAdaptor: public QDBusAbstractAdaptor
+{
+public:
+    ExampleAdaptor(Example *parent);
+    virtual ~ExampleAdaptor();
+
+    inline Example *parent() const
+    {
+       return static_cast&lt;Example *&gt;(QObject::parent()); 
+    }
+
+public: // PROPERTIES
+public Q_SLOTS: // METHODS
+    void refresh();
+Q_SIGNALS: // SIGNALS
+};
+</pre>
+<p><tt>Example</tt> is your own class that is defined in <tt>example.h</tt>. <tt>Example</tt> implements the <tt>refresh</tt> action (as defined in the XML file earlier) that is called when Events View requests a refresh.</p>
+<p>3. Initialize the class with the following lines in the <tt>example.h</tt> header file:</p>
+<pre>
+class Example&nbsp;: public QObject
+{
+// ...
+signals:
+    void refresh();
+// ...
+}
+</pre>
+<p>4. Within the application that generates the event feed items, you must create an instance of the <tt>Example</tt> class and the corresponding generated D-Bus wrapper class (<tt>ExampleAdaptor</tt> in this case). To register your application in the session bus, use the following:</p>
+<pre>
+QDBusConnection bus = QDBusConnection::sessionBus();
+example = new Example;
+new ExampleAdaptor(example);
+bus.registerService("com.mycompany.example");
+bus.registerObject("/path", example);
+</pre>
+<p>Note that all names match with the ones in the XML file. After this step you have a D-Bus service running with the following parameters:</p>
+<ul>
+<li>service: <tt>com.mycompany.example</tt></li>
+<li>path: <tt>/path</tt></li>
+<li>interface: <tt>com.mycompany.example</tt></li>
+<li>method: <tt>refresh()</tt></li>
+</ul>
+<p>You can build, deploy and test your new D-Bus service by calling it from the device Terminal application with the following command:</p>
+<pre>
+qdbus com.mycompany.example /path com.mycompany.example refresh
+</pre>
+<a id="Registering_the_service_to_Events_View_refresh_events"></a>
+<h2><span class="mw-headline">Registering the service to Events View refresh events</span></h2>
+<p>After you have a working D-Bus service, you must register its <tt>refresh</tt> action to the event feed in the Events View with the following steps:</p>
+<p>1. Input your D-Bus service parameters into a <tt>MRemoteAction</tt> instance. For more information, see <tt>MRemoteAction</tt> in <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference/" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference/" rel="nofollow" target="_blank">Platform API reference</a>.</p>
+<p>2. Create a <tt>QDBusInterface</tt> object that uses the <a href="../../meegotouchhome-nokia/class_m_event_feed.html?tab=1" class="external text" target="_top" title="../../meegotouchhome-nokia/class_m_event_feed.html?tab=1" rel="nofollow">MEventFeed</a> interface to send event updates.</p>
+<p>3. Make a D-Bus call to <tt>addRefreshAction</tt> method:</p>
+<pre>
+#include &lt;MRemoteAction&gt;
+
+    MRemoteAction action("com.mycompany.example", "/path", "com.mycompany.example", "refresh");
+    QDBusInterface interface("com.nokia.home.EventFeed", "/eventfeed", "com.nokia.home.EventFeed", QDBusConnection::sessionBus());
+    interface.call(QDBus::NoBlock, "addRefreshAction", action.toString());
+</pre>
+<p>4. Since <tt>MRemoteAction</tt> is a MeeGo Touch class, add the following line into your project file:</p>
+<pre>
+CONFIG += meegotouch
+</pre>
+<p>Your new D-Bus service is now registered to receive refresh requests.</p>
+<a id="Starting_your_D-Bus_service_automatically"></a>
+<h2><span class="mw-headline">Starting your D-Bus service automatically</span></h2>
+<p>Normally, your application is not running all the time. If you want your application to start up automatically when an event feed refresh request occurs, you must define it in a D-Bus <tt>.service</tt> file. The <tt>.service</tt> file notifies the device system which executable must be run when the D-Bus call (for <tt>com.mycompany.example</tt> in this example) is received.</p>
+<p>With the names and parameters used in this example, and an application installed in <tt>/opt/exampleapplication/bin/exampleapplication</tt>, the <tt>.service</tt> file looks like this:</p>
+<pre>
+com.mycompany.example.service:
+
+[D-BUS Service]
+Name=com.mycompany.example
+Exec=/usr/bin/invoker --type=d /opt/exampleapplication/bin/exampleapplication
+</pre>
+<p>To install the <tt>.service</tt> file to the correct location, add the following lines into the project file:</p>
+<pre>
+dbusservice.path = /usr/share/dbus-1/services
+dbusservice.files = &lt;location of the .service file on your host workstation&gt;
+
+INSTALLS += dbusservice
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

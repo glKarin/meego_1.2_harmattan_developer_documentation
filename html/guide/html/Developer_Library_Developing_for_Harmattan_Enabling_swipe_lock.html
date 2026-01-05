@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Enabling swipe lock</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 11]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Enabling swipe lock</h1>
+<div id="bodyContent">
+<p>Swipe lock is a useful feature for many kinds of applications, including games. It disables the normal swipe functionality of the device UI, allowing applications to use swipe for other actions than switching applications. For example, drawing applications can benefit from swipe lock to avoid confusing normal drawing motions with the swipe gesture.</p>
+<p><b>Note:</b> When swipe lock is enabled, the user has to have a way to get out of the application since the usual way (swipe gesture) is disabled. Always provide a way for the user to minimise or exit the application by other means, such as a Pause or Minimise button. Remember also to implement swipe lock only when it is necessary. For example, when designing a game, use swipe locking only during actual gameplay, so that when the user taps Pause, swipe is re-enabled and they can use other applications.</p>
+<a id="Using_swipe_lock"></a>
+<h2><span class="mw-headline">Using swipe lock</span></h2>
+<p>Swipe lock is most conveniently used with the <a href="../../qt-components/qt-components-meego-screen.html" class="external text" target="_top" title="../../qt-components/qt-components-meego-screen.html" rel="nofollow">QML Screen element</a>, which contains the <a href="../../qt-components/qt-components-meego-screen.html#allowSwipe-prop" class="external text" target="_top" title="../../qt-components/qt-components-meego-screen.html#allowSwipe-prop" rel="nofollow"><tt>allowSwipe</tt></a> boolean toggle for activating swipe lock. <tt>allowSwipe</tt> can only be used on the whole device screen.</p>
+<p><b>Note:</b> <tt>allowSwipe</tt> is included from Harmattan PR 1.1 onwards. If your application uses this feature, it cannot be used in any device with an older operating system.</p>
+<p>The following code snippet shows how to use swipe lock in your application. It creates a button that switches between enabled and disabled swipe lock modes with <tt>screen.allowSwipe</tt> and displays the swipe lock status on a separate text label.</p>
+<pre>
+import QtQuick 1.1
+import com.nokia.meego 1.1 // includes Screen.allowSwipe
+
+Page {
+   tools: commonTools
+
+   // Swipe lock button - could be a pause button for a game, for example
+   Button {
+       anchors {
+           right: parent.right
+           top: parent.top
+           margins: 10
+       }
+       text: qsTr("Toggle swipe")
+       onClicked: { screen.allowSwipe =&nbsp;!screen.allowSwipe }
+   }
+
+   // show the current swipe state for testing purposes
+   Label {
+       id: label
+       anchors.centerIn: parent
+       text: qsTr("Swipe ") + (screen.allowSwipe&nbsp;? qsTr("enabled")&nbsp;: qsTr("disabled"))
+       color: (screen.allowSwipe&nbsp;? "black"&nbsp;: "red")
+   }
+}
+</pre>
+<a id="Additional_example"></a>
+<h2><span class="mw-headline">Additional example</span></h2>
+<p>For a more customisable low-level method of enabling swipe lock with <tt>XChangeProperty</tt> function, see section <a href="Developer_Library_Developing_for_Harmattan_Enabling_swipe_lock_Example_of_a_manual_swipe_lock.html" title="Developer Library/Developing for Harmattan/Enabling swipe lock/Example of a manual swipe lock">Example of a manual swipe lock</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>wctype.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1996-2002,2005,2007,2008,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.25
+ *      Wide character classification and mapping utilities  &lt;wctype.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _WCTYPE_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __need_iswxxx</strong></font>
+<font color="#0000FF"><strong># define _WCTYPE_H 1</strong></font>
+
+<font color="#444444">/* Get wint_t from &lt;stddef.h&gt;.  */</font>
+<font color="#0000FF"><strong># define __need_wint_t</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* Constant expression of type `wint_t' whose value does not correspond
+   to any member of the extended character set.  */</font>
+<font color="#0000FF"><strong># ifndef WEOF</strong></font>
+<font color="#0000FF"><strong>#  define WEOF (0xffffffffu)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#undef __need_iswxxx</strong></font>
+
+
+<font color="#444444">/* The following part is also used in the &lt;wcsmbs.h&gt; header when compiled
+   in the Unix98 compatibility mode.  */</font>
+<font color="#0000FF"><strong>#ifndef __iswxxx_defined</strong></font>
+<font color="#0000FF"><strong># define __iswxxx_defined  1</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Scalar type that can hold values which represent locale-specific
+   character classifications.  */</font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">wctype_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+
+<font color="#0000FF"><strong># ifndef _ISwbit</strong></font>
+<font color="#444444">/* The characteristics are stored always in network byte order (big
+   endian).  We define the bit value interpretations here dependent on the
+   machine's byte order.  */</font>
+
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;endian.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#   define _ISwbit(bit)    (1 &lt;&lt; (bit))</strong></font>
+<font color="#0000FF"><strong>#  else<font color="#444444"> /* __BYTE_ORDER == __LITTLE_ENDIAN */</font></strong></font>
+<font color="#0000FF"><strong>#   define _ISwbit(bit)    \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">8</font> ? <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1UL</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">24</font><font color="#4444FF">)</font>                            \
+         <font color="#4444FF">:</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">16</font> ? <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1UL</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">8</font><font color="#4444FF">)</font>                             \
+            <font color="#4444FF">:</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font> <font color="#4444FF">&lt;</font> <font color="#FF0000">24</font> ? <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1UL</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">8</font><font color="#4444FF">)</font>                          \
+               <font color="#4444FF">:</font> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1UL</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#4444FF">(</font><font color="#2040A0">bit</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF">&gt;</font><font color="#4444FF">&gt;</font> <font color="#FF0000">24</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">__ISwupper</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,                 <font color="#444444">/* UPPERCASE.  */</font>
+  <font color="#2040A0">__ISwlower</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,                 <font color="#444444">/* lowercase.  */</font>
+  <font color="#2040A0">__ISwalpha</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,                 <font color="#444444">/* Alphabetic.  */</font>
+  <font color="#2040A0">__ISwdigit</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,                 <font color="#444444">/* Numeric.  */</font>
+  <font color="#2040A0">__ISwxdigit</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,                        <font color="#444444">/* Hexadecimal numeric.  */</font>
+  <font color="#2040A0">__ISwspace</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,                 <font color="#444444">/* Whitespace.  */</font>
+  <font color="#2040A0">__ISwprint</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,                 <font color="#444444">/* Printing.  */</font>
+  <font color="#2040A0">__ISwgraph</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,                 <font color="#444444">/* Graphical.  */</font>
+  <font color="#2040A0">__ISwblank</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,                 <font color="#444444">/* Blank (usually SPC and TAB).  */</font>
+  <font color="#2040A0">__ISwcntrl</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,                 <font color="#444444">/* Control character.  */</font>
+  <font color="#2040A0">__ISwpunct</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,                        <font color="#444444">/* Punctuation.  */</font>
+  <font color="#2040A0">__ISwalnum</font> <font color="#4444FF">=</font> <font color="#FF0000">11</font>,                        <font color="#444444">/* Alphanumeric.  */</font>
+
+  <font color="#2040A0">_ISwupper</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwupper</font><font color="#4444FF">)</font>,  <font color="#444444">/* UPPERCASE.  */</font>
+  <font color="#2040A0">_ISwlower</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwlower</font><font color="#4444FF">)</font>,  <font color="#444444">/* lowercase.  */</font>
+  <font color="#2040A0">_ISwalpha</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwalpha</font><font color="#4444FF">)</font>,  <font color="#444444">/* Alphabetic.  */</font>
+  <font color="#2040A0">_ISwdigit</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwdigit</font><font color="#4444FF">)</font>,  <font color="#444444">/* Numeric.  */</font>
+  <font color="#2040A0">_ISwxdigit</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwxdigit</font><font color="#4444FF">)</font>,        <font color="#444444">/* Hexadecimal numeric.  */</font>
+  <font color="#2040A0">_ISwspace</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwspace</font><font color="#4444FF">)</font>,  <font color="#444444">/* Whitespace.  */</font>
+  <font color="#2040A0">_ISwprint</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwprint</font><font color="#4444FF">)</font>,  <font color="#444444">/* Printing.  */</font>
+  <font color="#2040A0">_ISwgraph</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwgraph</font><font color="#4444FF">)</font>,  <font color="#444444">/* Graphical.  */</font>
+  <font color="#2040A0">_ISwblank</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwblank</font><font color="#4444FF">)</font>,  <font color="#444444">/* Blank (usually SPC and TAB).  */</font>
+  <font color="#2040A0">_ISwcntrl</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwcntrl</font><font color="#4444FF">)</font>,  <font color="#444444">/* Control character.  */</font>
+  <font color="#2040A0">_ISwpunct</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwpunct</font><font color="#4444FF">)</font>,  <font color="#444444">/* Punctuation.  */</font>
+  <font color="#2040A0">_ISwalnum</font> <font color="#4444FF">=</font> <font color="#2040A0">_ISwbit</font> <font color="#4444FF">(</font><font color="#2040A0">__ISwalnum</font><font color="#4444FF">)</font>   <font color="#444444">/* Alphanumeric.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Not _ISwbit  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/*
+ * Wide-character classification functions: 7.15.2.1.
+ */</font>
+
+<font color="#444444">/* Test for any wide character for which `iswalpha' or `iswdigit' is
+   true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswalnum</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character for which `iswupper' or 'iswlower' is
+   true, or any wide character that is one of a locale-specific set of
+   wide-characters for which none of `iswcntrl', `iswdigit',
+   `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswalpha</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any control wide character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswcntrl</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a decimal-digit
+   character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswdigit</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character for which `iswprint' is true and
+   `iswspace' is false.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswgraph</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a lowercase letter
+   or is one of a locale-specific set of wide characters for which
+   none of `iswcntrl', `iswdigit', `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswlower</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any printing wide character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswprint</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any printing wide character that is one of a
+   locale-specific et of wide characters for which neither `iswspace'
+   nor `iswalnum' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswpunct</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a locale-specific
+   set of wide characters for which none of `iswalnum', `iswgraph', or
+   `iswpunct' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswspace</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to an uppercase letter
+   or is one of a locale-specific set of wide character for which none
+   of `iswcntrl', `iswdigit', `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswupper</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a hexadecimal-digit
+   character equivalent to that performed be the functions described
+   in the previous subclause.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswxdigit</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a standard blank
+   wide character or a locale-specific set of wide characters for
+   which `iswalnum' is false.  */</font>
+<font color="#0000FF"><strong># ifdef __USE_ISOC99</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswblank</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/*
+ * Extensible wide-character classification functions: 7.15.2.2.
+ */</font>
+
+<font color="#444444">/* Construct value that describes a class of wide characters identified
+   by the string argument PROPERTY.  */</font>
+<strong>extern</strong> <font color="#2040A0">wctype_t</font> <font color="#2040A0">wctype</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__property</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine whether the wide-character WC has the property described by
+   DESC.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswctype</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">wctype_t</font> <font color="#2040A0">__desc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+
+
+<font color="#444444">/*
+ * Wide-character case-mapping functions: 7.15.3.1.
+ */</font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Scalar type that can hold values which represent locale-specific
+   character mappings.  */</font>
+<strong>typedef</strong> <font color="#2040A0">__const</font> <font color="#2040A0">__int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">wctrans_t</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#2040A0">__USING_NAMESPACE_C99</font><font color="#4444FF">(</font><font color="#2040A0">wctrans_t</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Converts an uppercase letter to the corresponding lowercase letter.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towlower</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Converts an lowercase letter to the corresponding uppercase letter.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towupper</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* need iswxxx.  */</font></strong></font>
+
+
+<font color="#444444">/* The remaining definitions and declarations must not appear in the
+   &lt;wcsmbs.h&gt; header.  */</font>
+<font color="#0000FF"><strong>#ifdef _WCTYPE_H</strong></font>
+
+<font color="#444444">/*
+ * Extensible wide-character mapping functions: 7.15.3.2.
+ */</font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Construct value that describes a mapping between wide characters
+   identified by the string argument PROPERTY.  */</font>
+<strong>extern</strong> <font color="#2040A0">wctrans_t</font> <font color="#2040A0">wctrans</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__property</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Map the wide character WC using the mapping described by DESC.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towctrans</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">wctrans_t</font> <font color="#2040A0">__desc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Declare the interface to extended locale model.  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Test for any wide character for which `iswalpha' or `iswdigit' is
+   true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswalnum_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character for which `iswupper' or 'iswlower' is
+   true, or any wide character that is one of a locale-specific set of
+   wide-characters for which none of `iswcntrl', `iswdigit',
+   `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswalpha_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any control wide character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswcntrl_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a decimal-digit
+   character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswdigit_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character for which `iswprint' is true and
+   `iswspace' is false.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswgraph_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a lowercase letter
+   or is one of a locale-specific set of wide characters for which
+   none of `iswcntrl', `iswdigit', `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswlower_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any printing wide character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswprint_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any printing wide character that is one of a
+   locale-specific et of wide characters for which neither `iswspace'
+   nor `iswalnum' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswpunct_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a locale-specific
+   set of wide characters for which none of `iswalnum', `iswgraph', or
+   `iswpunct' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswspace_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to an uppercase letter
+   or is one of a locale-specific set of wide character for which none
+   of `iswcntrl', `iswdigit', `iswpunct', or `iswspace' is true.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswupper_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a hexadecimal-digit
+   character equivalent to that performed be the functions described
+   in the previous subclause.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswxdigit_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for any wide character that corresponds to a standard blank
+   wide character or a locale-specific set of wide characters for
+   which `iswalnum' is false.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswblank_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Construct value that describes a class of wide characters identified
+   by the string argument PROPERTY.  */</font>
+<strong>extern</strong> <font color="#2040A0">wctype_t</font> <font color="#2040A0">wctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__property</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine whether the wide-character WC has the property described by
+   DESC.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">iswctype_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">wctype_t</font> <font color="#2040A0">__desc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/*
+ * Wide-character case-mapping functions.
+ */</font>
+
+<font color="#444444">/* Converts an uppercase letter to the corresponding lowercase letter.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towlower_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Converts an lowercase letter to the corresponding uppercase letter.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towupper_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Construct value that describes a mapping between wide characters
+   identified by the string argument PROPERTY.  */</font>
+<strong>extern</strong> <font color="#2040A0">wctrans_t</font> <font color="#2040A0">wctrans_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__property</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Map the wide character WC using the mapping described by DESC.  */</font>
+<strong>extern</strong> <font color="#2040A0">wint_t</font> <font color="#2040A0">towctrans_l</font> <font color="#4444FF">(</font><font color="#2040A0">wint_t</font> <font color="#2040A0">__wc</font>, <font color="#2040A0">wctrans_t</font> <font color="#2040A0">__desc</font>,
+                           <font color="#2040A0">__locale_t</font> <font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Use POSIX 2008.  */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* __WCTYPE_H defined.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* wctype.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

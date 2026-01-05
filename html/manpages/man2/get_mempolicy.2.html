@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of GET_MEMPOLICY</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 33], [0, 1, 1, 0, 1, 33], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>GET_MEMPOLICY</h1>
+numaif.h&gt;
+<pre>
+
+<b>int get_mempolicy(int *</b><i>mode</i><b>, unsigned long *</b><i>nodemask</i><b>,</b>
+<b>                  unsigned long </b><i>maxnode</i><b>, unsigned long </b><i>addr</i><b>,</b>
+<b>                  unsigned long </b><i>flags</i><b>);</b>
+
+Link with <i>-lnuma</i>.
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>get_mempolicy</b>() retrieves the NUMA policy of the calling process or of a memory address, depending on the setting of <i>flags</i>.
+<p>A NUMA machine has different memory controllers with different distances to specific CPUs. The memory policy defines from which node memory is allocated for the process.</p>
+<p>If <i>flags</i> is specified as 0, then information about the calling process's default policy (as set by <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2)) is returned. The policy returned [<i>mode</i> and <i>nodemask</i>] may be used to restore the process's policy to its state at the time of the call to <b>get_mempolicy</b>() using <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2).</p>
+<p>If <i>flags</i> specifies <b>MPOL_F_MEMS_ALLOWED</b> (available since Linux 2.6.24), the <i>mode</i> argument is ignored and the set of nodes [memories] that the process is allowed to specify in subsequent calls to <b><a href="../man2/mbind.2.html">mbind</a></b>(2) or <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2) [in the absense of any <i>mode flags</i>] is returned in <i>nodemask</i>. It is not permitted to combine <b>MPOL_F_MEMS_ALLOWED</b> with either <b>MPOL_F_ADDR</b> or <b>MPOL_F_NODE</b>.</p>
+<p>If <i>flags</i> specifies <b>MPOL_F_ADDR</b>, then information is returned about the policy governing the memory address given in <i>addr</i>. This policy may be different from the process's default policy if <b><a href="../man2/mbind.2.html">mbind</a></b>(2) or one of the helper functions described in <b>numa</b>(3) has been used to establish a policy for the memory range containing <i>addr</i>.</p>
+<p>If the <i>mode</i> argument is not NULL, then <b>get_mempolicy</b>() will store the policy mode and any optional <i>mode flags</i> of the requested NUMA policy in the location pointed to by this argument. If <i>nodemask</i> is not NULL, then the nodemask associated with the policy will be stored in the location pointed to by this argument. <i>maxnode</i> specifies the number of node IDs that can be stored into <i>nodemask</i>---that is, the maximum node ID plus one. The value specified by <i>maxnode</i> is always rounded to a multiple of <i>sizeof(unsigned long)</i>.</p>
+<p>If <i>flags</i> specifies both <b>MPOL_F_NODE</b> and <b>MPOL_F_ADDR</b>, <b>get_mempolicy</b>() will return the node ID of the node on which the address <i>addr</i> is allocated into the location pointed to by <i>mode</i>. If no page has yet been allocated for the specified address, <b>get_mempolicy</b>() will allocate a page as if the process had performed a read [load] access to that address, and return the ID of the node where that page was allocated.</p>
+<p>If <i>flags</i> specifies <b>MPOL_F_NODE</b>, but not <b>MPOL_F_ADDR</b>, and the process's current policy is <b>MPOL_INTERLEAVE</b>, then <b>get_mempolicy</b>() will return in the location pointed to by a non-NULL <i>mode</i> argument, the node ID of the next node that will be used for interleaving of internal kernel pages allocated on behalf of the process. These allocations include pages for memory mapped files in process memory ranges mapped using the <b><a href="../man2/mmap.2.html">mmap</a></b>(2) call with the <b>MAP_PRIVATE</b> flag for read accesses, and in memory ranges mapped with the <b>MAP_SHARED</b> flag for all accesses.</p>
+<p>Other flag values are reserved.</p>
+<p>For an overview of the possible policies see <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2). <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>get_mempolicy</b>() returns 0; on error, -1 is returned and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd>Part of all of the memory range specified by <i>nodemask</i> and <i>maxnode</i> points outside your accessible address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>The value specified by <i>maxnode</i> is less than the number of node IDs supported by the system. Or <i>flags</i> specified values other than <b>MPOL_F_NODE</b> or <b>MPOL_F_ADDR</b>; or <i>flags</i> specified <b>MPOL_F_ADDR</b> and <i>addr</i> is NULL, or <i>flags</i> did not specify <b>MPOL_F_ADDR</b> and <i>addr</i> is not NULL. Or, <i>flags</i> specified <b>MPOL_F_NODE</b> but not <b>MPOL_F_ADDR</b> and the current process policy is not <b>MPOL_INTERLEAVE</b>. Or, <i>flags</i> specified <b>MPOL_F_MEMS_ALLOWED</b> with either <b>MPOL_F_ADDR</b> or <b>MPOL_F_NODE</b>. (And there are other <b>EINVAL</b> cases.)</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+The <b>get_mempolicy</b>() system call was added to the Linux kernel in version 2.6.7. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This system call is Linux-specific. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+For information on library support, see <b><a href="../man7/numa.7.html">numa</a></b>(7). <a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/getcpu.2.html">getcpu</a></b>(2), <b><a href="../man2/mbind.2.html">mbind</a></b>(2), <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2), <b>numa</b>(3), <b><a href="../man7/numa.7.html">numa</a></b>(7), <b>numactl</b>(8) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

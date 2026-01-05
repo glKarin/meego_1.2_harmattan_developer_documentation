@@ -1,0 +1,717 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>hdreg.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _LINUX_HDREG_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_HDREG_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * Command Header sizes for IOCTL commands
+ */</font>
+
+<font color="#0000FF"><strong>#define HDIO_DRIVE_CMD_HDR_SIZE            (4 * sizeof(__u8))</strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_HOB_HDR_SIZE            (8 * sizeof(__u8))</strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_TASK_HDR_SIZE   (8 * sizeof(__u8))</strong></font>
+
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_NO_DATA             0</strong></font>
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_INVALID             -1</strong></font>
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_SET_XFER            1</strong></font>
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_IN          2</strong></font>
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_OUT         3</strong></font>
+<font color="#0000FF"><strong>#define IDE_DRIVE_TASK_RAW_WRITE   4</strong></font>
+
+<font color="#444444">/*
+ * Define standard taskfile in/out register
+ */</font>
+<font color="#0000FF"><strong>#define IDE_TASKFILE_STD_IN_FLAGS  0xFE</strong></font>
+<font color="#0000FF"><strong>#define IDE_HOB_STD_IN_FLAGS               0x3C</strong></font>
+<font color="#0000FF"><strong>#define IDE_TASKFILE_STD_OUT_FLAGS 0xFE</strong></font>
+<font color="#0000FF"><strong>#define IDE_HOB_STD_OUT_FLAGS              0x3C</strong></font>
+
+<strong>typedef</strong> <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">task_ioreg_t</font><font color="#4444FF">;</font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">sata_ioreg_t</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>union</strong> <font color="#2040A0">ide_reg_valid_s</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <font color="#2040A0">all</font>                              <font color="#4444FF">:</font> <font color="#FF0000">16</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>unsigned</strong> <font color="#2040A0">data</font>                     <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">error_feature</font>            <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">sector</font>                   <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">nsector</font>          <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">lcyl</font>                     <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">hcyl</font>                     <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">select</font>                   <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">status_command</font>           <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+                <strong>unsigned</strong> <font color="#2040A0">data_hob</font>         <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">error_feature_hob</font>        <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">sector_hob</font>               <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">nsector_hob</font>              <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">lcyl_hob</font>         <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">hcyl_hob</font>         <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">select_hob</font>               <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+                <strong>unsigned</strong> <font color="#2040A0">control_hob</font>              <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">b</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ide_reg_valid_t</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">ide_task_request_s</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font>               <font color="#2040A0">io_ports</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>               <font color="#2040A0">hob_ports</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* bytes 6 and 7 are unused */</font>
+        <font color="#2040A0">ide_reg_valid_t</font>    <font color="#2040A0">out_flags</font><font color="#4444FF">;</font>
+        <font color="#2040A0">ide_reg_valid_t</font>    <font color="#2040A0">in_flags</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">data_phase</font><font color="#4444FF">;</font>
+        <strong>int</strong>            <font color="#2040A0">req_cmd</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">out_size</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">in_size</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ide_task_request_t</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">ide_ioctl_request_s</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">ide_task_request_t</font> <font color="#4444FF">*</font><font color="#2040A0">task_request</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#4444FF">*</font><font color="#2040A0">out_buffer</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#4444FF">*</font><font color="#2040A0">in_buffer</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ide_ioctl_request_t</font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">hd_drive_cmd_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">command</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_number</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">feature</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_count</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">hd_drive_task_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">feature</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_count</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_number</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">low_cylinder</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">high_cylinder</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">device_head</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">command</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">task_struct_t</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">hd_drive_hob_hdr</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">data</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">feature</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_count</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">sector_number</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">low_cylinder</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">high_cylinder</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">device_head</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">control</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">hob_struct_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define TASKFILE_NO_DATA           0x0000</strong></font>
+
+<font color="#0000FF"><strong>#define TASKFILE_IN                        0x0001</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_MULTI_IN          0x0002</strong></font>
+
+<font color="#0000FF"><strong>#define TASKFILE_OUT                       0x0004</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_MULTI_OUT         0x0008</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_IN_OUT                    0x0010</strong></font>
+
+<font color="#0000FF"><strong>#define TASKFILE_IN_DMA                    0x0020</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_OUT_DMA           0x0040</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_IN_DMAQ           0x0080</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_OUT_DMAQ          0x0100</strong></font>
+
+<font color="#0000FF"><strong>#define TASKFILE_P_IN                      0x0200</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_P_OUT                     0x0400</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_P_IN_DMA          0x0800</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_P_OUT_DMA         0x1000</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_P_IN_DMAQ         0x2000</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_P_OUT_DMAQ                0x4000</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_48                        0x8000</strong></font>
+<font color="#0000FF"><strong>#define TASKFILE_INVALID           0x7fff</strong></font>
+
+<font color="#444444">/* ATA/ATAPI Commands pre T13 Spec */</font>
+<font color="#0000FF"><strong>#define WIN_NOP                            0x00</strong></font>
+<font color="#444444">/*
+ *      0x01-&gt;0x02 Reserved
+ */</font>
+<font color="#0000FF"><strong>#define CFA_REQ_EXT_ERROR_CODE             0x03<font color="#444444"> /* CFA Request Extended Error Code */</font></strong></font>
+<font color="#444444">/*
+ *      0x04-&gt;0x07 Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_SRST                   0x08<font color="#444444"> /* ATAPI soft reset command */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_DEVICE_RESET           0x08</strong></font>
+<font color="#444444">/*
+ *      0x09-&gt;0x0F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_RECAL                  0x10</strong></font>
+<font color="#0000FF"><strong>#define WIN_RESTORE                        WIN_RECAL</strong></font>
+<font color="#444444">/*
+ *      0x10-&gt;0x1F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_READ                   0x20<font color="#444444"> /* 28-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_ONCE                      0x21<font color="#444444"> /* 28-Bit without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_LONG                      0x22<font color="#444444"> /* 28-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_LONG_ONCE         0x23<font color="#444444"> /* 28-Bit without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_EXT                       0x24<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READDMA_EXT                    0x25<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READDMA_QUEUED_EXT             0x26<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_NATIVE_MAX_EXT            0x27<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#444444">/*
+ *      0x28
+ */</font>
+<font color="#0000FF"><strong>#define WIN_MULTREAD_EXT           0x29<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#444444">/*
+ *      0x2A-&gt;0x2F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_WRITE                  0x30<font color="#444444"> /* 28-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_ONCE                     0x31<font color="#444444"> /* 28-Bit without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_LONG                     0x32<font color="#444444"> /* 28-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_LONG_ONCE                0x33<font color="#444444"> /* 28-Bit without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_EXT                      0x34<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITEDMA_EXT           0x35<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITEDMA_QUEUED_EXT            0x36<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_SET_MAX_EXT                    0x37<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define CFA_WRITE_SECT_WO_ERASE            0x38<font color="#444444"> /* CFA Write Sectors without erase */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_MULTWRITE_EXT          0x39<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#444444">/*
+ *      0x3A-&gt;0x3B Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_WRITE_VERIFY           0x3C<font color="#444444"> /* 28-Bit */</font></strong></font>
+<font color="#444444">/*
+ *      0x3D-&gt;0x3F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_VERIFY                 0x40<font color="#444444"> /* 28-Bit - Read Verify Sectors */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_VERIFY_ONCE                    0x41<font color="#444444"> /* 28-Bit - without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_VERIFY_EXT                     0x42<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#444444">/*
+ *      0x43-&gt;0x4F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_FORMAT                 0x50</strong></font>
+<font color="#444444">/*
+ *      0x51-&gt;0x5F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_INIT                   0x60</strong></font>
+<font color="#444444">/*
+ *      0x61-&gt;0x5F Reserved
+ */</font>
+<font color="#0000FF"><strong>#define WIN_SEEK                   0x70<font color="#444444"> /* 0x70-0x7F Reserved */</font></strong></font>
+
+<font color="#0000FF"><strong>#define CFA_TRANSLATE_SECTOR               0x87<font color="#444444"> /* CFA Translate Sector */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_DIAGNOSE                       0x90</strong></font>
+<font color="#0000FF"><strong>#define WIN_SPECIFY                        0x91<font color="#444444"> /* set drive geometry translation */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_DOWNLOAD_MICROCODE             0x92</strong></font>
+<font color="#0000FF"><strong>#define WIN_STANDBYNOW2                    0x94</strong></font>
+<font color="#0000FF"><strong>#define WIN_STANDBY2                       0x96</strong></font>
+<font color="#0000FF"><strong>#define WIN_SETIDLE2                       0x97</strong></font>
+<font color="#0000FF"><strong>#define WIN_CHECKPOWERMODE2                0x98</strong></font>
+<font color="#0000FF"><strong>#define WIN_SLEEPNOW2                      0x99</strong></font>
+<font color="#444444">/*
+ *      0x9A VENDOR
+ */</font>
+<font color="#0000FF"><strong>#define WIN_PACKETCMD                      0xA0<font color="#444444"> /* Send a packet command. */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_PIDENTIFY                      0xA1<font color="#444444"> /* identify ATAPI device     */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_QUEUED_SERVICE         0xA2</strong></font>
+<font color="#0000FF"><strong>#define WIN_SMART                  0xB0<font color="#444444"> /* self-monitoring and reporting */</font></strong></font>
+<font color="#0000FF"><strong>#define CFA_ERASE_SECTORS          0xC0</strong></font>
+<font color="#0000FF"><strong>#define WIN_MULTREAD                       0xC4<font color="#444444"> /* read sectors using multiple mode*/</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_MULTWRITE                      0xC5<font color="#444444"> /* write sectors using multiple mode */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_SETMULT                        0xC6<font color="#444444"> /* enable/disable multiple mode */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READDMA_QUEUED         0xC7<font color="#444444"> /* read sectors using Queued DMA transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READDMA                        0xC8<font color="#444444"> /* read sectors using DMA transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_READDMA_ONCE           0xC9<font color="#444444"> /* 28-Bit - without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITEDMA                       0xCA<font color="#444444"> /* write sectors using DMA transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITEDMA_ONCE          0xCB<font color="#444444"> /* 28-Bit - without retries */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITEDMA_QUEUED                0xCC<font color="#444444"> /* write sectors using Queued DMA transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define CFA_WRITE_MULTI_WO_ERASE   0xCD<font color="#444444"> /* CFA Write multiple without erase */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_GETMEDIASTATUS         0xDA</strong></font>
+<font color="#0000FF"><strong>#define WIN_ACKMEDIACHANGE         0xDB<font color="#444444"> /* ATA-1, ATA-2 vendor */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_POSTBOOT                       0xDC</strong></font>
+<font color="#0000FF"><strong>#define WIN_PREBOOT                        0xDD</strong></font>
+<font color="#0000FF"><strong>#define WIN_DOORLOCK                       0xDE<font color="#444444"> /* lock door on removable drives */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_DOORUNLOCK                     0xDF<font color="#444444"> /* unlock door on removable drives */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_STANDBYNOW1                    0xE0</strong></font>
+<font color="#0000FF"><strong>#define WIN_IDLEIMMEDIATE          0xE1<font color="#444444"> /* force drive to become &quot;ready&quot; */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_STANDBY                        0xE2<font color="#444444"> /* Set device in Standby Mode */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_SETIDLE1                       0xE3</strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_BUFFER                    0xE4<font color="#444444"> /* force read only 1 sector */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_CHECKPOWERMODE1                0xE5</strong></font>
+<font color="#0000FF"><strong>#define WIN_SLEEPNOW1                      0xE6</strong></font>
+<font color="#0000FF"><strong>#define WIN_FLUSH_CACHE                    0xE7</strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_BUFFER           0xE8<font color="#444444"> /* force write only 1 sector */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_WRITE_SAME                     0xE9<font color="#444444"> /* read ata-2 to use */</font></strong></font>
+        <font color="#444444">/* SET_FEATURES 0x22 or 0xDD */</font>
+<font color="#0000FF"><strong>#define WIN_FLUSH_CACHE_EXT                0xEA<font color="#444444"> /* 48-Bit */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_IDENTIFY                       0xEC<font color="#444444"> /* ask drive to identify itself      */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_MEDIAEJECT                     0xED</strong></font>
+<font color="#0000FF"><strong>#define WIN_IDENTIFY_DMA           0xEE<font color="#444444"> /* same as WIN_IDENTIFY, but DMA */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_SETFEATURES                    0xEF<font color="#444444"> /* set special drive features */</font></strong></font>
+<font color="#0000FF"><strong>#define EXABYTE_ENABLE_NEST                0xF0</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_SET_PASS              0xF1</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_UNLOCK                0xF2</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_ERASE_PREPARE 0xF3</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_ERASE_UNIT            0xF4</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_FREEZE_LOCK   0xF5</strong></font>
+<font color="#0000FF"><strong>#define WIN_SECURITY_DISABLE               0xF6</strong></font>
+<font color="#0000FF"><strong>#define WIN_READ_NATIVE_MAX                0xF8<font color="#444444"> /* return the native maximum address */</font></strong></font>
+<font color="#0000FF"><strong>#define WIN_SET_MAX                        0xF9</strong></font>
+<font color="#0000FF"><strong>#define DISABLE_SEAGATE                    0xFB</strong></font>
+
+<font color="#444444">/* WIN_SMART sub-commands */</font>
+
+<font color="#0000FF"><strong>#define SMART_READ_VALUES          0xD0</strong></font>
+<font color="#0000FF"><strong>#define SMART_READ_THRESHOLDS              0xD1</strong></font>
+<font color="#0000FF"><strong>#define SMART_AUTOSAVE                     0xD2</strong></font>
+<font color="#0000FF"><strong>#define SMART_SAVE                 0xD3</strong></font>
+<font color="#0000FF"><strong>#define SMART_IMMEDIATE_OFFLINE            0xD4</strong></font>
+<font color="#0000FF"><strong>#define SMART_READ_LOG_SECTOR              0xD5</strong></font>
+<font color="#0000FF"><strong>#define SMART_WRITE_LOG_SECTOR             0xD6</strong></font>
+<font color="#0000FF"><strong>#define SMART_WRITE_THRESHOLDS             0xD7</strong></font>
+<font color="#0000FF"><strong>#define SMART_ENABLE                       0xD8</strong></font>
+<font color="#0000FF"><strong>#define SMART_DISABLE                      0xD9</strong></font>
+<font color="#0000FF"><strong>#define SMART_STATUS                       0xDA</strong></font>
+<font color="#0000FF"><strong>#define SMART_AUTO_OFFLINE         0xDB</strong></font>
+
+<font color="#444444">/* Password used in TF4 &amp; TF5 executing SMART commands */</font>
+
+<font color="#0000FF"><strong>#define SMART_LCYL_PASS                    0x4F</strong></font>
+<font color="#0000FF"><strong>#define SMART_HCYL_PASS                    0xC2</strong></font>
+
+<font color="#444444">/* WIN_SETFEATURES sub-commands */</font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_8BIT        0x01<font color="#444444">      /* Enable 8-Bit Transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_WCACHE      0x02<font color="#444444">      /* Enable write cache */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_DEFECT     0x04<font color="#444444">      /* Disable Defect Management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_APM 0x05<font color="#444444">      /* Enable advanced power management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_SAME_R      0x22<font color="#444444">      /* for a region ATA-1 */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_MSN        0x31<font color="#444444">      /* Disable Media Status Notification */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_RETRY      0x33<font color="#444444">      /* Disable Retry */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_AAM 0x42<font color="#444444">      /* Enable Automatic Acoustic Management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_RW_LONG        0x44<font color="#444444">      /* Set Length of VS bytes */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_SET_CACHE      0x54<font color="#444444">      /* Set Cache segments to SC Reg. Val */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_RLA        0x55<font color="#444444">      /* Disable read look-ahead feature */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_RI  0x5D<font color="#444444">      /* Enable release interrupt */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_SI  0x5E<font color="#444444">      /* Enable SERVICE interrupt */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_RPOD       0x66<font color="#444444">      /* Disable reverting to power on defaults */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_ECC        0x77<font color="#444444">      /* Disable ECC byte count */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_8BIT       0x81<font color="#444444">      /* Disable 8-Bit Transfers */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_WCACHE     0x82<font color="#444444">      /* Disable write cache */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_DEFECT      0x84<font color="#444444">      /* Enable Defect Management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_APM        0x85<font color="#444444">      /* Disable advanced power management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_ECC 0x88<font color="#444444">      /* Enable ECC byte count */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_MSN 0x95<font color="#444444">      /* Enable Media Status Notification */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_RETRY       0x99<font color="#444444">      /* Enable Retry */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_RLA 0xAA<font color="#444444">      /* Enable read look-ahead feature */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_PREFETCH       0xAB<font color="#444444">      /* Sets drive prefetch value */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_REST        0xAC<font color="#444444">      /* ATA-1 */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_4B_RW_LONG     0xBB<font color="#444444">      /* Set Length of 4 bytes */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_AAM        0xC2<font color="#444444">      /* Disable Automatic Acoustic Management */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_RPOD        0xCC<font color="#444444">      /* Enable reverting to power on defaults */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_RI 0xDD<font color="#444444">      /* Disable release interrupt ATAPI */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_EN_SAME_M      0xDD<font color="#444444">      /* for a entire device ATA-1 */</font></strong></font>
+<font color="#0000FF"><strong>#define SETFEATURES_DIS_SI 0xDE<font color="#444444">      /* Disable SERVICE interrupt ATAPI */</font></strong></font>
+
+<font color="#444444">/* WIN_SECURITY sub-commands */</font>
+
+<font color="#0000FF"><strong>#define SECURITY_SET_PASSWORD              0xBA</strong></font>
+<font color="#0000FF"><strong>#define SECURITY_UNLOCK                    0xBB</strong></font>
+<font color="#0000FF"><strong>#define SECURITY_ERASE_PREPARE             0xBC</strong></font>
+<font color="#0000FF"><strong>#define SECURITY_ERASE_UNIT                0xBD</strong></font>
+<font color="#0000FF"><strong>#define SECURITY_FREEZE_LOCK               0xBE</strong></font>
+<font color="#0000FF"><strong>#define SECURITY_DISABLE_PASSWORD  0xBF</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">hd_geometry</font> <font color="#4444FF"><strong>{</strong></font>
+      <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">heads</font><font color="#4444FF">;</font>
+      <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sectors</font><font color="#4444FF">;</font>
+      <strong>unsigned</strong> <strong>short</strong> <font color="#2040A0">cylinders</font><font color="#4444FF">;</font>
+      <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">start</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* hd/ide ctl's that pass (arg) ptrs to user space are numbered 0x030n/0x031n */</font>
+<font color="#0000FF"><strong>#define HDIO_GETGEO                0x0301<font color="#444444">    /* get device geometry */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_UNMASKINTR        0x0302<font color="#444444">    /* get current unmask setting */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_MULTCOUNT 0x0304<font color="#444444">    /* get current IDE blockmode setting */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_QDMA              0x0305<font color="#444444">    /* get use-qdma flag */</font></strong></font>
+
+<font color="#0000FF"><strong>#define HDIO_SET_XFER              0x0306 <font color="#444444"> /* set transfer rate via proc */</font></strong></font>
+
+<font color="#0000FF"><strong>#define HDIO_OBSOLETE_IDENTITY     0x0307<font color="#444444">    /* OBSOLETE, DO NOT USE: returns 142 bytes */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_KEEPSETTINGS      0x0308<font color="#444444">    /* get keep-settings-on-reset flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_32BIT             0x0309<font color="#444444">    /* get current io_32bit setting */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_NOWERR            0x030a<font color="#444444">    /* get ignore-write-error flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_DMA               0x030b<font color="#444444">    /* get use-dma flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_NICE              0x030c<font color="#444444">    /* get nice flags */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_IDENTITY  0x030d<font color="#444444">    /* get IDE identification info */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_WCACHE            0x030e<font color="#444444">    /* get write cache mode on|off */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_GET_ACOUSTIC  0x030f<font color="#444444">    /* get acoustic value */</font></strong></font>
+<font color="#0000FF"><strong>#define    HDIO_GET_ADDRESS        0x0310<font color="#444444">    /* */</font></strong></font>
+
+<font color="#0000FF"><strong>#define HDIO_GET_BUSSTATE  0x031a<font color="#444444">    /* get the bus state of the hwif */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_TRISTATE_HWIF 0x031b<font color="#444444">    /* execute a channel tristate */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_RESET   0x031c<font color="#444444">    /* execute a device reset */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_TASKFILE        0x031d<font color="#444444">    /* execute raw taskfile */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_TASK            0x031e<font color="#444444">    /* execute task and special drive command */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_CMD             0x031f<font color="#444444">    /* execute a special drive command */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_DRIVE_CMD_AEB HDIO_DRIVE_TASK</strong></font>
+
+<font color="#444444">/* hd/ide ctl's that pass (arg) non-ptr values are numbered 0x032n/0x033n */</font>
+<font color="#0000FF"><strong>#define HDIO_SET_MULTCOUNT 0x0321<font color="#444444">    /* change IDE blockmode */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_UNMASKINTR        0x0322<font color="#444444">    /* permit other irqs during I/O */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_KEEPSETTINGS      0x0323<font color="#444444">    /* keep ioctl settings on reset */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_32BIT             0x0324<font color="#444444">    /* change io_32bit flags */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_NOWERR            0x0325<font color="#444444">    /* change ignore-write-error flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_DMA               0x0326<font color="#444444">    /* change use-dma flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_PIO_MODE  0x0327<font color="#444444">    /* reconfig interface to new speed */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SCAN_HWIF             0x0328<font color="#444444">    /* register and (re)scan interface */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_UNREGISTER_HWIF       0x032a <font color="#444444"> /* unregister interface */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_NICE              0x0329<font color="#444444">    /* set nice flags */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_WCACHE            0x032b<font color="#444444">    /* change write cache enable-disable */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_ACOUSTIC  0x032c<font color="#444444">    /* change acoustic behavior */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_BUSSTATE  0x032d<font color="#444444">    /* set the bus state of the hwif */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_QDMA              0x032e<font color="#444444">    /* change use-qdma flag */</font></strong></font>
+<font color="#0000FF"><strong>#define HDIO_SET_ADDRESS   0x032f<font color="#444444">    /* change lba addressing modes */</font></strong></font>
+
+<font color="#444444">/* bus states */</font>
+<strong>enum</strong> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">BUSSTATE_OFF</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+        <font color="#2040A0">BUSSTATE_ON</font>,
+        <font color="#2040A0">BUSSTATE_TRISTATE</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* hd/ide ctl's that pass (arg) ptrs to user space are numbered 0x033n/0x033n */</font>
+<font color="#444444">/* 0x330 is reserved - used to be HDIO_GETGEO_BIG */</font>
+<font color="#444444">/* 0x331 is reserved - used to be HDIO_GETGEO_BIG_RAW */</font>
+<font color="#444444">/* 0x338 is reserved - used to be HDIO_SET_IDE_SCSI */</font>
+<font color="#444444">/* 0x339 is reserved - used to be HDIO_SET_SCSI_IDE */</font>
+
+<font color="#0000FF"><strong>#define __NEW_HD_DRIVE_ID</strong></font>
+
+<font color="#444444">/*
+ * Structure returned by HDIO_GET_IDENTITY, as per ANSI NCITS ATA6 rev.1b spec.
+ *
+ * If you change something here, please remember to update fix_driveid() in
+ * ide/probe.c.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">hd_driveid</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">config</font><font color="#4444FF">;</font>                <font color="#444444">/* lots of obsolete bit flags */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cyls</font><font color="#4444FF">;</font>          <font color="#444444">/* Obsolete, &quot;physical&quot; cyls */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">reserved2</font><font color="#4444FF">;</font>     <font color="#444444">/* reserved (word 2) */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">heads</font><font color="#4444FF">;</font>         <font color="#444444">/* Obsolete, &quot;physical&quot; heads */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">track_bytes</font><font color="#4444FF">;</font>   <font color="#444444">/* unformatted bytes per track */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sector_bytes</font><font color="#4444FF">;</font>  <font color="#444444">/* unformatted bytes per sector */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sectors</font><font color="#4444FF">;</font>       <font color="#444444">/* Obsolete, &quot;physical&quot; sectors per track */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">vendor0</font><font color="#4444FF">;</font>       <font color="#444444">/* vendor unique */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">vendor1</font><font color="#4444FF">;</font>       <font color="#444444">/* vendor unique */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">vendor2</font><font color="#4444FF">;</font>       <font color="#444444">/* Retired vendor unique */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">serial_no</font><font color="#4444FF">[</font><font color="#FF0000">20</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* 0 = not_specified */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">buf_type</font><font color="#4444FF">;</font>      <font color="#444444">/* Retired */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">buf_size</font><font color="#4444FF">;</font>      <font color="#444444">/* Retired, 512 byte increments
+                                         * 0 = not_specified
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">ecc_bytes</font><font color="#4444FF">;</font>     <font color="#444444">/* for r/w long cmds; 0 = not_specified */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">fw_rev</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* 0 = not_specified */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">model</font><font color="#4444FF">[</font><font color="#FF0000">40</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* 0 = not_specified */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">max_multsect</font><font color="#4444FF">;</font>  <font color="#444444">/* 0=not_implemented */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vendor3</font><font color="#4444FF">;</font>       <font color="#444444">/* vendor unique */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">dword_io</font><font color="#4444FF">;</font>      <font color="#444444">/* 0=not_implemented; 1=implemented */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vendor4</font><font color="#4444FF">;</font>       <font color="#444444">/* vendor unique */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">capability</font><font color="#4444FF">;</font>    <font color="#444444">/* (upper byte of word 49)
+                                         *  3:  IORDYsup
+                                         *  2:  IORDYsw
+                                         *  1:  LBA
+                                         *  0:  DMA
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">reserved50</font><font color="#4444FF">;</font>    <font color="#444444">/* reserved (word 50) */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vendor5</font><font color="#4444FF">;</font>       <font color="#444444">/* Obsolete, vendor unique */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tPIO</font><font color="#4444FF">;</font>          <font color="#444444">/* Obsolete, 0=slow, 1=medium, 2=fast */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">vendor6</font><font color="#4444FF">;</font>       <font color="#444444">/* Obsolete, vendor unique */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">tDMA</font><font color="#4444FF">;</font>          <font color="#444444">/* Obsolete, 0=slow, 1=medium, 2=fast */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">field_valid</font><font color="#4444FF">;</font>   <font color="#444444">/* (word 53)
+                                         *  2:  ultra_ok        word  88
+                                         *  1:  eide_ok         words 64-70
+                                         *  0:  cur_ok          words 54-58
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cur_cyls</font><font color="#4444FF">;</font>      <font color="#444444">/* Obsolete, logical cylinders */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cur_heads</font><font color="#4444FF">;</font>     <font color="#444444">/* Obsolete, l heads */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cur_sectors</font><font color="#4444FF">;</font>   <font color="#444444">/* Obsolete, l sectors per track */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cur_capacity0</font><font color="#4444FF">;</font> <font color="#444444">/* Obsolete, l total sectors on drive */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cur_capacity1</font><font color="#4444FF">;</font> <font color="#444444">/* Obsolete, (2 words, misaligned int)     */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">multsect</font><font color="#4444FF">;</font>      <font color="#444444">/* current multiple sector count */</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">multsect_valid</font><font color="#4444FF">;</font>        <font color="#444444">/* when (bit0==1) multsect is ok */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">lba_capacity</font><font color="#4444FF">;</font>  <font color="#444444">/* Obsolete, total number of sectors */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">dma_1word</font><font color="#4444FF">;</font>     <font color="#444444">/* Obsolete, single-word dma info */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">dma_mword</font><font color="#4444FF">;</font>     <font color="#444444">/* multiple-word dma info */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">eide_pio_modes</font><font color="#4444FF">;</font> <font color="#444444">/* bits 0:mode3 1:mode4 */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">eide_dma_min</font><font color="#4444FF">;</font>        <font color="#444444">/* min mword dma cycle time (ns) */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">eide_dma_time</font><font color="#4444FF">;</font>       <font color="#444444">/* recommended mword dma cycle time (ns) */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">eide_pio</font><font color="#4444FF">;</font>       <font color="#444444">/* min cycle time (ns), no IORDY  */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">eide_pio_iordy</font><font color="#4444FF">;</font> <font color="#444444">/* min cycle time (ns), with IORDY */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words69_70</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* reserved words 69-70
+                                         * future command overlap and queuing
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words71_74</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>    <font color="#444444">/* reserved words 71-74
+                                         * for IDENTIFY PACKET DEVICE command
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">queue_depth</font><font color="#4444FF">;</font> <font color="#444444">/* (word 75)
+                                         * 15:5 reserved
+                                         *  4:0 Maximum queue depth -1
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">words76_79</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>  <font color="#444444">/* reserved words 76-79 */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">major_rev_num</font><font color="#4444FF">;</font>       <font color="#444444">/* (word 80) */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">minor_rev_num</font><font color="#4444FF">;</font>       <font color="#444444">/* (word 81) */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">command_set_1</font><font color="#4444FF">;</font>       <font color="#444444">/* (word 82) supported
+                                         * 15:  Obsolete
+                                         * 14:  NOP command
+                                         * 13:  READ_BUFFER
+                                         * 12:  WRITE_BUFFER
+                                         * 11:  Obsolete
+                                         * 10:  Host Protected Area
+                                         *  9:  DEVICE Reset
+                                         *  8:  SERVICE Interrupt
+                                         *  7:  Release Interrupt
+                                         *  6:  look-ahead
+                                         *  5:  write cache
+                                         *  4:  PACKET Command
+                                         *  3:  Power Management Feature Set
+                                         *  2:  Removable Feature Set
+                                         *  1:  Security Feature Set
+                                         *  0:  SMART Feature Set
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">command_set_2</font><font color="#4444FF">;</font>       <font color="#444444">/* (word 83)
+                                         * 15:  Shall be ZERO
+                                         * 14:  Shall be ONE
+                                         * 13:  FLUSH CACHE EXT
+                                         * 12:  FLUSH CACHE
+                                         * 11:  Device Configuration Overlay
+                                         * 10:  48-bit Address Feature Set
+                                         *  9:  Automatic Acoustic Management
+                                         *  8:  SET MAX security
+                                         *  7:  reserved 1407DT PARTIES
+                                         *  6:  SetF sub-command Power-Up
+                                         *  5:  Power-Up in Standby Feature Set
+                                         *  4:  Removable Media Notification
+                                         *  3:  APM Feature Set
+                                         *  2:  CFA Feature Set
+                                         *  1:  READ/WRITE DMA QUEUED
+                                         *  0:  Download MicroCode
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">cfsse</font><font color="#4444FF">;</font>               <font color="#444444">/* (word 84)
+                                         * cmd set-feature supported extensions
+                                         * 15:  Shall be ZERO
+                                         * 14:  Shall be ONE
+                                         * 13:6 reserved
+                                         *  5:  General Purpose Logging
+                                         *  4:  Streaming Feature Set
+                                         *  3:  Media Card Pass Through
+                                         *  2:  Media Serial Number Valid
+                                         *  1:  SMART selt-test supported
+                                         *  0:  SMART error logging
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">cfs_enable_1</font><font color="#4444FF">;</font>        <font color="#444444">/* (word 85)
+                                         * command set-feature enabled
+                                         * 15:  Obsolete
+                                         * 14:  NOP command
+                                         * 13:  READ_BUFFER
+                                         * 12:  WRITE_BUFFER
+                                         * 11:  Obsolete
+                                         * 10:  Host Protected Area
+                                         *  9:  DEVICE Reset
+                                         *  8:  SERVICE Interrupt
+                                         *  7:  Release Interrupt
+                                         *  6:  look-ahead
+                                         *  5:  write cache
+                                         *  4:  PACKET Command
+                                         *  3:  Power Management Feature Set
+                                         *  2:  Removable Feature Set
+                                         *  1:  Security Feature Set
+                                         *  0:  SMART Feature Set
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">cfs_enable_2</font><font color="#4444FF">;</font>        <font color="#444444">/* (word 86)
+                                         * command set-feature enabled
+                                         * 15:  Shall be ZERO
+                                         * 14:  Shall be ONE
+                                         * 13:  FLUSH CACHE EXT
+                                         * 12:  FLUSH CACHE
+                                         * 11:  Device Configuration Overlay
+                                         * 10:  48-bit Address Feature Set
+                                         *  9:  Automatic Acoustic Management
+                                         *  8:  SET MAX security
+                                         *  7:  reserved 1407DT PARTIES
+                                         *  6:  SetF sub-command Power-Up
+                                         *  5:  Power-Up in Standby Feature Set
+                                         *  4:  Removable Media Notification
+                                         *  3:  APM Feature Set
+                                         *  2:  CFA Feature Set
+                                         *  1:  READ/WRITE DMA QUEUED
+                                         *  0:  Download MicroCode
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">csf_default</font><font color="#4444FF">;</font> <font color="#444444">/* (word 87)
+                                         * command set-feature default
+                                         * 15:  Shall be ZERO
+                                         * 14:  Shall be ONE
+                                         * 13:6 reserved
+                                         *  5:  General Purpose Logging enabled
+                                         *  4:  Valid CONFIGURE STREAM executed
+                                         *  3:  Media Card Pass Through enabled
+                                         *  2:  Media Serial Number Valid
+                                         *  1:  SMART selt-test supported
+                                         *  0:  SMART error logging
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">dma_ultra</font><font color="#4444FF">;</font>   <font color="#444444">/* (word 88) */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">trseuc</font><font color="#4444FF">;</font>                <font color="#444444">/* time required for security erase */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">trsEuc</font><font color="#4444FF">;</font>                <font color="#444444">/* time required for enhanced erase */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">CurAPMvalues</font><font color="#4444FF">;</font>  <font color="#444444">/* current APM values */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">mprc</font><font color="#4444FF">;</font>          <font color="#444444">/* master password revision code */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">hw_config</font><font color="#4444FF">;</font>     <font color="#444444">/* hardware config (word 93)
+                                         * 15:  Shall be ZERO
+                                         * 14:  Shall be ONE
+                                         * 13:
+                                         * 12:
+                                         * 11:
+                                         * 10:
+                                         *  9:
+                                         *  8:
+                                         *  7:
+                                         *  6:
+                                         *  5:
+                                         *  4:
+                                         *  3:
+                                         *  2:
+                                         *  1:
+                                         *  0:  Shall be ONE
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">acoustic</font><font color="#4444FF">;</font>      <font color="#444444">/* (word 94)
+                                         * 15:8 Vendor's recommended value
+                                         *  7:0 current value
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">msrqs</font><font color="#4444FF">;</font>         <font color="#444444">/* min stream request size */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sxfert</font><font color="#4444FF">;</font>                <font color="#444444">/* stream transfer time */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">sal</font><font color="#4444FF">;</font>           <font color="#444444">/* stream access latency */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">spg</font><font color="#4444FF">;</font>           <font color="#444444">/* stream performance granularity */</font>
+        <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <font color="#2040A0">lba_capacity_2</font><font color="#4444FF">;</font><font color="#444444">/* 48-bit total number of sectors */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words104_125</font><font color="#4444FF">[</font><font color="#FF0000">22</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* reserved words 104-125 */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">last_lun</font><font color="#4444FF">;</font>      <font color="#444444">/* (word 126) */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">word127</font><font color="#4444FF">;</font>       <font color="#444444">/* (word 127) Feature Set
+                                         * Removable Media Notification
+                                         * 15:2 reserved
+                                         *  1:0 00 = not supported
+                                         *      01 = supported
+                                         *      10 = reserved
+                                         *      11 = reserved
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">dlf</font><font color="#4444FF">;</font>           <font color="#444444">/* (word 128)
+                                         * device lock function
+                                         * 15:9 reserved
+                                         *  8   security level 1:max 0:high
+                                         *  7:6 reserved
+                                         *  5   enhanced erase
+                                         *  4   expire
+                                         *  3   frozen
+                                         *  2   locked
+                                         *  1   en/disabled
+                                         *  0   capability
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>  <font color="#2040A0">csfo</font><font color="#4444FF">;</font>                <font color="#444444">/*  (word 129)
+                                         * current set features options
+                                         * 15:4 reserved
+                                         *  3:  auto reassign
+                                         *  2:  reverting
+                                         *  1:  read-look-ahead
+                                         *  0:  write cache
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words130_155</font><font color="#4444FF">[</font><font color="#FF0000">26</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* reserved vendor words 130-155 */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">word156</font><font color="#4444FF">;</font>       <font color="#444444">/* reserved vendor word 156 */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words157_159</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* reserved vendor words 157-159 */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">cfa_power</font><font color="#4444FF">;</font>     <font color="#444444">/* (word 160) CFA Power Mode
+                                         * 15 word 160 supported
+                                         * 14 reserved
+                                         * 13
+                                         * 12
+                                         * 11:0
+                                         */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words161_175</font><font color="#4444FF">[</font><font color="#FF0000">15</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* Reserved for CFA */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words176_205</font><font color="#4444FF">[</font><font color="#FF0000">30</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* Current Media Serial Number */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">words206_254</font><font color="#4444FF">[</font><font color="#FF0000">49</font><font color="#4444FF">]</font><font color="#4444FF">;</font><font color="#444444">/* reserved words 206-254 */</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">integrity_word</font><font color="#4444FF">;</font>        <font color="#444444">/* (word 255)
+                                         * 15:8 Checksum
+                                         *  7:0 Signature
+                                         */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * IDE &quot;nice&quot; flags. These are used on a per drive basis to determine
+ * when to be nice and give more bandwidth to the other devices which
+ * share the same IDE bus.
+ */</font>
+<font color="#0000FF"><strong>#define IDE_NICE_DSC_OVERLAP       (0)<font color="#444444">       /* per the DSC overlap protocol */</font></strong></font>
+<font color="#0000FF"><strong>#define IDE_NICE_ATAPI_OVERLAP     (1)<font color="#444444">       /* not supported yet */</font></strong></font>
+<font color="#0000FF"><strong>#define IDE_NICE_1         (3)<font color="#444444">       /* when probably won't affect us much */</font></strong></font>
+<font color="#0000FF"><strong>#define IDE_NICE_0         (2)<font color="#444444">       /* when sure that it won't affect us */</font></strong></font>
+<font color="#0000FF"><strong>#define IDE_NICE_2         (4)<font color="#444444">       /* when we know it's on our expense */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* _LINUX_HDREG_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

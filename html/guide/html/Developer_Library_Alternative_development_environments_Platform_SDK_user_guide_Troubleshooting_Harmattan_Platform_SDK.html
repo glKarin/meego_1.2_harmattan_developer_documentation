@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Troubleshooting Harmattan Platform SDK</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 13]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Troubleshooting Harmattan Platform SDK</h1>
+<div id="bodyContent">
+<p><br /></p>
+<a id="I_am_unable_to_install_MeeGo_1.2_Harmattan_Platform_SDK_using_the_installer."></a>
+<h2><span class="mw-headline">I am unable to install MeeGo 1.2 Harmattan Platform SDK using the installer.</span></h2>
+<p>You can alternatively install Harmattan Platform SDK <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK_Installing_Harmattan_Platform_SDK_manually.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK/Installing Harmattan Platform SDK manually">manually</a> without using installer scripts. Here are also instructions for the <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK_Installing_Harmattan_Platform_SDK_on_a_non-Debian_system.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK/Installing Harmattan Platform SDK on a non-Debian system">non-Debian</a> installation of Harmattan Platform SDK.</p>
+<a id="Scratchbox_does_not_start_after_a_reboot_on_my_host."></a>
+<h2><span class="mw-headline">Scratchbox does not start after a reboot on my host.</span></h2>
+<p>Most likely, you are using a non-Debian based Linux distribution (where Scratchbox has been installed using tarballs). In that case, rebooting your host clears away all the mounts and <code>binfmt_misc</code> registrations that Scratchbox requires to work.</p>
+<p>To get your Scratchbox working again after reboot, enter the following command as root:</p>
+<pre>
+ $ sudo /scratchbox/sbin/sbox_ctl start
+</pre>
+<a id="I_get_.22cannot_connect_to_X_server.22_when_I_try_to_run_any_application_inside_Scratchbox."></a>
+<h2><span class="mw-headline">I get "cannot connect to X server" when I try to run any application inside Scratchbox.</span></h2>
+<p>You need to check the following:</p>
+<ul>
+<li>Xephyr is running outside Scratchbox.</li>
+<li>The DISPLAY variable set inside Scratchbox matches the display variable used to launch Xephyr.</li>
+</ul>
+<ol>
+<li>To check the value of the display variable inside Scratchbox, enter the following command:
+<dl>
+<dd>
+<pre>
+ echo $DISPLAY 
+</pre></dd>
+</dl>
+</li>
+<li>To set a new display value, enter the following command:
+<dl>
+<dd>
+<pre>
+ export DISPLAY=:2 
+</pre></dd>
+</dl>
+</li>
+</ol>
+<a id="I_get_.22error:_Autoconf_version_2.62_or_higher_is_required.22_when_I_compile_my_application."></a>
+<h2><span class="mw-headline">I get "error: Autoconf version 2.62 or higher is required" when I compile my application.</span></h2>
+<p>Inside Scratchbox, if you call <code>autoconf</code>, <code>automake</code>, or any other autotool, it runs the older versions of internal autotools used by Scratchbox (/scratchbox/tools/bin/).</p>
+<p>To explicitly call the newer versions of autotools from the Scratchbox targets:</p>
+<ol>
+<li>Open your <code>debian/rules</code> file.</li>
+<li>Add the following lines to the beginning of the file:</li>
+</ol>
+<pre>
+export SBOX_REDIRECT_IGNORE=/usr/bin/automake:/usr/bin/autoreconf:/usr/bin/aclocal:/usr/bin/autoconf:/usr/bin/autom4te:/usr/bin/m4
+export AUTOMAKE=/usr/bin/automake
+export ACLOCAL=/usr/bin/aclocal
+export AUTOCONF=/usr/bin/autoconf
+</pre>
+<a id="I_get_.22mmap:_Operation_not_permitted.22_on_the_ARMEL_target_when_I_try_to_run_any_application."></a>
+<h2><span class="mw-headline">I get "mmap: Operation not permitted" on the ARMEL target when I try to run any application.</span></h2>
+<p>This error is seen on newer kernels that prevent the user from accessing <code>/proc</code> files. Thus, QEMU cannot read the <code>mmap_min_addr</code> value.</p>
+<p>As a workaround, explicitly set the <code>mmap_min_addr</code> value for the SDK installer script.</p>
+<ol>
+<li>To do this manually, enter the following command outside Scratchbox:
+<dl>
+<dd>
+<pre>
+ echo 4096 &gt; /proc/sys/vm/mmap_min_addr 
+</pre></dd>
+</dl>
+</li>
+<li>To retain the change after reboots:
+<dl>
+<dd>a. Add the following line to <code>/etc/sysctl.conf</code>:</dd>
+<dd>
+<pre>
+ vm.mmap_min_addr = 4096 
+</pre></dd>
+<dd>b. To apply the changes, enter the following command with root permission:</dd>
+<dd>
+<pre>
+ $ sudo sysctl -p 
+</pre></dd>
+</dl>
+</li>
+</ol>
+<a id="I_get_.22Hangup_tset:_unknown_terminal_type.22_when_I_change_the_target_in_Scratchbox."></a>
+<h2><span class="mw-headline">I get "Hangup tset: unknown terminal type" when I change the target in Scratchbox.</span></h2>
+<p>The following error is displayed on Debian Squeeze:</p>
+<pre>
+Hangup
+tset: unknown terminal type xterm
+Terminal type?
+</pre>
+<p>To solve the problem, press Ctrl + D.</p>
+<p>Shell is restarted:</p>
+<pre>
+Shell restarting...
+[sbox-HARMATTAN_X86: ~] &gt;
+</pre>
+<p>The target is changed and you are in command prompt.</p>
+<a id="Virtual_keyboard_does_not_pop_up_inside_Scratchbox"></a>
+<h2><span class="mw-headline">Virtual keyboard does not pop up inside Scratchbox</span></h2>
+<p>The virtual keyboard behaves inconsistently with mcompositor. To use it for testing purposes, start Matchbox window manager and X composite manager outside Scratchbox on the same display as Xephyr.</p>
+<a id="I_get_.22Environment_variable_DISPLAY_is_not_set.21.22_when_I_start_GUI_installer."></a>
+<h2><span class="mw-headline">I get "Environment variable DISPLAY is not set!" when I start GUI installer.</span></h2>
+<p>The problem occurs when you start GUI installer with the following command:</p>
+<pre>
+sudo ./harmattan-sdk-setup.py admininstall
+</pre>
+<p>GUI installer is not started, and the following error appears:</p>
+<pre>
+Environment variable DISPLAY is not set!
+Failed to start-up Qt GUI, for details see /tmp/harmattan-sdk-setup.log
+Fall back to command line interface? ([y]/n)
+</pre>
+<p>To solve the problem, type "n" and start the GUI installer. Enter the following command:</p>
+<pre>
+sudo env DISPLAY=$DISPLAY ./harmattan-sdk-setup.py admininstall
+</pre>
+<a id="I_get_.22Could_not_connect_to_the_D-Bus_session_bus.22_when_I_start_an_application_or_process."></a>
+<h2><span class="mw-headline">I get "Could not connect to the D-Bus session bus" when I start an application or process.</span></h2>
+<p>This probably happens because the application does not know the session bus address.</p>
+<p>To solve the problem:</p>
+<ol>
+<li>Enter the following command inside Scratchbox or simply run your application with <code>meego-run</code>.
+<dl>
+<dd>
+<pre>
+ [sbox-HARMATTAN_X86: ~] &gt; eval `dbus-launch --auto-syntax`
+</pre></dd>
+</dl>
+</li>
+<li>Try again to start the application or process.</li>
+</ol>
+<a id="Xephyr_crashes_on_running_.22meego-sb-session_stop.22."></a>
+<h2><span class="mw-headline">Xephyr crashes on running "meego-sb-session stop".</span></h2>
+<p>To launch Xephyr without the <tt>-host-cursor</tt> option, enter the following command:</p>
+<pre>
+Xephyr&nbsp;:2 -screen 480x854x16 -dpi 96 -ac +extension Composite &amp;
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

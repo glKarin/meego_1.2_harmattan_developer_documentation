@@ -1,0 +1,219 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>epoll.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 2002-2006, 2007, 2008, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_EPOLL_H</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_EPOLL_H    1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdint.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get __sigset_t.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/sigset.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __sigset_t_defined</strong></font>
+<font color="#0000FF"><strong># define __sigset_t_defined</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__sigset_t</font> <font color="#2040A0">sigset_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Flags to be passed to epoll_create1.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">EPOLL_CLOEXEC</font> <font color="#4444FF">=</font> <font color="#FF0000">02000000</font>,
+<font color="#0000FF"><strong>#define EPOLL_CLOEXEC EPOLL_CLOEXEC</strong></font>
+    <font color="#2040A0">EPOLL_NONBLOCK</font> <font color="#4444FF">=</font> <font color="#FF0000">04000</font>
+<font color="#0000FF"><strong>#define EPOLL_NONBLOCK EPOLL_NONBLOCK</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<strong>enum</strong> <font color="#2040A0">EPOLL_EVENTS</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">EPOLLIN</font> <font color="#4444FF">=</font> <font color="#FF0000">0x001</font>,
+<font color="#0000FF"><strong>#define EPOLLIN EPOLLIN</strong></font>
+    <font color="#2040A0">EPOLLPRI</font> <font color="#4444FF">=</font> <font color="#FF0000">0x002</font>,
+<font color="#0000FF"><strong>#define EPOLLPRI EPOLLPRI</strong></font>
+    <font color="#2040A0">EPOLLOUT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x004</font>,
+<font color="#0000FF"><strong>#define EPOLLOUT EPOLLOUT</strong></font>
+    <font color="#2040A0">EPOLLRDNORM</font> <font color="#4444FF">=</font> <font color="#FF0000">0x040</font>,
+<font color="#0000FF"><strong>#define EPOLLRDNORM EPOLLRDNORM</strong></font>
+    <font color="#2040A0">EPOLLRDBAND</font> <font color="#4444FF">=</font> <font color="#FF0000">0x080</font>,
+<font color="#0000FF"><strong>#define EPOLLRDBAND EPOLLRDBAND</strong></font>
+    <font color="#2040A0">EPOLLWRNORM</font> <font color="#4444FF">=</font> <font color="#FF0000">0x100</font>,
+<font color="#0000FF"><strong>#define EPOLLWRNORM EPOLLWRNORM</strong></font>
+    <font color="#2040A0">EPOLLWRBAND</font> <font color="#4444FF">=</font> <font color="#FF0000">0x200</font>,
+<font color="#0000FF"><strong>#define EPOLLWRBAND EPOLLWRBAND</strong></font>
+    <font color="#2040A0">EPOLLMSG</font> <font color="#4444FF">=</font> <font color="#FF0000">0x400</font>,
+<font color="#0000FF"><strong>#define EPOLLMSG EPOLLMSG</strong></font>
+    <font color="#2040A0">EPOLLERR</font> <font color="#4444FF">=</font> <font color="#FF0000">0x008</font>,
+<font color="#0000FF"><strong>#define EPOLLERR EPOLLERR</strong></font>
+    <font color="#2040A0">EPOLLHUP</font> <font color="#4444FF">=</font> <font color="#FF0000">0x010</font>,
+<font color="#0000FF"><strong>#define EPOLLHUP EPOLLHUP</strong></font>
+    <font color="#2040A0">EPOLLRDHUP</font> <font color="#4444FF">=</font> <font color="#FF0000">0x2000</font>,
+<font color="#0000FF"><strong>#define EPOLLRDHUP EPOLLRDHUP</strong></font>
+    <font color="#2040A0">EPOLLONESHOT</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#FF0000">1</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">30</font><font color="#4444FF">)</font>,
+<font color="#0000FF"><strong>#define EPOLLONESHOT EPOLLONESHOT</strong></font>
+    <font color="#2040A0">EPOLLET</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#FF0000">1</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#FF0000">31</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define EPOLLET EPOLLET</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Valid opcodes ( &quot;op&quot; parameter ) to issue to epoll_ctl().  */</font>
+<font color="#0000FF"><strong>#define EPOLL_CTL_ADD 1<font color="#444444">      /* Add a file descriptor to the interface.  */</font></strong></font>
+<font color="#0000FF"><strong>#define EPOLL_CTL_DEL 2<font color="#444444">      /* Remove a file descriptor from the interface.  */</font></strong></font>
+<font color="#0000FF"><strong>#define EPOLL_CTL_MOD 3<font color="#444444">      /* Change file descriptor epoll_event structure.  */</font></strong></font>
+
+
+<strong>typedef</strong> <strong>union</strong> <font color="#2040A0">epoll_data</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">ptr</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">fd</font><font color="#4444FF">;</font>
+  <font color="#2040A0">uint32_t</font> <font color="#2040A0">u32</font><font color="#4444FF">;</font>
+  <font color="#2040A0">uint64_t</font> <font color="#2040A0">u64</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">epoll_data_t</font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">epoll_event</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">uint32_t</font> <font color="#2040A0">events</font><font color="#4444FF">;</font>        <font color="#444444">/* Epoll events */</font>
+  <font color="#2040A0">epoll_data_t</font> <font color="#2040A0">data</font><font color="#4444FF">;</font>      <font color="#444444">/* User data variable */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Creates an epoll instance.  Returns an fd for the new instance.
+   The &quot;size&quot; parameter is a hint specifying the number of file
+   descriptors to be associated with the new instance.  The fd
+   returned by epoll_create() should be closed with close().  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">epoll_create</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__size</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Same as epoll_create but with an FLAGS parameter.  The unused SIZE
+   parameter has been dropped.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">epoll_create1</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Manipulate an epoll instance &quot;epfd&quot;. Returns 0 in case of success,
+   -1 in case of error ( the &quot;errno&quot; variable will contain the
+   specific error code ) The &quot;op&quot; parameter is one of the EPOLL_CTL_*
+   constants defined above. The &quot;fd&quot; parameter is the target of the
+   operation. The &quot;event&quot; parameter describes which events the caller
+   is interested in and any associated user data.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">epoll_ctl</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__epfd</font>, <strong>int</strong> <font color="#2040A0">__op</font>, <strong>int</strong> <font color="#2040A0">__fd</font>,
+                      <strong>struct</strong> <font color="#2040A0">epoll_event</font> <font color="#4444FF">*</font><font color="#2040A0">__event</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Wait for events on an epoll instance &quot;epfd&quot;. Returns the number of
+   triggered events returned in &quot;events&quot; buffer. Or -1 in case of
+   error with the &quot;errno&quot; variable set to the specific error code. The
+   &quot;events&quot; parameter is a buffer that will contain triggered
+   events. The &quot;maxevents&quot; is the maximum number of events to be
+   returned ( usually size of &quot;events&quot; ). The &quot;timeout&quot; parameter
+   specifies the maximum wait time in milliseconds (-1 == infinite).
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">epoll_wait</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__epfd</font>, <strong>struct</strong> <font color="#2040A0">epoll_event</font> <font color="#4444FF">*</font><font color="#2040A0">__events</font>,
+                       <strong>int</strong> <font color="#2040A0">__maxevents</font>, <strong>int</strong> <font color="#2040A0">__timeout</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Same as epoll_wait, but the thread's signal mask is temporarily
+   and atomically replaced with the one provided as parameter.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">epoll_pwait</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__epfd</font>, <strong>struct</strong> <font color="#2040A0">epoll_event</font> <font color="#4444FF">*</font><font color="#2040A0">__events</font>,
+                        <strong>int</strong> <font color="#2040A0">__maxevents</font>, <strong>int</strong> <font color="#2040A0">__timeout</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">__sigset_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ss</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/epoll.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

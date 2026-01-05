@@ -1,0 +1,229 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>limits.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991, 1992, 1996, 1997, 1998, 1999, 2000, 2005
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.10/5.2.4.2.1 Sizes of integer types &lt;limits.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _LIBC_LIMITS_H_</strong></font>
+<font color="#0000FF"><strong>#define _LIBC_LIMITS_H_    1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* Maximum length of any multibyte character in any locale.
+   We define this value here since the gcc header does not define
+   the correct value.  */</font>
+<font color="#0000FF"><strong>#define MB_LEN_MAX 16</strong></font>
+
+
+<font color="#444444">/* If we are not using GNU CC we have to define all the symbols ourself.
+   Otherwise use gcc's definitions (see below).  */</font>
+<font color="#0000FF"><strong>#if !defined __GNUC__ || __GNUC__ &lt; 2</strong></font>
+
+<font color="#444444">/* We only protect from multiple inclusion here, because all the other
+   #include's protect themselves, and in GCC 2 we may #include_next through
+   multiple copies of this file before we get to GCC's.  */</font>
+<font color="#0000FF"><strong># ifndef _LIMITS_H</strong></font>
+<font color="#0000FF"><strong>#  define _LIMITS_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/wordsize.h&gt;</font></strong></font>
+
+<font color="#444444">/* We don't have #include_next.
+   Define ANSI &lt;limits.h&gt; for standard 32-bit words.  */</font>
+
+<font color="#444444">/* These assume 8-bit `char's, 16-bit `short int's,
+   and 32-bit `int's and `long int's.  */</font>
+
+<font color="#444444">/* Number of bits in a `char'.    */</font>
+<font color="#0000FF"><strong>#  define CHAR_BIT 8</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `signed char' can hold.  */</font>
+<font color="#0000FF"><strong>#  define SCHAR_MIN        (-128)</strong></font>
+<font color="#0000FF"><strong>#  define SCHAR_MAX        127</strong></font>
+
+<font color="#444444">/* Maximum value an `unsigned char' can hold.  (Minimum is 0.)  */</font>
+<font color="#0000FF"><strong>#  define UCHAR_MAX        255</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `char' can hold.  */</font>
+<font color="#0000FF"><strong>#  ifdef __CHAR_UNSIGNED__</strong></font>
+<font color="#0000FF"><strong>#   define CHAR_MIN        0</strong></font>
+<font color="#0000FF"><strong>#   define CHAR_MAX        UCHAR_MAX</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define CHAR_MIN        SCHAR_MIN</strong></font>
+<font color="#0000FF"><strong>#   define CHAR_MAX        SCHAR_MAX</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `signed short int' can hold.  */</font>
+<font color="#0000FF"><strong>#  define SHRT_MIN (-32768)</strong></font>
+<font color="#0000FF"><strong>#  define SHRT_MAX 32767</strong></font>
+
+<font color="#444444">/* Maximum value an `unsigned short int' can hold.  (Minimum is 0.)  */</font>
+<font color="#0000FF"><strong>#  define USHRT_MAX        65535</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `signed int' can hold.  */</font>
+<font color="#0000FF"><strong>#  define INT_MIN  (-INT_MAX - 1)</strong></font>
+<font color="#0000FF"><strong>#  define INT_MAX  2147483647</strong></font>
+
+<font color="#444444">/* Maximum value an `unsigned int' can hold.  (Minimum is 0.)  */</font>
+<font color="#0000FF"><strong>#  define UINT_MAX 4294967295U</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `signed long int' can hold.  */</font>
+<font color="#0000FF"><strong>#  if __WORDSIZE == 64</strong></font>
+<font color="#0000FF"><strong>#   define LONG_MAX        9223372036854775807L</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define LONG_MAX        2147483647L</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong>#  define LONG_MIN (-LONG_MAX - 1L)</strong></font>
+
+<font color="#444444">/* Maximum value an `unsigned long int' can hold.  (Minimum is 0.)  */</font>
+<font color="#0000FF"><strong>#  if __WORDSIZE == 64</strong></font>
+<font color="#0000FF"><strong>#   define ULONG_MAX       18446744073709551615UL</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define ULONG_MAX       4294967295UL</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong>#  ifdef __USE_ISOC99</strong></font>
+
+<font color="#444444">/* Minimum and maximum values a `signed long long int' can hold.  */</font>
+<font color="#0000FF"><strong>#   define LLONG_MAX       9223372036854775807LL</strong></font>
+<font color="#0000FF"><strong>#   define LLONG_MIN       (-LLONG_MAX - 1LL)</strong></font>
+
+<font color="#444444">/* Maximum value an `unsigned long long int' can hold.  (Minimum is 0.)  */</font>
+<font color="#0000FF"><strong>#   define ULLONG_MAX      18446744073709551615ULL</strong></font>
+
+<font color="#0000FF"><strong>#  endif<font color="#444444"> /* ISO C99 */</font></strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444">      /* limits.h  */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* GCC 2.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* !_LIBC_LIMITS_H_ */</font></strong></font>
+
+ <font color="#444444">/* Get the compiler's limits.h, which defines almost all the ISO constants.
+
+    We put this #include_next outside the double inclusion check because
+    it should be possible to include this file more than once and still get
+    the definitions from gcc's header.  */</font>
+<font color="#0000FF"><strong>#if defined __GNUC__ &amp;&amp; !defined _GCC_LIMITS_H_</strong></font>
+<font color="#444444">/* `_GCC_LIMITS_H_' is what GCC's file defines.  */</font>
+<font color="#0000FF"><strong># include_next <font color="#008000">&lt;limits.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The &lt;limits.h&gt; files in some gcc versions don't define LLONG_MIN,
+   LLONG_MAX, and ULLONG_MAX.  Instead only the values gcc defined for
+   ages are available.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 &amp;&amp; defined __GNUC__</strong></font>
+<font color="#0000FF"><strong># ifndef LLONG_MIN</strong></font>
+<font color="#0000FF"><strong>#  define LLONG_MIN        (-LLONG_MAX-1)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifndef LLONG_MAX</strong></font>
+<font color="#0000FF"><strong>#  define LLONG_MAX        __LONG_LONG_MAX__</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifndef ULLONG_MAX</strong></font>
+<font color="#0000FF"><strong>#  define ULLONG_MAX       (LLONG_MAX * 2ULL + 1)</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX</strong></font>
+<font color="#444444">/* POSIX adds things to &lt;limits.h&gt;.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/posix1_lim.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_POSIX2</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/posix2_lim.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/xopen_lim.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>

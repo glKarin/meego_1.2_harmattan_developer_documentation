@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using Valgrind</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 2, 6]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using Valgrind</h1>
+<div id="bodyContent">
+<p>The Valgrind tools suite works by simulating the target process CPU and proxying system calls.</p>
+<p>Because Valgrind works by simulating the CPU instructions and instrumenting the binaries on the fly, it provides complete control over the program execution.</p>
+<p><b>Note:</b> Valgrind makes program execution 10-300 times slower than normal, depending on the used Valgrind tool (Massif is the fastest, Callgrind the slowest) and can take a huge amount of memory.</p>
+<p>The following Valgrind tools have been tested on the Harmattan device:</p>
+<ul>
+<li>Cachegrind: cache profiler</li>
+<li>Callgrind: extension of Cachegrind that provides additional information on call graphs</li>
+<li>Massif: heap profiler</li>
+<li>Memcheck: a memory error detector</li>
+</ul>
+<p>In addition, the following tools are also available, but have not been tested on the Harmattan device (so their functionality cannot be guaranteed):</p>
+<ul>
+<li>DHAT</li>
+<li>DRD</li>
+<li>Helgrind</li>
+</ul>
+<p><b>Note</b>: You can also use Valgrind tools from Qt Creator. You must download and install them separately before you can use them for code analysis. For more information, see <a href="http://doc.qt.nokia.com/qtcreator/creator-analyze-mode.html" class="external text" title="http://doc.qt.nokia.com/qtcreator/creator-analyze-mode.html" rel="nofollow" target="_blank">Analyzing Code</a> in Qt documentation online.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: valgrind</p>
+<p><b>binary</b>: valgrind</p>
+<a id="Installing_Valgrind_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing Valgrind on the Harmattan device</span></h2>
+<p>Install Valgrind through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Networking</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Installing_debug_symbols"></a>
+<h3><span class="mw-headline">Installing debug symbols</span></h3>
+<p>In order to view any useful profiling information at functions level, you have to install debugging symbols. Debug symbols normally come with debugging (-dbg) packages. The easiest way to install all dbg packages required for a given binary is to use <code>debug-dep-install</code> script which comes with the maemo-debug-scripts package. Install maemo-debug-scripts with the developer mode applet. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_maemo-debug-scripts.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/maemo-debug-scripts">maemo-debug-scripts</a>.</p>
+<a id="Using_the_tools"></a>
+<h2><span class="mw-headline">Using the tools</span></h2>
+<p><b>Note</b>: For a comprehensive list of the available commands, see the manual reference pages for each tool.</p>
+<a id="Cachegrind"></a>
+<h4><span class="mw-headline">Cachegrind</span></h4>
+<p>Cachegrind is a cache profiler. It performs detailed simulation of the I1, D1 and L2 caches in your CPU, and so it can accurately pinpoint the sources of cache misses in your code. It identifies the number of cache misses, memory references and instructions executed for each line of source code, with summaries according to function, module and for the whole program. Cachegrind runs programs about 20-100 times slower than normal.</p>
+<p>To annotate the source code, use the cg_annotate program.</p>
+<a id="Callgrind"></a>
+<h4><span class="mw-headline">Callgrind</span></h4>
+<p>Callgrind is an extension to Cachegrind. It provides the same information as Cachegrind, but, in addition, it provides information about call graphs. You can visualise the call graphs and view the related source code interactively with a separate <a href="http://kcachegrind.sourceforge.net/html/Home.html" class="external text" title="http://kcachegrind.sourceforge.net/html/Home.html" rel="nofollow" target="_blank">KCachegrind UI</a> on your workstation.</p>
+<a id="DHAT"></a>
+<h4><span class="mw-headline">DHAT</span></h4>
+<p>DHAT is a Valgrind heap profiler. You can use it to identify:</p>
+<ul>
+<li>Code points which chew through a lot of heap, even if it is not held onto for very long.</li>
+<li>Code points which allocate very short-lived blocks.</li>
+<li>Useless or underused allocations which are allocated but not completely filled in, or are filled in but not subsequently read.</li>
+<li>Blocks with inefficient layout, such as areas never accessed or with hot fields scattered throughout the block.</li>
+</ul>
+<a id="DRD"></a>
+<h4><span class="mw-headline">DRD</span></h4>
+<p>DRD detects errors in multi-threaded programs similarly to Helgrind, but uses a different algorithm.</p>
+<a id="Helgrind"></a>
+<h4><span class="mw-headline">Helgrind</span></h4>
+<p>Helgrind is a thread debugger which finds data races in multithreaded programs. It looks for memory locations which are accessed by more than one (POSIX p-)thread, but for which no consistently used (pthread_mutex_) lock can be found. Such locations indicate that synchronisation between threads is missing, which may cause timing-related problems that are hard to identify. It is useful for any program that uses pthreads.</p>
+<a id="Massif"></a>
+<h4><span class="mw-headline">Massif</span></h4>
+<p>Massif is a heap profiler. It measures how much heap memory your program uses. This includes both the useful space, and the extra bytes allocated for book-keeping and alignment purposes. It can also measure the size of your program's stacks, although it does not do so by default.</p>
+<p>Heap profiling can help you reduce the amount of memory your program uses. On modern devices with virtual memory, this provides the following benefits:</p>
+<ul>
+<li>It can speed up your program and the rest of the system because a smaller program interacts better with your device's caches and avoids paging.</li>
+<li>If your program uses a lot of memory, it reduces the risk of exhausting your device's swap space and programs needing to abort.</li>
+</ul>
+<p>Additionally, there is a class of leaks that are not detected by tools such as Memcheck, which checks for lost references to the allocated memory. That is because the memory is not ever actually lost (a pointer remains to it) but it is not in use. Programs that have leaks such as this can unnecessarily increase the amount of memory they are using over time. Massif can help identify these leaks.</p>
+<p>In addition to snapshots of the amount of heap memory used by your program at specific points during its lifetime, Massif (ms_print post-processing utility) also provides ASCII call graphs indicating which parts of your program are responsible for the corresponding allocations.</p>
+<p>The collected Massif data can be browsed interactively with a separate (KDE) <a href="http://milianw.de/blog/massif-visualizer-ready-for-testers-and-feedback" class="external text" title="http://milianw.de/blog/massif-visualizer-ready-for-testers-and-feedback" rel="nofollow" target="_blank">Massif Visualizer UI</a> on your workstation.</p>
+<a id="Memcheck"></a>
+<h4><span class="mw-headline">Memcheck</span></h4>
+<p>Memcheck detects memory-management problems, and it is aimed primarily at C and C++ programs. When a program is run under Memcheck's supervision, all reads and writes of memory are checked, and the calls to malloc, new, free, or delete are intercepted.</p>
+<p>You can use this tool to identify if your program does any of the following:</p>
+<ul>
+<li>Accesses the memory it is not allowed to access (areas not yet allocated, areas that have been freed, areas past the end of heap blocks, inaccessible areas of the stack).</li>
+<li>Uses uninitialised values in dangerous ways.</li>
+<li>Leaks memory.</li>
+<li>Does bad frees of heap blocks (double frees, mismatched frees).</li>
+<li>Passes overlapping source and destination memory blocks to <tt>memcpy()</tt> and related functions.</li>
+</ul>
+<p>Memcheck reports these errors as soon as they occur, giving the source line number at which it occurred, and also a stack trace of the functions called to reach that line. Memcheck tracks addressability at the byte-level and initialisation of values at the bit-level. As a result, it can detect the use of single uninitialised bits, and it does not report spurious errors on bitfield operations. Memcheck runs programs about 10-30 times slower than normal.</p>
+<a id="Known_issues"></a>
+<h2><span class="mw-headline">Known issues</span></h2>
+<p>Note the following known issues when using these tools:</p>
+<ul>
+<li>In ARM, the origin is not reported and Massif crashes if Valgrind is run without <tt>--run-libc-freeres=no</tt> option. Otherwise Memcheck, Massif, Callgrind and Cachegrind work fine on ARM.</li>
+</ul>
+<p><b>Note</b>: The Harmattan version uses <tt>export G_SLICE="always-malloc"</tt> to avoid getting bogus leakage reports from Glib GSlice allocator (its TLS usage confuses Valgrind allocation tracking). In Harmattan, Glib is used, for example, in GStreamer.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tools, see the following links:</p>
+<ul>
+<li><a href="http://valgrind.org/" class="external text" title="http://valgrind.org/" rel="nofollow" target="_blank">Valgrind website</a></li>
+<li><a href="http://valgrind.org/docs/manual/ms-manual.html" class="external text" title="http://valgrind.org/docs/manual/ms-manual.html" rel="nofollow" target="_blank">Massif heap profiler manual</a></li>
+<li><a href="http://milianw.de/blog/massif-visualizer-ready-for-testers-and-feedback" class="external text" title="http://milianw.de/blog/massif-visualizer-ready-for-testers-and-feedback" rel="nofollow" target="_blank">Massif Visualizer website</a></li>
+<li><a href="http://valgrind.org/docs/manual/dh-manual.html" class="external text" title="http://valgrind.org/docs/manual/dh-manual.html" rel="nofollow" target="_blank">DHAT manual</a></li>
+<li><a href="http://valgrind.org/docs/manual/mc-manual.html" class="external text" title="http://valgrind.org/docs/manual/mc-manual.html" rel="nofollow" target="_blank">Memcheck memory checker manual</a></li>
+<li><a href="http://valgrind.org/docs/manual/cl-manual.html" class="external text" title="http://valgrind.org/docs/manual/cl-manual.html" rel="nofollow" target="_blank">Callgrind profiler manual</a></li>
+<li><a href="http://kcachegrind.sourceforge.net/cgi-bin/show.cgi" class="external text" title="http://kcachegrind.sourceforge.net/cgi-bin/show.cgi" rel="nofollow" target="_blank">Kcachegrind profile data visualization website</a></li>
+<li><a href="http://valgrind.org/docs/manual/cg-manual.html" class="external text" title="http://valgrind.org/docs/manual/cg-manual.html" rel="nofollow" target="_blank">Cachegrind cache profiler manual</a></li>
+<li><a href="http://valgrind.org/docs/manual/hg-manual.html" class="external text" title="http://valgrind.org/docs/manual/hg-manual.html" rel="nofollow" target="_blank">Helgrind thread error checker manual</a></li>
+<li><a href="http://valgrind.org/docs/manual/drd-manual.html" class="external text" title="http://valgrind.org/docs/manual/drd-manual.html" rel="nofollow" target="_blank">DRD thread error checker manual</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

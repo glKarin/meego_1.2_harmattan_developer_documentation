@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MBIND</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 2], [0, 1, 1, 0, 3, 2], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MBIND</h1>
+numaif.h&gt; <b>int mbind(void *</b><i>addr</i><b>, unsigned long</b> <i>len</i><b>, int</b> <i>mode</i><b>,</b> <b>unsigned long *</b><i>nodemask</i><b>, unsigned long</b> <i>maxnode</i><b>,</b> <b>unsigned</b> <i>flags</i><b>);</b> Link with <i>-lnuma</i>. <a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>mbind</b>() sets the NUMA memory policy, which consists of a policy mode and zero or more nodes, for the memory range starting with <i>addr</i> and continuing for <i>len</i> bytes. The memory policy defines from which node memory is allocated.
+<p>If the memory range specified by the <i>addr</i> and <i>len</i> arguments includes an &quot;anonymous&quot; region of memory---that is a region of memory created using the <b><a href="../man2/mmap.2.html">mmap</a></b>(2) system call with the <b>MAP_ANONYMOUS</b>---or a memory mapped file, mapped using the <b><a href="../man2/mmap.2.html">mmap</a></b>(2) system call with the <b>MAP_PRIVATE</b> flag, pages will only be allocated according to the specified policy when the application writes [stores] to the page. For anonymous regions, an initial read access will use a shared page in the kernel containing all zeros. For a file mapped with <b>MAP_PRIVATE</b>, an initial read access will allocate pages according to the process policy of the process that causes the page to be allocated. This may not be the process that called <b>mbind</b>().</p>
+<p>The specified policy will be ignored for any <b>MAP_SHARED</b> mappings in the specified memory range. Rather the pages will be allocated according to the process policy of the process that caused the page to be allocated. Again, this may not be the process that called <b>mbind</b>().</p>
+<p>If the specified memory range includes a shared memory region created using the <b><a href="../man2/shmget.2.html">shmget</a></b>(2) system call and attached using the <b><a href="../man2/shmat.2.html">shmat</a></b>(2) system call, pages allocated for the anonymous or shared memory region will be allocated according to the policy specified, regardless which process attached to the shared memory segment causes the allocation. If, however, the shared memory region was created with the <b>SHM_HUGETLB</b> flag, the huge pages will be allocated according to the policy specified only if the page allocation is caused by the process that calls <b>mbind</b>() for that region.</p>
+<p>By default, <b>mbind</b>() only has an effect for new allocations; if the pages inside the range have been already touched before setting the policy, then the policy has no effect. This default behavior may be overridden by the <b>MPOL_MF_MOVE</b> and <b>MPOL_MF_MOVE_ALL</b> flags described below.</p>
+<p>The <i>mode</i> argument must specify one of <b>MPOL_DEFAULT</b>, <b>MPOL_BIND</b>, <b>MPOL_INTERLEAVE</b> or <b>MPOL_PREFERRED</b>. All policy modes except <b>MPOL_DEFAULT</b> require the caller to specify via the <i>nodemask</i> argument, the node or nodes to which the mode applies.</p>
+<p>The <i>mode</i> argument may also include an optional <i>mode flag .</i> The supported <i>mode flags</i> are:</p>
+<dl compact="compact">
+<dt><b>MPOL_F_STATIC_NODES</b> (since Linux-2.6.26)</dt>
+<dd>A nonempty <i>nodemask</i> specifies physical node ids. Linux does not remap the <i>nodemask</i> when the process moves to a different cpuset context, nor when the set of nodes allowed by the process's current cpuset context changes.</dd>
+<dt><b>MPOL_F_RELATIVE_NODES</b> (since Linux-2.6.26)</dt>
+<dd>A nonempty <i>nodemask</i> specifies node ids that are relative to the set of node ids allowed by the process's current cpuset.</dd>
+</dl>
+<p><i>nodemask</i> points to a bitmask of nodes containing up to <i>maxnode</i> bits. The bit mask size is rounded to the next multiple of <i>sizeof(unsigned long)</i>, but the kernel will only use bits up to <i>maxnode</i>. A NULL value of <i>nodemask</i> or a <i>maxnode</i> value of zero specifies the empty set of nodes. If the value of <i>maxnode</i> is zero, the <i>nodemask</i> argument is ignored. Where a <i>nodemask</i> is required, it must contain at least one node that is on-line, allowed by the process's current cpuset context [unless the <b>MPOL_F_STATIC_NODES</b> mode flag is specified], and contains memory.</p>
+<p>The <b>MPOL_DEFAULT</b> mode requests that any nondefault policy be removed, restoring default behavior. When applied to a range of memory via <b>mbind</b>(), this means to use the process policy, which may have been set with <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2). If the mode of the process policy is also <b>MPOL_DEFAULT</b>, the system-wide default policy will be used. The system-wide default policy allocates pages on the node of the CPU that triggers the allocation. For <b>MPOL_DEFAULT</b>, the <i>nodemask</i> and <i>maxnode</i> arguments must be specify the empty set of nodes.</p>
+<p>The <b>MPOL_BIND</b> mode specifies a strict policy that restricts memory allocation to the nodes specified in <i>nodemask</i>. If <i>nodemask</i> specifies more than one node, page allocations will come from the node with the lowest numeric node ID first, until that node contains no free memory. Allocations will then come from the node with the next highest node ID specified in <i>nodemask</i> and so forth, until none of the specified nodes contain free memory. Pages will not be allocated from any node not specified in the <i>nodemask</i>.</p>
+<p>The <b>MPOL_INTERLEAVE</b> mode specifies that page allocations be interleaved across the set of nodes specified in <i>nodemask</i>. This optimizes for bandwidth instead of latency by spreading out pages and memory accesses to those pages across multiple nodes. To be effective the memory area should be fairly large, at least 1MB or bigger with a fairly uniform access pattern. Accesses to a single page of the area will still be limited to the memory bandwidth of a single node.</p>
+<p><b>MPOL_PREFERRED</b> sets the preferred node for allocation. The kernel will try to allocate pages from this node first and fall back to other nodes if the preferred nodes is low on free memory. If <i>nodemask</i> specifies more than one node ID, the first node in the mask will be selected as the preferred node. If the <i>nodemask</i> and <i>maxnode</i> arguments specify the empty set, then the memory is allocated on the node of the CPU that triggered the allocation. This is the only way to specify &quot;local allocation&quot; for a range of memory via <b>mbind</b>().</p>
+<p>If <b>MPOL_MF_STRICT</b> is passed in <i>flags</i> and <i>policy</i> is not <b>MPOL_DEFAULT</b>, then the call will fail with the error <b>EIO</b> if the existing pages in the memory range don't follow the policy.</p>
+<p>If <b>MPOL_MF_MOVE</b> is specified in <i>flags</i>, then the kernel will attempt to move all the existing pages in the memory range so that they follow the policy. Pages that are shared with other processes will not be moved. If <b>MPOL_MF_STRICT</b> is also specified, then the call will fail with the error <b>EIO</b> if some pages could not be moved.</p>
+<p>If <b>MPOL_MF_MOVE_ALL</b> is passed in <i>flags</i>, then the kernel will attempt to move all existing pages in the memory range regardless of whether other processes use the pages. The calling process must be privileged (<b>CAP_SYS_NICE</b>) to use this flag. If <b>MPOL_MF_STRICT</b> is also specified, then the call will fail with the error <b>EIO</b> if some pages could not be moved. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>mbind</b>() returns 0; on error, -1 is returned and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd>Part or all of the memory range specified by <i>nodemask</i> and <i>maxnode</i> points outside your accessible address space. Or, there was an unmapped hole in the specified memory range.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>An invalid value was specified for <i>flags</i> or <i>mode</i>; or <i>addr + len</i> was less than <i>addr</i>; or <i>addr</i> is not a multiple of the system page size. Or, <i>mode</i> is <b>MPOL_DEFAULT</b> and <i>nodemask</i> specified a nonempty set; or <i>mode</i> is <b>MPOL_BIND</b> or <b>MPOL_INTERLEAVE</b> and <i>nodemask</i> is empty. Or, <i>maxnode</i> exceeds a kernel-imposed limit. Or, <i>nodemask</i> specifies one or more node IDs that are greater than the maximum supported node ID. Or, none of the node IDs specified by <i>nodemask</i> are on-line and allowed by the process's current cpuset context, or none of the specified nodes contain memory. Or, the <i>mode</i> argument specified both <b>MPOL_F_STATIC_NODES</b> and <b>MPOL_F_RELATIVE_NODES</b>.</dd>
+<dt><b>EIO</b></dt>
+<dd><b>MPOL_MF_STRICT</b> was specified and an existing page was already on a node that does not follow the policy; or <b>MPOL_MF_MOVE</b> or <b>MPOL_MF_MOVE_ALL</b> was specified and the kernel was unable to move all existing pages in the range.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Insufficient kernel memory was available.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The <i>flags</i> argument included the <b>MPOL_MF_MOVE_ALL</b> flag and the caller does not have the <b>CAP_SYS_NICE</b> privilege.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+The <b>mbind</b>() system call was added to the Linux kernel in version 2.6.7. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+This system call is Linux-specific. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+For information on library support, see <b><a href="../man7/numa.7.html">numa</a></b>(7).
+<p>NUMA policy is not supported on a memory mapped file range that was mapped with the <b>MAP_SHARED</b> flag.</p>
+<p>The <b>MPOL_DEFAULT</b> mode can have different effects for <b>mbind</b>() and <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2). When <b>MPOL_DEFAULT</b> is specified for <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2), the process's policy reverts to system default policy or local allocation. When <b>MPOL_DEFAULT</b> is specified for a range of memory using <b>mbind</b>(), any pages subsequently allocated for that range will use the process's policy, as set by <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2). This effectively removes the explicit policy from the specified range, &quot;falling back&quot; to a possibly nondefault policy. To select explicit &quot;local allocation&quot; for a memory range, specify a <i>mode</i> of <b>MPOL_PREFERRED</b> with an empty set of nodes. This method will work for <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2), as well.</p>
+<p>Support for huge page policy was added with 2.6.16. For interleave policy to be effective on huge page mappings the policied memory needs to be tens of megabytes or larger.</p>
+<p><b>MPOL_MF_STRICT</b> is ignored on huge page mappings.</p>
+<p><b>MPOL_MF_MOVE</b> and <b>MPOL_MF_MOVE_ALL</b> are only available on Linux 2.6.16 and later. <a id="lbAJ">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/get_mempolicy.2.html">get_mempolicy</a></b>(2), <b><a href="../man2/getcpu.2.html">getcpu</a></b>(2), <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/set_mempolicy.2.html">set_mempolicy</a></b>(2), <b><a href="../man2/shmat.2.html">shmat</a></b>(2), <b><a href="../man2/shmget.2.html">shmget</a></b>(2), <b>numa</b>(3), <b><a href="../man7/cpuset.7.html">cpuset</a></b>(7), <b><a href="../man7/numa.7.html">numa</a></b>(7), <b>numactl</b>(8) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

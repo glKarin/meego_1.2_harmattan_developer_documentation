@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of PATH_RESOLUTION</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 53], [0, 1, 1, 0, 3, 53], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>PATH_RESOLUTION</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+path_resolution - how a pathname is resolved to a file <a id="lbAC">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+Some Unix/Linux system calls have as parameter one or more filenames. A filename (or pathname) is resolved as follows. <a id="lbAD">&nbsp;</a>
+<h3>Step 1: Start of the resolution process</h3>
+If the pathname starts with the '/' character, the starting lookup directory is the root directory of the calling process. (A process inherits its root directory from its parent. Usually this will be the root directory of the file hierarchy. A process may get a different root directory by use of the <b><a href="../man2/chroot.2.html">chroot</a></b>(2) system call. A process may get an entirely private mount namespace in case it --- or one of its ancestors --- was started by an invocation of the <b><a href="../man2/clone.2.html">clone</a></b>(2) system call that had the <b>CLONE_NEWNS</b> flag set.) This handles the '/' part of the pathname.
+<p>If the pathname does not start with the '/' character, the starting lookup directory of the resolution process is the current working directory of the process. (This is also inherited from the parent. It can be changed by use of the <b><a href="../man2/chdir.2.html">chdir</a></b>(2) system call.)</p>
+<p>Pathnames starting with a '/' character are called absolute pathnames. Pathnames not starting with a '/' are called relative pathnames. <a id="lbAE">&nbsp;</a></p>
+<h3>Step 2: Walk along the path</h3>
+Set the current lookup directory to the starting lookup directory. Now, for each nonfinal component of the pathname, where a component is a substring delimited by '/' characters, this component is looked up in the current lookup directory.
+<p>If the process does not have search permission on the current lookup directory, an <b>EACCES</b> error is returned (&quot;Permission denied&quot;).</p>
+<p>If the component is not found, an <b>ENOENT</b> error is returned (&quot;No such file or directory&quot;).</p>
+<p>If the component is found, but is neither a directory nor a symbolic link, an <b>ENOTDIR</b> error is returned (&quot;Not a directory&quot;).</p>
+<p>If the component is found and is a directory, we set the current lookup directory to that directory, and go to the next component.</p>
+<p>If the component is found and is a symbolic link (symlink), we first resolve this symbolic link (with the current lookup directory as starting lookup directory). Upon error, that error is returned. If the result is not a directory, an <b>ENOTDIR</b> error is returned. If the resolution of the symlink is successful and returns a directory, we set the current lookup directory to that directory, and go to the next component. Note that the resolution process here involves recursion. In order to protect the kernel against stack overflow, and also to protect against denial of service, there are limits on the maximum recursion depth, and on the maximum number of symbolic links followed. An <b>ELOOP</b> error is returned when the maximum is exceeded (&quot;Too many levels of symbolic links&quot;). <a id="lbAF">&nbsp;</a></p>
+<h3>Step 3: Find the final entry</h3>
+The lookup of the final component of the pathname goes just like that of all other components, as described in the previous step, with two differences: (i) the final component need not be a directory (at least as far as the path resolution process is concerned --- it may have to be a directory, or a nondirectory, because of the requirements of the specific system call), and (ii) it is not necessarily an error if the component is not found --- maybe we are just creating it. The details on the treatment of the final entry are described in the manual pages of the specific system calls. <a id="lbAG">&nbsp;</a>
+<h3>. and ..</h3>
+By convention, every directory has the entries &quot;.&quot; and &quot;..&quot;, which refer to the directory itself and to its parent directory, respectively.
+<p>The path resolution process will assume that these entries have their conventional meanings, regardless of whether they are actually present in the physical file system.</p>
+<p>One cannot walk down past the root: &quot;/..&quot; is the same as &quot;/&quot;. <a id="lbAH">&nbsp;</a></p>
+<h3>Mount points</h3>
+After a &quot;mount dev path&quot; command, the pathname &quot;path&quot; refers to the root of the file system hierarchy on the device &quot;dev&quot;, and no longer to whatever it referred to earlier.
+<p>One can walk out of a mounted file system: &quot;path/..&quot; refers to the parent directory of &quot;path&quot;, outside of the file system hierarchy on &quot;dev&quot;. <a id="lbAI">&nbsp;</a></p>
+<h3>Trailing slashes</h3>
+If a pathname ends in a '/', that forces resolution of the preceding component as in Step 2: it has to exist and resolve to a directory. Otherwise a trailing '/' is ignored. (Or, equivalently, a pathname with a trailing '/' is equivalent to the pathname obtained by appending '.' to it.) <a id="lbAJ">&nbsp;</a>
+<h3>Final symlink</h3>
+If the last component of a pathname is a symbolic link, then it depends on the system call whether the file referred to will be the symbolic link or the result of path resolution on its contents. For example, the system call <b><a href="../man2/lstat.2.html">lstat</a></b>(2) will operate on the symlink, while <b><a href="../man2/stat.2.html">stat</a></b>(2) operates on the file pointed to by the symlink. chmod(1) and <b><a href="../man2/stat.2.html">stat</a></b>(2). The first group of three is used when the effective user ID of the calling process equals the owner ID of the file. The second group of three is used when the group ID of the file either equals the effective group ID of the calling process, or is one of the supplementary group IDs of the calling process (as set by <b><a href="../man2/setgroups.2.html">setgroups</a></b>(2)). When neither holds, the third group is used.
+<p>Of the three bits used, the first bit determines read permission, the second write permission, and the last execute permission in case of ordinary files, or search permission in case of directories.</p>
+<p>Linux uses the fsuid instead of the effective user ID in permission checks. Ordinarily the fsuid will equal the effective user ID, but the fsuid can be changed by the system call <b><a href="../man2/setfsuid.2.html">setfsuid</a></b>(2).</p>
+<p>(Here &quot;fsuid&quot; stands for something like &quot;file system user ID&quot;. The concept was required for the implementation of a user space NFS server at a time when processes could send a signal to a process with the same effective user ID. It is obsolete now. Nobody should use <b><a href="../man2/setfsuid.2.html">setfsuid</a></b>(2).)</p>
+<p>Similarly, Linux uses the fsgid (&quot;file system group ID&quot;) instead of the effective group ID. See <b><a href="../man2/setfsgid.2.html">setfsgid</a></b>(2). <a id="lbAN">&nbsp;</a></p>
+<h3>Bypassing permission checks: superuser and capabilities</h3>
+On a traditional Unix system, the superuser (<i>root</i>, user ID 0) is all-powerful, and bypasses all permissions restrictions when accessing files.
+<p>On Linux, superuser privileges are divided into capabilities (see <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7)). Two capabilities are relevant for file permissions checks: <b>CAP_DAC_OVERRIDE</b> and <b>CAP_DAC_READ_SEARCH</b>. (A process has these capabilities if its fsuid is 0.)</p>
+<p>The <b>CAP_DAC_OVERRIDE</b> capability overrides all permission checking, but only grants execute permission when at least one of the file's three execute permission bits is set.</p>
+<p>The <b>CAP_DAC_READ_SEARCH</b> capability grants read and search permission on directories, and read permission on ordinary files. <a id="lbAO">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/readlink.2.html">readlink</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/credentials.7.html">credentials</a></b>(7), <b><a href="../man7/symlink.7.html">symlink</a></b>(7) <a id="lbAP">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAD">Step 1: Start of the resolution process</a></dt>
+<dt><a href="#lbAE">Step 2: Walk along the path</a></dt>
+<dt><a href="#lbAF">Step 3: Find the final entry</a></dt>
+<dt><a href="#lbAG">. and ..</a></dt>
+<dt><a href="#lbAH">Mount points</a></dt>
+<dt><a href="#lbAI">Trailing slashes</a></dt>
+<dt><a href="#lbAJ">Final symlink</a></dt>
+<dt><a href="#lbAK">Length limit</a></dt>
+<dt><a href="#lbAL">Empty pathname</a></dt>
+<dt><a href="#lbAM">Permissions</a></dt>
+<dt><a href="#lbAN">Bypassing permission checks: superuser and capabilities</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAO">SEE ALSO</a></dt>
+<dt><a href="#lbAP">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

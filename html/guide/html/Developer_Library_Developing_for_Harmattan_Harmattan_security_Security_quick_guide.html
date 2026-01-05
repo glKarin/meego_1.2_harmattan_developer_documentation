@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Security quick guide</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Security quick guide</h1>
+<div id="bodyContent">
+<p>This section helps you to quickly assess your security needs.</p>
+<p>In MeeGo 1.2 Harmattan, resources belong in protected and unprotected categories. While a basic MeeGo 1.2 Harmattan application can be run without any additional security requirements, more advanced actions such as location detection or interacting with the device <a href="http://projects.gnome.org/tracker/" class="external text" title="http://projects.gnome.org/tracker/" rel="nofollow" target="_blank">Tracker</a> require accessing protected resources, which in turn require additional security credentials.</p>
+<p>To use the protected resources, your application needs to get permission from the Harmattan security framework by announcing beforehand the protected resources it uses. These permissions are set in the Aegis manifest XML file, which is one of the project files that are generated when starting a new project in the Qt SDK. The Aegis manifest file manages this by reserving <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html#Global_tokens" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">tokens</a> for actions that access the protected resources.</p>
+<p>For example, the <tt>GRP::metadata-users</tt> token is required to access the Organizer (calendar, personal data) and Contacts (contacts info) resources. For a list of protected resources that require tokens, see section <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Harmattan_APIs_that_require_credentials.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Harmattan APIs that require credentials">Harmattan APIs that require credentials</a>.</p>
+<a id="Security_permissions_checklist"></a>
+<h2><span class="mw-headline">Security permissions checklist</span></h2>
+<p>The following list tells you the different levels of preparation different types of application may require from in terms of security permissions:</p>
+<ul>
+<li>With simple applications, which do not provide any protected resources or require any protected Harmattan platform resources. You can use the standard tools to build the application, install it and run it on the Harmattan device. In this case, the Aegis manifest file is not needed.</li>
+<li>When developing with the Qt SDK, the SDK generates the Aegis manifest file with the required security credentials automatically if the file is needed. This automation usually covers your basic security needs.</li>
+<li>You only need to create or edit the Aegis manifest file manually with the <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Creating_a_manifest_file_manually_with_Qt_SDK.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Creating a manifest file manually with Qt SDK">the Qt SDK</a> or <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_a_manifest_file_manually_in_Scratchbox.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating a manifest file manually in Scratchbox">Harmattan Platform SDK</a> in the following cases:
+<ul>
+<li>Your application needs to access certain Harmattan APIs, but it stops working and you get <tt>Access denied</tt> errors. In this case, you need to request additional credentials by editing the Aegis manifest file manually.</li>
+<li>Your application provides secure services to other applications and you want to protect these resources.</li>
+<li>You have problems with the automatic Aegis manifest file creation.</li>
+</ul>
+</li>
+</ul>
+<p>For descriptions of the contents and syntax of the manifest file, see <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide_Aegis_manifest_syntax.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide/Aegis manifest syntax">Aegis manifest syntax</a> and <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">Security guide</a>.</p>
+<p>If you need to address your application’s specific security needs, use the additional Harmattan platform security features. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html#Addressing_specific_security_needs" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">Addressing specific security needs</a> in the Harmattan security guide.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Aegis manifest file generation tool</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 6, 1, 4]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Aegis manifest file generation tool</h1>
+<div id="bodyContent">
+<p>The instructions in this section are only relevant for Scratchbox and MADDE, but the descriptions on the tool functionality are also relevant for the Qt SDK.</p>
+<p>In Qt SDK, the Aegis manifest file generation tool is included with the Harmattan target and used automatically. In Platform SDK, you must have the following packages to use the Aegis manifest file generation tool:</p>
+<ul>
+<li><tt>aegis-manifest-dev</tt> package installed inside your development ARM target's file system</li>
+<li>a recent version of Scratchbox devkit <tt>scratchbox-devkit-hashutils-squeeze-sdk</tt> or MADDE</li>
+</ul>
+<p>After building your application, a manifest file is included in the resulting package if required tokens are detected. The resulting manifest files are named <tt>debian/&lt;package name&gt;.aegis</tt>.</p>
+<p>In Harmattan, applications must announce which protected resources they provide and request. For instance, an application can access the cellular functionality or a service can provide location services. Only the processes that have the required security credentials can access protected resources. Moreover, software from different domains (sources of origin) may be blocked from accessing certain resources.</p>
+<p>To announce that your application accesses protected resources, create the Aegis manifest file, which is an XML document that lists the security credentials required for the application. This optional file is delivered inside a Debian package. If the file does not exist or it does not list the correct credentials, accessing the protected resource fails.</p>
+<p>The manifest of the package is loaded to a security system's internal database when the package is installed. When your application is launched, this information is passed on to the kernel. The credential is checked by either libcreds2 or D-Bus message passing. The security model does not require changes in your application's code. You only need to list the required tokens in the Aegis manifest file.</p>
+<p>If the Aegis manifest file does not contain the necessary credentials, the most common indicator is the error message "Permission denied". Make sure that logging is enabled so that you can see which library or call is the source of the error message. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Harmattan_security_Security_guide.html#Developer_tools_for_security_analysis" title="Developer Library/Developing for Harmattan/Harmattan security/Security guide">Developer tools for security analysis</a>.</p>
+<a id="Using_the_Aegis_manifest_generation_tool"></a>
+<h2><span class="mw-headline">Using the Aegis manifest generation tool</span></h2>
+<p>The Aegis manifest generation tool automatically creates the manifest file for a package. The resulting manifest file is based on a static scan of compiled binaries and included QML files. The tool compares library functions found in ELF headers, the disassembly of the application's binaries and included QML files with a database of API requiring tokens. This database maps library funnctionality to required tokens.</p>
+<p>The tool is delivered in the <code>aegis-manifest-dev</code> package, which also includes the API call to token mappings database (see target's <code>/usr/share/aegis-manifest-dev/api</code>). The package is meant to be installed inside an ARM target.</p>
+<p>To check that you have this tool installed, run the following command inside your arm target (inside MADDE, run using <code>mad aegis-</code>):</p>
+<p><code>$ aegis-manifest</code></p>
+<p>The tool takes destination directory of a built binary package and output manifest file matching the package as arguments.</p>
+<p>If arguments are not supplied, the tool expects it is run inside an armel source package directory as a part of or after running <code>dpkg-buildpackage</code>, and processes installation <code>destdirs</code> for packages listed in <code>debian/control</code>.</p>
+<p>As the tool goes analyses your program, it detects when a token is needed by mapping the following types of API calls to required tokens:</p>
+<ul>
+<li>Function call listed in ELF headers which maps to a token:</li>
+</ul>
+<dl>
+<dd><code>QMediaPlayer::QMediaPlayer</code></dd>
+<dd>-&gt; requires <code>GRP::video</code></dd>
+</dl>
+<ul>
+<li>Function call with fixed integer literals which maps to a token:</li>
+</ul>
+<dl>
+<dd><code>socket (_,SOCK_RAW,_)</code></dd>
+<dd>-&gt; requires <code>CAP::net_raw</code></dd>
+</dl>
+<ul>
+<li>Function call with string literal passed as <code>QString&amp;</code>:</li>
+</ul>
+<dl>
+<dd><code>QDBusInterface::QDBusInterface</code> (<code>com.nokia.positongingd.client</code>)</dd>
+<dd>-&gt; requires <code>Location</code></dd>
+</dl>
+<ul>
+<li>Function call with string literal passed as <code>char *</code>:</li>
+</ul>
+<dl>
+<dd><code>dbus_g_proxy_new_for_name</code> (<code>com.nokia.positioningd.client</code>)</dd>
+<dd>-&gt; requires <code>Location</code></dd>
+</dl>
+<ul>
+<li>Module import statements found from QML files:</li>
+</ul>
+<dl>
+<dd>import <code>QtMobility.Location 1.2</code></dd>
+<dd>-&gt; requires <code>Location</code></dd>
+</dl>
+<p>Static scan only analyses compiled binaries and QML source code from your application binary package's installation directory. This excludes run-time token dependencies from being detected, such as opening a library with <code>dlopen</code> instead of linking to the library, setting D-Bus proxy object arguments in any other way than <code>#define</code> (such as reading from file or from other QString variable), or evaluating QML code which is not delivered readable with the package.</p>
+<p>Furthermore, depending on the implementation details, such as how the tool parses the disassembly of your program headers, the program may miss functions which are in libraries linked using <code>rpath</code> (using hard-coded library file names). Since the tool matches the required tokens based on the D-Bus destination, it cannot detect tokens that are only required for individual method calls of that D-Bus object.</p>
+<p>The tool recognizes QML source code found from plain text <code>.qml</code> files, contained in Qt resource archive <code>.rcc</code> files, and Qt resource archives which are compiled into the application binary. The tool matches the required tokens based on module imports. The tokens which are detected from <code>import module version</code> statements in QML code are inherited by each application binary in which uses symbols from <code>QDeclarativeEngine</code> or <code>QDeclarativeView</code> classes.</p>
+<p>The QML source code must not be named with other than <code>.qml</code> suffix, compressed or obfuscated in any manner to be processed by this tool.</p>
+<a id="Integration_with_SDK"></a>
+<h3><span class="mw-headline">Integration with SDK</span></h3>
+<p>You can call the manifest generation tool directly from shell by running the command <code>aegis-manifest</code> inside your target, or invoke the tool indirectly from SDK tools during the package build process. Recent versions of Scratchbox and MADDE provide support for this tool.</p>
+<p>When using Scratchbox, the devkit <code>scratchbox-devkit-hashutils-squeeze-sdk</code> supports adding manifest files in <code>dpkg</code> utilities <code>dpkg-gencontrol</code> and <code>dpkg-deb</code>. The command <code>dpkg-gencontrol</code> is usually invoked from Debhelper command <code>dh_gencontrol</code>, and this tool has been modified to call the manifest generation tool to produce <code>debian/&lt;package name&gt;.aegis</code>. This file is placed in <code>&lt;package installation directory&gt;/DEBIAN/_aegis</code>. The command <code>dpkg-deb</code> is usually invoked as the last step of package creation process from <code>db_builddep</code>, and it adds the manifest inside the resulting <code>ar</code> archive.</p>
+<p>When using MADDE, the manifest generation tool is called from <code>dpkg-deb</code>. This command also places the manifest file inside the resulting Debian <code>ar</code> archive.</p>
+<p>The manifest generation tool has the following dependencies:</p>
+<ul>
+<li>Recent Scratchbox devkit hashutils-squeeze-sdk devkit</li>
+<li>Recent MADDE version (version &gt;= 0.7.23) (alternatively)</li>
+<li>Developer target with aegis-manifest-dev package installed</li>
+<li>Utilities that are delivered with the toolchain such as objdump</li>
+<li>Perl interpreter (version &gt;= 5.8)</li>
+</ul>
+<p>An automatically generated manifest file contains a checksum inside a comment block for detecting if the file contains manual changes. When the manifest generation tool is invoked, it checks if the output file is already present and contains this checksum. If the checksum matches, the contents of the file have not been changed and there have been no manual changes. Thus, the manifest generation tool can update the file without user interaction.</p>
+<p>If the checksum is not found or does not match the contents, the manifest generation tool does not update the file without forcing it. If you wish to replace an old file with a new one, run the command <code>aegis-manifest</code> with argument <code>-f</code> to force an overwrite.</p>
+<p>If you supply your own <code>debian/&lt;package name&gt;.aegis</code> file, it is placed in the resulting package as is. Check that the file is a valid XML document. The tools do not check the validity of an existing manifest file.</p>
+<p>If you place an empty (zero-length) <code>debian/&lt;package name&gt;.aegis</code> file into the source package, the tools do not create or add a manifest file to the resulting binary package.</p>
+<a id="Resulting_Aegis_manifest_file"></a>
+<h3><span class="mw-headline">Resulting Aegis manifest file</span></h3>
+<p>The resulting binary Debian package's control file contains the field <code>Aegis-Manifest</code> if the manifest generation tool was invoked as a part of the build process.</p>
+<p>The Aegis-Manifest field has the following possible values:</p>
+<ul>
+<li><code>Aegis-Manifest: included</code>. The application package contains a manifest. The tool was run and required tokens were detected.</li>
+<li><code>Aegis-Manifest: excluded</code>. Adding a manifest was excluded with an empty (zero-length) manifest file.</li>
+<li><code>Aegis-Manifest: empty</code>. No required tokens were detected and no manifest file was supplied, and therefore the manifest should not be added. The tool was run and required tokens were not detected.</li>
+</ul>
+<p>If the manifest should be included, the resulting Debian package should also contain the file <code>_aegis</code> inside the package's <code>ar</code> archive. Output from the command <code>ar p &lt;package name&gt;.deb _aegis</code> should match the manifest file <code>debian/&lt;package name&gt;.aegis</code> contents.</p>
+<p>If your resulting Debian archive package does not contain this field, something is not up to date in your build environment. Check the following:</p>
+<ul>
+<li>the <code>aegis-manifest-dev</code> package is installed inside your target</li>
+<li>the appropriate SDK tools have been installed and configured for your target</li>
+<li>you are building inside an arm target</li>
+</ul>
+<a id="Aegis_manifest_generation_tool_commands"></a>
+<h3><span class="mw-headline">Aegis manifest generation tool commands</span></h3>
+<p>The following generates Aegis manifests for binary packages based on a static scan:</p>
+<pre>
+[sbox-armv7: ~] &gt; aegis-manifest -h
+aegis-manifest: version harmattan
+</pre>
+<p>Based on the API calls known to require tokens, the Aegis manifest file lists the tokens the application requires to function.</p>
+<p>The tool takes destination directory of a built binary package and output manifest file matching the package as arguments.</p>
+<p>If arguments are not supplied, the tool expects it is run inside an armel source package directory as a part of or after running <code>dpkg-buildpackage</code>, and processes installation destdirs for packages listed in <code>debian/control</code>.</p>
+<pre>
+Options:
+       -d       Print debug messages to stderr.
+       -t PREFIX
+                Path and prefix to toolchain utilities.
+                ex. '-t /toolchain/path/arm-none-linux-gnueabi-'
+                also environment AEGIS_TOOL_PREFIX
+       -a PATH  Look for API definitions under this path.
+                Default is /usr/share/aegis-manifest-dev/api
+                also environment AEGIS_API_PATH
+       -f       Overwrite existing Aegis manifest files.
+       -h       Show this usage message. 
+
+Arguments:
+       DESTDIR  Input destination directory to scan.
+       AEGIS    Output Aegis Manifest file.
+</pre>
+<a id="Aegis_manifest_file_example"></a>
+<h3><span class="mw-headline">Aegis manifest file example</span></h3>
+<p>The following example illustrates the contents of an Aegis manifest file:</p>
+<pre>
+&lt;!-- Generated by aegis-manifest 0.20110128-1+harmattan on 2011-02-03. --&gt;
+&lt;!-- To disable non-interactive creation of and updates to this file,
+     and adding of the resulting Aegis manifest into a Debian package,
+     replace this file with an empty (zero-length) file. --&gt;
+&lt;!-- The checksum is used for detecting any manual changes of the &lt;aegis&gt;
+     section. If the checksum is found and matches this section, file
+     contents will be updated without user interaction.
+     Modify the file or remove the checksum to disable this functionality. --&gt;
+&lt;!-- modified-checksum:d79673df88ddd7c928c884a351458369 --&gt;
+&lt;aegis&gt;
+        &lt;request policy=&quot;add&quot;&gt;
+                &lt;!-- Application uses QDeclarativeView or QDeclarativeEngine
+                     and inherited tokens discovered from QML imports. --&gt;
+
+                &lt;!-- import QtMobility.location 1.1 --&gt;
+                &lt;credential name=&quot;Location&quot; /&gt;
+
+                &lt;for path=&quot;/usr/bin/qmlgpstest /&gt;
+        &lt;/request&gt;
+        &lt;request policy=&quot;add&quot;&gt;
+                &lt;!-- QMediaPlayer::QMediaPlayer --&gt;
+                &lt;credential name=&quot;GRP::pulse-access&quot; /&gt;
+                &lt;credential name=&quot;GRP::video&quot; /&gt;
+
+                &lt;for path=&quot;/usr/bin/videotest&quot; /&gt;
+        &lt;/request&gt;
+        &lt;request policy=&quot;add&quot;&gt;
+                &lt;!-- Application accesses DBus libraries directly. 
+                     Entries for these calls may need to be added manually. --&gt;
+
+                &lt;!-- dbus_g_proxy_new_for_name ('com.nokia.positioningd.client') --&gt;
+                &lt;credential name=&quot;Location&quot; /&gt;
+
+                &lt;for path=&quot;/usr/bin/g_sendmessage&quot; /&gt;
+        &lt;/request&gt;
+        &lt;request policy=&quot;add&quot;&gt;
+                &lt;!-- Application accesses DBus libraries directly. 
+                     Entries for these calls may need to be added manually. --&gt;
+
+                &lt;!-- QDBusInterface::QDBusInterface ('com.nokia.positioningd.client') --&gt;
+                &lt;credential name=&quot;Location&quot; /&gt;
+
+                &lt;for path=&quot;/usr/bin/qt_sendmessage&quot; /&gt;
+        &lt;/request&gt;
+&lt;/aegis&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

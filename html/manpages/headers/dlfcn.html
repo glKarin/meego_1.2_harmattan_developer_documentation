@@ -1,0 +1,266 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>dlfcn.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* User functions for run-time dynamic loading.
+   Copyright (C) 1995-2001,2003,2004,2006,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _DLFCN_H</strong></font>
+<font color="#0000FF"><strong>#define    _DLFCN_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define __need_size_t</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* Collect various system dependent definitions and declarations.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/dlfcn.h&gt;</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* If the first argument of `dlsym' or `dlvsym' is set to RTLD_NEXT
+   the run-time address of the symbol called NAME in the next shared
+   object is returned.  The &quot;next&quot; relation is defined by the order
+   the shared objects were loaded.  */</font>
+<font color="#0000FF"><strong># define RTLD_NEXT ((void *) -1l)</strong></font>
+
+<font color="#444444">/* If the first argument to `dlsym' or `dlvsym' is set to RTLD_DEFAULT
+   the run-time address of the symbol called NAME in the global scope
+   is returned.  */</font>
+<font color="#0000FF"><strong># define RTLD_DEFAULT      ((void *) 0)</strong></font>
+
+
+<font color="#444444">/* Type for namespace indeces.  */</font>
+<strong>typedef</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">Lmid_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Special namespace ID values.  */</font>
+<font color="#0000FF"><strong># define LM_ID_BASE        0<font color="#444444"> /* Initial namespace.  */</font></strong></font>
+<font color="#0000FF"><strong># define LM_ID_NEWLM       -1<font color="#444444">        /* For dlmopen: request new namespace.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Open the shared object FILE and map it in; return a handle that can be
+   passed to `dlsym' to get symbol values from it.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dlopen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <strong>int</strong> <font color="#2040A0">__mode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Unmap and close a shared object opened by `dlopen'.
+   The handle cannot be used again after calling `dlclose'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dlclose</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__handle</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Find the run-time address in the shared object HANDLE refers to
+   of the symbol called NAME.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dlsym</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__handle</font>,
+                    <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Like `dlopen', but request object to be allocated in a new namespace.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dlmopen</font> <font color="#4444FF">(</font><font color="#2040A0">Lmid_t</font> <font color="#2040A0">__nsid</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <strong>int</strong> <font color="#2040A0">__mode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Find the run-time address in the shared object HANDLE refers to
+   of the symbol called NAME with VERSION.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dlvsym</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__handle</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__version</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* When any of the above functions fails, call this function
+   to return a string describing the error.  Each call resets
+   the error string so that a following call returns null.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dlerror</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Structure containing information about object searched using
+   `dladdr'.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dli_fname</font><font color="#4444FF">;</font>   <font color="#444444">/* File name of defining object.  */</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dli_fbase</font><font color="#4444FF">;</font>                <font color="#444444">/* Load address of that object.  */</font>
+  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dli_sname</font><font color="#4444FF">;</font>   <font color="#444444">/* Name of nearest symbol.  */</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dli_saddr</font><font color="#4444FF">;</font>                <font color="#444444">/* Exact value of nearest symbol.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">Dl_info</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Fill in *INFO with the following information about ADDRESS.
+   Returns 0 iff no shared object's segments contain that address.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dladdr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__address</font>, <font color="#2040A0">Dl_info</font> <font color="#4444FF">*</font><font color="#2040A0">__info</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Same as `dladdr', but additionally sets *EXTRA_INFO according to FLAGS.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dladdr1</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__address</font>, <font color="#2040A0">Dl_info</font> <font color="#4444FF">*</font><font color="#2040A0">__info</font>,
+                    <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__extra_info</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* These are the possible values for the FLAGS argument to `dladdr1'.
+   This indicates what extra information is stored at *EXTRA_INFO.
+   It may also be zero, in which case the EXTRA_INFO argument is not used.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Matching symbol table entry (const ElfNN_Sym *).  */</font>
+    <font color="#2040A0">RTLD_DL_SYMENT</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+
+    <font color="#444444">/* The object containing the address (struct link_map *).  */</font>
+    <font color="#2040A0">RTLD_DL_LINKMAP</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get information about the shared object HANDLE refers to.
+   REQUEST is from among the values below, and determines the use of ARG.
+
+   On success, returns zero.  On failure, returns -1 and records an error
+   message to be fetched with `dlerror'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dlinfo</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__handle</font>,
+                   <strong>int</strong> <font color="#2040A0">__request</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* These are the possible values for the REQUEST argument to `dlinfo'.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Treat ARG as `lmid_t *'; store namespace ID for HANDLE there.  */</font>
+    <font color="#2040A0">RTLD_DI_LMID</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+
+    <font color="#444444">/* Treat ARG as `struct link_map **';
+       store the `struct link_map *' for HANDLE there.  */</font>
+    <font color="#2040A0">RTLD_DI_LINKMAP</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+
+    <font color="#2040A0">RTLD_DI_CONFIGADDR</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,       <font color="#444444">/* Unsupported, defined by Solaris.  */</font>
+
+    <font color="#444444">/* Treat ARG as `Dl_serinfo *' (see below), and fill in to describe the
+       directories that will be searched for dependencies of this object.
+       RTLD_DI_SERINFOSIZE fills in just the `dls_cnt' and `dls_size'
+       entries to indicate the size of the buffer that must be passed to
+       RTLD_DI_SERINFO to fill in the full information.  */</font>
+    <font color="#2040A0">RTLD_DI_SERINFO</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,
+    <font color="#2040A0">RTLD_DI_SERINFOSIZE</font> <font color="#4444FF">=</font> <font color="#FF0000">5</font>,
+
+    <font color="#444444">/* Treat ARG as `char *', and store there the directory name used to
+       expand $ORIGIN in this shared object's dependency file names.  */</font>
+    <font color="#2040A0">RTLD_DI_ORIGIN</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,
+
+    <font color="#2040A0">RTLD_DI_PROFILENAME</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,      <font color="#444444">/* Unsupported, defined by Solaris.  */</font>
+    <font color="#2040A0">RTLD_DI_PROFILEOUT</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,       <font color="#444444">/* Unsupported, defined by Solaris.  */</font>
+
+    <font color="#444444">/* Treat ARG as `size_t *', and store there the TLS module ID
+       of this object's PT_TLS segment, as used in TLS relocations;
+       store zero if this object does not define a PT_TLS segment.  */</font>
+    <font color="#2040A0">RTLD_DI_TLS_MODID</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,
+
+    <font color="#444444">/* Treat ARG as `void **', and store there a pointer to the calling
+       thread's TLS block corresponding to this object's PT_TLS segment.
+       Store a null pointer if this object does not define a PT_TLS
+       segment, or if the calling thread has not allocated a block for it.  */</font>
+    <font color="#2040A0">RTLD_DI_TLS_DATA</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>,
+
+    <font color="#2040A0">RTLD_DI_MAX</font> <font color="#4444FF">=</font> <font color="#FF0000">10</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* This is the type of elements in `Dl_serinfo', below.
+   The `dls_name' member points to space in the buffer passed to `dlinfo'.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dls_name</font><font color="#4444FF">;</font>         <font color="#444444">/* Name of library search path directory.  */</font>
+  <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">dls_flags</font><font color="#4444FF">;</font>    <font color="#444444">/* Indicates where this directory came from. */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">Dl_serpath</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the structure that must be passed (by reference) to `dlinfo' for
+   the RTLD_DI_SERINFO and RTLD_DI_SERINFOSIZE requests.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">size_t</font> <font color="#2040A0">dls_size</font><font color="#4444FF">;</font>                <font color="#444444">/* Size in bytes of the whole buffer.  */</font>
+  <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">dls_cnt</font><font color="#4444FF">;</font>              <font color="#444444">/* Number of elements in `dls_serpath'.  */</font>
+  <font color="#2040A0">Dl_serpath</font> <font color="#2040A0">dls_serpath</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* Actually longer, dls_cnt elements.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">Dl_serinfo</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* __USE_GNU */</font></strong></font>
+
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* dlfcn.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

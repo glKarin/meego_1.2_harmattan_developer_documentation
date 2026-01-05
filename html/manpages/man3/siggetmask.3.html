@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SIGGETMASK</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 14, 64], [0, 1, 1, 1, 14, 64], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SIGGETMASK</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+sigvec, sigblock, sigsetmask, siggetmask, sigmask - BSD signal API <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/signal.html">signal.h</a>&gt;</b>
+<p><b>int sigvec(int</b> <i>sig</i><b>, struct sigvec *</b><i>vec</i><b>, struct sigvec *</b><i>ovec</i><b>);</b></p>
+<p><b>int sigmask(int</b> <i>signum</i><b>);</b></p>
+<p><b>int sigblock(int</b> <i>mask</i><b>);</b></p>
+<p><b>int sigsetmask(int</b> <i>mask</i><b>);</b></p>
+<p><b>int siggetmask(void);</b></p>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p>All functions shown above: _BSD_SOURCE <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+These functions are provided in glibc as a compatibility interface for programs that make use of the historical BSD signal API. This API is obsolete: new applications should use the POSIX signal API (<b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), etc.)
+<p>The <b>sigvec</b>() function sets and/or gets the disposition of the signal <i>sig</i> (like the POSIX <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2)). If <i>vec</i> is not NULL, it points to a <i>sigvec</i> structure that defines the new disposition for <i>sig</i>. If <i>ovec</i> is not NULL, it points to a <i>sigvec</i> structure that is used to return the previous disposition of <i>sig</i>. To obtain the current disposition of <i>sig</i> without changing it, specify NULL for <i>vec</i>, and a non-NULL pointer for <i>ovec</i>.</p>
+<p>The dispositions for <b>SIGKILL</b> and <b>SIGSTOP</b> cannot be changed.</p>
+<p>The <i>sigvec</i> structure has the following form:</p>
+<pre>
+
+struct sigvec {
+    void (*sv_handler)();  /* Signal disposition */
+    int    sv_mask;        /* Signals to be blocked in handler */
+    int    sv_flags;       /* Flags */
+};
+
+</pre>
+The <i>sv_handler</i> field specifies the disposition of the signal, and is either: the address of a signal handler function; or <b>SIG_DFL</b> meaning the default disposition applies for the signal; or <b>SIG_IGN</b> meaning that the signal is ignored.
+<p>If <i>sv_handler</i> specifies the address of a signal handler, then <i>sv_mask</i> specifies a mask of signals that are to be blocked while the handler is executing. In addition, the signal for which the handler is invoked is also blocked by default. Attempts to block <b>SIGKILL</b> or <b>SIGSTOP</b> are silently ignored.</p>
+<p>If <i>sv_handler</i> specifies the address of a signal handler, then the <i>sv_flags</i> field specifies flags controlling what happens when the handler is called. This field may contain zero or more of the following flags:</p>
+<dl compact="compact">
+<dt><b>SV_INTERRUPT</b></dt>
+<dd>If the signal handler interrupts a blocking system call, then upon return from the handler the system call will not be restarted: instead it will fail with the error <b>EINTR</b>. If this flag is not specified, then system calls are restarted by default.</dd>
+<dt><b>SV_RESETHAND</b></dt>
+<dd>Reset the disposition of the signal to the default before calling the signal handler. If this flag is not specified, then the handler remains established until explicitly removed by a later call to <b>sigvec</b>() or until the process performs an <b><a href="../man2/execve.2.html">execve</a></b>(2).</dd>
+<dt><b>SV_ONSTACK</b></dt>
+<dd>Handle the signal on the alternate signal stack (historically established under BSD using the obsolete <b>sigstack</b>() function; the POSIX replacement is <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2)).</dd>
+</dl>
+<p>The <b>sigmask</b>() function constructs and returns a &quot;signal mask&quot; for <i>signum</i>. For example, we can initialize the <i>vec.sv_mask</i> field given to <b>sigvec</b>() using code such as the following:</p>
+<pre>
+
+    vec.sv_mask = sigmask(SIGQUIT) | sigpause(SIGABRT);
+                /* Block SIGQUIT and SIGABRT during
+                   handler execution */
+</pre>
+<p>The <b>sigblock</b>() function adds the signals in <i>mask</i> to the process's signal mask (like POSIX <i>sigprocmask(SIG_BLOCK)</i>), and returns the process's previous signal mask. Attempts to block <b>SIGKILL</b> or <b>SIGSTOP</b> are silently ignored.</p>
+<p>The <b>sigsetmask</b>() function sets the process's signal mask to the value given in <i>mask</i> (like POSIX <i>sigprocmask(SIG_SETMASK)</i>), and returns the process's previous signal mask.</p>
+<p>The <b>siggetmask</b>() function returns the process's current signal mask. This call is equivalent to <i>sigblock(0)</i>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+The <b>sigvec</b>() function returns 0 on success; on error, it returns -1 and sets <i>errno</i> to indicate the error.
+<p>The <b>sigblock</b>() and <b>sigsetmask</b>() functions return the previous signal mask.</p>
+<p>The <b>sigmask</b>() function returns the signal mask for <i>signum</i>. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+See the ERRORS under <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2) and <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2). <a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+All of these functions were in 4.3BSD, except <b>siggetmask</b>(), whose origin is unclear. These functions are obsolete: do not use them in new programs. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+On 4.3BSD, the <b>signal</b>() function provided reliable semantics (as when calling <b>sigvec</b>() with <i>vec.sv_mask</i> equal to 0). On System V, <b>signal</b>() provides unreliable semantics. POSIX.1-2001 leaves these aspects of <b>signal</b>() unspecified. See <b><a href="../man2/signal.2.html">signal</a></b>(2) for further details.
+<p>In order to wait for a signal, BSD and System V both provided a function named <b><a href="../man3/sigpause.3.html">sigpause</a></b>(3), but this function has a different argument on the two systems. See <b><a href="../man3/sigpause.3.html">sigpause</a></b>(3) for details. <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/kill.2.html">kill</a></b>(2), <b><a href="../man2/pause.2.html">pause</a></b>(2), <b><a href="../man2/sigaction.2.html">sigaction</a></b>(2), <b><a href="../man2/signal.2.html">signal</a></b>(2), <b><a href="../man2/sigprocmask.2.html">sigprocmask</a></b>(2), <b><a href="../man3/raise.3.html">raise</a></b>(3), <b><a href="../man3/sigpause.3.html">sigpause</a></b>(3), <b><a href="../man3/sigset.3.html">sigset</a></b>(3), <b><a href="../man7/signal.7.html">signal</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

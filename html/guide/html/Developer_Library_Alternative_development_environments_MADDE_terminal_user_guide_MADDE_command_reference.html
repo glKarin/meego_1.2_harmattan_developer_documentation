@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>MADDE command reference</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 1, 12]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">MADDE command reference</h1>
+<div id="bodyContent">
+<p>MADDE can be used and configured by using mad and mad-admin commands with different parameters.</p>
+<p><b>Note</b>: In the MADDE terminal user guide, MADROOT refers to the &lt;MADDE install path&gt;.</p>
+<a id="mad-admin_commands"></a>
+<h2><span class="mw-headline">mad-admin commands</span></h2>
+<p>The <tt>mad-admin</tt> sets up and configures the development environment.</p>
+<a id="create"></a>
+<h3><span class="mw-headline">create</span></h3>
+<p>The <code>create</code> command creates cross-compilation targets and runtimes.</p>
+<pre>
+Usage: mad-admin create [-q] TARGET [-s] [-r] [-f] [-tc TOOLCHAIN -sr SYSROOT -rt RUNTIME -qt QTTOOLS]
+      mad-admin create [-q] RUNTIME [-a ADDRESS ]
+
+Options:
+
+   -q   quiet operation
+   -s   set as default (target only)
+   -r   create matching runtime (target only)
+   -f   attempt to fetch missing toolchain/sysroot/runtime
+   -a ADDRESS
+        IP address or hostname of the device used as a remote target
+        This option is mandatory if the runtime is a device
+</pre>
+<p>If you give the toolchain and sysroot details, you must begin the target name with 'my'.</p>
+<p><b>Creating a target</b></p>
+<p>Creates a cross compilation target. A target defines used toolchain and sysroot and compiler wrappers. The target is created into the <tt>MADROOT/targets</tt> directory. For more information on targets, see section <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_Configuring_runtimes_in_MADDE.html" title="Developer Library/Alternative development environments/MADDE terminal user guide/Configuring runtimes in MADDE">Configuring runtimes in MADDE</a>.</p>
+<p><b>Creating a runtime</b></p>
+<p>Creates a runtime environment used to run the cross-compiled software. There are two types of runtime environments - devices and QEMU runtimes. For more information on runtimes, see section <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_Configuring_MADDE_development_targets.html" title="Developer Library/Alternative development environments/MADDE terminal user guide/Configuring MADDE development targets">Configuring MADDE development targets</a>.</p>
+<a id="set"></a>
+<h3><span class="mw-headline">set</span></h3>
+<p>The <code>set</code> command specifies the used default target created with the <code>create</code> command.</p>
+<p>The <code>mad</code> tool uses the default target if you do not overwrite it with the <code>-t</code> option. The default target is stored into the <code>MADROOT/targets/default</code> file. The <code>mad remote</code> command uses the default runtime if the user does not overwrite it with the <code>-r</code> option.</p>
+<pre>
+Usage:         mad-admin set TARGET
+</pre>
+<a id="list"></a>
+<h3><span class="mw-headline">list</span></h3>
+<p>The <code>list</code> command shows components in the MADDE environment. The command is able to show installed targets, runtimes, sysroots and toolchains, default target and runtime, and targets and runtimes available for installation (installable). It also shows the dependencies of targets.</p>
+<pre>
+mad list - list various components of the MADDE
+
+Usage:
+    mad list [OPTIONS] [COMMAND]
+
+Without COMMAND installed targets are shown
+
+Options:
+    -v           show more detailed information
+    -a           show also hidden information
+
+Commands:
+    all           list all targets, sysroots, toolchains and runtimes
+    targets       list targets
+    toolchains    list toolchains
+    sysroots      list sysroots
+    runtimes      list runtimes
+    default       show default target and runtime
+</pre>
+<a id="remove"></a>
+<h3><span class="mw-headline">remove</span></h3>
+<p>The <code>remove</code> command removes targets, runtimes, sysroots, toolchains and tools. The component is removed only if no other component depends on it. The rule can be overwritten with the <code>-f</code> option.</p>
+<pre>
+Usage: mad-admin remove [-n] [-f] target/sysroot/toolchain/runtime/tool
+
+Options:
+
+   -n:  do not remove anything, just show what would be done
+   -f:  force removal
+</pre>
+<a id="fetch"></a>
+<h3><span class="mw-headline">fetch</span></h3>
+<p>The <code>fetch</code> command downloads sysroots and toolchains and other files into the <code>MADROOT/cache</code> folder for further use. It supports HTTP, HTTPS, and FTP protocols and retrieval through HTTP/HTTPS proxies, also retrieving local files. For convenience, URL aliases can be used instead of complete URLs. The names of aliases are specified in the <code>MADROOT/cache/fetch_aliases</code> file in the following format:</p>
+<pre>
+alias_name1  http://url/to/required/file1
+alias_name2  ftp://url/to/required/file2
+</pre>
+<p>When calling the <code>fetch</code> command without arguments, the usage is printed as illustrated in the following printout:</p>
+<pre>
+Usage: mad-admin fetch [-x proxyhost[:port]] URL|URL_ALIAS
+
+'mad-admin fetch' downloads a file from the location specified with URL or
+URL_ALIAS name.
+It supports HTTP, HTTPS and FTP protocols, retrieval through HTTP proxies
+and fetching local files.
+URL_ALIAS names with matching URLs are specified in file
+'/cache/fetch_aliases'.
+
+Options:
+    -x                Use  specified HTTP/HTTPS proxy
+
+Examples:
+    mad-admin fetch http://httpserver/path/sysroot.tgz -x \
+    http://proxy.madde.com:8080
+    mad-admin fetch ftp://ftpserver/path/sysroot.tgz
+    mad-admin fetch current_sysroot
+</pre>
+<a id="clone"></a>
+<h3><span class="mw-headline">clone</span></h3>
+<p>The <code>clone</code> command makes a copy of a run-time image.</p>
+<pre>
+Usage: mad-admin clone [-r RUNTIME] NAME
+
+ mad-admin clone clones runtime for new name.
+ If -r option is not given the default runtime is cloned
+
+ Options:
+
+    -r  RUNTIME
+         runtime to be cloned
+</pre>
+<a id="mad_commands"></a>
+<h2><span class="mw-headline">mad commands</span></h2>
+<p>The <tt>mad</tt> command cross-compiles and fetches general information.</p>
+<p>The <code>mad</code> command is the frontend to MADDE execution environment. It offers several built-in commands and also runs user-given commands in the MADDE environment. The <code>mad</code> command sets the environment variable <code>MA_SESSION_DIR</code> to point to a target directory. The target is read from the <code>MADROOT/targets/default</code> file or from the command line if the <code>-t</code> option is given. The command also adds <code>.../target/bin</code> to <code>PATH</code> so that compiler wrappers are called during compilation.</p>
+<pre>
+Usage: mad [-t TARGET] COMMAND [args]
+
+Command may be one of the internals listed below
+or system command (such as 'make')
+
+ query      query variables
+ list       list components in cross-compilation environment
+ set        set default target or runtime
+ pscreate   create project skeleton
+ remote     command set to handle runtime
+ info       print madde configuration in xml format
+</pre>
+<p>For more information on list and set commands, see sections <a href="#list" title="">list</a> and <a href="#set" title="">set</a>.</p>
+<a id="pscreate"></a>
+<h3><span class="mw-headline">pscreate</span></h3>
+<p>The <code>pscreate</code> command creates a project skeleton. For more information, see <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_MADDE_templates.html" title="Developer Library/Alternative development environments/MADDE terminal user guide/MADDE templates">MADDE templates</a>.</p>
+<pre>
+Usage: mad pscreate -l | -t TEMPLATE NAME -v
+
+mad pscreate creates a project skeleton named NAME according to specified
+TEMPLATE into the current directory.
+The project skeleton is a directory tree named NAME that contains
+sample source files and rules for debian packaging system.
+
+Options:
+  -l   list available templates
+  -t   template to be used
+  -v   show more detailed information
+
+Examples:
+  $ mad pscreate -t simple hello
+</pre>
+<a id="remote"></a>
+<h3><span class="mw-headline">remote</span></h3>
+<p>The <code>remote</code> command provides an interface to a created runtime (either QEMU or device).</p>
+<pre>
+Usage: mad remote [-r RUNTIME] poweron | poweroff |
+send FILE | remove FILE | run [-t] PROGRAM | stop PROGRAM |
+debug PROGRAM (-c|-s) [ARGS] | mount LOCALDIR |
+install DEBIAN_PACKAGE | uninstall DEBIAN_PACKAGE | ping
+</pre>
+<p><code>mad remote</code> can be used for starting and stopping the QEMU runtime, copying files to the runtime, and running commands in the runtime.</p>
+<pre>
+poweron     start QEMU runtime
+poweroff    stop QEMU runtime
+send        send FILE to runtime
+remove      remove FILE from runtime
+shell       run login shell on runtime
+run         run PROGRAM on runtime. -t gives pseudo tty
+stop        stop PROGRAM on runtime
+debug       debug PROGRAM on runtime
+install     install DEBIAN_PACKAGE on runtime
+uninstall   uninstall DEBIAN_PACKAGE on runtime
+ping        check if runtime is up and connectable
+</pre>
+<a id="info"></a>
+<h3><span class="mw-headline">info</span></h3>
+<p>The <code>info</code> command prints MADDE configuration to <code>stdout</code>. The output is in .xml format based on the schema documented in <code>madinfo.xsd</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

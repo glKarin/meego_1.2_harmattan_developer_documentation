@@ -1,0 +1,721 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>string.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-1993,1995-2004,2007,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.21 String handling  &lt;string.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _STRING_H</strong></font>
+<font color="#0000FF"><strong>#define    _STRING_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Get size_t and NULL from &lt;stddef.h&gt;.  */</font>
+<font color="#0000FF"><strong>#define    __need_size_t</strong></font>
+<font color="#0000FF"><strong>#define    __need_NULL</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#444444">/* Tell the caller that we provide correct C++ prototypes.  */</font>
+<font color="#0000FF"><strong>#if defined __cplusplus &amp;&amp; __GNUC_PREREQ (4, 4)</strong></font>
+<font color="#0000FF"><strong># define __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Copy N bytes of SRC to DEST.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memcpy</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                     <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Copy N bytes of SRC to DEST, guaranteeing
+   correct behavior for overlapping strings.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memmove</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* Copy no more than N bytes of SRC to DEST, stopping when C is found.
+   Return the position in DEST one byte past where C was copied,
+   or NULL if C was not found in the first N bytes of SRC.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_BSD || defined __USE_XOPEN</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memccpy</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>,
+                      <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* SVID.  */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Set N bytes of S to C.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memset</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare N bytes of S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">memcmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Search N bytes of S for C.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memchr</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;memchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;memchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __OPTIMIZE__</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>void</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">memchr</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_memchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font>, <font color="#2040A0">__n</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">memchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_memchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font>, <font color="#2040A0">__n</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Search in S for C.  This is similar to `memchr' but there is no
+   length limit.  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">rawmemchr</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;rawmemchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">rawmemchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;rawmemchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">rawmemchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Search N bytes of S for the final occurrence of C.  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memrchr</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;memrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;memrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Copy SRC to DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strcpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Copy no more than N characters of SRC to DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strncpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Append SRC onto DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strcat</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Append no more than N characters from SRC onto DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strncat</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>,
+                      <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strcmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Compare N characters of S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strncmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare the collated forms of S1 and S2.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strcoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Put a transformation of SRC into no more than N bytes of DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strxfrm</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* The following functions are equivalent to the both above but they
+   take the locale they use for the collation as an extra argument.
+   This is not standardsized but something like will come.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Compare the collated forms of S1 and S2 using rules from L.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strcoll_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Put a transformation of SRC into no more than N bytes of DEST.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strxfrm_l</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>,
+                         <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Duplicate S, returning an identical malloc'd string.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strdup</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Return a malloc'd copy of at most N bytes of STRING.  The
+   resultant string is terminated even if no null terminator
+   appears before STRING[N].  */</font>
+<font color="#0000FF"><strong>#if defined __USE_XOPEN2K8</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strndup</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_GNU &amp;&amp; defined __GNUC__</strong></font>
+<font color="#444444">/* Duplicate S, returning an identical alloca'd string.  */</font>
+<font color="#0000FF"><strong># define strdupa(s)                                                              \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font>                                                             \
+    <font color="#4444FF">(</font><font color="#4444FF"><strong>{</strong></font>                                                                       \
+      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__old</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                          \
+      <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font> <font color="#4444FF">=</font> <font color="#2040A0">strlen</font> <font color="#4444FF">(</font><font color="#2040A0">__old</font><font color="#4444FF">)</font> <font color="#4444FF">+</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>                                 \
+      <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__new</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__builtin_alloca</font> <font color="#4444FF">(</font><font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                       \
+      <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">memcpy</font> <font color="#4444FF">(</font><font color="#2040A0">__new</font>, <font color="#2040A0">__old</font>, <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                     \
+    <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Return an alloca'd copy of at most N bytes of string.  */</font>
+<font color="#0000FF"><strong># define strndupa(s, n)                                                          \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font>                                                             \
+    <font color="#4444FF">(</font><font color="#4444FF"><strong>{</strong></font>                                                                       \
+      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__old</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">s</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                          \
+      <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font> <font color="#4444FF">=</font> <font color="#2040A0">strnlen</font> <font color="#4444FF">(</font><font color="#2040A0">__old</font>, <font color="#4444FF">(</font><font color="#2040A0">n</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                   \
+      <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__new</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__builtin_alloca</font> <font color="#4444FF">(</font><font color="#2040A0">__len</font> <font color="#4444FF">+</font> <font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                  \
+      <font color="#2040A0">__new</font><font color="#4444FF">[</font><font color="#2040A0">__len</font><font color="#4444FF">]</font> <font color="#4444FF">=</font> <font color="#008000">'<font color="#77DD77">\0</font>'</font><font color="#4444FF">;</font>                                                \
+      <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">memcpy</font> <font color="#4444FF">(</font><font color="#2040A0">__new</font>, <font color="#2040A0">__old</font>, <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                     \
+    <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Find the first occurrence of C in S.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __OPTIMIZE__</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strchr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* Find the last occurrence of C in S.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strrchr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strrchr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __OPTIMIZE__</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strrchr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strrchr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* This function is similar to `strchr'.  But it returns a pointer to
+   the closing NUL byte in case C is not found in S.  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchrnul</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strchrnul&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchrnul</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strchrnul&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strchrnul</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the length of the initial segment of S which
+   consists entirely of characters not in REJECT.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strcspn</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__reject</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the length of the initial segment of S which
+   consists entirely of characters in ACCEPT.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strspn</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Find the first occurrence in S of any character in ACCEPT.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strpbrk</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strpbrk&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strpbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strpbrk&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __OPTIMIZE__</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strpbrk</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strpbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__accept</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strpbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strpbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__accept</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strpbrk</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__accept</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* Find the first occurrence of NEEDLE in HAYSTACK.  */</font>
+<font color="#0000FF"><strong>#ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strstr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strstr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strstr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>,
+                             <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strstr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __OPTIMIZE__</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strstr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strstr</font> <font color="#4444FF">(</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__needle</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">strstr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_strstr</font> <font color="#4444FF">(</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__needle</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strstr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Divide S into tokens separated by characters in DELIM.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strtok</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__delim</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* Divide S into tokens separated by characters in DELIM.  Information
+   passed between calls are stored in SAVE_PTR.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__strtok_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                         <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__delim</font>,
+                         <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__save_ptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#if defined __USE_POSIX || defined __USE_MISC</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strtok_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__delim</font>,
+                       <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__save_ptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Similar to `strstr' but this function ignores the case of both strings.  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strcasestr</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strcasestr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strcasestr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>,
+                                       <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;strcasestr&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strcasestr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Find the first occurrence of NEEDLE in HAYSTACK.
+   NEEDLE is NEEDLELEN bytes long;
+   HAYSTACK is HAYSTACKLEN bytes long.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memmem</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__haystack</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__haystacklen</font>,
+                     <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__needle</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__needlelen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy N bytes of SRC to DEST, return pointer to bytes after the
+   last written byte.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__mempcpy</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                        <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">mempcpy</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                      <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the length of S.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Find the length of STRING, but scan at most MAXLEN characters.
+   If no '\0' terminator is found in that many characters, return MAXLEN.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">strnlen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__maxlen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return a string describing the meaning of the `errno' code in ERRNUM.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strerror</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errnum</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#if defined __USE_XOPEN2K || defined __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant version of `strerror'.
+   There are 2 flavors of `strerror_r', GNU which returns the string
+   and may or may not use the supplied temporary buffer and POSIX one
+   which fills the string into the buffer.
+   To use the POSIX version, -D_XOPEN_SOURCE=600 or -D_POSIX_C_SOURCE=200112L
+   without -D_GNU_SOURCE is needed, otherwise the GNU version is
+   preferred.  */</font>
+<font color="#0000FF"><strong># if defined __USE_XOPEN2K &amp;&amp; !defined __USE_GNU</strong></font>
+<font color="#444444">/* Fill BUF with a string describing the meaning of the `errno' code in
+   ERRNUM.  */</font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">strerror_r</font>,
+                           <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errnum</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">__xpg_strerror_r</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__xpg_strerror_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errnum</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define strerror_r __xpg_strerror_r</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#444444">/* If a temporary buffer is required, at most BUFLEN bytes of BUF will be
+   used.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strerror_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errnum</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Translate error number to string according to the locale L.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strerror_l</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errnum</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* We define this function always since `bzero' is sometimes needed when
+   the namespace rules does not allow this.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__bzero</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Copy N bytes of SRC to DEST (like memmove, but args reversed).  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">bcopy</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__src</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__dest</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set N bytes of S to 0.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">bzero</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare N bytes of S1 and S2 (same as memcmp).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">bcmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Find the first occurrence of C in S (same as strchr).  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">index</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;index&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">index</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;index&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#  if defined __OPTIMIZE__ &amp;&amp; !defined __CORRECT_ISO_CPP_STRINGS_H_PROTO</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">index</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_index</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">index</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_index</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">index</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Find the last occurrence of C in S (same as strrchr).  */</font>
+<font color="#0000FF"><strong># ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font>
+<font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">rindex</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;rindex&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">rindex</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;rindex&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#  if defined __OPTIMIZE__ &amp;&amp; !defined __CORRECT_ISO_CPP_STRINGS_H_PROTO</strong></font>
+<font color="#2040A0">__extern_always_inline</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">rindex</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_rindex</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extern_always_inline</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+<font color="#2040A0">rindex</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__builtin_rindex</font> <font color="#4444FF">(</font><font color="#2040A0">__s</font>, <font color="#2040A0">__c</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">rindex</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Return the position of the first bit set in I, or 0 if none are set.
+   The least-significant bit is position 1, the most-significant 32.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ffs</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__i</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The following two functions are non-standard but necessary for non-32 bit
+   platforms.  */</font>
+<font color="#0000FF"><strong># ifdef    __USE_GNU</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ffsl</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__l</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  ifdef __GNUC__</strong></font>
+<font color="#2040A0">__extension__</font> <strong>extern</strong> <strong>int</strong> <font color="#2040A0">ffsll</font> <font color="#4444FF">(</font><strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__ll</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Compare S1 and S2, ignoring case.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strcasecmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare no more than N chars of S1 and S2, ignoring case.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strncasecmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Again versions of a few functions which use the given locale instead
+   of the global one.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strcasecmp_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                         <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strncasecmp_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font>,
+                          <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_BSD</strong></font>
+<font color="#444444">/* Return the next DELIM-delimited token from *STRINGP,
+   terminating it with a '\0', and update *STRINGP to point past it.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strsep</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stringp</font>,
+                     <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__delim</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Return a string describing the meaning of the signal number in SIG.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strsignal</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sig</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy SRC to DEST, returning the address of the terminating '\0' in DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__stpcpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">stpcpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Copy no more than N characters of SRC to DEST, returning the address of
+   the last character written into DEST.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__stpncpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">stpncpy</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__dest</font>,
+                      <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__src</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Compare S1 and S2 as strings holding name &amp; indices/version numbers.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">strverscmp</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s1</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s2</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Sautee STRING briskly.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">strfry</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Frobnicate N bytes of S.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">memfrob</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifndef basename</strong></font>
+<font color="#444444">/* Return the file name within directory of FILENAME.  We don't
+   declare the function if the `basename' macro is available (defined
+   in &lt;libgen.h&gt;) which makes the XPG version of this function
+   available.  */</font>
+<font color="#0000FF"><strong>#  ifdef __CORRECT_ISO_CPP_STRING_H_PROTO</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">basename</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__filename</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;basename&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">basename</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__filename</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;basename&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">basename</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__filename</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __GNUC__ &amp;&amp; __GNUC__ &gt;= 2</strong></font>
+<font color="#0000FF"><strong># if defined __OPTIMIZE__ &amp;&amp; !defined __OPTIMIZE_SIZE__ \</strong></font>
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__NO_INLINE__</font> <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__cplusplus</font>
+<font color="#444444">/* When using GNU CC we provide some optimized versions of selected
+   functions from this header.  There are two kinds of optimizations:
+
+   - machine-dependent optimizations, most probably using inline
+     assembler code; these might be quite expensive since the code
+     size can increase significantly.
+     These optimizations are not used unless the symbol
+        __USE_STRING_INLINES
+     is defined before including this header.
+
+   - machine-independent optimizations which do not increase the
+     code size significantly and which optimize mainly situations
+     where one or more arguments are compile-time constants.
+     These optimizations are used always when the compiler is
+     taught to optimize.
+
+   One can inhibit all optimizations by defining __NO_STRING_INLINES.  */</font>
+
+<font color="#444444">/* Get the machine-dependent optimizations (if any).  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;bits/string.h&gt;</font></strong></font>
+
+<font color="#444444">/* These are generic optimizations which do not add too much inline code.  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;bits/string2.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#0000FF"><strong># if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#444444">/* Functions with security checks.  */</font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;bits/string3.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* string.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

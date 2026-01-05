@@ -1,0 +1,520 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Debugging with GDB in Scratchbox</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 10]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Debugging with GDB in Scratchbox</h1>
+<div id="bodyContent">
+<p><br />
+This section explains how to use the GNU Debugger (GDB) in MeeGo 1.2 Harmattan Platform SDK environment running the Scratchbox cross-compilation engine. It is targeted at beginner-level MeeGo 1.2 Harmattan application developers who debug applications in the Platform SDK environment.</p>
+<p>This section explains how to set up and configure the SDK environment to be used with GDB, and how debugging with GDB in Scratchbox differs from debugging with GDB in the host without a Scratchbox environment. Tutorials and books that explain how to use GDB are available online. A good starting point is to read the material available on <a href="http://www.gnu.org/software/gdb/" class="external text" title="http://www.gnu.org/software/gdb/" rel="nofollow" target="_blank">the official home page of the GNU Project Debugger</a>.</p>
+<p><b>Prerequisites</b></p>
+<ul>
+<li>You know how to develop software in the Linux environment using C or C++ language.</li>
+<li>You know how to use GDB and understand the basic debugging concepts.</li>
+<li>You are familiar with both common <i>and</i> Harmattan-specific cross-compilation terminology (for example, understand what terms like <i>cross-compiler</i>, <i>rootstrap</i> or <i>target file system</i>, and <i>target</i> mean).</li>
+<li>You have installed Platform SDK on your Linux host system.</li>
+</ul>
+<p>To follow the remote debugging examples, you also need the following:</p>
+<ul>
+<li>Harmattan device</li>
+<li>USB cable to connect the device with the Linux host system</li>
+<li>connection between the Linux host system and the device using <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Setting_up_and_using_USB_connection.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Setting up and using USB connection">USB</a> or <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Setting_up_and_using_WLAN_connection.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Setting up and using WLAN connection">WLAN</a></li>
+</ul>
+<a id="Debugging_on_Scratchbox_X86_target"></a>
+<h2><span class="mw-headline">Debugging on Scratchbox X86 target</span></h2>
+<p><b>Note</b>: QEMU is not available for debugging applications in the i386 target.</p>
+<a id="Creating_and_compiling_an_application"></a>
+<h3><span class="mw-headline">Creating and compiling an application</span></h3>
+<p>This section describes how to debug a Harmattan MeeGo Touch application using a a simple GUI example application.</p>
+<p>1. <a href="https://projects.developer.nokia.com/harmattan_example_code/browser/meego-example-1.0" class="external text" title="https://projects.developer.nokia.com/harmattan_example_code/browser/meego-example-1.0" rel="nofollow" target="_blank">Fetch the sample code</a>.</p>
+<p>2. To enter the project directory, enter the following commands:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~] &gt; cd meego-helloworld-1.0
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0/src] &gt; ls
+com.meego.meego-helloworld.service  helloworld.h  meego-helloworld.desktop
+helloworld.cpp                      main.cpp      src.pro
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0/src] &gt;
+</pre>
+<p>3. To build the application, enter the following commands:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0] &gt; dpkg-buildpackage -rfakeroot
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0] &gt; cd ..
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0] &gt; dpkg -i meego-helloworld_0.1-1_i386.deb
+</pre>
+<p><b>Note</b>: If you are debugging your own application, enable the debug flag in the application's src.pro file as follows:</p>
+<pre>
+CONFIG += debug
+</pre>
+<a id="Launching_Harmattan_UI"></a>
+<h3><span class="mw-headline">Launching Harmattan UI</span></h3>
+<p>1. To launch Xephyr window, enter the following command outside Scratchbox:</p>
+<pre>
+user@user:~$ Xephyr&nbsp;:2 -host-cursor -screen 480x854x16 -dpi 96 -ac -kb &amp;
+</pre>
+<p>2. Inside Scratchbox, start the Harmattan homescreen. Enter the following command:</p>
+<pre>
+  [sbox-HARMATTAN_X86: ~] &gt; meego-sb-session start
+</pre>
+<p>You now have the Xephyr window up and running with the Harmattan homescreen. The following figure illustrates the displayed Xephyr window.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:328px;"><a href="../figures/SDK_home_wo_window.png" class="image" title="Harmattan homescreen in the Xephyr window"><img alt="" src="../figures/SDK_home_wo_window.png" width="326" height="598" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Harmattan homescreen in the Xephyr window</div>
+</div>
+</div>
+<a id="Using_GDB_client"></a>
+<h2><span class="mw-headline">Using GDB client</span></h2>
+<p>1. To start the application binary with CGDB (curses-based interface to the GNU Debugger), enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_X86: ~/meego-helloworld-1.0] &gt; meego-run cgdb ./meego-helloworld  
+Desktop's log can be viewed in /var/log/meego-sb-session.log
+Desktop start up will take some time at first run
+MInputContext: InputContext: service owner changed. Registering callback again 
+GNU gdb (GDB) 7.0.1-debian
+Copyright (C) 2009 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt;
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type &quot;show copying&quot;
+and &quot;show warranty&quot; for details.
+This GDB was configured as &quot;i486-linux-gnu&quot;.
+For bug reporting instructions, please see:
+&lt;http://www.gnu.org/software/gdb/bugs/&gt;...
+Reading symbols from /home/&lt;username&gt;/test-meego-helloworld/helloworld...done.
+(gdb)
+
+</pre>
+<p>CGDB starts.</p>
+<p>2. Set a breakpoint to the method <code>HelloWorld::hello</code>:</p>
+<pre>
+(gdb) break HelloWorld::hello
+Breakpoint 1 at 0x804c588: file helloworld.cpp, line 56.
+(gdb)
+</pre>
+<p><b>Tip</b>: To show all from the namespace, type <code>break Hell"</code> and press tab three times. Then type <code>hello</code> and press Enter.</p>
+<p>3. To move the execution back to the <code>helloworld</code> binary, enter the following command:</p>
+<pre>
+
+(gdb)r
+..
+..
+MAssembly: Stylesheet missing &quot;/usr/share/themes/base/meegotouch/meego-helloworld/style/meego-he
+lloworld.css&quot;
+[New Thread 0xb7dd0b70 (LWP 12559)]
+X Error: BadMatch (invalid parameter attributes) 8
+  Extension:    144 (Uknown extension)
+  Minor opcode: 30 (Unknown request)
+  Resource id:  0xe2
+mstylesheet.cpp: Property navigationBarStyleName was left uninitialized in MApplicationWindowSty
+le
+mstylesheet.cpp: Property contentOpacity was left uninitialized in MButtonIconStyle
+mstylesheet.cpp: Property contentOpacity was left uninitialized in MButtonIconStyle
+mstylesheet.cpp: Property contentOpacity was left uninitialized in MButtonIconStyle
+QGraphicsLayout::addChildLayoutItem: MToolBar &quot;&quot; in wrong parent; moved to correct parent
+mstylesheet.cpp: Property contentOpacity was left uninitialized in MButtonIconStyle
+mstylesheet.cpp: Property contentOpacity was left uninitialized in MButtonIconStyle
+MThemePrivate: pixmapChangedSlot - pixmap reload failed (null handle): &quot;default_pixmap_meegotouc
+h-navigationbar-toolbar-portrait-background_0_0&quot;
+</pre>
+<p>The simple Harmattan application can now be used inside Xephyr and it reacts to user input.</p>
+<p>4. Click the <b>Increment Counter</b> button. Since the breakpoint has been set to a method that is called when the button is clicked, the execution moves to the debugger. You can now use GDB normally for debugging and perform any operation.</p>
+<p>5. Enter the following command:</p>
+<pre>
+(gdb) where
+..
+..
+#43 0x00616bef in QApplication::x11ProcessEvent (this=0xbffff3b0, event=0xbffff060) at kernel/qa
+pplication_x11.cpp:3870
+#44 0x00645df8 in x11EventSourceDispatch (s=0x805ad40, callback=0, user_data=0x0) at kernel/qgui
+eventdispatcher_glib.cpp:146
+#45 0x01a311bb in g_main_context_dispatch () from /lib/libglib-2.0.so.0
+#46 0x01a35169 in&nbsp;?? () from /lib/libglib-2.0.so.0
+#47 0x01a352e9 in g_main_context_iteration () from /lib/libglib-2.0.so.0
+#48 0x0113dcce in QEventDispatcherGlib::processEvents (this=0x8057bf8, flags=...) at kernel/qeve
+ntdispatcher_glib.cpp:422
+#49 0x006456cb in QGuiEventDispatcherGlib::processEvents (this=0x8057bf8, flags=...) at kernel/q
+guieventdispatcher_glib.cpp:204
+#50 0x0110a521 in QEventLoop::processEvents (this=0xbffff334, flags=...) at kernel/qeventloop.cp
+p:149
+#51 0x0110a998 in QEventLoop::exec (this=0xbffff334, flags=...) at kernel/qeventloop.cpp:201
+#52 0x0110e1a1 in QCoreApplication::exec () at kernel/qcoreapplication.cpp:1064
+#53 0x0057dbf9 in QApplication::exec () at kernel/qapplication.cpp:3736
+#54 0x0804bcc1 in main (argc=1, argv=0xbffff494) at main.cpp:36
+(gdb)
+
+</pre>
+<p>This prints the backtrace:</p>
+<pre>
+
+(gdb)bt
+..
+..
+#43 0x00616bef in QApplication::x11ProcessEvent (this=0xbffff3b0, event=0xbffff060) at kernel/qa
+pplication_x11.cpp:3870
+#44 0x00645df8 in x11EventSourceDispatch (s=0x805ad40, callback=0, user_data=0x0) at kernel/qgui
+eventdispatcher_glib.cpp:146
+#45 0x01a311bb in g_main_context_dispatch () from /lib/libglib-2.0.so.0
+#46 0x01a35169 in&nbsp;?? () from /lib/libglib-2.0.so.0
+#47 0x01a352e9 in g_main_context_iteration () from /lib/libglib-2.0.so.0
+#48 0x0113dcce in QEventDispatcherGlib::processEvents (this=0x8057bf8, flags=...) at kernel/qeve
+ntdispatcher_glib.cpp:422
+#49 0x006456cb in QGuiEventDispatcherGlib::processEvents (this=0x8057bf8, flags=...) at kernel/q
+guieventdispatcher_glib.cpp:204
+#50 0x0110a521 in QEventLoop::processEvents (this=0xbffff334, flags=...) at kernel/qeventloop.cp
+p:149
+#51 0x0110a998 in QEventLoop::exec (this=0xbffff334, flags=...) at kernel/qeventloop.cpp:201
+#52 0x0110e1a1 in QCoreApplication::exec () at kernel/qcoreapplication.cpp:1064
+#53 0x0057dbf9 in QApplication::exec () at kernel/qapplication.cpp:3736
+#54 0x0804bcc1 in main (argc=1, argv=0xbffff494) at main.cpp:36
+(gdb) 
+
+</pre>
+<p>To move the execution back to the <code>helloworld</code> binary, enter the <code>cont</code> command.</p>
+<p>6. Enter the <code>step</code> command:</p>
+<pre>
+(gdb) step
+(gdb) step
+QString::number (n=1, base=10) at tools/qstring.cpp:6016
+6016    tools/qstring.cpp: No such file or directory.
+        in tools/qstring.cpp
+(gdb) step
+QString (n=1, base=10) at ../../include/QtCore/../../src/corelib/tools/qstring.h:882
+882     ../../include/QtCore/../../src/corelib/tools/qstring.h: No such file or directory.
+        in ../../include/QtCore/../../src/corelib/tools/qstring.h
+(gdb) step
+ref (n=1, base=10) at ../../include/QtCore/../../src/corelib/arch/qatomic_i386.h:120
+120     ../../include/QtCore/../../src/corelib/arch/qatomic_i386.h: No such file or directory.
+        in ../../include/QtCore/../../src/corelib/arch/qatomic_i386.h
+(gdb) cont
+Continuing.
+</pre>
+<p>This means that you have stepped into the qstring.h module. Since it is not part of the compiled source code, only limited information is provided. The value of the label in the test application is now incremented to 1 and can be seen in Xephyr.</p>
+<p>To move the execution back to the example binary, enter the following command:</p>
+<pre>
+
+(gdb) cont
+Continuing.
+
+</pre>
+<a id="Remote_debugging_using_Scratchbox_ARMEL_targets"></a>
+<h2><span class="mw-headline">Remote debugging using Scratchbox ARMEL targets</span></h2>
+<p>Debugging ARM binaries with the standalone i386 or ARMEL GDB is not possible due to limitations in the QEMU user-mode emulator. However, QEMU emulator itself includes a built-in GDB server that makes it relatively easy to debug ARM binaries inside the emulator.</p>
+<a id="Debugging-related_issues_in_ARMEL_targets"></a>
+<h3><span class="mw-headline">Debugging-related issues in ARMEL targets</span></h3>
+<p>Note the following when debugging on the ARM architecture:</p>
+<ul>
+<li>To make backtraces work properly on the ARM side, you need to install the <code>dbg</code> packages of the libraries your application uses. Profiling and debugging (GDB) tools require code to have either framepointers or debugging symbols to unwind stack. This is needed for showing backtraces or call graphs.</li>
+</ul>
+<ul>
+<li>C language functions with the <code>__attribute__((__noreturn__))</code> statements need to be compiled with the GCC option <code>-fno-omit-frame-pointer</code>. You cannot get backtrace through <code>"noreturn"</code> functions without framepointers. In practice, using the <code>bt</code> command produces an infinite repeat of this kind of function.</li>
+</ul>
+<ul>
+<li>In addition, GDB also needs access to the debug symbols to display correct function names during debugging. Without these symbols GDB shows the preceding exported function name for the given address.</li>
+</ul>
+<a id="Creating_and_compiling_an_application_2"></a>
+<h3><span class="mw-headline">Creating and compiling an application</span></h3>
+<p>This example uses a simple MeeGo Touch application to demonstrate remote debugging.</p>
+<p>1. <a href="https://projects.developer.nokia.com/harmattan_example_code/browser/meego-example-1.0" class="external text" title="https://projects.developer.nokia.com/harmattan_example_code/browser/meego-example-1.0" rel="nofollow" target="_blank">Fetch the sources</a>.</p>
+<p>2. To enter the project directory, enter the following commands:</p>
+<pre>
+[sbox-HARMATTAN_ARMEL: ~] &gt; cd meego-helloworld-1.0
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-0.1/src] &gt; ls
+com.meego.meego-helloworld.service  helloworld.cpp  helloworld.h  main.cpp  meego-helloworld.desktop  src.pro
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-0.1 &gt; 
+</pre>
+<p>3. To build the application, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-1.0] &gt; dpkg-buildpackage -rfakeroot
+
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-1.0] &gt; cd ..
+</pre>
+<a id="Transferring_and_installing_the_binary_package_to_the_device"></a>
+<h3><span class="mw-headline">Transferring and installing the binary package to the device</span></h3>
+<p>1. To transfer the binary, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_ARMEL: ~/] &gt; scp meego-helloworld*ar*deb developer@192.168.2.15:/home/developer/
+The authenticity of host '192.168.2.15 (192.168.2.15)' can't be established.
+RSA key fingerprint is 9b:6c:c0:2e:4e:a6:2a:af:d3:0d:9f:29:e7:a5:06:d5.
+Are you sure you want to continue connecting (yes/no)? yes
+Warning: Permanently added '192.168.2.15' (RSA) to the list of known hosts.
+developer@192.168.2.15's password: 
+meego-helloworld_1.0-1_armel.deb                          100%   21KB  20.6KB/s   00:00    
+[sbox-HARMATTAN_ARMEL: ~/] &gt;
+</pre>
+<p>2. To install the package on the device, enter the following command:</p>
+<pre>
+/home/developer $ devel-su - root
+Password:&lt;enter the root password. Default password is rootme&gt;
+XX-XX:~#cd /home/developer/
+XX-XX:/home/developer#dpkg -i meego-helloworld_1.0-1_armel.deb 
+Selecting previously deselected package meego-helloworld.
+(Reading database ... 41159 files and directories currently installed.)
+Unpacking meego-helloworld (from meego-helloworld_1.0-1_armel.deb) ...
+aegis-installing meego-helloworld (from '')
+Setting up meego-helloworld (1.0-1) ...
+Processing triggers for desktop-file-utils ...
+XX-XX:/home/developer#
+</pre>
+<a id="Running_GDB_server_on_the_device"></a>
+<h3><span class="mw-headline">Running GDB server on the device</span></h3>
+<p>To start the debugging session, start the GDB server <i>inside</i> the device with the Hello World application. Enter the following command:</p>
+<pre>
+:/home/developer# gdbserver 192.168.2.14:1234 meego-helloworld 
+Process helloworld created; pid = 5837
+Listening on port 1234
+</pre>
+<a id="Using_the_GDB_client_inside_Scratchbox"></a>
+<h3><span class="mw-headline">Using the GDB client inside Scratchbox</span></h3>
+<p>1. To start CGDB inside Scratchbox ARMEL target, enter the following command:</p>
+<pre>
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-1.0] &gt; cgdb meego-helloworld
+GNU gdb (GDB) 7.0.1-debian
+Copyright (C) 2009 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt;
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type &quot;show copying&quot;
+and &quot;show warranty&quot; for details.
+This GDB was configured as &quot;arm-linux-gnueabi&quot;.
+For bug reporting instructions, please see:
+&lt;http://www.gnu.org/software/gdb/bugs/&gt;...
+Reading symbols from /home/&lt;username&gt;/meego-helloworld-1.0/meego-helloworld...done.
+(gdb)
+</pre>
+<p>2. To establish the connection to the GDB server, enter the following command.</p>
+<pre>
+(gdb) target remote 192.168.2.15:1234
+Remote debugging using 192.168.2.15:1234
+Reading symbols from /lib/ld-linux.so.3...Reading symbols from /targets/HARMATTAN_ARMEL/usr/lib/debug/lib/ld-2.10.1.so...done.
+done.
+Loaded symbols for /lib/ld-linux.so.3
+0x3aaab880 in _start () from /lib/ld-linux.so.3
+(gdb)
+</pre>
+<p>3. Set the breakpoint at the action when a user clicks the <b>Increment Counter</b> button.</p>
+<pre>
+(gdb)break HelloWorld::hello
+Breakpoint 1 at 0xc958: file helloworld.cpp, line 56.
+(gdb)
+</pre>
+<p><b>Tip</b>: To list the available methods, type <code>break Hell</code> and press tab three times. Then type <code>break HelloWorld::hello</code> and press Enter.</p>
+<p>4. To continue to run the application, enter the following command:</p>
+<pre>
+(gdb) c
+Continuing.
+</pre>
+<p>5. The application is now waiting for user input. Click the <b>Increment Counter</b> button and check that it pauses at the breakpoint. After it pauses at the breakpoint, continue debugging as follows:</p>
+<pre>
+(gdb) 
+Continuing.
+Breakpoint 1, HelloWorld::hello (this=0xaeccdb44) at helloworld.cpp:56
+(gdb) list
+51      {
+52      }
+53
+54      void HelloWorld::hello()
+55      {
+56          clicks++;
+57          clicksLabel-&gt;setText(QString::number(clicks));
+58      }
+(gdb)bt
+
+...
+..
+#33 0x3af76414 in QETWidget::sendMouseEvent (this=0xaeccdb68, xtype=&lt;value optimized out&gt;, window=&lt;value optimized out&gt;, type=QEvent::MouseButtonRelease, pos=..., globalPos=..., button=Qt::LeftButton, button
+s=..., modifiers=...) at kernel/qapplication_x11.cpp:4968
+#34 0x3af82510 in QETWidget::translateXI2Event (this=&lt;value optimized out&gt;, xievent=0x1deff0) at kernel/qapplication_x11.cpp:5378
+#35 0x3af838cc in QETWidget::translateMouseEvent (this=0xaeccdb68, event=0xaeccd920) at kernel/qapplication_x11.cpp:4652
+#36 0x3af80dd4 in QApplication::x11ProcessEvent (this=&lt;value optimized out&gt;, event=0xaeccd920) at kernel/qapplication_x11.cpp:3870
+#37 0x3afacc40 in x11EventSourceDispatch (s=0x22be8, callback=&lt;value optimized out&gt;, user_data=&lt;value optimized out&gt;) at kernel/qguieventdispatcher_glib.cpp:146
+#38 0x3c250e58 in g_main_context_dispatch () from /lib/libglib-2.0.so.0
+#39 0x000002e0 in&nbsp;?? ()
+#40 0x000002e0 in&nbsp;?? ()
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+(gdb)
+
+(gdb) c   
+Continuing.
+
+(gdb) q
+
+[sbox-HARMATTAN_ARMEL: ~/meego-helloworld-1.0] &gt;
+</pre>
+<a id="Debugging_core_files_on_the_device"></a>
+<h2><span class="mw-headline">Debugging core files on the device</span></h2>
+<p>This section explains how to debug core files on the device. The default location for core dumps is <code>/home/user/MyDocs/core-dumps</code>. There can be a limit for core dump size.</p>
+<p>To check whether there is a limit for core dump size, enter the following commands:</p>
+<pre>
+:/home/user# ulimit -c
+unlimited
+:/home/user#
+</pre>
+<p>If the limit is too low, you can increase it. For example:</p>
+<pre>
+:/home/user# ulimit -c unlimited
+</pre>
+<a id="Creating_the_core_dump"></a>
+<h3><span class="mw-headline">Creating the core dump</span></h3>
+<p>This section explains how to debug the core file of the small example application <code>meego-helloworld</code>.</p>
+<p>1. Compile the <code>meego-helloworld</code> in the Scratchbox ARMEL target, and copy and install the deb package on the device with <code>scp</code>.</p>
+<p>2. To start the <code>meego-helloworld</code> in the device, enter the following command:</p>
+<pre>
+ 
+:/home/user#su - user
+~ $meego-helloworld &amp;
+</pre>
+<p><br />
+The <code>meego-helloworld</code> is now running in the background, and it starts to dump its output to the screen.</p>
+<p>3. Generate a core dump. If the process is referred to as&nbsp;%1, enter the following <code>kill</code> command and press Enter a couple of times:</p>
+<pre>
+ 
+~ $ kill -SIGSEGV&nbsp;%1
+~ $ 
+[1]+  Segmentation fault (core dumped) meego-helloworld
+~ $ 
+~ $ 
+</pre>
+<p><br />
+You now have a compressed core dump data file under the <code>/home/user/MyDocs/core-dumps/</code> directory. Its name includes the name of the file and ends with the PID number of the <code>meego-helloworld</code> program.</p>
+<p>4. Check that the PID number is included. The number depends on your environment. The following example shows a dump file in which PID number is 2776.</p>
+<pre>
+ 
+:/home/user/MyDocs/core-dumps# ls meego-helloworld*
+meego-helloworld-004402132923701-11-2217.rcore.lzo
+:/home/user/MyDocs/core-dumps#
+</pre>
+<p><br />
+5. Extract the compressed data to use it with GDB. Install the sp-rich-core-postproc package and enter the extract command, which creates a new directory (given as a second parameter) for extracting data:</p>
+<pre>
+ 
+:/home/user/MyDocs/core-dumps#apt-get install sp-rich-core-postproc
+... snip ...
+:/home/user/MyDocs/core-dumps# rich-core-extract meego-helloworld-004402132923701-11-2217.rcore.lzo coredir
+:/home/user/MyDocs/core-dumps# ls
+coredir                          meego-helloworld-004402132923701-11-2217.rcore.lzo
+:/home/user/MyDocs/core-dumps#
+</pre>
+<p>The created coredir includes a lot of system information in several files. The file that you must pass for GDB is named <code>coredump</code>.</p>
+<p>If you also want to resolve symbols for the library during debugging, it is recommended to install the libraries that your application is linked against.</p>
+<a id="Debugging_the_core_file"></a>
+<h3><span class="mw-headline">Debugging the core file</span></h3>
+<p>You can debug the core file together with the <code>meego-helloworld</code> binary that you compiled.</p>
+<p>1. Check where the execution of the <code>meego-helloworld</code> was when you used the <code>-SIGSEGV</code> signal.</p>
+<p>2. Start GDB and give <code>meego-helloworld</code> as the first parameter and the core file as the second parameter. Enter the following command:</p>
+<pre>
+:/home/user/MyDocs/core-dumps# gdb /usr/bin/meego-helloworld ./coredir/coredump 
+GNU gdb (GDB) 7.2-debian
+Copyright (C) 2010 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt;
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type &quot;show copying&quot;
+and &quot;show warranty&quot; for details.
+This GDB was configured as &quot;arm-linux-gnueabi&quot;.
+For bug reporting instructions, please see:
+&lt;http://www.gnu.org/software/gdb/bugs/&gt;...
+Reading symbols from /usr/bin/meego-helloworld...done.
+
+warning: core file may not match specified executable file.
+[New Thread 2217]
+[New Thread 2218]
+Reading symbols from /usr/lib/libmeegotouchcore.so.0...Reading symbols from /usr/lib/debug/usr/lib/libmeegotouchcore.so.0.20.99...done.
+done.
+Loaded symbols for /usr/lib/libmeegotouchcore.so.0
+Reading symbols from /usr/lib/libQtGui.so.4...Reading symbols from /usr/lib/debug/usr/lib/libQtGui.so.4.7.4...done.
+done.
+Loaded symbols for /usr/lib/libQtGui.so.4
+Reading symbols from /usr/lib/libQtCore.so.4...Reading symbols from /usr/lib/debug/usr/lib/libQtCore.so.4.7.4...done.
+done.
+ .. Snip ..
+(gdb)
+</pre>
+<p>The above example shows that GDB is now using debug symbols from the respective libraries. The information on debug symbols is only available if the libraries have been installed. GDB is now waiting for a command.</p>
+<p>3. Enter the <tt>bt</tt> (backtrace) command. The following output is generated:</p>
+<pre>
+(gdb) bt
+#0  0x3bc876f4 in __poll (fds=0x198a98, nfds=8, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:87
+#1  0x3c2a5cb0 in g_main_context_poll (context=0x22400, block=&lt;value optimized out&gt;, dispatch=&lt;value optimized out&gt;, self=&lt;value optimized out&gt;)
+    at /home/bifh6/cs2009q3-armel/work/glib2.0-2.28.4/./glib/gmain.c:3404
+#2  g_main_context_iterate (context=0x22400, block=&lt;value optimized out&gt;, dispatch=&lt;value optimized out&gt;, self=&lt;value optimized out&gt;) at /home/bifh6/cs2009q3-armel/work/glib2.0-2.28.4/./glib/gmain.c:3086
+#3  0x3c2a5fbc in g_main_context_iteration (context=0x22400, may_block=1) at /home/bifh6/cs2009q3-armel/work/glib2.0-2.28.4/./glib/gmain.c:3154
+.. Snip ...
+(gdb)
+</pre>
+<p><b>Note</b>: For this simple example, the available library package was installed before starting to debug the application. Backtraces only work if debug packages are also installed for the libraries through which the backtrace goes.</p>
+<p>The output differs according to when you give the <code>kill -SIGSEGV</code> command.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

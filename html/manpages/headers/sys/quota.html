@@ -1,0 +1,300 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>quota.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* This just represents the non-kernel parts of &lt;linux/quota.h&gt;.
+ *
+ * here's the corresponding copyright:
+ * Copyright (c) 1982, 1986 Regents of the University of California.
+ * All rights reserved.
+ *
+ * This code is derived from software contributed to Berkeley by
+ * Robert Elz at The University of Melbourne.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 4. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _SYS_QUOTA_H</strong></font>
+<font color="#0000FF"><strong>#define _SYS_QUOTA_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * Select between different incompatible quota versions.
+ * Default to the version used by Linux kernel version 2.4.22
+ * or later.  */</font>
+<font color="#0000FF"><strong>#ifndef _LINUX_QUOTA_VERSION</strong></font>
+<font color="#0000FF"><strong># define _LINUX_QUOTA_VERSION 2</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * Convert diskblocks to blocks and the other way around.
+ * currently only to fool the BSD source. :-)
+ */</font>
+<font color="#0000FF"><strong>#define dbtob(num) ((num) &lt;&lt; 10)</strong></font>
+<font color="#0000FF"><strong>#define btodb(num) ((num) &gt;&gt; 10)</strong></font>
+
+<font color="#444444">/*
+ * Convert count of filesystem blocks to diskquota blocks, meant
+ * for filesystems where i_blksize != BLOCK_SIZE
+ */</font>
+<font color="#0000FF"><strong>#define fs_to_dq_blocks(num, blksize) (((num) * (blksize)) / BLOCK_SIZE)</strong></font>
+
+<font color="#444444">/*
+ * Definitions for disk quotas imposed on the average user
+ * (big brother finally hits Linux).
+ *
+ * The following constants define the amount of time given a user
+ * before the soft limits are treated as hard limits (usually resulting
+ * in an allocation failure). The timer is started when the user crosses
+ * their soft limit, it is reset when they go below their soft limit.
+ */</font>
+<font color="#0000FF"><strong>#define MAX_IQ_TIME  604800<font color="#444444">  /* (7*24*60*60) 1 week */</font></strong></font>
+<font color="#0000FF"><strong>#define MAX_DQ_TIME  604800<font color="#444444">  /* (7*24*60*60) 1 week */</font></strong></font>
+
+<font color="#0000FF"><strong>#define MAXQUOTAS 2</strong></font>
+<font color="#0000FF"><strong>#define USRQUOTA  0        <font color="#444444">  /* element used for user quotas */</font></strong></font>
+<font color="#0000FF"><strong>#define GRPQUOTA  1        <font color="#444444">  /* element used for group quotas */</font></strong></font>
+
+<font color="#444444">/*
+ * Definitions for the default names of the quotas files.
+ */</font>
+<font color="#0000FF"><strong>#define INITQFNAMES { \</strong></font>
+   <font color="#008000">&quot;user&quot;</font>,      <font color="#444444">/* USRQUOTA */</font> \
+   <font color="#008000">&quot;group&quot;</font>,   <font color="#444444">/* GRPQUOTA */</font> \
+   <font color="#008000">&quot;undefined&quot;</font>, \
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define QUOTAFILENAME <font color="#008000">&quot;quota&quot;</font></strong></font>
+<font color="#0000FF"><strong>#define QUOTAGROUP <font color="#008000">&quot;staff&quot;</font></strong></font>
+
+<font color="#0000FF"><strong>#define NR_DQHASH 43         <font color="#444444"> /* Just an arbitrary number any suggestions ? */</font></strong></font>
+<font color="#0000FF"><strong>#define NR_DQUOTS 256        <font color="#444444"> /* Number of quotas active at one time */</font></strong></font>
+
+<font color="#444444">/*
+ * Command definitions for the 'quotactl' system call.
+ * The commands are broken into a main command defined below
+ * and a subcommand that is used to convey the type of
+ * quota that is being manipulated (see above).
+ */</font>
+<font color="#0000FF"><strong>#define SUBCMDMASK  0x00ff</strong></font>
+<font color="#0000FF"><strong>#define SUBCMDSHIFT 8</strong></font>
+<font color="#0000FF"><strong>#define QCMD(cmd, type)  (((cmd) &lt;&lt; SUBCMDSHIFT) | ((type) &amp; SUBCMDMASK))</strong></font>
+
+<font color="#0000FF"><strong>#if _LINUX_QUOTA_VERSION &lt; 2</strong></font>
+<font color="#0000FF"><strong># define Q_QUOTAON  0x0100<font color="#444444">   /* enable quotas */</font></strong></font>
+<font color="#0000FF"><strong># define Q_QUOTAOFF 0x0200<font color="#444444">   /* disable quotas */</font></strong></font>
+<font color="#0000FF"><strong># define Q_GETQUOTA 0x0300<font color="#444444">   /* get limits and usage */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SETQUOTA 0x0400<font color="#444444">   /* set limits and usage */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SETUSE   0x0500<font color="#444444">   /* set usage */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SYNC     0x0600<font color="#444444">   /* sync disk copy of a filesystems quotas */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SETQLIM  0x0700<font color="#444444">   /* set limits */</font></strong></font>
+<font color="#0000FF"><strong># define Q_GETSTATS 0x0800<font color="#444444">   /* get collected stats */</font></strong></font>
+<font color="#0000FF"><strong># define Q_RSQUASH  0x1000<font color="#444444">   /* set root_squash option */</font></strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define Q_SYNC     0x800001<font color="#444444"> /* sync disk copy of a filesystems quotas */</font></strong></font>
+<font color="#0000FF"><strong># define Q_QUOTAON  0x800002<font color="#444444"> /* turn quotas on */</font></strong></font>
+<font color="#0000FF"><strong># define Q_QUOTAOFF 0x800003<font color="#444444"> /* turn quotas off */</font></strong></font>
+<font color="#0000FF"><strong># define Q_GETFMT   0x800004<font color="#444444"> /* get quota format used on given filesystem */</font></strong></font>
+<font color="#0000FF"><strong># define Q_GETINFO  0x800005<font color="#444444"> /* get information about quota files */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SETINFO  0x800006<font color="#444444"> /* set information about quota files */</font></strong></font>
+<font color="#0000FF"><strong># define Q_GETQUOTA 0x800007<font color="#444444"> /* get user quota structure */</font></strong></font>
+<font color="#0000FF"><strong># define Q_SETQUOTA 0x800008<font color="#444444"> /* set user quota structure */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * The following structure defines the format of the disk quota file
+ * (as it appears on disk) - the file is an array of these structures
+ * indexed by user or group number.
+ */</font>
+<font color="#0000FF"><strong>#if _LINUX_QUOTA_VERSION &lt; 2</strong></font>
+<strong>struct</strong> <font color="#2040A0">dqblk</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_bhardlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* absolute limit on disk blks alloc */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_bsoftlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* preferred limit on disk blks */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_curblocks</font><font color="#4444FF">;</font>      <font color="#444444">/* current block count */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_ihardlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* maximum # allocated inodes */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_isoftlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* preferred inode limit */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_curinodes</font><font color="#4444FF">;</font>      <font color="#444444">/* current # allocated inodes */</font>
+    <font color="#2040A0">time_t</font> <font color="#2040A0">dqb_btime</font><font color="#4444FF">;</font>             <font color="#444444">/* time limit for excessive disk use */</font>
+    <font color="#2040A0">time_t</font> <font color="#2040A0">dqb_itime</font><font color="#4444FF">;</font>             <font color="#444444">/* time limit for excessive files */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+
+<font color="#444444">/* Flags that indicate which fields in dqblk structure are valid.  */</font>
+<font color="#0000FF"><strong>#define QIF_BLIMITS        1</strong></font>
+<font color="#0000FF"><strong>#define QIF_SPACE  2</strong></font>
+<font color="#0000FF"><strong>#define QIF_ILIMITS        4</strong></font>
+<font color="#0000FF"><strong>#define QIF_INODES 8</strong></font>
+<font color="#0000FF"><strong>#define QIF_BTIME  16</strong></font>
+<font color="#0000FF"><strong>#define QIF_ITIME  32</strong></font>
+<font color="#0000FF"><strong>#define QIF_LIMITS (QIF_BLIMITS | QIF_ILIMITS)</strong></font>
+<font color="#0000FF"><strong>#define QIF_USAGE  (QIF_SPACE | QIF_INODES)</strong></font>
+<font color="#0000FF"><strong>#define QIF_TIMES  (QIF_BTIME | QIF_ITIME)</strong></font>
+<font color="#0000FF"><strong>#define QIF_ALL            (QIF_LIMITS | QIF_USAGE | QIF_TIMES)</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">dqblk</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_bhardlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* absolute limit on disk quota blocks alloc */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_bsoftlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* preferred limit on disk quota blocks */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_curspace</font><font color="#4444FF">;</font>       <font color="#444444">/* current quota block count */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_ihardlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* maximum # allocated inodes */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_isoftlimit</font><font color="#4444FF">;</font>     <font color="#444444">/* preferred inode limit */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_curinodes</font><font color="#4444FF">;</font>      <font color="#444444">/* current # allocated inodes */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_btime</font><font color="#4444FF">;</font>  <font color="#444444">/* time limit for excessive disk use */</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqb_itime</font><font color="#4444FF">;</font>  <font color="#444444">/* time limit for excessive files */</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqb_valid</font><font color="#4444FF">;</font>  <font color="#444444">/* bitmask of QIF_* constants */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * Shorthand notation.
+ */</font>
+<font color="#0000FF"><strong>#define    dq_bhardlimit   dq_dqb.dqb_bhardlimit</strong></font>
+<font color="#0000FF"><strong>#define    dq_bsoftlimit   dq_dqb.dqb_bsoftlimit</strong></font>
+<font color="#0000FF"><strong>#if _LINUX_QUOTA_VERSION &lt; 2</strong></font>
+<font color="#0000FF"><strong># define dq_curblocks      dq_dqb.dqb_curblocks</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define dq_curspace       dq_dqb.dqb_curspace</strong></font>
+<font color="#0000FF"><strong># define dq_valid  dq_dqb.dqb_valid</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#define    dq_ihardlimit   dq_dqb.dqb_ihardlimit</strong></font>
+<font color="#0000FF"><strong>#define    dq_isoftlimit   dq_dqb.dqb_isoftlimit</strong></font>
+<font color="#0000FF"><strong>#define    dq_curinodes    dq_dqb.dqb_curinodes</strong></font>
+<font color="#0000FF"><strong>#define    dq_btime        dq_dqb.dqb_btime</strong></font>
+<font color="#0000FF"><strong>#define    dq_itime        dq_dqb.dqb_itime</strong></font>
+
+<font color="#0000FF"><strong>#define dqoff(UID)      ((loff_t)((UID) * sizeof (struct dqblk)))</strong></font>
+
+<font color="#0000FF"><strong>#if _LINUX_QUOTA_VERSION &lt; 2</strong></font>
+<strong>struct</strong> <font color="#2040A0">dqstats</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">lookups</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">drops</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">reads</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">writes</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">cache_hits</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">pages_allocated</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">allocated_dquots</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">free_dquots</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">syncs</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+
+<font color="#444444">/* Flags that indicate which fields in dqinfo structure are valid.  */</font>
+<font color="#0000FF"><strong># define IIF_BGRACE        1</strong></font>
+<font color="#0000FF"><strong># define IIF_IGRACE        2</strong></font>
+<font color="#0000FF"><strong># define IIF_FLAGS 4</strong></font>
+<font color="#0000FF"><strong># define IIF_ALL   (IIF_BGRACE | IIF_IGRACE | IIF_FLAGS)</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">dqinfo</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqi_bgrace</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int64_t</font> <font color="#2040A0">dqi_igrace</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqi_flags</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">dqi_valid</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">quotactl</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__cmd</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__special</font>, <strong>int</strong> <font color="#2040A0">__id</font>,
+                     <font color="#2040A0">caddr_t</font> <font color="#2040A0">__addr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/quota.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

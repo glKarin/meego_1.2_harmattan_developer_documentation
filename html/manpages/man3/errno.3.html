@@ -1,0 +1,382 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of ERRNO</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 4, 41], [0, 1, 1, 1, 4, 41], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>ERRNO</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+errno - number of last error <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/errno.html">errno.h</a>&gt;</b> <a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <i>&lt;<a href="../headers/errno.html">errno.h</a>&gt;</i> header file defines the integer variable <i>errno</i>, which is set by system calls and some library functions in the event of an error to indicate what went wrong. Its value is significant only when the return value of the call indicated an error (i.e., -1 from most system calls; -1 or NULL from most library functions); a function that succeeds <i>is</i> allowed to change <i>errno</i>.
+<p>Valid error numbers are all nonzero; <i>errno</i> is never set to zero by any system call or library function.</p>
+<p>For some system calls and library functions (e.g., <b><a href="../man2/getpriority.2.html">getpriority</a></b>(2)), -1 is a valid return on success. In such cases, a successful return can be distinguished from an error return by setting <i>errno</i> to zero before the call, and then, if the call returns a status that indicates that an error may have occurred, checking to see if <i>errno</i> has a nonzero value.</p>
+<p><i>errno</i> is defined by the ISO C standard to be a modifiable lvalue of type <i>int</i>, and must not be explicitly declared; <i>errno</i> may be a macro. <i>errno</i> is thread-local; setting it in one thread does not affect its value in any other thread.</p>
+<p>All the error names specified by POSIX.1 must have distinct values, with the exception of <b>EAGAIN</b> and <b>EWOULDBLOCK</b>, which may be the same.</p>
+<p>Below is a list of the symbolic error names that are defined on Linux. Some of these are marked <i>POSIX.1</i>, indicating that the name is defined by POSIX.1-2001, or <i>C99</i>, indicating that the name is defined by C99.</p>
+<dl compact="compact">
+<dt><b>E2BIG</b></dt>
+<dd>Argument list too long (POSIX.1)</dd>
+<dt><b>EACCES</b></dt>
+<dd>Permission denied (POSIX.1)</dd>
+<dt><b>EADDRINUSE</b></dt>
+<dd>Address already in use (POSIX.1)</dd>
+<dt><b>EADDRNOTAVAIL</b></dt>
+<dd>Address not available (POSIX.1)</dd>
+<dt><b>EAFNOSUPPORT</b></dt>
+<dd>Address family not supported (POSIX.1)</dd>
+<dt><b>EAGAIN</b></dt>
+<dd>Resource temporarily unavailable (may be the same value as <b>EWOULDBLOCK</b>) (POSIX.1)</dd>
+<dt><b>EALREADY</b></dt>
+<dd>Connection already in progress (POSIX.1)</dd>
+<dt><b>EBADE</b></dt>
+<dd>Invalid exchange</dd>
+<dt><b>EBADF</b></dt>
+<dd>Bad file descriptor (POSIX.1)</dd>
+<dt><b>EBADFD</b></dt>
+<dd>File descriptor in bad state</dd>
+<dt><b>EBADMSG</b></dt>
+<dd>Bad message (POSIX.1)</dd>
+<dt><b>EBADR</b></dt>
+<dd>Invalid request descriptor</dd>
+<dt><b>EBADRQC</b></dt>
+<dd>Invalid request code</dd>
+<dt><b>EBADSLT</b></dt>
+<dd>Invalid slot</dd>
+<dt><b>EBUSY</b></dt>
+<dd>Device or resource busy (POSIX.1)</dd>
+<dt><b>ECANCELED</b></dt>
+<dd>Operation canceled (POSIX.1)</dd>
+<dt><b>ECHILD</b></dt>
+<dd>No child processes (POSIX.1)</dd>
+<dt><b>ECHRNG</b></dt>
+<dd>Channel number out of range</dd>
+<dt><b>ECOMM</b></dt>
+<dd>Communication error on send</dd>
+<dt><b>ECONNABORTED</b></dt>
+<dd>Connection aborted (POSIX.1)</dd>
+<dt><b>ECONNREFUSED</b></dt>
+<dd>Connection refused (POSIX.1)</dd>
+<dt><b>ECONNRESET</b></dt>
+<dd>Connection reset (POSIX.1)</dd>
+<dt><b>EDEADLK</b></dt>
+<dd>Resource deadlock avoided (POSIX.1)</dd>
+<dt><b>EDEADLOCK</b></dt>
+<dd>Synonym for <b>EDEADLK</b></dd>
+<dt><b>EDESTADDRREQ</b></dt>
+<dd>Destination address required (POSIX.1)</dd>
+<dt><b>EDOM</b></dt>
+<dd>Mathematics argument out of domain of function (POSIX.1, C99)</dd>
+<dt><b>EDQUOT</b></dt>
+<dd>Disk quota exceeded (POSIX.1)</dd>
+<dt><b>EEXIST</b></dt>
+<dd>File exists (POSIX.1)</dd>
+<dt><b>EFAULT</b></dt>
+<dd>Bad address (POSIX.1)</dd>
+<dt><b>EFBIG</b></dt>
+<dd>File too large (POSIX.1)</dd>
+<dt><b>EHOSTDOWN</b></dt>
+<dd>Host is down</dd>
+<dt><b>EHOSTUNREACH</b></dt>
+<dd>Host is unreachable (POSIX.1)</dd>
+<dt><b>EIDRM</b></dt>
+<dd>Identifier removed (POSIX.1)</dd>
+<dt><b>EILSEQ</b></dt>
+<dd>Illegal byte sequence (POSIX.1, C99)</dd>
+<dt><b>EINPROGRESS</b></dt>
+<dd>Operation in progress (POSIX.1)</dd>
+<dt><b>EINTR</b></dt>
+<dd>Interrupted function call (POSIX.1); see <b><a href="../man7/signal.7.html">signal</a></b>(7).</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Invalid argument (POSIX.1)</dd>
+<dt><b>EIO</b></dt>
+<dd>Input/output error (POSIX.1)</dd>
+<dt><b>EISCONN</b></dt>
+<dd>Socket is connected (POSIX.1)</dd>
+<dt><b>EISDIR</b></dt>
+<dd>Is a directory (POSIX.1)</dd>
+<dt><b>EISNAM</b></dt>
+<dd>Is a named type file</dd>
+<dt><b>EKEYEXPIRED</b></dt>
+<dd>Key has expired</dd>
+<dt><b>EKEYREJECTED</b></dt>
+<dd>Key was rejected by service</dd>
+<dt><b>EKEYREVOKED</b></dt>
+<dd>Key has been revoked</dd>
+<dt><b>EL2HLT</b></dt>
+<dd>Level 2 halted</dd>
+<dt><b>EL2NSYNC</b></dt>
+<dd>Level 2 not synchronized</dd>
+<dt><b>EL3HLT</b></dt>
+<dd>Level 3 halted</dd>
+<dt><b>EL3RST</b></dt>
+<dd>Level 3 halted</dd>
+<dt><b>ELIBACC</b></dt>
+<dd>Cannot access a needed shared library</dd>
+<dt><b>ELIBBAD</b></dt>
+<dd>Accessing a corrupted shared library</dd>
+<dt><b>ELIBMAX</b></dt>
+<dd>Attempting to link in too many shared libraries</dd>
+<dt><b>ELIBSCN</b></dt>
+<dd>lib section in a.out corrupted</dd>
+<dt><b>ELIBEXEC</b></dt>
+<dd>Cannot exec a shared library directly</dd>
+<dt><b>ELOOP</b></dt>
+<dd>Too many levels of symbolic links (POSIX.1)</dd>
+<dt><b>EMEDIUMTYPE</b></dt>
+<dd>Wrong medium type</dd>
+<dt><b>EMFILE</b></dt>
+<dd>Too many open files (POSIX.1)</dd>
+<dt><b>EMLINK</b></dt>
+<dd>Too many links (POSIX.1)</dd>
+<dt><b>EMSGSIZE</b></dt>
+<dd>Message too long (POSIX.1)</dd>
+<dt><b>EMULTIHOP</b></dt>
+<dd>Multihop attempted (POSIX.1)</dd>
+<dt><b>ENAMETOOLONG</b></dt>
+<dd>Filename too long (POSIX.1)</dd>
+<dt><b>ENETDOWN</b></dt>
+<dd>Network is down (POSIX.1)</dd>
+<dt><b>ENETRESET</b></dt>
+<dd>Connection aborted by network (POSIX.1)</dd>
+<dt><b>ENETUNREACH</b></dt>
+<dd>Network unreachable (POSIX.1)</dd>
+<dt><b>ENFILE</b></dt>
+<dd>Too many open files in system (POSIX.1)</dd>
+<dt><b>ENOBUFS</b></dt>
+<dd>No buffer space available (POSIX.1 (XSI STREAMS option))</dd>
+<dt><b>ENODATA</b></dt>
+<dd>No message is available on the STREAM head read queue (POSIX.1)</dd>
+<dt><b>ENODEV</b></dt>
+<dd>No such device (POSIX.1)</dd>
+<dt><b>ENOENT</b></dt>
+<dd>No such file or directory (POSIX.1)</dd>
+<dt><b>ENOEXEC</b></dt>
+<dd>Exec format error (POSIX.1)</dd>
+<dt><b>ENOKEY</b></dt>
+<dd>Required key not available</dd>
+<dt><b>ENOLCK</b></dt>
+<dd>No locks available (POSIX.1)</dd>
+<dt><b>ENOLINK</b></dt>
+<dd>Link has been severed (POSIX.1)</dd>
+<dt><b>ENOMEDIUM</b></dt>
+<dd>No medium found</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Not enough space (POSIX.1)</dd>
+<dt><b>ENOMSG</b></dt>
+<dd>No message of the desired type (POSIX.1)</dd>
+<dt><b>ENONET</b></dt>
+<dd>Machine is not on the network</dd>
+<dt><b>ENOPKG</b></dt>
+<dd>Package not installed</dd>
+<dt><b>ENOPROTOOPT</b></dt>
+<dd>Protocol not available (POSIX.1)</dd>
+<dt><b>ENOSPC</b></dt>
+<dd>No space left on device (POSIX.1)</dd>
+<dt><b>ENOSR</b></dt>
+<dd>No STREAM resources (POSIX.1 (XSI STREAMS option))</dd>
+<dt><b>ENOSTR</b></dt>
+<dd>Not a STREAM (POSIX.1 (XSI STREAMS option))</dd>
+<dt><b>ENOSYS</b></dt>
+<dd>Function not implemented (POSIX.1)</dd>
+<dt><b>ENOTBLK</b></dt>
+<dd>Block device required</dd>
+<dt><b>ENOTCONN</b></dt>
+<dd>The socket is not connected (POSIX.1)</dd>
+<dt><b>ENOTDIR</b></dt>
+<dd>Not a directory (POSIX.1)</dd>
+<dt><b>ENOTEMPTY</b></dt>
+<dd>Directory not empty (POSIX.1)</dd>
+<dt><b>ENOTSOCK</b></dt>
+<dd>Not a socket (POSIX.1)</dd>
+<dt><b>ENOTSUP</b></dt>
+<dd>Operation not supported (POSIX.1)</dd>
+<dt><b>ENOTTY</b></dt>
+<dd>Inappropriate I/O control operation (POSIX.1)</dd>
+<dt><b>ENOTUNIQ</b></dt>
+<dd>Name not unique on network</dd>
+<dt><b>ENXIO</b></dt>
+<dd>No such device or address (POSIX.1)</dd>
+<dt><b>EOPNOTSUPP</b></dt>
+<dd>Operation not supported on socket (POSIX.1)
+<p>(<b>ENOTSUP</b> and <b>EOPNOTSUPP</b> have the same value on Linux, but according to POSIX.1 these error values should be distinct.)</p>
+</dd>
+<dt><b>EOVERFLOW</b></dt>
+<dd>Value too large to be stored in data type (POSIX.1)</dd>
+<dt><b>EPERM</b></dt>
+<dd>Operation not permitted (POSIX.1)</dd>
+<dt><b>EPFNOSUPPORT</b></dt>
+<dd>Protocol family not supported</dd>
+<dt><b>EPIPE</b></dt>
+<dd>Broken pipe (POSIX.1)</dd>
+<dt><b>EPROTO</b></dt>
+<dd>Protocol error (POSIX.1)</dd>
+<dt><b>EPROTONOSUPPORT</b></dt>
+<dd>Protocol not supported (POSIX.1)</dd>
+<dt><b>EPROTOTYPE</b></dt>
+<dd>Protocol wrong type for socket (POSIX.1)</dd>
+<dt><b>ERANGE</b></dt>
+<dd>Result too large (POSIX.1, C99)</dd>
+<dt><b>EREMCHG</b></dt>
+<dd>Remote address changed</dd>
+<dt><b>EREMOTE</b></dt>
+<dd>Object is remote</dd>
+<dt><b>EREMOTEIO</b></dt>
+<dd>Remote I/O error</dd>
+<dt><b>ERESTART</b></dt>
+<dd>Interrupted system call should be restarted</dd>
+<dt><b>EROFS</b></dt>
+<dd>Read-only file system (POSIX.1)</dd>
+<dt><b>ESHUTDOWN</b></dt>
+<dd>Cannot send after transport endpoint shutdown</dd>
+<dt><b>ESPIPE</b></dt>
+<dd>Invalid seek (POSIX.1)</dd>
+<dt><b>ESOCKTNOSUPPORT</b></dt>
+<dd>Socket type not supported</dd>
+<dt><b>ESRCH</b></dt>
+<dd>No such process (POSIX.1)</dd>
+<dt><b>ESTALE</b></dt>
+<dd>Stale file handle (POSIX.1)
+<p>This error can occur for NFS and for other file systems</p>
+</dd>
+<dt><b>ESTRPIPE</b></dt>
+<dd>Streams pipe error</dd>
+<dt><b>ETIME</b></dt>
+<dd>Timer expired (POSIX.1 (XSI STREAMS option))
+<p>(POSIX.1 says &quot;STREAM <b><a href="../man2/ioctl.2.html">ioctl</a></b>(2) timeout&quot;)</p>
+</dd>
+<dt><b>ETIMEDOUT</b></dt>
+<dd>Connection timed out (POSIX.1)</dd>
+<dt><b>ETXTBSY</b></dt>
+<dd>Text file busy (POSIX.1)</dd>
+<dt><b>EUCLEAN</b></dt>
+<dd>Structure needs cleaning</dd>
+<dt><b>EUNATCH</b></dt>
+<dd>Protocol driver not attached</dd>
+<dt><b>EUSERS</b></dt>
+<dd>Too many users</dd>
+<dt><b>EWOULDBLOCK</b></dt>
+<dd>Operation would block (may be same value as <b>EAGAIN</b>) (POSIX.1)</dd>
+<dt><b>EXDEV</b></dt>
+<dd>Improper link (POSIX.1)</dd>
+<dt><b>EXFULL</b></dt>
+<dd>Exchange full</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>NOTES</h2>
+A common mistake is to do
+<pre>
+
+if (somecall() == -1) {
+    printf(&quot;somecall() failed\n&quot;);
+    if (errno == ...) { ... }
+}
+
+</pre>
+where <i>errno</i> no longer needs to have the value it had upon return from <i>somecall</i>() (i.e., it may have been changed by the <b><a href="../man3/printf.3.html">printf</a></b>(3)). If the value of <i>errno</i> should be preserved across a library call, it must be saved:
+<pre>
+
+if (somecall() == -1) {
+    int errsv = errno;
+    printf(&quot;somecall() failed\n&quot;);
+    if (errsv == ...) { ... }
+}
+</pre>
+<p>It was common in traditional C to declare <i>errno</i> manually (i.e., <i>extern int errno</i>) instead of including <i>&lt;<a href="../headers/errno.html">errno.h</a>&gt;</i>. <b>Do not do this</b>. It will not work with modern versions of the C library. However, on (very) old Unix systems, there may be no <i>&lt;<a href="../headers/errno.html">errno.h</a>&gt;</i> and the declaration is needed. <a id="lbAF">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/err.3.html">err</a></b>(3), <b><a href="../man3/error.3.html">error</a></b>(3), <b><a href="../man3/perror.3.html">perror</a></b>(3), <b><a href="../man3/strerror.3.html">strerror</a></b>(3) <a id="lbAG">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">NOTES</a></dt>
+<dt><a href="#lbAF">SEE ALSO</a></dt>
+<dt><a href="#lbAG">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

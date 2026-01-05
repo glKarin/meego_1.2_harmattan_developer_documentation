@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of POLL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 62], [0, 1, 1, 0, 3, 62], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>POLL</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+poll, ppoll - wait for some event on a file descriptor <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/poll.html">poll.h</a>&gt;</b>
+
+<b>int poll(struct pollfd *</b><i>fds</i><b>, nfds_t </b><i>nfds</i><b>, int </b><i>timeout</i><b>);</b>
+
+<b>#define _GNU_SOURCE</b>
+<b>#include &lt;<a href="../headers/poll.html">poll.h</a>&gt;</b>
+
+<b>int ppoll(struct pollfd *</b><i>fds</i><b>, nfds_t </b><i>nfds</i><b>, </b>
+<b>        const struct timespec *</b><i>timeout_ts</i><b>, const sigset_t *</b><i>sigmask</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>poll</b>() performs a similar task to <b><a href="../man2/select.2.html">select</a></b>(2): it waits for one of a set of file descriptors to become ready to perform I/O.
+<p>The set of file descriptors to be monitored is specified in the <i>fds</i> argument, which is an array of structures of the following form:</p>
+<pre>
+
+struct pollfd {
+    int   fd;         /* file descriptor */
+    short events;     /* requested events */
+    short revents;    /* returned events */
+};
+</pre>
+<p>The caller should specify the number of items in the <i>fds</i> array in <i>nfds</i>.</p>
+<p>The field <i>fd</i> contains a file descriptor for an open file.</p>
+<p>The field <i>events</i> is an input parameter, a bit mask specifying the events the application is interested in.</p>
+<p>The field <i>revents</i> is an output parameter, filled by the kernel with the events that actually occurred. The bits returned in <i>revents</i> can include any of those specified in <i>events</i>, or one of the values <b>POLLERR</b>, <b>POLLHUP</b>, or <b>POLLNVAL</b>. (These three bits are meaningless in the <i>events</i> field, and will be set in the <i>revents</i> field whenever the corresponding condition is true.)</p>
+<p>If none of the events requested (and no error) has occurred for any of the file descriptors, then <b>poll</b>() blocks until one of the events occurs.</p>
+<p>The <i>timeout</i> argument specifies an upper limit on the time for which <b>poll</b>() will block, in milliseconds. Specifying a negative value in <i>timeout</i> means an infinite timeout.</p>
+<p>The bits that may be set/returned in <i>events</i> and <i>revents</i> are defined in <i>&lt;<a href="../headers/poll.html">poll.h</a>&gt;</i>:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>POLLIN</b></dt>
+<dd>There is data to read.</dd>
+<dt><b>POLLPRI</b></dt>
+<dd>There is urgent data to read (e.g., out-of-band data on TCP socket; pseudo-terminal master in packet mode has seen state change in slave).</dd>
+<dt><b>POLLOUT</b></dt>
+<dd>Writing now will not block.</dd>
+<dt><b>POLLRDHUP</b> (since Linux 2.6.17)</dt>
+<dd>Stream socket peer closed connection, or shut down writing half of connection. The <b>_GNU_SOURCE</b> feature test macro must be defined (before including <i>any</i> header files) in order to obtain this definition.</dd>
+<dt><b>POLLERR</b></dt>
+<dd>Error condition (output only).</dd>
+<dt><b>POLLHUP</b></dt>
+<dd>Hang up (output only).</dd>
+<dt><b>POLLNVAL</b></dt>
+<dd>Invalid request: <i>fd</i> not open (output only).</dd>
+</dl>
+</dd>
+</dl>
+<p>When compiling with <b>_XOPEN_SOURCE</b> defined, one also has the following, which convey no further information beyond the bits listed above:</p>
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>POLLRDNORM</b></dt>
+<dd>Equivalent to <b>POLLIN</b>.</dd>
+<dt><b>POLLRDBAND</b></dt>
+<dd>Priority band data can be read (generally unused on Linux).</dd>
+<dt><b>POLLWRNORM</b></dt>
+<dd>Equivalent to <b>POLLOUT</b>.</dd>
+<dt><b>POLLWRBAND</b></dt>
+<dd>Priority data may be written.</dd>
+</dl>
+</dd>
+</dl>
+<p>Linux also knows about, but does not use <b>POLLMSG</b>. <a id="lbAE">&nbsp;</a></p>
+<h3>ppoll()</h3>
+The relationship between <b>poll</b>() and <b>ppoll</b>() is analogous to the relationship between <b><a href="../man2/select.2.html">select</a></b>(2) and <b><a href="../man2/pselect.2.html">pselect</a></b>(2): like <b><a href="../man2/pselect.2.html">pselect</a></b>(2), <b>ppoll</b>() allows an application to safely wait until either a file descriptor becomes ready or until a signal is caught.
+<p>Other than the difference in the precision of the timeout argument, the following <b>ppoll</b>() call:</p>
+<pre>
+
+    ready = ppoll(&amp;fds, nfds, timeout_ts, &amp;sigmask);
+
+</pre>
+is equivalent to <i>atomically</i> executing the following calls:
+<pre>
+
+    sigset_t origmask;
+    int timeout;
+
+    timeout = (timeout_ts == NULL) ? -1 :
+              (timeout_ts.tv_sec * 1000 + timeout_ts.tv_nsec / 1000000);
+    sigprocmask(SIG_SETMASK, &amp;sigmask, &amp;origmask);
+    ready = poll(&amp;fds, nfds, timeout);
+    sigprocmask(SIG_SETMASK, &amp;origmask, NULL);
+</pre>
+<p>See the description of <b><a href="../man2/pselect.2.html">pselect</a></b>(2) for an explanation of why <b>ppoll</b>() is necessary.</p>
+<p>If the <i>sigmask</i> argument is specified as NULL, then no signal mask manipulation is performed (and thus <b>ppoll</b>() differs from <b>poll</b>() only in the precision of the timeout argument).</p>
+<p>The <i>timeout_ts</i> argument specifies an upper limit on the amount of time that <b>ppoll</b>() will block. This argument is a pointer to a structure of the following form:</p>
+<pre>
+
+struct timespec {
+    long    tv_sec;         /* seconds */
+    long    tv_nsec;        /* nanoseconds */
+};
+</pre>
+<p>If <i>timeout_ts</i> is specified as NULL, then <b>ppoll</b>() can block indefinitely. <a id="lbAF">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, a positive number is returned; this is the number of structures which have nonzero <i>revents</i> fields (in other words, those descriptors with events or errors reported). A value of 0 indicates that the call timed out and no file descriptors were ready. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAG">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd>The array given as argument was not contained in the calling program's address space.</dd>
+<dt><b>EINTR</b></dt>
+<dd>A signal occurred before any requested event; see <b><a href="../man7/signal.7.html">signal</a></b>(7).</dd>
+<dt><b>EINVAL</b></dt>
+<dd>The <i>nfds</i> value exceeds the <b>RLIMIT_NOFILE</b> value.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>There was no space to allocate file descriptor tables.</dd>
+</dl>
+<a id="lbAH">&nbsp;</a>
+<h2>VERSIONS</h2>
+The <b>poll</b>() system call was introduced in Linux 2.1.23. The <b>poll</b>() library call was introduced in libc 5.4.28 (and provides emulation using <a href="../man2/select.2.html">select</a>(2) if your kernel does not have a <b>poll</b>() system call).
+<p>The <b>ppoll</b>() system call was added to Linux in kernel 2.6.16. The <b>ppoll</b>() library call was added in glibc 2.4. <a id="lbAI">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+<b>poll</b>() conforms to POSIX.1-2001. <b>ppoll</b>() is Linux-specific. <a id="lbAJ">&nbsp;</a>
+<h2>NOTES</h2>
+Some implementations define the nonstandard constant <b>INFTIM</b> with the value -1 for use as a <i>timeout</i> for <b>poll</b>(). This constant is not provided in glibc. <a id="lbAK">&nbsp;</a>
+<h3>Linux Notes</h3>
+The Linux <b>ppoll</b>() system call modifies its <i>timeout_ts</i> argument. However, the glibc wrapper function hides this behavior by using a local variable for the timeout argument that is passed to the system call. Thus, the glibc <b>ppoll</b>() function does not modify its <i>timeout_ts</i> argument. <a id="lbAL">&nbsp;</a>
+<h2>BUGS</h2>
+See the discussion of spurious readiness notifications under the BUGS section of <b><a href="../man2/select.2.html">select</a></b>(2). <a id="lbAM">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/select.2.html">select</a></b>(2), <b><a href="../man2/select_tut.2.html">select_tut</a></b>(2), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7), <b><a href="../man7/time.7.html">time</a></b>(7) <a id="lbAN">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">ppoll()</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAF">RETURN VALUE</a></dt>
+<dt><a href="#lbAG">ERRORS</a></dt>
+<dt><a href="#lbAH">VERSIONS</a></dt>
+<dt><a href="#lbAI">CONFORMING TO</a></dt>
+<dt><a href="#lbAJ">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAK">Linux Notes</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAL">BUGS</a></dt>
+<dt><a href="#lbAM">SEE ALSO</a></dt>
+<dt><a href="#lbAN">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>xdr.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * xdr.h, External Data Representation Serialization Routines.
+ *
+ * Copyright (C) 1984, Sun Microsystems, Inc.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *     * Redistributions of source code must retain the above copyright
+ *       notice, this list of conditions and the following disclaimer.
+ *     * Redistributions in binary form must reproduce the above
+ *       copyright notice, this list of conditions and the following
+ *       disclaimer in the documentation and/or other materials
+ *       provided with the distribution.
+ *     * Neither the name of Sun Microsystems, Inc. nor the names of its
+ *       contributors may be used to endorse or promote products derived
+ *       from this software without specific prior written permission.
+ *
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *   &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *   LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+ *   FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+ *   COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+ *   GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ *   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ *   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _RPC_XDR_H</strong></font>
+<font color="#0000FF"><strong>#define _RPC_XDR_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;rpc/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* We need FILE.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/*
+ * XDR provides a conventional way for converting between C data
+ * types and an external bit-string representation.  Library supplied
+ * routines provide for the conversion on built-in C data types.  These
+ * routines and utility routines defined here are used to help implement
+ * a type encode/decode routine for each user-defined type.
+ *
+ * Each data type provides a single procedure which takes two arguments:
+ *
+ *      bool_t
+ *      xdrproc(xdrs, argresp)
+ *              XDR *xdrs;
+ *              &lt;type&gt; *argresp;
+ *
+ * xdrs is an instance of a XDR handle, to which or from which the data
+ * type is to be converted.  argresp is a pointer to the structure to be
+ * converted.  The XDR handle contains an operation field which indicates
+ * which of the operations (ENCODE, DECODE * or FREE) is to be performed.
+ *
+ * XDR_DECODE may allocate space if the pointer argresp is null.  This
+ * data can be freed with the XDR_FREE operation.
+ *
+ * We write only one procedure per data type to make it easy
+ * to keep the encode and decode procedures for a data type consistent.
+ * In many cases the same code performs all operations on a user defined type,
+ * because all the hard work is done in the component type routines.
+ * decode as a series of calls on the nested data types.
+ */</font>
+
+<font color="#444444">/*
+ * Xdr operations.  XDR_ENCODE causes the type to be encoded into the
+ * stream.  XDR_DECODE causes the type to be extracted from the stream.
+ * XDR_FREE can be used to release the space allocated by an XDR_DECODE
+ * request.
+ */</font>
+<strong>enum</strong> <font color="#2040A0">xdr_op</font> <font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">XDR_ENCODE</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+  <font color="#2040A0">XDR_DECODE</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+  <font color="#2040A0">XDR_FREE</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * This is the number of bytes per unit of external data.
+ */</font>
+<font color="#0000FF"><strong>#define BYTES_PER_XDR_UNIT (4)</strong></font>
+<font color="#444444">/*
+ * This only works if the above is a power of 2.  But it's defined to be
+ * 4 by the appropriate RFCs.  So it will work.  And it's normally quicker
+ * than the old routine.
+ */</font>
+<font color="#0000FF"><strong>#if 1</strong></font>
+<font color="#0000FF"><strong>#define RNDUP(x)  (((x) + BYTES_PER_XDR_UNIT - 1) &amp; ~(BYTES_PER_XDR_UNIT - 1))</strong></font>
+<font color="#0000FF"><strong>#else<font color="#444444"> /* this is the old routine */</font></strong></font>
+<font color="#0000FF"><strong>#define RNDUP(x)  ((((x) + BYTES_PER_XDR_UNIT - 1) / BYTES_PER_XDR_UNIT) \</strong></font>
+                    <font color="#4444FF">*</font> <font color="#2040A0">BYTES_PER_XDR_UNIT</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/*
+ * The XDR handle.
+ * Contains operation which is being applied to the stream,
+ * an operations vector for the particular implementation (e.g. see xdr_mem.c),
+ * and two private fields for the use of the particular implementation.
+ */</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">XDR</font> <font color="#2040A0">XDR</font><font color="#4444FF">;</font>
+<strong>struct</strong> <font color="#2040A0">XDR</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>enum</strong> <font color="#2040A0">xdr_op</font> <font color="#2040A0">x_op</font><font color="#4444FF">;</font>            <font color="#444444">/* operation; fast additional param */</font>
+    <strong>struct</strong> <font color="#2040A0">xdr_ops</font>
+      <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_getlong</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>long</strong> <font color="#4444FF">*</font><font color="#2040A0">__lp</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* get a long from underlying stream */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_putlong</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">__const</font> <strong>long</strong> <font color="#4444FF">*</font><font color="#2040A0">__lp</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* put a long to &quot; */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_getbytes</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">caddr_t</font> <font color="#2040A0">__addr</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* get some bytes from &quot; */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_putbytes</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__addr</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* put some bytes to &quot; */</font>
+        <font color="#2040A0">u_int</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_getpostn</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* returns bytes off from beginning */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_setpostn</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__pos</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* lets you reposition the stream */</font>
+        <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_inline</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* buf quick ptr to buffered data */</font>
+        <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_destroy</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* free privates of this xdr_stream */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_getint32</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* get a int from underlying stream */</font>
+        <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">x_putint32</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+        <font color="#444444">/* put a int to &quot; */</font>
+      <font color="#4444FF"><strong>}</strong></font>
+     <font color="#4444FF">*</font><font color="#2040A0">x_ops</font><font color="#4444FF">;</font>
+    <font color="#2040A0">caddr_t</font> <font color="#2040A0">x_public</font><font color="#4444FF">;</font>             <font color="#444444">/* users' data */</font>
+    <font color="#2040A0">caddr_t</font> <font color="#2040A0">x_private</font><font color="#4444FF">;</font>            <font color="#444444">/* pointer to private data */</font>
+    <font color="#2040A0">caddr_t</font> <font color="#2040A0">x_base</font><font color="#4444FF">;</font>               <font color="#444444">/* private used for position info */</font>
+    <font color="#2040A0">u_int</font> <font color="#2040A0">x_handy</font><font color="#4444FF">;</font>                <font color="#444444">/* extra private word */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * A xdrproc_t exists for each data type which is to be encoded or decoded.
+ *
+ * The second argument to the xdrproc_t is a pointer to an opaque pointer.
+ * The opaque pointer generally points to a structure of the data type
+ * to be decoded.  If this pointer is 0, then the type routines should
+ * allocate dynamic storage of the appropriate size and return it.
+ * bool_t       (*xdrproc_t)(XDR *, caddr_t *);
+ */</font>
+<strong>typedef</strong> <font color="#2040A0">bool_t</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">xdrproc_t</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font>, <strong>void</strong> <font color="#4444FF">*</font>,...<font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/*
+ * Operations defined on a XDR handle
+ *
+ * XDR          *xdrs;
+ * int32_t      *int32p;
+ * long         *longp;
+ * caddr_t       addr;
+ * u_int         len;
+ * u_int         pos;
+ */</font>
+<font color="#0000FF"><strong>#define XDR_GETINT32(xdrs, int32p)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getint32</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">int32p</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_getint32(xdrs, int32p)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getint32</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">int32p</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_PUTINT32(xdrs, int32p)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putint32</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">int32p</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_putint32(xdrs, int32p)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putint32</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">int32p</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_GETLONG(xdrs, longp)                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getlong</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">longp</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_getlong(xdrs, longp)                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getlong</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">longp</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_PUTLONG(xdrs, longp)                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putlong</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">longp</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_putlong(xdrs, longp)                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putlong</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">longp</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_GETBYTES(xdrs, addr, len)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getbytes</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">addr</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_getbytes(xdrs, addr, len)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getbytes</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">addr</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_PUTBYTES(xdrs, addr, len)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putbytes</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">addr</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_putbytes(xdrs, addr, len)                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_putbytes</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">addr</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_GETPOS(xdrs)                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getpostn</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_getpos(xdrs)                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_getpostn</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define XDR_SETPOS(xdrs, pos)                              \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_setpostn</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">pos</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define xdr_setpos(xdrs, pos)                              \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_setpostn</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">pos</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    XDR_INLINE(xdrs, len)                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_inline</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define    xdr_inline(xdrs, len)                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_inline</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font>, <font color="#2040A0">len</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    XDR_DESTROY(xdrs)                                       \</strong></font>
+        <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                      \
+                <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_destroy</font><font color="#4444FF">)</font>                     \
+                        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_destroy</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>    \
+        <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define    xdr_destroy(xdrs)                                       \</strong></font>
+        <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                      \
+                <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_destroy</font><font color="#4444FF">)</font>                     \
+                        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_ops</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">x_destroy</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">xdrs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>    \
+        <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Support struct for discriminated unions.
+ * You create an array of xdrdiscrim structures, terminated with
+ * a entry with a null procedure pointer.  The xdr_union routine gets
+ * the discriminant value and then searches the array of structures
+ * for a matching value.  If a match is found the associated xdr routine
+ * is called to handle that part of the union.  If there is
+ * no match, then a default routine may be called.
+ * If there is no match and no default routine it is an error.
+ */</font>
+<font color="#0000FF"><strong>#define NULL_xdrproc_t ((xdrproc_t)0)</strong></font>
+<strong>struct</strong> <font color="#2040A0">xdr_discrim</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">value</font><font color="#4444FF">;</font>
+  <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">proc</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Inline routines for fast encode/decode of primitive data types.
+ * Caveat emptor: these use single memory cycles to get the
+ * data from the underlying buffer, and will fail to operate
+ * properly if the data is not aligned.  The standard way to use these
+ * is to say:
+ *      if ((buf = XDR_INLINE(xdrs, count)) == NULL)
+ *              return (FALSE);
+ *      &lt;&lt;&lt; macro calls &gt;&gt;&gt;
+ * where ``count'' is the number of bytes of data occupied
+ * by the primitive data types.
+ *
+ * N.B. and frozen for all time: each data type here uses 4 bytes
+ * of external representation.
+ */</font>
+
+<font color="#0000FF"><strong>#define IXDR_GET_INT32(buf)           ((int32_t)ntohl((uint32_t)*(buf)++))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_INT32(buf, v)        (*(buf)++ = (int32_t)htonl((uint32_t)(v)))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_GET_U_INT32(buf)         ((uint32_t)IXDR_GET_INT32(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_U_INT32(buf, v)      IXDR_PUT_INT32(buf, (int32_t)(v))</strong></font>
+
+<font color="#444444">/* WARNING: The IXDR_*_LONG defines are removed by Sun for new platforms
+ * and shouldn't be used any longer. Code which use this defines or longs
+ * in the RPC code will not work on 64bit Solaris platforms !
+ */</font>
+<font color="#0000FF"><strong>#define IXDR_GET_LONG(buf) ((long)IXDR_GET_U_INT32(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_LONG(buf, v) ((long)IXDR_PUT_INT32(buf, (long)(v)))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_GET_U_LONG(buf)             ((u_long)IXDR_GET_LONG(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_U_LONG(buf, v)          IXDR_PUT_LONG(buf, (long)(v))</strong></font>
+
+
+<font color="#0000FF"><strong>#define IXDR_GET_BOOL(buf)            ((bool_t)IXDR_GET_LONG(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_GET_ENUM(buf, t)         ((t)IXDR_GET_LONG(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_GET_SHORT(buf)           ((short)IXDR_GET_LONG(buf))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_GET_U_SHORT(buf)         ((u_short)IXDR_GET_LONG(buf))</strong></font>
+
+<font color="#0000FF"><strong>#define IXDR_PUT_BOOL(buf, v)         IXDR_PUT_LONG(buf, (long)(v))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_ENUM(buf, v)         IXDR_PUT_LONG(buf, (long)(v))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_SHORT(buf, v)        IXDR_PUT_LONG(buf, (long)(v))</strong></font>
+<font color="#0000FF"><strong>#define IXDR_PUT_U_SHORT(buf, v)      IXDR_PUT_LONG(buf, (long)(v))</strong></font>
+
+<font color="#444444">/*
+ * These are the &quot;generic&quot; xdr routines.
+ * None of these can have const applied because it's not possible to
+ * know whether the call is a read or a write to the passed parameter
+ * also, the XDR structure is always updated by some of these calls.
+ */</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_void</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_short</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>short</strong> <font color="#4444FF">*</font><font color="#2040A0">__sp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_short</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_short</font> <font color="#4444FF">*</font><font color="#2040A0">__usp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_int</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_int</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_int</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_long</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>long</strong> <font color="#4444FF">*</font><font color="#2040A0">__lp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_long</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_long</font> <font color="#4444FF">*</font><font color="#2040A0">__ulp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_hyper</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__llp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_hyper</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ullp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_longlong_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__llp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_longlong_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ullp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_int8_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">int8_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_uint8_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_int16_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">int16_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_uint16_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">uint16_t</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_int32_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_uint32_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_int64_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">int64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_uint64_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">uint64_t</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_quad_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ip</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_quad_t</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_quad_t</font> <font color="#4444FF">*</font><font color="#2040A0">__up</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_bool</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">bool_t</font> <font color="#4444FF">*</font><font color="#2040A0">__bp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_enum</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">enum_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ep</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_array</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font> <font color="#2040A0">_xdrs</font>, <font color="#2040A0">caddr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__addrp</font>, <font color="#2040A0">u_int</font> <font color="#4444FF">*</font><font color="#2040A0">__sizep</font>,
+                         <font color="#2040A0">u_int</font> <font color="#2040A0">__maxsize</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__elsize</font>, <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__elproc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_bytes</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__cpp</font>, <font color="#2040A0">u_int</font> <font color="#4444FF">*</font><font color="#2040A0">__sizep</font>,
+                         <font color="#2040A0">u_int</font> <font color="#2040A0">__maxsize</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_opaque</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">caddr_t</font> <font color="#2040A0">__cp</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__cnt</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_string</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__cpp</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__maxsize</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_union</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">enum_t</font> <font color="#4444FF">*</font><font color="#2040A0">__dscmp</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__unp</font>,
+                         <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">xdr_discrim</font> <font color="#4444FF">*</font><font color="#2040A0">__choices</font>,
+                         <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__dfault</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_char</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__cp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_u_char</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__cp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_vector</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__basep</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__nelem</font>,
+                          <font color="#2040A0">u_int</font> <font color="#2040A0">__elemsize</font>, <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__xdr_elem</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_float</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>float</strong> <font color="#4444FF">*</font><font color="#2040A0">__fp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_double</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>double</strong> <font color="#4444FF">*</font><font color="#2040A0">__dp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_reference</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">caddr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__xpp</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__size</font>,
+                             <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__proc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_pointer</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__objpp</font>,
+                           <font color="#2040A0">u_int</font> <font color="#2040A0">__obj_size</font>, <font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__xdr_obj</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_wrapstring</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__cpp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">u_long</font> <font color="#2040A0">xdr_sizeof</font> <font color="#4444FF">(</font><font color="#2040A0">xdrproc_t</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Common opaque bytes objects used by many rpc protocols;
+ * declared here due to commonality.
+ */</font>
+<font color="#0000FF"><strong>#define MAX_NETOBJ_SZ 1024</strong></font>
+<strong>struct</strong> <font color="#2040A0">netobj</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">u_int</font> <font color="#2040A0">n_len</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">n_bytes</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">netobj</font> <font color="#2040A0">netobj</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdr_netobj</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <strong>struct</strong> <font color="#2040A0">netobj</font> <font color="#4444FF">*</font><font color="#2040A0">__np</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * These are the public routines for the various implementations of
+ * xdr streams.
+ */</font>
+
+<font color="#444444">/* XDR using memory buffers */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">xdrmem_create</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">__const</font> <font color="#2040A0">caddr_t</font> <font color="#2040A0">__addr</font>,
+                           <font color="#2040A0">u_int</font> <font color="#2040A0">__size</font>, <strong>enum</strong> <font color="#2040A0">xdr_op</font> <font color="#2040A0">__xop</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* XDR using stdio library */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">xdrstdio_create</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#2040A0">__file</font>, <strong>enum</strong> <font color="#2040A0">xdr_op</font> <font color="#2040A0">__xop</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* XDR pseudo records for tcp */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">xdrrec_create</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">u_int</font> <font color="#2040A0">__sendsize</font>,
+                           <font color="#2040A0">u_int</font> <font color="#2040A0">__recvsize</font>, <font color="#2040A0">caddr_t</font> <font color="#2040A0">__tcp_handle</font>,
+                           <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__readit</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>,
+                           <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__writeit</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* make end of xdr record */</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdrrec_endofrecord</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font>, <font color="#2040A0">bool_t</font> <font color="#2040A0">__sendnow</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* move to beginning of next record */</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdrrec_skiprecord</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* true if no more input */</font>
+<strong>extern</strong> <font color="#2040A0">bool_t</font> <font color="#2040A0">xdrrec_eof</font> <font color="#4444FF">(</font><font color="#2040A0">XDR</font> <font color="#4444FF">*</font><font color="#2040A0">__xdrs</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* free memory buffers for xdr */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">xdr_free</font> <font color="#4444FF">(</font><font color="#2040A0">xdrproc_t</font> <font color="#2040A0">__proc</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__objp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* rpc/xdr.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

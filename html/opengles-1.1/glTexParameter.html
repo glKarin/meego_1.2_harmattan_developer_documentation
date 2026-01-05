@@ -1,0 +1,589 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glTexParameter</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 88], [0, 0, 2, 88], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glTexParameter"><a id="glTexParameter" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glTexParameter — set texture parameters</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameterf</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameteri</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameterx</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfixed <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>target</code></em></span></dt>
+<dd>
+<p>Specifies the target texture, which must be <code class="constant">GL_TEXTURE_2D</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies the symbolic name of a single-valued texture parameter. Which can be one of the following: <code class="constant">GL_TEXTURE_MIN_FILTER</code>, <code class="constant">GL_TEXTURE_MAG_FILTER</code>, <code class="constant">GL_TEXTURE_WRAP_S</code>, <code class="constant">GL_TEXTURE_WRAP_T</code>, or <code class="constant">GL_GENERATE_MIPMAP</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>param</code></em></span></dt>
+<dd>
+<p>Specifies the value of <em class="parameter"><code>pname</code></em>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameterfv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameteriv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLint * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glTexParameterxv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">target</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfixed * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters2" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>target</code></em></span></dt>
+<dd>
+<p>Specifies the target texture, which must be <code class="constant">GL_TEXTURE_2D</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies the symbolic name of a texture parameter. Which can be one of the following: <code class="constant">GL_TEXTURE_MIN_FILTER</code>, <code class="constant">GL_TEXTURE_MAG_FILTER</code>, <code class="constant">GL_TEXTURE_WRAP_S</code>, <code class="constant">GL_TEXTURE_WRAP_T</code>, or <code class="constant">GL_GENERATE_MIPMAP</code>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>params</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to an array where the value or values of <em class="parameter"><code>pname</code></em> are stored.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p>Texture mapping is a technique that applies an image onto an object's surface as if the image were a decal or cellophane shrink-wrap. The image is created in texture space, with an <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280202" class="mrow"><span id="id280206L">(</span><span id="id280206M"><span class="mi1">s</span><span id="id280209X1">,</span><span class="mi1">t</span></span><span id="id280206R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id280206M.offsetHeight;
+mrowStretch(id280206L,"æ","ç","ç","è");
+mrowStretch(id280206R,"ö","÷","÷","ø");
+//]]>
+</script></span> coordinate system. A texture is a one- or two-dimensional image and a set of parameters that determine how samples are derived from the image.</p>
+<p><code class="function">glTexParameter</code> assigns the value in <em class="parameter"><code>param</code></em> or <em class="parameter"><code>params</code></em> to the texture parameter specified as <em class="parameter"><code>pname</code></em>. <em class="parameter"><code>target</code></em> defines the target texture, which must be <code class="constant">GL_TEXTURE_2D</code>.</p>
+<p>The following symbols are accepted in <em class="parameter"><code>pname</code></em>:</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_TEXTURE_MIN_FILTER</code></span></dt>
+<dd>
+<p>The texture minifying function is used whenever the pixel being textured maps to an area greater than one texture element. There are six defined minifying functions. Two of them use the nearest one or nearest four texture elements to compute the texture value. The other four use mipmaps.</p>
+<p>A mipmap is an ordered set of arrays representing the same image at progressively lower resolutions. If the texture has dimensions <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280288" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">n</span></sup><span id="id280304" class="mo">x</span><span><span class="mn">2</span></span><sup><span class="mi1">m</span></sup></span>, there are <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280318" class="mrow"><span id="id280322" class="mo">max</span><span id="id280325L">(</span><span id="id280325M"><span class="mi1">n</span><span id="id280328X1">,</span><span class="mi1">m</span></span><span id="id280325R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id280325M.offsetHeight;
+mrowStretch(id280325L,"æ","ç","ç","è");
+mrowStretch(id280325R,"ö","÷","÷","ø");
+//]]>
+</script><span id="id280335" class="mo">+</span><span class="mn">1</span></span> mipmaps. The first mipmap is the original texture, with dimensions <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280342" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">n</span></sup><span id="id280356" class="mo">x</span><span><span class="mn">2</span></span><sup><span class="mi1">m</span></sup></span>. Each subsequent mipmap has dimensions <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280370" class="mrow"><span><span class="mn">2</span></span><sup><span id="id280380" class="mrow"><span class="mi1">k</span><span id="id280385" class="mo">−</span><span class="mn">1</span></span></sup><span id="id280393" class="mo">x</span><span><span class="mn">2</span></span><sup><span id="id280402" class="mrow"><span class="mi1">l</span><span id="id280407" class="mo">−</span><span class="mn">1</span></span></sup></span>, where <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280417" class="mrow"><span><span class="mn">2</span></span><sup><span class="mi1">k</span></sup><span id="id280431" class="mo">x</span><span><span class="mn">2</span></span><sup><span class="mi1">l</span></sup></span> are the dimensions of the previous mipmap, until either <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280445" class="mrow"><span class="mi1">k</span><span id="id280452" class="mo">=</span><span class="mn">0</span></span> or <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280460" class="mrow"><span class="mi1">l</span><span id="id280467" class="mo">=</span><span class="mn">0</span></span>. At that point, subsequent mipmaps have dimension <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280475" class="mrow"><span class="mn">1</span><span id="id280483" class="mo">x</span><span><span class="mn">2</span></span><sup><span id="id280491" class="mrow"><span class="mi1">l</span><span id="id280497" class="mo">−</span><span class="mn">1</span></span></sup></span> or <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280506" class="mrow"><span><span class="mn">2</span></span><sup><span id="id280516" class="mrow"><span class="mi1">k</span><span id="id280521" class="mo">−</span><span class="mn">1</span></span></sup><span id="id280530" class="mo">x</span><span class="mn">1</span></span> until the final mipmap, which has dimension <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280537" class="mrow"><span class="mn">1</span><span id="id280544" class="mo">x</span><span class="mn">1</span></span>. To define the mipmaps, call <a class="citerefentry" href="glTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexImage2D</span></span></a> or <a class="citerefentry" href="glCopyTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexImage2D</span></span></a> with the <em class="parameter"><code>level</code></em> argument indicating the order of the mipmaps. Level 0 is the original texture. Level <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280590" class="mrow"><span id="id280594" class="mo">max</span><span id="id280597L">(</span><span id="id280597M"><span class="mi1">n</span><span id="id280599X1">,</span><span class="mi1">m</span></span><span id="id280597R">)</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id280597M.offsetHeight;
+mrowStretch(id280597L,"æ","ç","ç","è");
+mrowStretch(id280597R,"ö","÷","÷","ø");
+//]]>
+</script></span> is the final <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280608" class="mrow"><span class="mn">1</span><span id="id280615" class="mo">x</span><span class="mn">1</span></span> mipmap.</p>
+<p><em class="parameter"><code>param</code></em> supplies a function for minifying the texture as one of the following:</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_NEAREST</code></span></dt>
+<dd>
+<p>Returns the value of the texture element that is nearest (in Manhattan distance) to the center of the pixel being textured.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LINEAR</code></span></dt>
+<dd>
+<p>Returns the weighted average of the four texture elements that are closest to the center of the pixel being textured. These can include repeated or wrapped elements, depending on the values of <code class="constant">GL_TEXTURE_WRAP_S</code> and <code class="constant">GL_TEXTURE_WRAP_T</code>, and on the exact mapping.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_NEAREST_MIPMAP_NEAREST</code></span></dt>
+<dd>
+<p>Chooses the mipmap that most closely matches the size of the pixel being textured and uses the <code class="constant">GL_NEAREST</code> criterion (the texture element nearest to the center of the pixel) to produce a texture value.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LINEAR_MIPMAP_NEAREST</code></span></dt>
+<dd>
+<p>Chooses the mipmap that most closely matches the size of the pixel being textured and uses the <code class="constant">GL_LINEAR</code> criterion (a weighted average of the four texture elements that are closest to the center of the pixel) to produce a texture value.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_NEAREST_MIPMAP_LINEAR</code></span></dt>
+<dd>
+<p>Chooses the two mipmaps that most closely match the size of the pixel being textured and uses the <code class="constant">GL_NEAREST</code> criterion (the texture element nearest to the center of the pixel) to produce a texture value from each mipmap. The final texture value is a weighted average of those two values.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LINEAR_MIPMAP_LINEAR</code></span></dt>
+<dd>
+<p>Chooses the two mipmaps that most closely match the size of the pixel being textured and uses the <code class="constant">GL_LINEAR</code> criterion (a weighted average of the four texture elements that are closest to the center of the pixel) to produce a texture value from each mipmap. The final texture value is a weighted average of those two values.</p>
+<p>As more texture elements are sampled in the minification process, fewer aliasing artifacts will be apparent. While the <code class="constant">GL_NEAREST</code> and <code class="constant">GL_LINEAR</code> minification functions can be faster than the other four, they sample only one or four texture elements to determine the texture value of the pixel being rendered and can produce moire patterns or ragged transitions.</p>
+</dd>
+</dl>
+</div>
+<p>The initial value of <code class="constant">GL_TEXTURE_MIN_FILTER</code> is <code class="constant">GL_NEAREST_MIPMAP_LINEAR</code>.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_TEXTURE_MAG_FILTER</code></span></dt>
+<dd>
+<p>The texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element. It sets the texture magnification function to either <code class="constant">GL_NEAREST</code> or <code class="constant">GL_LINEAR</code> (see below). <code class="constant">GL_NEAREST</code> is generally faster than <code class="constant">GL_LINEAR</code>, but it can produce textured images with sharper edges because the transition between texture elements is not as smooth.</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_NEAREST</code></span></dt>
+<dd>
+<p>Returns the value of the texture element that is nearest (in Manhattan distance) to the center of the pixel being textured.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_LINEAR</code></span></dt>
+<dd>
+<p>Returns the weighted average of the four texture elements that are closest to the center of the pixel being textured. These can include repeated or wrapped elements, depending on the values of <code class="constant">GL_TEXTURE_WRAP_S</code> and <code class="constant">GL_TEXTURE_WRAP_T</code>, and on the exact mapping.</p>
+</dd>
+</dl>
+</div>
+<p>The initial value of <code class="constant">GL_TEXTURE_MAG_FILTER</code> is <code class="constant">GL_LINEAR</code>.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_TEXTURE_WRAP_S</code></span></dt>
+<dd>
+<p>Sets the wrap parameter for texture coordinate <em class="replaceable"><code>s</code></em> to either <code class="constant">GL_CLAMP_TO_EDGE</code> or <code class="constant">GL_REPEAT</code>.</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_CLAMP_TO_EDGE</code></span></dt>
+<dd>
+<p>causes <em class="replaceable"><code>s</code></em> coordinates to be clamped to the range <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id280952" class="mrow"><span id="id280956" class="mo">[</span></span></p>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid280959" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid280959" class="mfracb">
+<td><span id="id281098" class="mrow"><span class="mn">2</span><span class="mi1">N</span></span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid280959.offsetHeight >  bid280959.offsetHeight ) bid280959.style.setExpression("height",aid280959.offsetHeight );
+else aid280959.style.setExpression("height",bid280959.offsetHeight );
+//]]>
+</script><span id="id281109" class="mo">,</span><span class="mn">1</span><span id="id281115" class="mo">−</span>
+<table class="mfrac" style="font-size: 75% ;">
+<tr id="aid281119" class="mfraca">
+<td class="mfracaa"><span class="mn">1</span></td>
+</tr>
+<tr id="bid281119" class="mfracb">
+<td><span id="id281124" class="mrow"><span class="mn">2</span><span class="mi1">N</span></span></td>
+</tr>
+</table>
+<script type="text/javascript">
+//<![CDATA[
+if ( aid281119.offsetHeight >  bid281119.offsetHeight ) bid281119.style.setExpression("height",aid281119.offsetHeight );
+else aid281119.style.setExpression("height",bid281119.offsetHeight );
+//]]>
+</script><span id="id281135" class="mo">]</span><script type="text/javascript">
+//<![CDATA[
+var mrowH = id280952.offsetHeight;
+
+mrowStretch(id280956,"é","ê","ê","ë");
+mrowStretch(id281135,"ù","ú","ú","û");
+//]]>
+</script>, where <em class="replaceable"><code>N</code></em> is the size of the texture in the direction of clamping.</dd>
+<dt><span class="term"><code class="constant">GL_REPEAT</code></span></dt>
+<dd>
+<p>causes the integer part of the <em class="replaceable"><code>s</code></em> coordinate to be ignored; the GL uses only the fractional part, thereby creating a repeating pattern.</p>
+</dd>
+</dl>
+</div>
+<p>The initial value of <code class="constant">GL_TEXTURE_WRAP_S</code> is <code class="constant">GL_REPEAT</code>.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_TEXTURE_WRAP_T</code></span></dt>
+<dd>
+<p>Sets the wrap parameter for texture coordinate <em class="replaceable"><code>t</code></em> to either <code class="constant">GL_CLAMP_TO_EDGE</code> or <code class="constant">GL_REPEAT</code>. See the discussion under <code class="constant">GL_TEXTURE_WRAP_S</code>.</p>
+<p>The initial value of <code class="constant">GL_TEXTURE_WRAP_T</code> is <code class="constant">GL_REPEAT</code>.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_GENERATE_MIPMAP</code></span></dt>
+<dd>
+<p>Sets the automatic mipmap generation parameter. If set to <code class="constant">GL_TRUE</code>, making any change to the interior texels of the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id281250" class="mrow"><span><span class="mi">level</span></span><sub><span class="mi">base</span></sub></span> array of a mipmap will also compute a complete set of mipmap arrays derived from the modified <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id281266" class="mrow"><span><span class="mi">level</span></span><sub><span class="mi">base</span></sub></span> array. Array levels <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id281281" class="mrow"><span><span class="mi">level</span></span><sub><span class="mi">base</span></sub><span id="id281294" class="mo">+</span><span class="mi1">1</span><span class="mi1">p</span></span> are replaced with the derived arrays, regardless of their previous contents. All other mipmap arrays, including the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id281304" class="mrow"><span><span class="mi">level</span></span><sub><span class="mi">base</span></sub></span> array, are left unchanged by this computation.</p>
+<p>The initial value of <code class="constant">GL_GENERATE_MIPMAP</code> is <code class="constant">GL_FALSE</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>Suppose that a program has enabled texturing (by calling <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a> with argument <code class="constant">GL_TEXTURE_2D</code> and has set <code class="constant">GL_TEXTURE_MIN_FILTER</code> to one of the functions that requires a mipmap. If either the dimensions of the texture images currently defined (with previous calls to <a class="citerefentry" href="glTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexImage2D</span></span></a>, or <a class="citerefentry" href="glCopyTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexImage2D</span></span></a>) do not follow the proper sequence for mipmaps (described above), or there are fewer texture images defined than are needed, or the set of texture images have differing numbers of texture components, then it is as if texture mapping were disabled.</p>
+<p>Linear filtering accesses the four nearest texture elements.</p>
+<p><code class="function">glTexParameter</code> specifies the texture parameters for the active texture unit, specified by calling <a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>.</p>
+</div>
+<div class="refsect1" title="Errors"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>target</code></em> or <em class="parameter"><code>pname</code></em> is not one of the accepted defined values.</p>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if <em class="parameter"><code>param</code></em> should have a defined constant value (based on the value of <em class="parameter"><code>pname</code></em>) and does not.</p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glActiveTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glActiveTexture</span></span></a>, <a class="citerefentry" href="glBindTexture.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glBindTexture</span></span></a>, <a class="citerefentry" href="glCopyTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexImage2D</span></span></a>, <a class="citerefentry" href="glCopyTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glCopyTexSubImage2D</span></span></a>, <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a>, <a class="citerefentry" href="glPixelStorei.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glPixelStorei</span></span></a>, <a class="citerefentry" href="glTexEnv.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexEnv</span></span></a>, <a class="citerefentry" href="glTexImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexImage2D</span></span></a>, <a class="citerefentry" href="glTexSubImage2D.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glTexSubImage2D</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

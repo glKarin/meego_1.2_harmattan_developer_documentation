@@ -1,0 +1,235 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- contactsasync.qdoc -->
+<title>Qt Mobility 1.2: Contacts Asynchronous API</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="index.html" class="qtref"><span>QtMobility Reference Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="index.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Contacts Asynchronous API</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<div class="toc">
+<h3><a id="toc">Contents</a></h3>
+<ul>
+<li class="level1"><a href="#introduction">Introduction</a></li>
+<li class="level1"><a href="#using-the-api">Using the API</a></li>
+<li class="level2"><a href="#contact-manipulation">Contact Manipulation</a></li>
+<li class="level3"><a href="#relationship-manipulation">Relationship Manipulation</a></li>
+<li class="level2"><a href="#schema-manipulation">Schema Manipulation</a></li>
+<li class="level1"><a href="#examples-of-usage">Examples Of Usage</a></li>
+<li class="level2"><a href="#fetching-contacts">Fetching Contacts</a></li>
+<li class="level2"><a href="#other-asynchronous-operations">Other Asynchronous Operations</a></li>
+</ul>
+</div>
+<h1 class="title">Contacts Asynchronous API</h1>
+<!-- $$$contactsasync.html-description -->
+<div class="descr"><a id="details"></a> <a id="introduction"></a>
+<h2>Introduction</h2>
+<p>The Contacts Asynchronous API enables a client to asynchronously fetch, update, or remove contact, relationship or schema data from a contact manager. Use of the asynchronous API offers the programmer greater flexibility when requesting information from remote or slow local datastores.</p>
+<a id="using-the-api"></a>
+<h2>Using the API</h2>
+<p>The asynchronous API offered by the Contacts module is available through classes derived from the <a href="qcontactabstractrequest.html">QContactAbstractRequest</a> class. It consists of three major sections:</p>
+<ul>
+<li>Contact Manipulation</li>
+<li>Relationship Manipulation</li>
+<li>Schema Manipulation</li>
+</ul>
+<p>The functionality offered by the synchronous API in these three categories is also available through the asynchronous API. There is one category of functionality which is not provided by the asynchronous API which is provided by the synchronous API: some information and reporting functionality is only provided through the synchronous API.</p>
+<p>For detailed information about the information and reporting functionality provided, please refer to the documentation for the <a href="contactssync.html">Contacts Synchronous API</a>.</p>
+<p>The functions to set and retrieve the id of the self-contact are also only provided by the synchronous API.</p>
+<a id="contact-manipulation"></a>
+<h3>Contact Manipulation</h3>
+<p>The most common type of operation that clients will perform involves retrieval or modification of contacts. For in-depth information about contact manipulation, please refer to the <a href="contactssync.html">Contacts Synchronous API</a>.</p>
+<p>There are four different types of operation which are supported by the asynchronous API:</p>
+<ul>
+<li>Fetch contact ids</li>
+<li>Fetch contacts</li>
+<li>Save contacts (create or update)</li>
+<li>Remove contacts</li>
+</ul>
+<p>These operations are supported via the <a href="qcontactlocalidfetchrequest.html">QContactLocalIdFetchRequest</a>, <a href="qcontactfetchrequest.html">QContactFetchRequest</a>, <a href="qcontactsaverequest.html">QContactSaveRequest</a> and <a href="qcontactremoverequest.html">QContactRemoveRequest</a> classes, respectively.</p>
+<p>The synchronous API offered by the <a href="qcontactmanager.html">QContactManager</a> class to allow manipulation of contacts consists of the following functions:</p>
+<ul>
+<li>contactIds(const <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;&amp; <a href="location-overview.html#sortorders">sortOrders</a> = <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;()) const</li>
+<li>contactIds(const <a href="qcontactfilter.html">QContactFilter</a>&amp; filter, const <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;&amp; <a href="location-overview.html#sortorders">sortOrders</a> = <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;()) const</li>
+<li>contacts(const <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;&amp; <a href="location-overview.html#sortorders">sortOrders</a> = <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;(), const <a href="qcontactfetchhint.html">QContactFetchHint</a>&amp; fetchHint = QContactFetchHint()) const</li>
+<li>contacts(const <a href="qcontactfilter.html">QContactFilter</a>&amp; filter, const <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;&amp; <a href="location-overview.html#sortorders">sortOrders</a> = <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactsortorder.html">QContactSortOrder</a>&gt;(), const <a href="qcontactfetchhint.html">QContactFetchHint</a>&amp; fetchHint = QContactFetchHint()) const</li>
+<li>saveContacts(<a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontact.html">QContact</a>&gt;* contacts, <a href="../qt4/qmap.html">QMap</a>&lt;int, <a href="qcontactmanager.html#Error-enum">QContactManager::Error</a>&gt;* errorMap)</li>
+<li>removeContacts(<a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactid.html#QContactLocalId-typedef">QContactLocalId</a>&gt;* contactIds, <a href="../qt4/qmap.html">QMap</a>&lt;int, <a href="qcontactmanager.html#Error-enum">QContactManager::Error</a>&gt;* errorMap)</li>
+</ul>
+<a id="relationship-manipulation"></a>
+<h4>Relationship Manipulation</h4>
+<p>Contacts may be related in various ways. The contacts API allows clients to define relationships between contacts. For in-depth information about relationship manipulation, please refer to the <a href="contactssync.html">Contacts Synchronous API</a>.</p>
+<p>There are three different types of operation which are supported by the asynchronous API:</p>
+<ul>
+<li>Fetch relationships</li>
+<li>Save relationships (create or update, if supported by the backend)</li>
+<li>Remove relationships (if supported by the backend)</li>
+</ul>
+<p>These operations are supported via the <a href="qcontactrelationshipfetchrequest.html">QContactRelationshipFetchRequest</a>, <a href="qcontactrelationshipsaverequest.html">QContactRelationshipSaveRequest</a> and <a href="qcontactrelationshipremoverequest.html">QContactRelationshipRemoveRequest</a> classes respectively.</p>
+<p>The synchronous API offered by the <a href="qcontactmanager.html">QContactManager</a> class to allow manipulation of relationships consists of the following functions:</p>
+<ul>
+<li>relationships(const <a href="qcontactid.html">QContactId</a>&amp; participantId, QContactRelationshipFilter::Role role = QContactRelationshipFilter::Either) const;</li>
+<li>relationships(const <a href="../qt4/qstring.html">QString</a>&amp; relationshipType = <a href="../qt4/porting4.html">QString</a>(), const <a href="qcontactid.html">QContactId</a>&amp; participantId = QContactId(), QContactRelationshipFilter::Role role = QContactRelationshipFilter::Either) const;</li>
+<li>saveRelationship(<a href="qcontactrelationship.html">QContactRelationship</a>* relationship);</li>
+<li>saveRelationships(<a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactrelationship.html">QContactRelationship</a>&gt;* relationships);</li>
+<li>removeRelationship(const <a href="qcontactrelationship.html">QContactRelationship</a>&amp; relationship);</li>
+<li>removeRelationships(const <a href="../qt4/qlist.html">QList</a>&lt;<a href="qcontactrelationship.html">QContactRelationship</a>&gt;&amp; relationships);</li>
+</ul>
+<a id="schema-manipulation"></a>
+<h3>Schema Manipulation</h3>
+<p>The schema supported by a plugin is the list of detail definitions which are supported by the plugin. For in-depth information about the schema, please refer to the <a href="contactssync.html">Contacts Synchronous API</a>.</p>
+<p>There are three different types of operation which are supported by the asynchronous API:</p>
+<ul>
+<li>Fetch detail definitions</li>
+<li>Save detail definitions (create or update, if supported by the backend)</li>
+<li>Remove detail definitions (if supported by the backend)</li>
+</ul>
+<p>These operations are supported via the the <a href="qcontactdetaildefinitionfetchrequest.html">QContactDetailDefinitionFetchRequest</a>, <a href="qcontactdetaildefinitionsaverequest.html">QContactDetailDefinitionSaveRequest</a> and <a href="qcontactdetaildefinitionremoverequest.html">QContactDetailDefinitionRemoveRequest</a> classes, respectively.</p>
+<p>The synchronous API offered by the <a href="qcontactmanager.html">QContactManager</a> class to allow manipulation of the schema consists of the following functions:</p>
+<ul>
+<li>detailDefinitions(const <a href="../qt4/qstring.html">QString</a>&amp; contactType = <a href="qcontacttype.html#TypeContact-var">QContactType::TypeContact</a>) const</li>
+<li>detailDefinition(const <a href="../qt4/qstring.html">QString</a>&amp; definitionName, const <a href="../qt4/qstring.html">QString</a>&amp; contactType = <a href="qcontacttype.html#TypeContact-var">QContactType::TypeContact</a>) const</li>
+<li>saveDetailDefinition(const <a href="qcontactdetaildefinition.html">QContactDetailDefinition</a>&amp; def, const <a href="../qt4/qstring.html">QString</a>&amp; contactType = <a href="qcontacttype.html#TypeContact-var">QContactType::TypeContact</a>)</li>
+<li>removeDetailDefinition(const <a href="../qt4/qstring.html">QString</a>&amp; definitionName, const <a href="../qt4/qstring.html">QString</a>&amp; contactType = <a href="qcontacttype.html#TypeContact-var">QContactType::TypeContact</a>)</li>
+</ul>
+<a id="examples-of-usage"></a>
+<h2>Examples Of Usage</h2>
+<a id="fetching-contacts"></a>
+<h3>Fetching Contacts</h3>
+<p>The client sets up a request for contacts matching a specific criteria from a particular manager.</p>
+<p>Results from the request will be displayed to the user as they are received.</p>
+<pre class="cpp">
+ <span class="type">void</span> RequestExample<span class="operator">::</span>performRequest()
+ {
+     <span class="comment">// retrieve any contact whose first name is &quot;Alice&quot;</span>
+     <span class="type"><a href="qcontactdetailfilter.html">QContactDetailFilter</a></span> dfil;
+     dfil<span class="operator">.</span>setDetailDefinitionName(<span class="type"><a href="qcontactname.html">QContactName</a></span><span class="operator">::</span>DefinitionName<span class="operator">,</span> <span class="type"><a href="qcontactname.html">QContactName</a></span><span class="operator">::</span>FieldFirstName);
+     dfil<span class="operator">.</span>setValue(<span class="string">&quot;Alice&quot;</span>);
+     dfil<span class="operator">.</span>setMatchFlags(<span class="type"><a href="qcontactfilter.html">QContactFilter</a></span><span class="operator">::</span>MatchExactly);
+
+     <span class="comment">// m_fetchRequest was created with m_fetchRequest = new QContactFetchRequest() in the ctor.</span>
+     m_fetchRequest<span class="operator">-</span><span class="operator">&gt;</span>setManager(<span class="keyword">this</span><span class="operator">-</span><span class="operator">&gt;</span>m_manager); <span class="comment">// m_manager is a QContactManager*.</span>
+     m_fetchRequest<span class="operator">-</span><span class="operator">&gt;</span>setFilter(dfil);
+     connect(m_fetchRequest<span class="operator">,</span> SIGNAL(resultsAvailable())<span class="operator">,</span> <span class="keyword">this</span><span class="operator">,</span> SLOT(printContacts()));
+     connect(m_fetchRequest<span class="operator">,</span> SIGNAL(stateChanged(<span class="type"><a href="qcontactabstractrequest.html">QContactAbstractRequest</a></span><span class="operator">::</span>State))<span class="operator">,</span>
+             <span class="keyword">this</span><span class="operator">,</span> SLOT(stateChanged(<span class="type"><a href="qcontactabstractrequest.html">QContactAbstractRequest</a></span><span class="operator">::</span>State)));
+     <span class="keyword">if</span> (<span class="operator">!</span>m_fetchRequest<span class="operator">-</span><span class="operator">&gt;</span>start()) {
+         <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Unable to request contacts!&quot;</span>;
+         <span class="type"><a href="../qt4/qcoreapplication.html">QCoreApplication</a></span><span class="operator">::</span>exit(<span class="number">0</span>);
+     } <span class="keyword">else</span> {
+         <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Requested contacts; awaiting results...&quot;</span>;
+     }
+ }
+
+ <span class="type">void</span> RequestExample<span class="operator">::</span>printContacts()
+ {
+     <span class="type"><a href="../qt4/qlist.html">QList</a></span><span class="operator">&lt;</span><span class="type"><a href="qcontact.html">QContact</a></span><span class="operator">&gt;</span> results <span class="operator">=</span> m_fetchRequest<span class="operator">-</span><span class="operator">&gt;</span>contacts();
+     <span class="keyword">for</span> (m_previousLastIndex <span class="operator">=</span> <span class="number">0</span>; m_previousLastIndex <span class="operator">&lt;</span> results<span class="operator">.</span>size(); <span class="operator">+</span><span class="operator">+</span>m_previousLastIndex) {
+         <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Found an Alice:&quot;</span> <span class="operator">&lt;</span><span class="operator">&lt;</span> results<span class="operator">.</span>at(m_previousLastIndex)<span class="operator">.</span>displayLabel();
+     }
+ }
+
+ <span class="type">void</span> RequestExample<span class="operator">::</span>stateChanged(<span class="type"><a href="qcontactabstractrequest.html">QContactAbstractRequest</a></span><span class="operator">::</span>State state)
+ {
+     <span class="comment">// once we've finished retrieving results, stop processing events.</span>
+     <span class="keyword">if</span> (state <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qcontactabstractrequest.html">QContactAbstractRequest</a></span><span class="operator">::</span>FinishedState
+         <span class="operator">|</span><span class="operator">|</span> state <span class="operator">=</span><span class="operator">=</span> <span class="type"><a href="qcontactabstractrequest.html">QContactAbstractRequest</a></span><span class="operator">::</span>CanceledState) {
+         <a href="../qt4/qtglobal.html#qDebug">qDebug</a>() <span class="operator">&lt;</span><span class="operator">&lt;</span> <span class="string">&quot;Finished displaying asynchronously retrieved contacts!&quot;</span>;
+         <span class="type"><a href="../qt4/qcoreapplication.html">QCoreApplication</a></span><span class="operator">::</span>exit(<span class="number">0</span>);
+     }
+ }
+</pre>
+<a id="other-asynchronous-operations"></a>
+<h3>Other Asynchronous Operations</h3>
+<p>All other asynchronous operations are performed in a similar manner to the previous example. A request of the desired type (which is derived from <a href="qcontactabstractrequest.html">QContactAbstractRequest</a>) is created, certain criteria are set which determine the intent of the request, and the signals of the request are connected to slots which deals with the results. The request can then be started.</p>
+</div>
+<!-- @@@contactsasync.html -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

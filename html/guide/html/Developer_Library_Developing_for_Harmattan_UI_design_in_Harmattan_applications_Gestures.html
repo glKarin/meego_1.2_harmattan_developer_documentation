@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Gestures</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 4, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Gestures</h1>
+<div id="bodyContent">
+<p>The common method of user interaction in Harmattan devices is using the touch screen, which supports multipoint touch events. The device detects different types of touch events - called <i>gestures</i> - that you can use in your application.</p>
+<p>In Harmattan applications, basic touch events such as tapping a <tt>Button</tt> are handled automatically. For example, you do not need to explicitly set the <tt>Button</tt> area to listen to tap events. However, the more advanced gestures such as swipes or multipoint touch gestures such as pinches and rotations, you need to implement specific listeners or UI elements.</p>
+<p>Qt Quick applications can use the QML element <a href="../../qt4/qml-flickable.html" class="external text" title="../../qt4/qml-flickable.html" rel="nofollow"><tt>Flickable</tt></a> to listen to swipe gestures and QML element <a href="../../qt4/qml-pincharea.html" class="external text" title="../../qt4/qml-pincharea.html" rel="nofollow"><tt>PinchArea</tt></a> to listen to multipoint touch gestures. For example, the following code snippet creates a full screen rectangular <tt>PinchArea</tt> that contains a text string that reacts to rotate and pinch or spread gestures. All state changes are recorded in the console.</p>
+<pre>
+Rectangle {
+   height: 854
+   width: 480
+   anchors.top: titleBar.bottom
+   anchors.horizontalCenter: parent.horizontalCenter
+
+   Label {
+       id: pinchItem
+       anchors.centerIn: parent
+       text: "Hello World!"
+       color: "red"
+       font.bold: true
+       font.pixelSize: 32
+   }
+   PinchArea {
+       anchors.fill: parent
+       pinch.target: pinchItem
+       pinch.maximumRotation: 360
+       pinch.minimumRotation: -360
+       pinch.minimumScale: 0.1
+       pinch.maximumScale: 50
+       onPinchUpdated: {
+           console.log("Pinch rotation:", pinch.rotation.toFixed(2), ", scale: ", pinch.scale.toFixed(2))
+           }
+       }
+   }
+</pre>
+<p>For using gestures in plain Qt, see <a href="../../qt4/gestures-overview.html" class="external text" title="../../qt4/gestures-overview.html" rel="nofollow">Gestures overview</a>.</p>
+<p>For using gestures in MeeGo Touch, see the <tt>libmeegotouch</tt> module in <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference/" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference/" rel="nofollow" target="_blank">Harmattan Platform API reference</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

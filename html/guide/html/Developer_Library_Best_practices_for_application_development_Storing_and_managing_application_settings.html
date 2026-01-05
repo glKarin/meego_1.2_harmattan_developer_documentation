@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Storing and managing application settings</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 6]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Storing and managing application settings</h1>
+<div id="bodyContent">
+<p>MeeGo 1.2 Harmattan platform allows the user to configure system and application settings conveniently in one central system, <a href="http://projects.gnome.org/gconf/" class="external text" title="http://projects.gnome.org/gconf/" rel="nofollow" target="_blank"><tt>GConf</tt></a>, which can be accessed through the device Control Panel. The Control Panel contains Applets - also known as Settings pages - which are separate pages for individual application settings. To make your own application similarly user-friendly, consider creating an Applet for the user-editable settings of your application and making that page visible in Control Panel.</p>
+<p>Control Panel Applets can be used to allow the device user a convenient way to customise application behaviour without having to launch the application itself. They can also be launched directly from the application with a D-Bus call.</p>
+<p>The available options in an application's Control Panel Applet can be properties for application UI elements, enabling and disabling the <a href="Developer_Library_Developing_for_Harmattan_Integrating_event_feed_into_applications_Example_of_updating_Events_feed_from_an_application.html" title="Developer Library/Developing for Harmattan/Integrating event feed into applications/Example of updating Events feed from an application">event feed</a>, or selecting the visible UI view after application launch, among other possibilities.</p>
+<p>Control Panel Applets can be created using the declarative applet API provided by the <i>libduicontrolpanel</i> library in the <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a>. In that case you only need to create a simple XML description of the page and one <tt>.desktop</tt> file.</p>
+<p>A declarative applet reads its information from two files:</p>
+<table class="maintable">
+<caption><b>Control Panel Applet file locations</b></caption>
+<tr>
+<th class="coltitle">File</th>
+<th class="coltitle">Location on device</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>.desktop file</td>
+<td><tt>/usr/share/duicontrolpanel/desktops/</tt></td>
+<td>Contains basic information such as the name and type of the applet, and its location in the device Control Panel.</td>
+</tr>
+<tr>
+<td>XML file</td>
+<td><tt>/usr/share/duicontrolpanel/uidescriptions/</tt></td>
+<td>Describes the setup options and layout of the applet in MeeGo Touch declarative language.</td>
+</tr>
+</table>
+<p>A declarative applet reads all its structural information and its actions from the XML file. The declarative language allows you to create elements such as boolean toggles and sliders with integer values for this purpose. For more information on MeeGo Touch declarative syntax, see <tt>libduicontrolpanel</tt> in the <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a>.</p>
+<p>When using the declarative applet API in <tt>libduicontrolpanel</tt>, the settings edited by the user are automatically stored in <tt>GConf</tt> with the keys given in the XML file. <tt>GConf</tt> key and value pairs can then be easily read and written using the <tt>libgq-gconf</tt> API. In many cases, it is a good idea to use <tt>GConf</tt> also for other, non-user editable settings such as application state information. An additional benefit of using <tt>GConf</tt> is that the data stored there is included in the system backup by default, as described in section <a href="Developer_Library_Essential_concepts_for_Harmattan_developers_Data_storage_Using_Backup_Framework.html" title="Developer Library/Essential concepts for Harmattan developers/Data storage/Using Backup Framework">Using Backup Framework</a>.</p>
+<p>In Harmattan, storing application settings in <tt>GConf</tt> with a Control Panel Applet is not the only way or the only location for storing settings, but it is the recommended one. For examples on how to use Control Panel Applets and <tt>GConf</tt>, see the following sections:</p>
+<ul>
+<li><a href="Developer_Library_Best_practices_for_application_development_Storing_and_managing_application_settings_Example_of_managing_settings_with_Control_Panel_Applets.html" title="Developer Library/Best practices for application development/Storing and managing application settings/Example of managing settings with Control Panel Applets">Example of managing settings with Control Panel Applets</a> - shows how to create an application that uses the features described on this page</li>
+<li><a href="Developer_Library_Best_practices_for_application_development_Storing_and_managing_application_settings_Example_of_storing_settings_directly_to_GConf.html" title="Developer Library/Best practices for application development/Storing and managing application settings/Example of storing settings directly to GConf">Example of storing settings directly to GConf</a> - shows how to skip the Control Panel and write settings directly to <tt>GConf</tt></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MUNLOCK</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 31], [0, 1, 1, 0, 3, 31], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MUNLOCK</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+mlock, munlock, mlockall, munlockall - lock and unlock memory <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/mman.html">sys/mman.h</a>&gt;</b>
+
+<b>int mlock(const void *</b><i>addr</i><b>, size_t </b><i>len</i><b>);</b>
+<b>int munlock(const void *</b><i>addr</i><b>, size_t </b><i>len</i><b>);</b>
+
+<b>int mlockall(int </b><i>flags</i><b>);</b>
+<b>int munlockall(void);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>mlock</b>() and <b>mlockall</b>() respectively lock part or all of the calling process's virtual address space into RAM, preventing that memory from being paged to the swap area. <b>munlock</b>() and <b>munlockall</b>() perform the converse operation, respectively unlocking part or all of the calling process's virtual address space, so that pages in the specified virtual address range may once more to be swapped out if required by the kernel memory manager. Memory locking and unlocking are performed in units of whole pages. <a id="lbAE">&nbsp;</a>
+<h3>mlock() and munlock()</h3>
+<b>mlock</b>() locks pages in the address range starting at <i>addr</i> and continuing for <i>len</i> bytes. All pages that contain a part of the specified address range are guaranteed to be resident in RAM when the call returns successfully; the pages are guaranteed to stay in RAM until later unlocked.
+<p><b>munlock</b>() unlocks pages in the address range starting at <i>addr</i> and continuing for <i>len</i> bytes. After this call, all pages that contain a part of the specified memory range can be moved to external swap space again by the kernel. <a id="lbAF">&nbsp;</a></p>
+<h3>mlockall() and munlockall()</h3>
+<b>mlockall</b>() locks all pages mapped into the address space of the calling process. This includes the pages of the code, data and stack segment, as well as shared libraries, user space kernel data, shared memory, and memory-mapped files. All mapped pages are guaranteed to be resident in RAM when the call returns successfully; the pages are guaranteed to stay in RAM until later unlocked.
+<p>The <i>flags</i> argument is constructed as the bitwise OR of one or more of the following constants:</p>
+<dl compact="compact">
+<dt><b>MCL_CURRENT</b></dt>
+<dd>Lock all pages which are currently mapped into the address space of the process.</dd>
+<dt><b>MCL_FUTURE</b></dt>
+<dd>Lock all pages which will become mapped into the address space of the process in the future. These could be for instance new pages required by a growing heap and stack as well as new memory mapped files or shared memory regions.</dd>
+</dl>
+<p>If <b>MCL_FUTURE</b> has been specified, then a later system call (e.g., <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/sbrk.2.html">sbrk</a></b>(2), <b><a href="../man3/malloc.3.html">malloc</a></b>(3)), may fail if it would cause the number of locked bytes to exceed the permitted maximum (see below). In the same circumstances, stack growth may likewise fail: the kernel will deny stack expansion and deliver a <b>SIGSEGV</b> signal to the process.</p>
+<p><b>munlockall</b>() unlocks all pages mapped into the address space of the calling process. <a id="lbAG">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success these system calls return 0. On error, -1 is returned, <i>errno</i> is set appropriately, and no changes are made to any locks in the address space of the process. <a id="lbAH">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>ENOMEM</b></dt>
+<dd>(Linux 2.6.9 and later) the caller had a nonzero <b>RLIMIT_MEMLOCK</b> soft resource limit, but tried to lock more memory than the limit permitted. This limit is not enforced if the process is privileged (<b>CAP_IPC_LOCK</b>).</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>(Linux 2.4 and earlier) the calling process tried to lock more than half of RAM.</dd>
+<dt><b>EPERM</b></dt>
+<dd>(Linux 2.6.9 and later) the caller was not privileged (<b>CAP_IPC_LOCK</b>) and its <b>RLIMIT_MEMLOCK</b> soft resource limit was 0.</dd>
+<dt><b>EPERM</b></dt>
+<dd>(Linux 2.6.8 and earlier) The calling process has insufficient privilege to call <b>munlockall</b>(). Under Linux the <b>CAP_IPC_LOCK</b> capability is required.</dd>
+</dl>
+<p>For <b>mlock</b>() and <b>munlock</b>():</p>
+<dl compact="compact">
+<dt><b>EAGAIN</b></dt>
+<dd>Some or all of the specified address range could not be locked.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>len</i> was negative.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>(Not on Linux) <i>addr</i> was not a multiple of the page size.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Some of the specified address range does not correspond to mapped pages in the address space of the process.</dd>
+</dl>
+<p>For <b>mlockall</b>():</p>
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd>Unknown <i>flags</i> were specified.</dd>
+</dl>
+<p>For <b>munlockall</b>():</p>
+<dl compact="compact">
+<dt><b>EPERM</b></dt>
+<dd>(Linux 2.6.8 and earlier) The caller was not privileged (<b>CAP_IPC_LOCK</b>).</dd>
+</dl>
+<a id="lbAI">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001, SVr4. <a id="lbAJ">&nbsp;</a>
+<h2>AVAILABILITY</h2>
+On POSIX systems on which <b>mlock</b>() and <b>munlock</b>() are available, <b>_POSIX_MEMLOCK_RANGE</b> is defined in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i> and the number of bytes in a page can be determined from the constant <b>PAGESIZE</b> (if defined) in <i>&lt;<a href="../headers/limits.html">limits.h</a>&gt;</i> or by calling <i>sysconf(_SC_PAGESIZE)</i>.
+<p>On POSIX systems on which <b>mlockall</b>() and <b>munlockall</b>() are available, <b>_POSIX_MEMLOCK</b> is defined in <i>&lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</i> to a value greater than 0. (See also <b><a href="../man3/sysconf.3.html">sysconf</a></b>(3).) <a id="lbAK">&nbsp;</a></p>
+<h2>NOTES</h2>
+Memory locking has two main applications: real-time algorithms and high-security data processing. Real-time applications require deterministic timing, and, like scheduling, paging is one major cause of unexpected program execution delays. Real-time applications will usually also switch to a real-time scheduler with <b><a href="../man2/sched_setscheduler.2.html">sched_setscheduler</a></b>(2). Cryptographic security software often handles critical bytes like passwords or secret keys as data structures. As a result of paging, these secrets could be transferred onto a persistent swap store medium, where they might be accessible to the enemy long after the security software has erased the secrets in RAM and terminated. (But be aware that the suspend mode on laptops and some desktop computers will save a copy of the system's RAM to disk, regardless of memory locks.)
+<p>Real-time processes that are using <b>mlockall</b>() to prevent delays on page faults should reserve enough locked stack pages before entering the time-critical section, so that no page fault can be caused by function calls. This can be achieved by calling a function that allocates a sufficiently large automatic variable (an array) and writes to the memory occupied by this array in order to touch these stack pages. This way, enough pages will be mapped for the stack and can be locked into RAM. The dummy writes ensure that not even copy-on-write page faults can occur in the critical section.</p>
+<p>Memory locks are not inherited by a child created via <b><a href="../man2/fork.2.html">fork</a></b>(2) and are automatically removed (unlocked) during an <b><a href="../man2/execve.2.html">execve</a></b>(2) or when the process terminates.</p>
+<p>The memory lock on an address range is automatically removed if the address range is unmapped via <b><a href="../man2/munmap.2.html">munmap</a></b>(2).</p>
+<p>Memory locks do not stack, that is, pages which have been locked several times by calls to <b>mlock</b>() or <b>mlockall</b>() will be unlocked by a single call to <b>munlock</b>() for the corresponding range or by <b>munlockall</b>(). Pages which are mapped to several locations or by several processes stay locked into RAM as long as they are locked at least at one location or by at least one process. <a id="lbAL">&nbsp;</a></p>
+<h3>Linux Notes</h3>
+Under Linux, <b>mlock</b>() and <b>munlock</b>() automatically round <i>addr</i> down to the nearest page boundary. However, POSIX.1-2001 allows an implementation to require that <i>addr</i> is page aligned, so portable applications should ensure this.
+<p>The <i>VmLck</i> field of the Linux-specific <i>/proc/PID/status</i> file shows how many kilobytes of memory the calling process has locked using <b>mlock</b>(), <b>mlockall</b>(), <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2) <b>SHM_LOCK</b>, and <b><a href="../man2/mmap.2.html">mmap</a></b>(2) <b>MAP_LOCKED</b>. <a id="lbAM">&nbsp;</a></p>
+<h3>Limits and permissions</h3>
+In Linux 2.6.8 and earlier, a process must be privileged (<b>CAP_IPC_LOCK</b>) in order to lock memory and the <b>RLIMIT_MEMLOCK</b> soft resource limit defines a limit on how much memory the process may lock.
+<p>Since Linux 2.6.9, no limits are placed on the amount of memory that a privileged process can lock and the <b>RLIMIT_MEMLOCK</b> soft resource limit instead defines a limit on how much memory an unprivileged process may lock. <a id="lbAN">&nbsp;</a></p>
+<h2>BUGS</h2>
+In the 2.4 series Linux kernels up to and including 2.4.17, a bug caused the <b>mlockall</b>() <b>MCL_FUTURE</b> flag to be inherited across a <b><a href="../man2/fork.2.html">fork</a></b>(2). This was rectified in kernel 2.4.18.
+<p>Since kernel 2.6.9, if a privileged process calls <i>mlockall(MCL_FUTURE)</i> and later drops privileges (loses the <b>CAP_IPC_LOCK</b> capability by, for example, setting its effective UID to a nonzero value), then subsequent memory allocations (e.g., <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/brk.2.html">brk</a></b>(2)) will fail if the <b>RLIMIT_MEMLOCK</b> resource limit is encountered. <a id="lbAO">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/setrlimit.2.html">setrlimit</a></b>(2), <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2), <b><a href="../man3/sysconf.3.html">sysconf</a></b>(3), <b>proc</b>(5), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7) <a id="lbAP">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">mlock() and munlock()</a></dt>
+<dt><a href="#lbAF">mlockall() and munlockall()</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAG">RETURN VALUE</a></dt>
+<dt><a href="#lbAH">ERRORS</a></dt>
+<dt><a href="#lbAI">CONFORMING TO</a></dt>
+<dt><a href="#lbAJ">AVAILABILITY</a></dt>
+<dt><a href="#lbAK">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAL">Linux Notes</a></dt>
+<dt><a href="#lbAM">Limits and permissions</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAN">BUGS</a></dt>
+<dt><a href="#lbAO">SEE ALSO</a></dt>
+<dt><a href="#lbAP">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

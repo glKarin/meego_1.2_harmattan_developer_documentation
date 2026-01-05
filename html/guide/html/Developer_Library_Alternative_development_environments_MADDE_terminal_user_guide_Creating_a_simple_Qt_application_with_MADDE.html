@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Creating a simple Qt application with MADDE</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 1, 7]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Creating a simple Qt application with MADDE</h1>
+<div id="bodyContent">
+<p><b>Prerequisites</b></p>
+<ul>
+<li>Target installed and set as 'default' in MADDE.</li>
+<li>Runtime installed in MADDE.</li>
+</ul>
+<p>1. To view the available templates for projects, enter the following command:</p>
+<pre>
+mad pscreate -l
+</pre>
+<p>The command produces the following output:</p>
+<pre>
+TEMPLATE NAME    TYPE     DESCRIPTION
+lib-simple       lib      Simple example for C/C++ library
+qt-empty         prog     Empty project for Qt application
+qt-lib-simple    lib      Simple example for Qt library
+qt-simple        qtprog   Simple example for Qt application
+simple           prog     Simple example for C/C++ application
+</pre>
+<p>For descriptions of the project skeletons created by the different templates, see <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_MADDE_templates.html" title="Developer Library/Alternative development environments/MADDE terminal user guide/MADDE templates">MADDE templates</a>.</p>
+<p>2. To create a new project called "qthello" with the qt-simple template, enter the following command:</p>
+<pre>
+mad pscreate -t qt-simple qthello
+</pre>
+<p>The command creates a directory named <code>qthello</code> with subdirectories <code>src</code>, <code>data</code>, <code>debian</code>, and <code>uis</code>. The <code>qthello</code> directory contains a <code>qt-simple.pro</code> project file, which is used by the <code>mad qmake</code> command to create a makefile. The <code>src</code> directory comprises a <code>qtmain.cpp</code> file that contains the following Qt Hello world source code:</p>
+<pre>
+/*
+ * Created: 05/25/09-15:51:27
+ * Author: username
+ */
+#include &lt;QApplication&gt;
+#include &lt;QPushButton&gt;
+
+int main(int argc, char *argv[])
+{
+        QApplication app(argc, argv);
+
+        QPushButton hello(&quot;Hello world!&quot;);
+
+        hello.show();
+        return app.exec();
+}
+</pre>
+<p>The <code>debian</code> subdirectory contains files used for making Debian packages. The <code>uis</code> directory is empty, but can be used for adding the .ui files for Qt Designer. The <code>data</code> directory contains .desktop and .service files and icons for Application Manager (in subdirectory 48x48) and Desktop menu (subdirectory 64x64).</p>
+<p>3. Enter the <code>qthello</code> directory and generate a Makefile. Enter the following command:</p>
+<pre>
+mad qmake
+</pre>
+<p>4. To build the project, enter the following command:</p>
+<pre>
+mad make
+</pre>
+<p>The executable <i>qthello</i> program is created in the <code>qthello/build</code> directory.</p>
+<p>5. To create a Debian package, enter the following command in the <code>qthello</code> directory:</p>
+<pre>
+mad dpkg-buildpackage
+</pre>
+<p>This command builds the project and creates a Debian package named <code>qthello_0.1_armel.deb</code>. The Debian package is created in the <code>qthello</code> project parent directory.</p>
+<p>6. To copy the executable program to the runtime, go to the directory <code>qthello</code> and enter the following command:</p>
+<pre>
+mad remote -r &lt;run-time name&gt; send build/qthello
+</pre>
+<p>7. To run the program, enter the following command:</p>
+<pre>
+mad remote -r &lt;run-time name&gt;  run qthello
+</pre>
+<p>8. To stop the program from the command line, enter the following command:</p>
+<pre>
+mad remote -r &lt;run-time name&gt;  stop qthello
+</pre>
+<p>9. To install the created package from the qthello project in the runtime, enter the following commands:</p>
+<pre>
+mad remote -r &lt;run-time name&gt;  send ../qthello_0.1_armel.deb
+mad remote -r &lt;run-time name&gt;  install qthello_0.1_armel.deb
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

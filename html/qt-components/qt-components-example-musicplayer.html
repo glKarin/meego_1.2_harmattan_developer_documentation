@@ -1,0 +1,501 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- qt-components-example-musicplayer.qdoc -->
+<title>qt-components : Music Player example</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="qt-components.html" class="qtref"><span>MeeGo Components Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="qt-components.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Music Player example</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<div class="toc">
+<h3><a id="toc">Contents</a></h3>
+<ul>
+<li class="level1"><a href="#application-structure">Application structure</a></li>
+<li class="level1"><a href="#main-window">Main Window</a></li>
+<li class="level1"><a href="#controls-page">Controls page</a></li>
+<li class="level1"><a href="#playlist-component">Playlist component</a></li>
+<li class="level1"><a href="#playlist-page">Playlist page</a></li>
+<li class="level1"><a href="#gallery-page">Gallery Page</a></li>
+<li class="level1"><a href="#file-picker-page">File Picker Page</a></li>
+</ul>
+</div>
+<h1 class="title">Music Player example</h1>
+<!-- $$$qt-components-example-musicplayer.html-description -->
+<div class="descr"><a id="details"></a>
+<p>This demo uses Qt Quick components and Qt Mobility's QML bindings to create a simple music player. The Qt Quick components are used for the user interface. Qt Mobility APIs are used for other parts of the functionality: Multimedia API for audio playback and Document Gallery API for retrieving the audio files on the device. A simple file picker is implemented for platforms that don't have document gallery support. For more information about Qt Mobility, please download sources and follow build instructions included in the package: http://qt.nokia.com/products/qt-addons/mobility. QML's built-in <a href="../qt4/qdeclarativeglobalobject.html">Local Storage API</a> is used to save settings when the application is closed and to load them again on application startup.</p>
+<p>The user interface supports different orientations and resolutions. It is built with the following Qt Quick components: Window, Page, <a href="qt-components-meego-pagestack.html">PageStack</a>, Button, CheckBox, Menu, <a href="qt-components-meego-toolbar.html">ToolBar</a>, ToolBarLayout, ToolButton, Slider, StatusBar and ScrollDecorator.</p>
+<p>Known Issues: Some issues with playback on Windows.</p>
+<p>Source: <a href="demos-symbian-musicplayer.html">Browse here</a></p>
+<p class="centerAlign"><img src="images/example-musicplayer-portrait.png" /></p>
+<a id="application-structure"></a>
+<h2>Application structure</h2>
+<p>The application is mostly written in QML but has a little C++ code as well. The C++ part includes the main.cpp which is always needed in a Qt Quick application to view the main QML file. In this demo it loads the mainwindow.qml file. Before loading the main QML file, a context property &quot;documentGallery&quot; is set to the root context providing information on whether the document gallery is supported or not. This information is used in mainwindow.qml to dynamically create either the document gallery page or the file picker page. If FULLSCREEN is defined, then the demo will be compiled to run in fullscreen mode. Both FULLSCREEN and DOCUMENT_GALLERY are enabled for Symbian in musicplayer.pro.</p>
+<pre class="cpp">
+ <span class="preprocessor">#include &lt;QtDeclarative&gt;</span>
+ <span class="preprocessor">#include &quot;mediakeysobserver.h&quot;</span>
+
+ <span class="type">int</span> main(<span class="type">int</span> argc<span class="operator">,</span> <span class="type">char</span> <span class="operator">*</span><span class="operator">*</span>argv)
+ {
+     <span class="type"><a href="../qt4/qapplication.html">QApplication</a></span> app(argc<span class="operator">,</span> argv);
+     app<span class="operator">.</span>setApplicationName(<span class="string">&quot;MusicPlayer&quot;</span>);
+
+     <span class="type"><a href="../qt4/qdeclarativeview.html">QDeclarativeView</a></span> view;
+     <span class="type"><a href="../qt4/qdeclarativecontext.html">QDeclarativeContext</a></span> <span class="operator">*</span>context <span class="operator">=</span> view<span class="operator">.</span>rootContext();
+
+     qmlRegisterType<span class="operator">&lt;</span>MediaKeysObserver<span class="operator">&gt;</span>(<span class="string">&quot;MediaKeysObserver&quot;</span><span class="operator">,</span> <span class="number">1</span><span class="operator">,</span> <span class="number">0</span><span class="operator">,</span> <span class="string">&quot;MediaKeysObserver&quot;</span>);
+
+ <span class="preprocessor">#ifdef DOCUMENT_GALLERY</span>
+     context<span class="operator">-</span><span class="operator">&gt;</span>setContextProperty(<span class="string">&quot;documentGallery&quot;</span><span class="operator">,</span> <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span><span class="operator">::</span>fromValue<span class="operator">&lt;</span><span class="type">bool</span><span class="operator">&gt;</span>(<span class="keyword">true</span>));
+ <span class="preprocessor">#else</span>
+     context<span class="operator">-</span><span class="operator">&gt;</span>setContextProperty(<span class="string">&quot;documentGallery&quot;</span><span class="operator">,</span> <span class="type"><a href="../qt4/qvariant.html">QVariant</a></span><span class="operator">::</span>fromValue<span class="operator">&lt;</span><span class="type">bool</span><span class="operator">&gt;</span>(<span class="keyword">false</span>));
+ <span class="preprocessor">#endif</span>
+
+     view<span class="operator">.</span>setSource(<span class="type"><a href="../qt4/qurl.html">QUrl</a></span>(<span class="string">&quot;qrc:///qml/mainwindow.qml&quot;</span>));
+
+ <span class="preprocessor">#if defined(FULLSCREEN) || defined(Q_WS_SIMULATOR)</span>
+     view<span class="operator">.</span>window()<span class="operator">-</span><span class="operator">&gt;</span>showFullScreen();
+ <span class="preprocessor">#else</span>
+     view<span class="operator">.</span>window()<span class="operator">-</span><span class="operator">&gt;</span>show();
+ <span class="preprocessor">#endif</span>
+
+     <span class="type"><a href="../qt4/qobject.html">QObject</a></span><span class="operator">::</span>connect(view<span class="operator">.</span>engine()<span class="operator">,</span> SIGNAL(quit())<span class="operator">,</span> <span class="operator">&amp;</span>view<span class="operator">,</span> SLOT(close()));
+
+     <span class="keyword">return</span> app<span class="operator">.</span>exec();
+ }
+</pre>
+<p>In addition to the main.cpp file, the application has one C++ class called MediaKeysObserver which is used to make media key events of a device accessible from QML. Media key events include the up/down volume keys on a device and headset remote control. Qt resource system is used to wrap the QML and image files into a single binary.</p>
+<p>The functional parts of the application are implemented in the <tt>Player.qml</tt> and <tt>storage.js</tt> files. Player.qml encapsulates a component that provides the API for audio playback and playlist functionalities. storage.js provides the API for storing and retrieving the playlist and settings using the Local Storage API. The storage.js is used by the Player component.</p>
+<p>The user interface of the Music Player is made up of a mainwindow containing a StatusBar, a <a href="qt-components-meego-pagestack.html">PageStack</a> that manages three pages, and a <a href="qt-components-meego-toolbar.html">ToolBar</a>.</p>
+<a id="main-window"></a>
+<h2>Main Window</h2>
+<p>The mainwindow's root item is a Window component. This provides orientation support for the application. The three pages that are used in conjunction with the page stack are controlsPage, playlistPage and musicPickerPage. musicPickerPage is dynamically created on application startup from GalleryPage or FilePickerPage components depending on the document gallery support. They are all instantiated from the mainwindow.qml. mainwindow.qml also creates an instance of the Player component and pushes the controlsPage instance to the pagestack as the initial page. In case an empty playlist is loaded, the playlistPage and the musicPickerPage instances are pushed onto the page stack. This way the music player starts directly from the view where the user can add songs to the playlist.</p>
+<pre class="qml">
+ import QtQuick 1.1
+ import com.nokia.symbian 1.1
+ import MediaKeysObserver 1.0
+ import &quot;Storage.js&quot; as Storage
+
+ <span class="type"><a href="qt-components-meego-window.html">Window</a></span> {
+     <span class="name">id</span>: <span class="name">mainwindow</span>
+
+     property <span class="type"><a href="../qt4/qml-item.html">Item</a></span> <span class="name">musicPickerPage</span>
+
+     <span class="type">Player</span> {
+         <span class="name">id</span>: <span class="name">player</span>
+         <span class="name">onPlaylistLoaded</span>: {
+             <span class="keyword">if</span> (<span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">count</span> <span class="operator">==</span> <span class="number">0</span>) {
+                 <span class="name">pageStack</span>.<span class="name">clear</span>()
+                 <span class="name">pageStack</span>.<span class="name">push</span>([<span class="name">controlPage</span>, <span class="name">playlistPage</span>, <span class="name">musicPickerPage</span>])
+             }
+         }
+         <span class="name">Component</span>.onCompleted: {
+             <span class="name">Storage</span>.<span class="name">initialize</span>()
+
+             <span class="name">Storage</span>.<span class="name">getPlaylist</span>(<span class="name">playlist</span>)
+             <span class="name">playlistLoaded</span>()
+
+             var <span class="name">res</span> = <span class="name">Storage</span>.<span class="name">getSetting</span>(<span class="string">&quot;volume&quot;</span>)
+             <span class="keyword">if</span> (<span class="name">res</span> <span class="operator">!=</span> <span class="string">&quot;Unknown&quot;</span>)
+                 <span class="name">volume</span> <span class="operator">=</span> <span class="name">parseFloat</span>(<span class="name">res</span>)
+
+             <span class="name">res</span> <span class="operator">=</span> <span class="name">Storage</span>.<span class="name">getSetting</span>(<span class="string">&quot;repeat&quot;</span>)
+             <span class="keyword">if</span> (<span class="name">res</span> <span class="operator">!=</span> <span class="string">&quot;Unknown&quot;</span>)
+                 <span class="name">repeat</span> <span class="operator">=</span> <span class="name">res</span> <span class="operator">==</span> <span class="string">&quot;true&quot;</span>
+
+             <span class="name">res</span> <span class="operator">=</span> <span class="name">Storage</span>.<span class="name">getSetting</span>(<span class="string">&quot;shuffle&quot;</span>)
+             <span class="keyword">if</span> (<span class="name">res</span> <span class="operator">!=</span> <span class="string">&quot;Unknown&quot;</span>)
+                 <span class="name">shuffle</span> <span class="operator">=</span> <span class="name">res</span> <span class="operator">==</span> <span class="string">&quot;true&quot;</span>
+
+             <span class="name">res</span> <span class="operator">=</span> <span class="name">Storage</span>.<span class="name">getSetting</span>(<span class="string">&quot;index&quot;</span>)
+             <span class="keyword">if</span> (<span class="name">res</span> <span class="operator">!=</span> <span class="string">&quot;Unknown&quot;</span>) {
+                 <span class="name">index</span> <span class="operator">=</span> <span class="name">parseInt</span>(<span class="name">res</span>)
+                 <span class="name">refreshSong</span>()
+             }
+         }
+
+         <span class="name">Component</span>.onDestruction: {
+             <span class="name">Storage</span>.<span class="name">setSetting</span>(<span class="string">&quot;volume&quot;</span>, <span class="name">volume</span>)
+             <span class="name">Storage</span>.<span class="name">setSetting</span>(<span class="string">&quot;repeat&quot;</span>, <span class="name">repeat</span>)
+             <span class="name">Storage</span>.<span class="name">setSetting</span>(<span class="string">&quot;shuffle&quot;</span>, <span class="name">shuffle</span>)
+             <span class="name">Storage</span>.<span class="name">setSetting</span>(<span class="string">&quot;index&quot;</span>, <span class="name">index</span>)
+             <span class="name">Storage</span>.<span class="name">setPlaylist</span>(<span class="name">playlist</span>)
+         }
+
+         <span class="type">MediaKeysObserver</span> {
+             <span class="name">id</span>: <span class="name">mediakeysobserver</span>
+
+             property <span class="type">int</span> <span class="name">key</span>
+
+             <span class="name">onMediaKeyClicked</span>: {
+                 <span class="keyword">switch</span> (<span class="name">key</span>) {
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EVolIncKey</span>:
+                     <span class="name">audio</span>.<span class="name">volume</span> <span class="operator">+=</span> <span class="number">0.1</span>
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EVolDecKey</span>:
+                     <span class="name">audio</span>.<span class="name">volume</span> <span class="operator">-=</span> <span class="number">0.1</span>
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EStopKey</span>:
+                     <span class="name">stop</span>()
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EBackwardKey</span>:
+                     <span class="name">previous</span>()
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EForwardKey</span>:
+                     <span class="name">next</span>()
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EPlayPauseKey</span>:
+                     <span class="keyword">if</span> (<span class="name">playing</span>)
+                         <span class="name">pause</span>()
+                     else
+                         <span class="name">play</span>()
+
+                     <span class="keyword">break</span>
+                 }
+             }
+
+             <span class="name">onMediaKeyPressed</span>: {
+                 <span class="name">mediakeysobserver</span>.<span class="name">key</span> <span class="operator">=</span> <span class="name">key</span>
+                 <span class="name">timer</span>.<span class="name">start</span>()
+             }
+
+             <span class="name">onMediaKeyReleased</span>: {
+                 <span class="name">timer</span>.<span class="name">stop</span>()
+             }
+         }
+
+         <span class="type"><a href="../qt4/qml-timer.html">Timer</a></span> {
+             <span class="name">id</span>: <span class="name">timer</span>
+             <span class="name">interval</span>: <span class="number">300</span>
+             <span class="name">repeat</span>: <span class="number">true</span>
+             <span class="name">onTriggered</span>: {
+                 <span class="keyword">switch</span> (<span class="name">mediakeysobserver</span>.<span class="name">key</span>) {
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EVolIncKey</span>:
+                     <span class="name">player</span>.<span class="name">volume</span> <span class="operator">+=</span> <span class="number">0.1</span>
+                     <span class="keyword">break</span>
+
+                 <span class="keyword">case</span> <span class="name">MediaKeysObserver</span>.<span class="name">EVolDecKey</span>:
+                     <span class="name">player</span>.<span class="name">volume</span> <span class="operator">-=</span> <span class="number">0.1</span>
+                     <span class="keyword">break</span>
+                 }
+             }
+         }
+     }
+
+     <span class="type">StatusBar</span> {<span class="name">id</span>: <span class="name">statusbar</span>}
+
+     <span class="type"><a href="qt-components-meego-pagestack.html">PageStack</a></span> {
+         <span class="name">id</span>: <span class="name">pageStack</span>
+
+         <span class="name">anchors</span>.top: <span class="name">statusbar</span>.<span class="name">bottom</span>
+         <span class="name">anchors</span>.left: <span class="name">parent</span>.<span class="name">left</span>
+         <span class="name">anchors</span>.right: <span class="name">parent</span>.<span class="name">right</span>
+         <span class="name">anchors</span>.bottom: <span class="name">toolbar</span>.<span class="name">top</span>
+         <span class="name">toolBar</span>: <span class="name">toolbar</span>
+
+         <span class="type">ControlsPage</span> {
+             <span class="name">id</span>: <span class="name">controlPage</span>
+
+             <span class="name">playlistVisible</span>:  !<span class="name">inPortrait</span>
+             <span class="name">backgroundImage</span>: <span class="name">inPortrait</span> ?  <span class="string">&quot;qrc:///qml/images/bg_prt.png&quot;</span> : <span class="string">&quot;qrc:///qml/images/bg_lsc.png&quot;</span>
+         }
+
+         <span class="type">PlaylistPage</span> {
+             <span class="name">id</span>: <span class="name">playlistPage</span>
+             <span class="name">backgroundImage</span>: <span class="name">inPortrait</span> ?  <span class="string">&quot;qrc:///qml/images/bg_prt.png&quot;</span> : <span class="string">&quot;qrc:///qml/images/bg_lsc.png&quot;</span>
+         }
+
+     }
+
+     <span class="type"><a href="qt-components-meego-toolbar.html">ToolBar</a></span> {
+         <span class="name">id</span>: <span class="name">toolbar</span>
+
+         <span class="name">anchors</span>.bottom: <span class="name">parent</span>.<span class="name">bottom</span>
+         <span class="name">anchors</span>.left: <span class="name">parent</span>.<span class="name">left</span>
+         <span class="name">anchors</span>.right: <span class="name">parent</span>.<span class="name">right</span>
+     }
+
+     <span class="comment">//Set the image manually as there is no binding to musicPickerPage created</span>
+     <span class="comment">//dynamically below</span>
+     <span class="name">onInPortraitChanged</span>:{
+         <span class="keyword">if</span> (<span class="name">musicPickerPage</span>)
+             <span class="name">musicPickerPage</span>.<span class="name">backgroundImage</span> <span class="operator">=</span> <span class="name">inPortrait</span> ?  <span class="string">&quot;qrc:///qml/images/bg_prt.png&quot;</span> : <span class="string">&quot;qrc:///qml/images/bg_lsc.png&quot;</span>
+     }
+
+     <span class="name">Component</span>.onCompleted: {
+         <span class="comment">// Create the musicPickerPage depending on document gallery support</span>
+         var <span class="name">musicPicker</span> = <span class="name">documentGallery</span> ? <span class="string">&quot;GalleryPage.qml&quot;</span> : <span class="string">&quot;FilePickerPage.qml&quot;</span>
+         var <span class="name">musicPickerComponent</span> = <span class="name">Qt</span>.<span class="name">createComponent</span>(<span class="name">musicPicker</span>);
+         <span class="name">musicPickerPage</span> <span class="operator">=</span> <span class="name">musicPickerComponent</span>.<span class="name">createObject</span>(<span class="name">pageStack</span>)
+         <span class="name">musicPickerPage</span>.<span class="name">backgroundImage</span> <span class="operator">=</span> <span class="name">inPortrait</span> ?  <span class="string">&quot;qrc:///qml/images/bg_prt.png&quot;</span> : <span class="string">&quot;qrc:///qml/images/bg_lsc.png&quot;</span>
+         <span class="name">pageStack</span>.<span class="name">push</span>(<span class="name">controlPage</span>)
+     }
+ }
+</pre>
+<p>MediaKeysObserver is used in the mainwindow to map the media key events to corresponding actions.</p>
+<a id="controls-page"></a>
+<h2>Controls page</h2>
+<p>ControlsPage is the main interface of the Music Player. It provides controls for seeking, playing, pausing and jumping to the next or previous song. In landscape orientation, the ControlsPage also contains a simplified playlist that the user can browse and pick songs from. The toolbar in ControlsPage allow the user to quit the application, toggle shuffle and repeat modes on and off and navigate to the playlist page.</p>
+<p class="centerAlign"><img src="images/example-musicplayer-landscape.png" /></p>
+<p>ControlsPage and all the other pages have a Page component as their root item. The Page component has a property &quot;tools&quot; which is assigned an instance of ToolBarLayout. This ToolBarLayout defines the toolbar for that page and automatically positions it's contents.</p>
+<pre class="qml">
+ <span class="type">Page</span> {
+     <span class="name">tools</span>: <span class="name">controlsTools</span>
+</pre>
+<p>Inside the ToolBarLayout is a set of ToolButtons with appropriate images or text and actions assigned to them. The ToolButtons also have properties defining whether they have a border image and if the buttons should be checkable, and in case of checkable buttons, if the button is checked or not.</p>
+<pre class="qml">
+ <span class="type">ToolBarLayout</span> {
+     <span class="name">id</span>: <span class="name">controlsTools</span>
+
+     <span class="type">ToolButton</span> {
+         <span class="name">flat</span>: <span class="number">true</span>
+         <span class="name">iconSource</span>:<span class="string">&quot;qrc:///qml/images/tb_back.svg&quot;</span>
+         <span class="name">onClicked</span>: <span class="name">Qt</span>.<span class="name">quit</span>()
+     }
+
+     <span class="type">ToolButton</span> {
+         <span class="name">flat</span>: <span class="number">true</span>
+         <span class="name">iconSource</span>: <span class="string">&quot;qrc:///qml/images/tb_random.svg&quot;</span>
+         <span class="name">checkable</span>: <span class="name">player</span>.<span class="name">count</span> <span class="operator">&gt;</span> <span class="number">1</span>
+         <span class="name">checked</span>: <span class="name">player</span>.<span class="name">shuffle</span>
+         <span class="name">onCheckedChanged</span>: <span class="name">player</span>.<span class="name">shuffle</span> <span class="operator">=</span> <span class="name">checked</span>
+     }
+
+     <span class="type">ToolButton</span> {
+         <span class="name">flat</span>: <span class="number">true</span>
+         <span class="name">iconSource</span>: <span class="string">&quot;qrc:///qml/images/tb_repeat.svg&quot;</span>
+         <span class="name">checkable</span>:<span class="number">true</span>
+         <span class="name">checked</span>: <span class="name">player</span>.<span class="name">repeat</span>
+         <span class="name">onCheckedChanged</span>: <span class="name">player</span>.<span class="name">repeat</span> <span class="operator">=</span> <span class="name">checked</span>
+     }
+
+     <span class="type">ToolButton</span> {
+         <span class="name">flat</span>: <span class="number">true</span>
+         <span class="name">iconSource</span>: <span class="string">&quot;qrc:///qml/images/tb_list.svg&quot;</span>
+         <span class="name">onClicked</span>: <span class="name">pageStack</span>.<span class="name">push</span>(<span class="name">playlistPage</span>)
+     }
+ }
+</pre>
+<p>The song position indicator can also be used for seeking within a song. It is implemented using the Slider component. The maximum value of the slider is bound to the duration of the current song. The song duration is measured in milliseconds so, to make a step size of one second, the stepSize value is set to 1000 (milliseconds). The slider value is not directly bound to the player.position but instead a Binding element is used because we want the slider value to track the song position only when the slider is not dragged. In order to allow smooth dragging, the seek function only takes effect after dragging has finished. This also prevents a binding loop from occurring.</p>
+<pre class="qml">
+ <span class="type">Slider</span> {
+     <span class="name">id</span>: <span class="name">slider</span>
+
+     <span class="name">anchors</span>.top: <span class="name">parent</span>.<span class="name">top</span>
+     <span class="name">width</span>: <span class="name">parent</span>.<span class="name">width</span>
+     <span class="name">maximumValue</span>: <span class="name">player</span>.<span class="name">duration</span>
+     <span class="name">stepSize</span>: <span class="number">1000</span>
+
+     <span class="name">onPressedChanged</span>: {
+         <span class="keyword">if</span> (!<span class="name">pressed</span>)
+             <span class="name">player</span>.<span class="name">position</span> <span class="operator">=</span> <span class="name">value</span>
+     }
+
+     <span class="type"><a href="../qt4/qml-binding.html">Binding</a></span> {
+         <span class="name">target</span>: <span class="name">slider</span>
+         <span class="name">property</span>: <span class="string">&quot;value&quot;</span>
+         <span class="name">value</span>: <span class="name">player</span>.<span class="name">position</span>
+         <span class="name">when</span>: !<span class="name">slider</span>.<span class="name">pressed</span>
+     }
+ }
+</pre>
+<a id="playlist-component"></a>
+<h2>Playlist component</h2>
+<p>The playlist views in ControlPage and in PlaylistPage are defined in a separate Playlist component to prevent duplicating code. The simplification of the playlist in ControlPage is accomplished by querying the listview's width in the delegate and hiding song durations accordingly. A ScrollDecorator component is used in conjunction with the Playlist's <a href="../qt4/qml-listview.html">ListView</a> element to provide information about the current position in the list while scrolling or flicking.</p>
+<pre class="qml">
+ <span class="type"><a href="../qt4/qml-listview.html">ListView</a></span> {
+     <span class="name">id</span>: <span class="name">listview</span>
+
+     <span class="name">anchors</span>.fill: <span class="name">parent</span>
+     <span class="name">model</span>: <span class="name">player</span>.<span class="name">playlistModel</span>
+     <span class="name">delegate</span>: <span class="name">playlistDelegate</span>
+     <span class="name">currentIndex</span>: <span class="name">player</span>.<span class="name">index</span>
+     <span class="name">cacheBuffer</span>: <span class="name">height</span>
+     <span class="name">clip</span>: <span class="number">true</span>
+     <span class="name">highlightMoveDuration</span>: <span class="number">500</span>
+
+     <span class="type">ScrollDecorator</span> {
+         <span class="name">flickableItem</span>: <span class="name">parent</span>
+     }
+ }
+</pre>
+<a id="playlist-page"></a>
+<h2>Playlist page</h2>
+<p>The PlaylistPage provides a full screen playlist view with controls to add and remove songs.</p>
+<p class="centerAlign"><img src="images/example-musicplayer-playlist.png" /></p>
+<p>Removing songs is done by switching to the remove mode, selecting the songs to be removed and then confirming the removal. A custom property numOfSelectedItems is used to track the number of selected items so that remove button can be disabled when no songs are selected.</p>
+<p class="centerAlign"><img src="images/example-musicplayer-removemode.png" /></p>
+<p>The CheckBox component is used in the playlist delegate to provide the selecting functionality in the remove mode.</p>
+<pre class="qml">
+ <span class="type">CheckBox</span> {
+     <span class="name">visible</span>: <span class="name">removeMode</span>
+     <span class="name">anchors</span>.centerIn: <span class="name">parent</span>
+     <span class="name">checked</span>: <span class="name">selected</span>
+ }
+</pre>
+<p>In the remove mode the PlaylistPage also provides a menu for selecting/unselecting all items. The menu is implemented using a Menu component populated with MenuItem components.</p>
+<pre class="qml">
+ <span class="type">Menu</span> {
+     <span class="name">id</span>: <span class="name">viewMenu</span>
+
+     <span class="name">content</span>:
+         <span class="name">Column</span> {
+             <span class="name">width</span>: <span class="name">viewMenu</span>.<span class="name">width</span>
+
+             <span class="type">MenuItem</span> {
+                 <span class="name">text</span>: <span class="name">qsTr</span>(<span class="string">&quot;Select All&quot;</span>)
+
+                 <span class="name">onClicked</span>: {
+                     <span class="name">viewMenu</span>.<span class="name">close</span>()
+                     <span class="keyword">for</span> (<span class="keyword">var</span> <span class="name">i</span> = <span class="number">0</span>; <span class="name">i</span> <span class="operator">&lt;</span> <span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">count</span>; i++)
+                         <span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">setProperty</span>(<span class="name">i</span>, <span class="string">&quot;selected&quot;</span>, <span class="number">true</span>)
+
+                     <span class="name">numOfSelectedItems</span> <span class="operator">=</span> <span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">count</span>
+                 }
+             }
+
+             <span class="type">MenuItem</span> {
+                 <span class="name">text</span>: <span class="name">qsTr</span>(<span class="string">&quot;Unselect All&quot;</span>)
+
+                 <span class="name">onClicked</span>: {
+                     <span class="name">viewMenu</span>.<span class="name">close</span>()
+                     <span class="keyword">for</span> (<span class="keyword">var</span> <span class="name">i</span> = <span class="number">0</span>; <span class="name">i</span> <span class="operator">&lt;</span> <span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">count</span>; i++)
+                         <span class="name">player</span>.<span class="name">playlistModel</span>.<span class="name">setProperty</span>(<span class="name">i</span>, <span class="string">&quot;selected&quot;</span>, <span class="number">false</span>)
+
+                     <span class="name">numOfSelectedItems</span> <span class="operator">=</span> <span class="number">0</span>
+                 }
+             }
+         }
+ }
+</pre>
+<p class="centerAlign"><img src="images/example-musicplayer-menu.png" /></p>
+<p>PlaylistPage has two ToolBarLayout items. Each ToolBarLayout defines a toolbar with several ToolButtons. One toolbar is shown in the default mode and the other is shown in the remove mode. The default tools in the PlaylistPage allow the user to navigate back to the controls page, navigate to the music picker page to add songs, or to switch to the remove mode. The tools in the remove mode allow the user to confirm or cancel the removal or to bring up the menu for selecting/unselecting all items. Changing between the two ToolBarLayouts is done by calling the <a href="qt-components-meego-toolbar.html">ToolBar</a>'s setTools method with &quot;replace&quot; transition.</p>
+<pre class="qml">
+ <span class="name">toolbar</span>.<span class="name">setTools</span>(<span class="name">removeTools</span>, <span class="string">&quot;replace&quot;</span>)
+</pre>
+<a id="gallery-page"></a>
+<h2>Gallery Page</h2>
+<p>GalleryPage is used as a music picker page on platforms where Qt Mobility's Document Gallery API is supported. It provides a list of all supported audio files on the device.</p>
+<p class="centerAlign"><img src="images/example-musicplayer-gallery.png" /></p>
+<p>In GalleryPage the user can add songs to the playlist. This is done in the same way as removing songs in the PlaylistPage's remove mode: the user selects the songs to be added and then confirms that the songs should be added to the playlist. GalleryPage also provides a menu for selecting and unselecting all songs.</p>
+<p>The DocumentGalleryModel component from Qt Mobiliy APIs is used as the data model for the <a href="../qt4/qml-listview.html">ListView</a> in GalleryPage. It provides the artist, title, file path and duration information of all accessible and supported audio files on the device.</p>
+<pre class="qml">
+ <span class="type">DocumentGalleryModel</span> {
+     <span class="name">id</span>: <span class="name">galleryModel</span>
+
+     <span class="name">rootType</span>: <span class="name">DocumentGallery</span>.<span class="name">Audio</span>
+     <span class="name">properties</span>: [<span class="string">&quot;artist&quot;</span>, <span class="string">&quot;title&quot;</span>, <span class="string">&quot;filePath&quot;</span>, <span class="string">&quot;duration&quot;</span>]
+     <span class="name">sortProperties</span>: [<span class="string">&quot;artist&quot;</span>, <span class="string">&quot;title&quot;</span>]
+
+     <span class="name">onCountChanged</span>: {
+         <span class="name">selection</span>.<span class="name">clear</span>()
+         <span class="keyword">for</span> (<span class="keyword">var</span> <span class="name">i</span> = <span class="number">0</span>; <span class="name">i</span> <span class="operator">&lt;</span> <span class="name">count</span>; i++)
+             <span class="name">selection</span>.<span class="name">append</span>({&quot;selected&quot;: <span class="number">false</span>})
+     }
+ }
+</pre>
+<p>As the model is not custom made for this demo, we can't just add a &quot;selected&quot; property like was done in the playlist. Instead, an additional <a href="../qt4/qml-listmodel.html">ListModel</a> is used to hold the selection status for each item in the document gallery model. We use the DocumentGalleryModel's onCountChanged signal to keep the selection model's item count equal to the gallery model.</p>
+<pre class="qml">
+ <span class="type"><a href="../qt4/qml-listmodel.html">ListModel</a></span> {
+     <span class="name">id</span>: <span class="name">selection</span>
+ }
+</pre>
+<a id="file-picker-page"></a>
+<h2>File Picker Page</h2>
+<p>FilePickerPage is used as a music picker page on platforms that don't support the Document Gallery API. It provides a simple single-select view for adding a song from the file system to the playlist. The data model used is the <a href="../qt4/qml-folderlistmodel.html">FolderListModel</a> in the Qt labs folderlistmodel plugin.</p>
+<p class="centerAlign"><img src="images/example-musicplayer-filepicker.png" /></p>
+</div>
+<!-- @@@qt-components-example-musicplayer.html -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

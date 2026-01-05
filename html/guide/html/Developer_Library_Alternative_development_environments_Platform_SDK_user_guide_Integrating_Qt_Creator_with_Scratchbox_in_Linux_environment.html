@@ -1,0 +1,222 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Integrating Qt Creator with Scratchbox in Linux environment</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 8]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Integrating Qt Creator with Scratchbox in Linux environment</h1>
+<div id="bodyContent">
+<p>Qt Creator is a cross-platform C++ integrated development environment that includes a visual debugger and an integrated GUI layout and forms designer. The editor's features include syntax highlighting and autocompletion, among others.</p>
+<p>When you have added support for Scratchbox toolchain in Qt Creator:</p>
+<ul>
+<li>You can develop complex applications that use Linux build tools.</li>
+<li>You can run applications under simulated ARM or x86 environment with full MeeGo 1.2 Harmattan library and style support.</li>
+</ul>
+<p>This section describes how to set up the Scratchbox target for Qt Creator and how to compile and run an application under Scratchbox from Qt Creator in Linux (Ubuntu) environment.</p>
+<p>To use Qt Creator with Scratchbox in Linux environment, you must do the following:</p>
+<ol>
+<li><a href="#Installing_Qt.2C_Qt_Creator_and_Scratchbox" title="">Install Qt, Qt Creator, and Scratchbox</a>.</li>
+<li><a href="#Setting_up_the_host_environment" title="">Set up the host environment</a>.</li>
+<li><a href="#Creating_Scratchbox_Qt_version_under_Qt_Creator" title="">Create a Scratchbox Qt version in Qt Creator</a>.</li>
+</ol>
+<a id="Installing_Qt.2C_Qt_Creator_and_Scratchbox"></a>
+<h2><span class="mw-headline">Installing Qt, Qt Creator and Scratchbox</span></h2>
+<p>1. To install Qt in the host workstation, enter the following command:</p>
+<pre>
+apt-get install libqt4-dev
+</pre>
+<p>2. To set up and use Scratchbox, see <a href="Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Installing_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Installing Harmattan Platform SDK">Installing Harmattan Platform SDK</a>.</p>
+<p>3. To set up Qt Creator, follow the instructions given in <a href="http://qt.nokia.com/downloads/downloads#qt-creator" class="external text" title="http://qt.nokia.com/downloads/downloads#qt-creator" rel="nofollow" target="_blank">Installing Qt Creator on Linux</a>.</p>
+<a id="Setting_up_the_host_environment"></a>
+<h2><span class="mw-headline">Setting up the host environment</span></h2>
+<p>When setting up the host environment, use a path that does not pre-exist and is not in the PATH environment variable by default. Otherwise the changes can have side effects even though you use generic file names, such as <code>qmake</code> and <code>make</code>. For example, the path <code>/usr/local/bin/sbox</code> used in this section is recommended.</p>
+<p><b>Prerequisite</b>:</p>
+<ul>
+<li>You have selected HARMATTAN_X86 inside Scratchbox.</li>
+</ul>
+<p>1. To ensure that working directories under host and Scratchbox are the same, create a symlink to the working directory under Scratchbox home to host systems home directory. Enter the following commands:</p>
+<pre>
+cd
+mkdir /scratchbox/users/$USER/home/$USER/scratchbox
+ln -s /scratchbox/users/$USER/home/$USER/scratchbox scratchbox
+</pre>
+<p>You now have the following directory structure inside Scratchbox and in the host:</p>
+<pre>
+~/scratchbox
+</pre>
+<p><b>Note</b>: You must use this shared folder when developing your projects.</p>
+<p>2. To compile, create two shell scripts <code>/usr/local/bin/sbox/qmake</code> and <code>/usr/local/bin/sbox/make</code> on your Linux host, with the following content:</p>
+<p><code>/usr/local/bin/sbox/qmake</code>:</p>
+<pre>
+ #!/bin/bash
+ SBOX_TARGET="HARMATTAN_X86"
+ SBOX_USER="tester"
+ /usr/bin/scratchbox -d `pwd` qmake $@ | sed "s/:\//:\/scratchbox\/users\/$SBOX_USER\/targets\/$SBOX_TARGET\//g"
+</pre>
+<p>Remember to change the <tt>SBOX_USER</tt> and <tt>SBOX_TARGET</tt> to match the user name and target name inside the Scratchbox. The <code>qmake</code> script forwards the qmake request from Qt Creator to Scratchbox. The script also adds the correct paths for the ABI detection of the Qt Creator to the qmake request.</p>
+<p><code>/usr/local/bin/sbox/make</code>:</p>
+<pre>
+#!/bin/bash
+/usr/bin/scratchbox -d `pwd` make $@
+</pre>
+<p>3. To run your application from Scratchbox using Qt Creator, you need one more script in <code>/usr/local/bin/sbox</code> directory of your host.</p>
+<p>Because Qt Creator expands symbolic links, <tt>/home/$USER/scratchbox</tt> becomes <tt>/scratchbox/users/$USER/home/$USER</tt>. Thus, you must remove the prefix to ensure that the <code>scratchbox meego-run</code> script works correctly. To remove the prefix, enter the following contents in the <code>/usr/local/bin/sbox/run</code> script:</p>
+<pre>
+#!/bin/sh
+/usr/bin/scratchbox -d `echo $PWD| sed -e "s_/scratchbox/users/[A-Za-z0-9]*/_/_"` meego-run $@
+</pre>
+<p>After you have created the script, add execution rights for it. Enter the following command:</p>
+<pre>
+sudo chmod +x /usr/local/bin/sbox/run
+</pre>
+<p>4. To make the scripts executable, enter the following shell command:</p>
+<pre>
+chmod +x /usr/local/bin/sbox/make /usr/local/bin/sbox/qmake /usr/local/bin/sbox/run
+</pre>
+<a id="Creating_Scratchbox_Qt_version_under_Qt_Creator"></a>
+<h2><span class="mw-headline">Creating Scratchbox Qt version under Qt Creator</span></h2>
+<p>In Qt Creator, create a new project or select an existing one that uses at least the desktop target. Harmattan and Qt Simulator targets do not allow you to choose a custom Qt version.</p>
+<a id="Configuring_Qt_Creator"></a>
+<h3><span class="mw-headline">Configuring Qt Creator</span></h3>
+<p>1. When you have the project open in Qt Creator, select <b>Tools</b> &gt; <b>Options</b> and open the <b>Qt4</b> tab.</p>
+<p>2. Click <b>Add</b> and select the recently created <code>/usr/local/bin/sbox/qmake</code> script. Then enter a name for the new Qt version.</p>
+<p>In this example, the name <i>Qt 4.7.4 (sbox)</i> is used.</p>
+<p>If everything went right, <i>Qt version 4.7.4 for Desktop</i> is displayed in Qt Creator.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:631px;"><a href="../figures/Linux-shot3-tools-options-qt4-add-step2.png" class="image" title="Linux-shot3-tools-options-qt4-add-step2.png"><img alt="" src="../figures/Linux-shot3-tools-options-qt4-add-step2.png" width="629" height="400" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>3. Click <b>OK</b>.</p>
+<a id="Configuring_build_settings_for_the_current_project"></a>
+<h3><span class="mw-headline">Configuring build settings for the current project</span></h3>
+<p>1. Switch to <a href="../figures/Qt_Creator_Projectsbutton.png" class="image" title="Qt Creator Projectsbutton.png"><img alt="Projects mode button" src="../figures/Qt_Creator_Projectsbutton.png" width="63" height="51" border="0" /></a>.</p>
+<p>2. On the target toolbar, select <b>Desktop</b> &gt; <b>Build</b> to configure the build settings.</p>
+<p>3. Select the build configuration from <b>Edit Build Configuration</b>. In this example, the name <i>Qt 4.7.4 (sbox)</i> is used.</p>
+<p>4. Make sure that the recently created Qt version appears in <b>Qt Version</b>.</p>
+<p>5. Clear <b>Shadow build</b> check box to ensure better compatibility.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:502px;"><a href="../figures/Linux-shot4-project-build-settings-step2.png" class="image" title="Linux-shot4-project-build-settings-step2.png"><img alt="" src="../figures/Linux-shot4-project-build-settings-step2.png" width="500" height="138" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>6. You need to set make to be overridden in <b>Build Steps</b> with the <code>/usr/local/bin/sbox/make</code> script. To do this, select <b>Details</b> from Make and browse for <code>/usr/local/bin/sbox/make</code> in the <b>Override make</b> field.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:502px;"><a href="../figures/Linux-shot4-project-build-settings-step3.png" class="image" title="Linux-shot4-project-build-settings-step3.png"><img alt="" src="../figures/Linux-shot4-project-build-settings-step3.png" width="500" height="260" border="0" class="thumbimage" /></a>
+<div class="thumbcaption"></div>
+</div>
+</div>
+<p>You now have a working build configuration for the current project.</p>
+<p><b>Note</b>: You must execute the above steps for each project that you compile with this setup.</p>
+<a id="Testing_the_new_build_settings"></a>
+<h4><span class="mw-headline">Testing the new build settings</span></h4>
+<p>1. To test the setup, select <b>Build</b> &gt; <b>Rebuild Project: &lt;your project name&gt;</b> from the top menu.</p>
+<p>2. Select <b>Edit</b> to view the output.</p>
+<p>3. Check that the project compiles as it did before and that the following lines appear in <b>Compile Output</b>:</p>
+<pre>
+The process "/usr/local/bin/sbox/qmake" exited normally.
+The process "/usr/local/bin/sbox/make" exited normally.
+</pre>
+<a id="Executing_your_application_in_Scratchbox_using_Qt_Creator"></a>
+<h2><span class="mw-headline">Executing your application in Scratchbox using Qt Creator</span></h2>
+<a id="Configuring_run_settings_of_the_current_project_in_Qt_Creator"></a>
+<h3><span class="mw-headline">Configuring run settings of the current project in Qt Creator</span></h3>
+<p>1. Switch to <a href="../figures/Qt_Creator_Projectsbutton.png" class="image" title="Qt Creator Projectsbutton.png"><img alt="Projects mode button" src="../figures/Qt_Creator_Projectsbutton.png" width="63" height="51" border="0" /></a>.</p>
+<p>2. On the target toolbar, select <b>Desktop</b> &gt; <b>Run</b> to configure the run settings.</p>
+<p>3. Click <b>Add</b> next to Run configuration.</p>
+<p>4. Select <b>Custom executable</b> from the pop-up menu.</p>
+<p>5. In the <b>Executable</b> field, browse for the <code>/usr/local/bin/sbox/run</code> script.</p>
+<p>6. In the <b>Arguments</b> field, add the binary name of your application (usually the project name by default).</p>
+<p><b>Note</b>: You need to use <code>./</code> in front of the application name.</p>
+<p><a href="../figures/Linux-shot4-project-run-settings-run-settings-customexecutable-arguments.png" class="image" title="File:linux-shot4-project-run-settings-run-settings-customexecutable-arguments.png"><img alt="File:linux-shot4-project-run-settings-run-settings-customexecutable-arguments.png" src="../figures/Linux-shot4-project-run-settings-run-settings-customexecutable-arguments.png" width="600" height="200" border="0" /></a></p>
+<p>You have now successfully configured the run settings for the current project.</p>
+<a id="Executing_the_application_in_Scratchbox_using_Qt_Creator"></a>
+<h3><span class="mw-headline">Executing the application in Scratchbox using Qt Creator</span></h3>
+<p>1. To start the framebuffer X server (Xephyr), enter the following command:</p>
+<pre>
+<code>Xephyr&nbsp;:2 -host-cursor -screen 480x854x16 -dpi 96 -ac +extension Composite</code>
+</pre>
+<p>2. Now that Xephyr is running, launch meego-sb-session on it. Enter the following commands:</p>
+<pre>
+<code>/scratchbox/login</code>
+<code>[sbox-HARMATTAN_X86: ~]&gt; meego-sb-session start</code>
+</pre>
+<p>3. To run your Qt application, click <a href="../figures/Qt_Creator_runbutton.png" class="image" title="Qt Creator runbutton.png"><img alt="Run" src="../figures/Qt_Creator_runbutton.png" width="55" height="40" border="0" /></a>.</p>
+<p>Your application appears in the Xephyr window.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

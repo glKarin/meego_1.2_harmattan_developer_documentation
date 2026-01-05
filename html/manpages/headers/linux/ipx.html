@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ipx.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _IPX_H_</strong></font>
+<font color="#0000FF"><strong>#define _IPX_H_</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/sockios.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/socket.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#define IPX_NODE_LEN       6</strong></font>
+<font color="#0000FF"><strong>#define IPX_MTU            576</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">sockaddr_ipx</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">sa_family_t</font>        <font color="#2040A0">sipx_family</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be16</font>             <font color="#2040A0">sipx_port</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font>             <font color="#2040A0">sipx_network</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">sipx_node</font><font color="#4444FF">[</font><font color="#2040A0">IPX_NODE_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font>               <font color="#2040A0">sipx_type</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sipx_zero</font><font color="#4444FF">;</font>     <font color="#444444">/* 16 byte fill */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * So we can fit the extra info for SIOCSIFADDR into the address nicely
+ */</font>
+<font color="#0000FF"><strong>#define sipx_special       sipx_port</strong></font>
+<font color="#0000FF"><strong>#define sipx_action        sipx_zero</strong></font>
+<font color="#0000FF"><strong>#define IPX_DLTITF 0</strong></font>
+<font color="#0000FF"><strong>#define IPX_CRTITF 1</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">ipx_route_definition</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__be32</font>        <font color="#2040A0">ipx_network</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font>        <font color="#2040A0">ipx_router_network</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_router_node</font><font color="#4444FF">[</font><font color="#2040A0">IPX_NODE_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ipx_interface_definition</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__be32</font>        <font color="#2040A0">ipx_network</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_device</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_dlink_type</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define IPX_FRAME_NONE             0</strong></font>
+<font color="#0000FF"><strong>#define IPX_FRAME_SNAP             1</strong></font>
+<font color="#0000FF"><strong>#define IPX_FRAME_8022             2</strong></font>
+<font color="#0000FF"><strong>#define IPX_FRAME_ETHERII  3</strong></font>
+<font color="#0000FF"><strong>#define IPX_FRAME_8023             4</strong></font>
+<font color="#0000FF"><strong>#define IPX_FRAME_TR_8022       5<font color="#444444"> /* obsolete */</font></strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_special</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define IPX_SPECIAL_NONE   0</strong></font>
+<font color="#0000FF"><strong>#define IPX_PRIMARY                1</strong></font>
+<font color="#0000FF"><strong>#define IPX_INTERNAL               2</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_node</font><font color="#4444FF">[</font><font color="#2040A0">IPX_NODE_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+        
+<strong>struct</strong> <font color="#2040A0">ipx_config_data</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipxcfg_auto_select_primary</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipxcfg_auto_create_interfaces</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * OLD Route Definition for backward compatibility.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">ipx_route_def</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__be32</font>             <font color="#2040A0">ipx_network</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__be32</font>             <font color="#2040A0">ipx_router_network</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define IPX_ROUTE_NO_ROUTER        0</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_router_node</font><font color="#4444FF">[</font><font color="#2040A0">IPX_NODE_LEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">ipx_device</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>short</strong>        <font color="#2040A0">ipx_flags</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define IPX_RT_SNAP                8</strong></font>
+<font color="#0000FF"><strong>#define IPX_RT_8022                4</strong></font>
+<font color="#0000FF"><strong>#define IPX_RT_BLUEBOOK            2</strong></font>
+<font color="#0000FF"><strong>#define IPX_RT_ROUTED              1</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define SIOCAIPXITFCRT             (SIOCPROTOPRIVATE)</strong></font>
+<font color="#0000FF"><strong>#define SIOCAIPXPRISLT             (SIOCPROTOPRIVATE + 1)</strong></font>
+<font color="#0000FF"><strong>#define SIOCIPXCFGDATA             (SIOCPROTOPRIVATE + 2)</strong></font>
+<font color="#0000FF"><strong>#define SIOCIPXNCPCONN             (SIOCPROTOPRIVATE + 3)</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _IPX_H_ */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

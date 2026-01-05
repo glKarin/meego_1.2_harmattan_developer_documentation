@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>link.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Data structure for communication from the run-time dynamic linker for
+   loaded ELF shared objects.
+   Copyright (C) 1995-2001, 2004, 2005, 2006 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _LINK_H</strong></font>
+<font color="#0000FF"><strong>#define    _LINK_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;elf.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;dlfcn.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+
+<font color="#444444">/* We use this macro to refer to ELF types independent of the native wordsize.
+   `ElfW(TYPE)' is used in place of `Elf32_TYPE' or `Elf64_TYPE'.  */</font>
+<font color="#0000FF"><strong>#define ElfW(type) _ElfW (Elf, __ELF_NATIVE_CLASS, type)</strong></font>
+<font color="#0000FF"><strong>#define _ElfW(e,w,t)       _ElfW_1 (e, w, _##t)</strong></font>
+<font color="#0000FF"><strong>#define _ElfW_1(e,w,t)     e##w##t</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/elfclass.h&gt;</font>      <font color="#444444">  /* Defines __ELF_NATIVE_CLASS.  */</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/link.h&gt;</font></strong></font>
+
+<font color="#444444">/* Rendezvous structure used by the run-time dynamic linker to communicate
+   details of shared object loading to the debugger.  If the executable's
+   dynamic section has a DT_DEBUG element, the run-time linker sets that
+   element's value to the address where this structure can be found.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">r_debug</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>int</strong> <font color="#2040A0">r_version</font><font color="#4444FF">;</font>            <font color="#444444">/* Version number for this protocol.  */</font>
+
+    <strong>struct</strong> <font color="#2040A0">link_map</font> <font color="#4444FF">*</font><font color="#2040A0">r_map</font><font color="#4444FF">;</font>  <font color="#444444">/* Head of the chain of loaded objects.  */</font>
+
+    <font color="#444444">/* This is the address of a function internal to the run-time linker,
+       that will always be called when the linker begins to map in a
+       library or unmap it, and again when the mapping change is complete.
+       The debugger can set a breakpoint at this address if it wants to
+       notice shared object mapping changes.  */</font>
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Addr</font><font color="#4444FF">)</font> <font color="#2040A0">r_brk</font><font color="#4444FF">;</font>
+    <strong>enum</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <font color="#444444">/* This state value describes the mapping change taking place when
+           the `r_brk' address is called.  */</font>
+        <font color="#2040A0">RT_CONSISTENT</font>,             <font color="#444444">/* Mapping change is complete.  */</font>
+        <font color="#2040A0">RT_ADD</font>,                    <font color="#444444">/* Beginning to add a new object.  */</font>
+        <font color="#2040A0">RT_DELETE</font>          <font color="#444444">/* Beginning to remove an object mapping.  */</font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">r_state</font><font color="#4444FF">;</font>
+
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Addr</font><font color="#4444FF">)</font> <font color="#2040A0">r_ldbase</font><font color="#4444FF">;</font>     <font color="#444444">/* Base address the linker is loaded at.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This is the instance of that structure used by the dynamic linker.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">r_debug</font> <font color="#2040A0">_r_debug</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This symbol refers to the &quot;dynamic structure&quot; in the `.dynamic' section
+   of whatever module refers to `_DYNAMIC'.  So, to find its own
+   `struct r_debug', a program could do:
+     for (dyn = _DYNAMIC; dyn-&gt;d_tag != DT_NULL; ++dyn)
+       if (dyn-&gt;d_tag == DT_DEBUG)
+         r_debug = (struct r_debug *) dyn-&gt;d_un.d_ptr;
+   */</font>
+<strong>extern</strong> <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Dyn</font><font color="#4444FF">)</font> <font color="#2040A0">_DYNAMIC</font><font color="#4444FF">[</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Structure describing a loaded shared object.  The `l_next' and `l_prev'
+   members form a chain of all the shared objects loaded at startup.
+
+   These data structures exist in space used by the run-time dynamic linker;
+   modifying them may have disastrous results.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">link_map</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* These first few members are part of the protocol with the debugger.
+       This is the same format used in SVR4.  */</font>
+
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Addr</font><font color="#4444FF">)</font> <font color="#2040A0">l_addr</font><font color="#4444FF">;</font>               <font color="#444444">/* Base address shared object is loaded at.  */</font>
+    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">l_name</font><font color="#4444FF">;</font>         <font color="#444444">/* Absolute file name object was found in.  */</font>
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Dyn</font><font color="#4444FF">)</font> <font color="#4444FF">*</font><font color="#2040A0">l_ld</font><font color="#4444FF">;</font>             <font color="#444444">/* Dynamic section of the shared object.  */</font>
+    <strong>struct</strong> <font color="#2040A0">link_map</font> <font color="#4444FF">*</font><font color="#2040A0">l_next</font>, <font color="#4444FF">*</font><font color="#2040A0">l_prev</font><font color="#4444FF">;</font> <font color="#444444">/* Chain of loaded objects.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+
+<font color="#444444">/* Version numbers for la_version handshake interface.  */</font>
+<font color="#0000FF"><strong>#define LAV_CURRENT        1</strong></font>
+
+<font color="#444444">/* Activity types signaled through la_activity.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">LA_ACT_CONSISTENT</font>,             <font color="#444444">/* Link map consistent again.  */</font>
+    <font color="#2040A0">LA_ACT_ADD</font>,                    <font color="#444444">/* New object will be added.  */</font>
+    <font color="#2040A0">LA_ACT_DELETE</font>          <font color="#444444">/* Objects will be removed.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Values representing origin of name for dynamic loading.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">LA_SER_ORIG</font> <font color="#4444FF">=</font> <font color="#FF0000">0x01</font>,           <font color="#444444">/* Original name.  */</font>
+    <font color="#2040A0">LA_SER_LIBPATH</font> <font color="#4444FF">=</font> <font color="#FF0000">0x02</font>,        <font color="#444444">/* Directory from LD_LIBRARY_PATH.  */</font>
+    <font color="#2040A0">LA_SER_RUNPATH</font> <font color="#4444FF">=</font> <font color="#FF0000">0x04</font>,        <font color="#444444">/* Directory from RPATH/RUNPATH.  */</font>
+    <font color="#2040A0">LA_SER_CONFIG</font> <font color="#4444FF">=</font> <font color="#FF0000">0x08</font>, <font color="#444444">/* Found through ldconfig.  */</font>
+    <font color="#2040A0">LA_SER_DEFAULT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x40</font>,        <font color="#444444">/* Default directory.  */</font>
+    <font color="#2040A0">LA_SER_SECURE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x80</font>  <font color="#444444">/* Unused.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Values for la_objopen return value.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">LA_FLG_BINDTO</font> <font color="#4444FF">=</font> <font color="#FF0000">0x01</font>, <font color="#444444">/* Audit symbols bound to this object.  */</font>
+    <font color="#2040A0">LA_FLG_BINDFROM</font> <font color="#4444FF">=</font> <font color="#FF0000">0x02</font>        <font color="#444444">/* Audit symbols bound from this object.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Values for la_symbind flags parameter.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">LA_SYMB_NOPLTENTER</font> <font color="#4444FF">=</font> <font color="#FF0000">0x01</font>,    <font color="#444444">/* la_pltenter will not be called.  */</font>
+    <font color="#2040A0">LA_SYMB_NOPLTEXIT</font> <font color="#4444FF">=</font> <font color="#FF0000">0x02</font>,     <font color="#444444">/* la_pltexit will not be called.  */</font>
+    <font color="#2040A0">LA_SYMB_STRUCTCALL</font> <font color="#4444FF">=</font> <font color="#FF0000">0x04</font>,    <font color="#444444">/* Return value is a structure.  */</font>
+    <font color="#2040A0">LA_SYMB_DLSYM</font> <font color="#4444FF">=</font> <font color="#FF0000">0x08</font>, <font color="#444444">/* Binding due to dlsym call.  */</font>
+    <font color="#2040A0">LA_SYMB_ALTVALUE</font> <font color="#4444FF">=</font> <font color="#FF0000">0x10</font>       <font color="#444444">/* Value has been changed by a previous
+                                   la_symbind call.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">dl_phdr_info</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Addr</font><font color="#4444FF">)</font> <font color="#2040A0">dlpi_addr</font><font color="#4444FF">;</font>
+    <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">dlpi_name</font><font color="#4444FF">;</font>
+    <strong>const</strong> <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Phdr</font><font color="#4444FF">)</font> <font color="#4444FF">*</font><font color="#2040A0">dlpi_phdr</font><font color="#4444FF">;</font>
+    <font color="#2040A0">ElfW</font><font color="#4444FF">(</font><font color="#2040A0">Half</font><font color="#4444FF">)</font> <font color="#2040A0">dlpi_phnum</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Note: Following members were introduced after the first
+       version of this structure was available.  Check the SIZE
+       argument passed to the dl_iterate_phdr callback to determine
+       whether or not each later member is available.  */</font>
+
+    <font color="#444444">/* Incremented when a new object may have been added.  */</font>
+    <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">dlpi_adds</font><font color="#4444FF">;</font>
+    <font color="#444444">/* Incremented when an object may have been removed.  */</font>
+    <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">dlpi_subs</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* If there is a PT_TLS segment, its module ID as used in
+       TLS relocations, else zero.  */</font>
+    <font color="#2040A0">size_t</font> <font color="#2040A0">dlpi_tls_modid</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* The address of the calling thread's instance of this module's
+       PT_TLS segment, if it has one and it has been allocated
+       in the calling thread, otherwise a null pointer.  */</font>
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">dlpi_tls_data</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">dl_iterate_phdr</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__callback</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">dl_phdr_info</font> <font color="#4444FF">*</font>,
+                                               <font color="#2040A0">size_t</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font>,
+                            <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__data</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Prototypes for the ld.so auditing interfaces.  These are not
+   defined anywhere in ld.so but instead have to be provided by the
+   auditing DSO.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">la_version</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__version</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">la_activity</font> <font color="#4444FF">(</font><font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cookie</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__flag</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">la_objsearch</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cookie</font>,
+                           <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__flag</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">la_objopen</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">link_map</font> <font color="#4444FF">*</font><font color="#2040A0">__map</font>, <font color="#2040A0">Lmid_t</font> <font color="#2040A0">__lmid</font>,
+                                <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cookie</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">la_preinit</font> <font color="#4444FF">(</font><font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cookie</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uintptr_t</font> <font color="#2040A0">la_symbind32</font> <font color="#4444FF">(</font><font color="#2040A0">Elf32_Sym</font> <font color="#4444FF">*</font><font color="#2040A0">__sym</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__ndx</font>,
+                               <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__refcook</font>, <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__defcook</font>,
+                               <strong>unsigned</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__flags</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__symname</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uintptr_t</font> <font color="#2040A0">la_symbind64</font> <font color="#4444FF">(</font><font color="#2040A0">Elf64_Sym</font> <font color="#4444FF">*</font><font color="#2040A0">__sym</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__ndx</font>,
+                               <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__refcook</font>, <font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__defcook</font>,
+                               <strong>unsigned</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__flags</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__symname</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">la_objclose</font> <font color="#4444FF">(</font><font color="#2040A0">uintptr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cookie</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* link.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

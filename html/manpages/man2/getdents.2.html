@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of GETDENTS</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 38], [0, 1, 1, 0, 1, 38], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>GETDENTS</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+getdents - get directory entries <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>int getdents(unsigned int </b><i>fd</i><b>, struct linux_dirent *</b><i>dirp</i><b>,</b>
+<b>             unsigned int </b><i>count</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+This is not the function you are interested in. Look at <b><a href="../man3/readdir.3.html">readdir</a></b>(3) for the POSIX conforming C library interface. This page documents the bare kernel system call interface.
+<p>The system call <b>getdents</b>() reads several <i>linux_dirent</i> structures from the directory referred to by the open file descriptor <i>fd</i> into the buffer pointed to by <i>dirp</i>. The argument <i>count</i> specifies the size of that buffer.</p>
+<p>The <i>linux_dirent</i> structure is declared as follows:</p>
+<pre>
+struct linux_dirent {
+    unsigned long  d_ino;     /* Inode number */
+    unsigned long  d_off;     /* Offset to next <i>linux_dirent</i> */
+    unsigned short d_reclen;  /* Length of this <i>linux_dirent</i> */
+    char           d_name[];  /* Filename (null-terminated) */
+                        /* length is actually (d_reclen - 2 -
+                           offsetof(struct linux_dirent, d_name) */
+    /*
+    char           pad;       // Zero padding byte
+    char           d_type;    // File type (only since Linux 2.6.4;
+                              // offset is (d_reclen - 1))
+    */
+
+}
+</pre>
+<p><i>d_ino</i> is an inode number. <i>d_off</i> is the distance from the start of the directory to the start of the next <i>linux_dirent</i>. <i>d_reclen</i> is the size of this entire <i>linux_dirent</i>. <i>d_name</i> is a null-terminated filename.</p>
+<p><i>d_type</i> is a byte at the end of the structure that indicates the file type. It contains one of the following values (defined in <i>&lt;<a href="../headers/dirent.html">dirent.h</a>&gt;</i>):</p>
+<dl compact="compact">
+<dt><b>DT_BLK</b></dt>
+<dd>This is a block device.</dd>
+<dt><b>DT_CHR</b></dt>
+<dd>This is a character device.</dd>
+<dt><b>DT_DIR</b></dt>
+<dd>This is a directory.</dd>
+<dt><b>DT_FIFO</b></dt>
+<dd>This is a named pipe (FIFO).</dd>
+<dt><b>DT_LNK</b></dt>
+<dd>This is a symbolic link.</dd>
+<dt><b>DT_REG</b></dt>
+<dd>This is a regular file.</dd>
+<dt><b>DT_SOCK</b></dt>
+<dd>This is a Unix domain socket.</dd>
+<dt><b>DT_UNKNOWN</b></dt>
+<dd>The file type is unknown.</dd>
+</dl>
+<p>The <i>d_type</i> field is implemented since Linux 2.6.4. It occupies a space that was previously a zero-filled padding byte in the <i>linux_dirent</i> structure. Thus, on kernels before 2.6.3, attempting to access this field always provides the value 0 (<b>DT_UNKNOWN</b>).</p>
+<p>Currently, only some file systems (among them: Btrfs, ext2, ext3, and ext4) have full support for returning the file type in <i>d_type</i>. All applications must properly handle a return of <b>DT_UNKNOWN</b>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, the number of bytes read is returned. On end of directory, 0 is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd>Invalid file descriptor <i>fd</i>.</dd>
+<dt><b>EFAULT</b></dt>
+<dd>Argument points outside the calling process's address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Result buffer is too small.</dd>
+<dt><b>ENOENT</b></dt>
+<dd>No such directory.</dd>
+<dt><b>ENOTDIR</b></dt>
+<dd>File descriptor does not refer to a directory.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+Glibc does not provide a wrapper for this system call; call it using <b><a href="../man2/syscall.2.html">syscall</a></b>(2). You will need to define the <i>linux_dirent</i> structure yourself.
+<p>This call supersedes <b><a href="../man2/readdir.2.html">readdir</a></b>(2). <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+The program below demonstrates the use of <b>getdents</b>(). The following output shows an example of what we see when running this program on an ext2 directory:
+<pre>
+$<b> ./a.out /testfs/</b>
+--------------- nread=120 ---------------
+i-node#  file type  d_reclen  d_off   d_name
+       2  directory    16         12  .
+       2  directory    16         24  ..
+      11  directory    24         44  lost+found
+      12  regular      16         56  a
+  228929  directory    16         68  sub
+   16353  directory    16         80  sub2
+  130817  directory    16       4096  sub3
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h3>Program source</h3>
+<pre>
+#define _GNU_SOURCE
+#include &lt;<a href="../headers/dirent.html">dirent.h</a>&gt;     /* Defines DT_* constants */
+#include &lt;<a href="../headers/fcntl.html">fcntl.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/sys/stat.html">sys/stat.h</a>&gt;
+#include &lt;<a href="../headers/sys/syscall.html">sys/syscall.h</a>&gt;
+
+#define handle_error(msg) \
+        do { perror(msg); exit(EXIT_FAILURE); } while (0)
+
+struct linux_dirent {
+    long           d_ino;
+    off_t          d_off;
+    unsigned short d_reclen;
+    char           d_name[];
+};
+
+#define BUF_SIZE 1024
+
+int
+main(int argc, char *argv[])
+{
+    int fd, nread;
+    char buf[BUF_SIZE];
+    struct linux_dirent *d;
+    int bpos;
+    char d_type;
+
+    fd = open(argc &gt; 1 ? argv[1] : &quot;.&quot;, O_RDONLY | O_DIRECTORY);
+    if (fd == -1)
+        handle_error(&quot;open&quot;);
+
+    for ( ; ; ) {
+        nread = syscall(SYS_getdents, fd, buf, BUF_SIZE);
+        if (nread == -1)
+            handle_error(&quot;getdents&quot;);
+
+        if (nread == 0)
+            break;
+
+        printf(&quot;--------------- nread=%d ---------------\n&quot;, nread);
+        printf(&quot;i-node#  file type  d_reclen  d_off   d_name\n&quot;);
+        for (bpos = 0; bpos &lt; nread;) {
+            d = (struct linux_dirent *) (buf + bpos);
+            printf(&quot;%8ld  &quot;, d-&gt;d_ino);
+            d_type = *(buf + bpos + d-&gt;d_reclen - 1);
+            printf(&quot;%-10s &quot;, (d_type == DT_REG) ?  &quot;regular&quot; :
+                             (d_type == DT_DIR) ?  &quot;directory&quot; :
+                             (d_type == DT_FIFO) ? &quot;FIFO&quot; :
+                             (d_type == DT_SOCK) ? &quot;socket&quot; :
+                             (d_type == DT_LNK) ?  &quot;symlink&quot; :
+                             (d_type == DT_BLK) ?  &quot;block dev&quot; :
+                             (d_type == DT_CHR) ?  &quot;char dev&quot; : &quot;???&quot;);
+            printf(&quot;%4d %10lld  %s\n&quot;, d-&gt;d_reclen,
+                    (long long) d-&gt;d_off, (char *) d-&gt;d_name);
+            bpos += d-&gt;d_reclen;
+        }
+    }
+
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/readdir.2.html">readdir</a></b>(2), <b><a href="../man3/readdir.3.html">readdir</a></b>(3) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAJ">Program source</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

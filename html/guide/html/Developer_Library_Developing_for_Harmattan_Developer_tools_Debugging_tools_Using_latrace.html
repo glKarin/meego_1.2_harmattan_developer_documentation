@@ -1,0 +1,456 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using latrace</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 2, 2]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using latrace</h1>
+<div id="bodyContent">
+<p><br />
+The latrace debugging tool is used for tracing the function calls across multiple libraries and collecting call statistics in a manner similar to <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">strace</a>. The latrace tool takes the path of the program to be traced as an argument, and traces it until it exits. The tool intercepts and records all the function calls from the program under debugging, which are defined in dynamic libraries, or any system calls invoked by it. It also traces all the signals which are received by the debugged process.</p>
+<p>You can use the latrace tool to run a command, and trace and display its dynamic library calls using a <tt>LD_AUDIT</tt> <a href="http://www.gnu.org/software/libc/" class="external text" title="http://www.gnu.org/software/libc/" rel="nofollow" target="_blank">Glibc</a> feature. To generate the output only for the relevant part of the use case, you can toggle the trace output on and off. The latrace tool can also measure and display various statistics for library calls.</p>
+<p>The latrace tool works in two modes:</p>
+<ul>
+<li>In the native mode the tool generates the output directly in the traced program process.</li>
+<li>In the pipe mode the tool sends the data from the traced process to the latrace process. The latrace process is then responsible for the output.</li>
+</ul>
+<p>You must restart the process with latrace for the tracing to work.</p>
+<p><b>Note</b>: To measure and display statistics for system calls, use the <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">strace</a> tool.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: latrace</p>
+<p><b>binary</b>: latrace</p>
+<a id="Installing_latrace_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing latrace on the Harmattan device</span></h2>
+<p>Install latrace through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Tracing</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Using_the_tool_with_the_Instrumentation_Dashboard"></a>
+<h2><span class="mw-headline">Using the tool with the Instrumentation Dashboard</span></h2>
+<p>Instrumentation Dashboard is an extension to Qt Creator that provides data gathering and visualisation features.</p>
+<p><b>Precondition:</b></p>
+<p>Instrumentation Dashboard has been installed and connected to the Harmattan device. For instructions, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Using_Instrumentation_Dashboard.html" title="Developer Library/Developing for Harmattan/Developer tools/Using Instrumentation Dashboard">Using Instrumentation Dashboard</a>.</p>
+<p>The latrace UI provides a possibility to execute the latrace tool in two different modes:</p>
+<ul>
+<li>Statistics Mode</li>
+<li>Periodic View Mode</li>
+</ul>
+<a id="Statistics_Mode"></a>
+<h3><span class="mw-headline">Statistics Mode</span></h3>
+<p>Statistics Mode gives statistical data of the application executing under latrace. The result is displayed in three views:</p>
+<ul>
+<li>Thread List View: Shows all the thread IDs, which are executed during the process execution. By double-clicking the thread IDs, you can see the statistics of different symbols present in that thread.</li>
+<li>Summary View: This shows the application name, total time taken by the application to execute, total number spawned by the application. Shows a pie chart showing the percentage of time taken by different threads.</li>
+<li>Thread View: This shows the statistical information of a thread. The view provides the following infor-mation:
+<ul>
+<li>Total time spent for symbol is represented first column (sec:usec)</li>
+<li>Percentage of time spent in symbol</li>
+<li>Time taken for symbol per call (usec/call)</li>
+<li>Number of calls made to symbol</li>
+<li>Symbol name</li>
+<li>Library name</li>
+</ul>
+</li>
+</ul>
+<p>To launch latrace in the Statistics Mode, follow these steps:</p>
+<ol>
+<li>Click <b>Tools</b> in the Instrumentation Dashboard top menu bar and select <b>latrace</b>.</li>
+<li>Click <b>Select Target App</b> button <a href="../figures/Selecttargetapp.png" class="image" title="file:Selecttargetapp.png"><img alt="file:Selecttargetapp.png" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a> in the tool bar. The Target Application Selector window opens.
+<dl>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:456px;"><a href="../figures/Statisticsmode.png" class="image" title="Target Application Selector window"><img alt="" src="../figures/Statisticsmode.png" width="454" height="326" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Target Application Selector window</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>Enter the executable path, for example <tt>/opt/apnews/bin/apnews</tt>.</li>
+<li>Select <b>Statistics Mode</b> radio button and click <b>OK</b>.</li>
+<li>Click <b>Start</b> button <a href="../figures/Start.png" class="image" title="file:Start.png"><img alt="file:Start.png" src="../figures/Start.png" width="36" height="31" border="0" /></a> in the tool bar. This launches the AP News application on the device.</li>
+</ol>
+<p>Now latrace starts to collect the statistics of the application. Statistics are displayed in the Instrumentation Dashboard window once you have killed the launched application, clicked <b>Stop</b> button <a href="../figures/Stop.png" class="image" title="file:Stop.png"><img alt="file:Stop.png" src="../figures/Stop.png" width="30" height="29" border="0" /></a> or when the application execution completes on the device.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:647px;"><a href="../figures/Instr_dashb_latrace_statistics.png" class="image" title="Statistics Mode"><img alt="" src="../figures/Instr_dashb_latrace_statistics.png" width="645" height="424" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Statistics Mode</div>
+</div>
+</div>
+<a id="Periodic_View_Mode"></a>
+<h3><span class="mw-headline">Periodic View Mode</span></h3>
+<p>Periodic View Mode gives details of the following:</p>
+<ul>
+<li>The symbols (function names).</li>
+<li>The argument passed during invocation.</li>
+<li>The library containing the symbols.</li>
+<li>The time stamp and the return value of the function execution.</li>
+</ul>
+<p>All the information displayed is dependent on the option selected in the Settings in Select Target App window when executing latrace. The following options are available:</p>
+<ul>
+<li>Enable Args: This enables argument output. (definitions from <tt>/etc/latrace.conf</tt>)</li>
+<li>Enable Details Arg: Display struct arguments in more detail.</li>
+<li>Time Stamp: Display time stamp for each symbol.</li>
+<li>Not Follow Fork: Do not follow fork calls for child processes.</li>
+<li>Not Follow Exec: Do not follow exec calls.</li>
+<li>Demangle: C++ demangle symbols on the output.</li>
+<li>Libraries: Specify (calls) from and (calls) to lib1, lib2, ...</li>
+<li>Symbols: Track specific function call. sym_name1, sym_name2, ...</li>
+</ul>
+<p>To launch latrace in the Periodic View Mode, follow these steps:</p>
+<ol>
+<li>Click <b>Tools</b> in the Instrumentation Dashboard top menu bar and select <b>latrace</b>.</li>
+<li>Click <b>Select Target App</b> button <a href="../figures/Selecttargetapp.png" class="image" title="file:Selecttargetapp.png"><img alt="file:Selecttargetapp.png" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a> in the tool bar. The Target Application Selector window opens.</li>
+<li>Enter the executable path, for example <tt>/opt/apnews/bin/apnews</tt>.</li>
+<li>Select <b>Periodic View Mode</b> radio button.</li>
+<li>Add libraries and symbols under the respective sections.
+<dl>
+<dd>
+<ul>
+<li>Libraries: Specify (calls) from and (calls) to, for example <tt>lib1</tt>, <tt>lib2</tt></li>
+<li>Symbols: Track a specific function call, for example <tt>sym_name1</tt>, <tt>sym_name2</tt></li>
+</ul>
+</dd>
+<dd>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:455px;"><a href="../figures/Periodicview.png" class="image" title="Periodic View Mode"><img alt="" src="../figures/Periodicview.png" width="453" height="326" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Periodic View Mode</div>
+</div>
+</div>
+</dd>
+</dl>
+</li>
+<li>Click <b>Start</b> button <a href="../figures/Start.png" class="image" title="file:Start.png"><img alt="file:Start.png" src="../figures/Start.png" width="36" height="31" border="0" /></a> in the tool bar. This launches the AP News application on the device.</li>
+</ol>
+<p>Now latrace starts to collect data and it is displayed in the Instrumentation Dashboard window.</p>
+<div class="thumb tnone">
+<div class="thumbinner" style="width:977px;"><a href="../figures/Instr_dashb_latrace_periodic.png" class="image" title="Periodic View Mode"><img alt="" src="../figures/Instr_dashb_latrace_periodic.png" width="975" height="639" border="0" class="thumbimage" /></a>
+<div class="thumbcaption">Periodic View Mode</div>
+</div>
+</div>
+<p>The following table presents the button elements in the example figure.</p>
+<table class="maintable">
+<tr>
+<th class="coltitle">Element in the example figure</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Selecttargetapp.png" class="image" title="Selecttargetapp.png"><img alt="" src="../figures/Selecttargetapp.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Opens the Target Application Selector window. The button is disabled if an application is running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Start.png" class="image" title="Start.png"><img alt="" src="../figures/Start.png" width="36" height="31" border="0" /></a></div>
+</div>
+</td>
+<td>Start button starts the collecting of profiling data from the target application. The data is displayed in the <b>Thread list</b> and <b>Summary</b> views after the application is closed or killed. The button is disabled until a target application is selected or when an application is already running.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Stop.png" class="image" title="Stop.png"><img alt="" src="../figures/Stop.png" width="30" height="29" border="0" /></a></div>
+</div>
+</td>
+<td>Stop button stops the collecting of data at any point of time.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Summaryviewsave.png" class="image" title="Summaryviewsave.png"><img alt="" src="../figures/Summaryviewsave.png" width="35" height="28" border="0" /></a></div>
+</div>
+</td>
+<td>Save button saves the periodic view data.</td>
+</tr>
+<tr>
+<td>
+<div class="center">
+<div class="floatnone"><a href="../figures/Help.png" class="image" title="Help.png"><img alt="" src="../figures/Help.png" width="36" height="30" border="0" /></a></div>
+</div>
+</td>
+<td>Help button launches the tool help.</td>
+</tr>
+</table>
+<a id="Using_the_tool_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Using the tool on the Harmattan device</span></h2>
+<p>For a comprehensive list of the available commands, see the manual reference pages for this tool.</p>
+<p><b>Note</b>: To use this tool with the <i>developer</i> account, run the latrace tool with the <tt>aegis-exec</tt> command. For example:</p>
+<pre>
+ aegis-exec -u user latrace cat 
+</pre>
+<a id="Viewing_basic_output"></a>
+<h3><span class="mw-headline">Viewing basic output</span></h3>
+<p>To run latrace, enter the following command:</p>
+<pre>
+ latrace cat
+</pre>
+<p>To start latrace with its output disabled, enter the following command:</p>
+<pre>
+ latrace -q cat
+</pre>
+<p>The following output is displayed:</p>
+<pre>
+ controled config: /tmp/lt-config-o1COBd/config
+</pre>
+<p>To enable the latrace output again, give the pipe name to <tt>latrace-ctl</tt>. Enter the following command:</p>
+<pre>
+ latrace-ctl -d 0 /tmp/lt-config-o1COBd/config
+</pre>
+<p>To see the argument values specified by the default config file, enter the following command:</p>
+<pre>
+ latrace -A cat
+</pre>
+<p>The following output is displayed:</p>
+<pre>
+23843     __libc_start_main(main = 0xe708, argc = 1, ubp_av = 0xbecb6cc4, auxvec = 0x5e2f0, init = 0x5e2ec, fini = 0x4000e5dc, rtld_fini = 0xbecb6cc4) [/lib/libc.so.6] { 
+23843       __sigsetjmp [/lib/libc.so.6]                                        
+23843       mallopt [/lib/libc.so.6]                                            
+23843       mallopt [/lib/libc.so.6]                                            
+23843       __errno_location [/lib/libc.so.6]                                   
+23843       strrchr(s = &quot;cat&quot;, c = 47) [/lib/libc.so.6] { 
+23843       } strrchr = NULL                                                    
+23843       getuid [/lib/libc.so.6]                                             
+23843       } getuid = 0                                                        
+23843       bsearch(key = 0xbecb6dcd, base = 0x5f868, nmemb = 153, size = 1, compar = 0xe284) [/lib/libc.so.6] { 
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;mv&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = -10                                                    
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;fsync&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = -3                                                     
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;date&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = -1                                                     
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;chown&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = -7                                                     
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;awk&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = 2                                                      
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;chgrp&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = -7                                                     
+23843         strcmp(s1 = &quot;cat&quot;, s2 = &quot;cat&quot;) [/lib/libc.so.6] { 
+23843         } strcmp = 0                                                      
+23843       } bsearch = 0x5f86e                                                 
+23843       memset(s = 0xbecb62bc, c = 0, n = 1056) [/lib/libc.so.6] { 
+23843       } memset = 0xbecb62bc                                               
+23843       getopt_long(argc = 1, argv = 0xbecb6cc4, shortopts = &quot;u&quot;, longopts = 0x5f530, longind = NULL) [/lib/libc.so.6] { 
+23843       } getopt_long = -1                                                  
+23843       read(fd = 0, buf = 0xbecb56d8, nbytes = 4096) [/lib/libc.so.6] { 
+</pre>
+<p>To start latrace in the pipe mode to get all the end symbols printed, enter the following command:</p>
+<pre>
+ latrace -Ap cat
+</pre>
+<p>To see the argument values specified by the configuration file, enter the following command:</p>
+<pre>
+ latrace -a latrace.conf cat
+</pre>
+<a id="Viewing_detailed_output"></a>
+<h3><span class="mw-headline">Viewing detailed output</span></h3>
+<p>To display output only for a specified symbol (such as read and write), enter the following command:</p>
+<pre>
+ latrace -A -s read,write cat
+</pre>
+<p>To display flow for the specified symbol (such as <tt>sysconf</tt>), enter the following command:</p>
+<pre>
+ latrace -b sysconf kill
+</pre>
+<p>To display output only for the specified library (such as <tt>libproc</tt>), enter the following command:</p>
+<pre>
+ latrace -Al libproc w
+</pre>
+<p>To display symbol statistics, enter the following command:</p>
+<pre>
+ latrace -c ls
+</pre>
+<p>To display symbol statistics sorted by time, enter the following command:</p>
+<pre>
+ latrace -C time ls
+</pre>
+<p>The following output is displayed:</p>
+<pre>
+--------------------------------------------------------------------------      
+Statistics for [ls] total runtime: 0.110657 sec                                 
+                                                                                
+Thread 23850 (runtime 0.101319 sec)                                             
+sec usec           +%  usec/call      calls symbol                              
+--- ------ ---------- ---------- ---------- ------------------------------      
+ 40:001069  32.241211     634937         63 strcmp@/lib/libc.so.6               
+ 20:003359  16.122885     339039         59 malloc@/lib/libc.so.6               
+ 19:003446  15.316945     327645         58 free@/lib/libc.so.6                 
+ 15:001741  12.091536     483927         31 readdir64@/lib/libc.so.6            
+  8:001131   6.448982     444507         18 __lxstat64@/lib/libc.so.6           
+  7:001127   5.642970     368480         19 strrchr@/lib/libc.so.6              
+  7:000946   5.642824     388941         18 strlen@/lib/libc.so.6               
+  6:001098   4.836938     315847         19 memcpy@/lib/libc.so.6               
+  1:001920   0.807556      55662         18 fputs@/lib/libc.so.6                
+  1:000428   0.806354     200085          5 memset@/lib/libc.so.6               
+  0:033144   0.026714       3682          9 putchar@/lib/libc.so.6              
+  0:006562   0.005289        364         18 vasprintf@/lib/libc.so.6            
+  0:006227   0.005019        691          9 fflush@/lib/libc.so.6               
+  0:001525   0.001229        762          2 qsort@/lib/libc.so.6                
+  0:001343   0.001082       1343          1 bsearch@/lib/libc.so.6              
+  0:001099   0.000886        122          9 printf@/lib/libc.so.6               
+  0:000366   0.000295        366          1 opendir@/lib/libc.so.6              
+  0:000275   0.000222        137          2 getenv@/lib/libc.so.6               
+  0:000244   0.000197        122          2 mallopt@/lib/libc.so.6              
+  0:000123   0.000099        123          1 time@/lib/libc.so.6                 
+  0:000122   0.000098        122          1 __sigsetjmp@/lib/libc.so.6          
+  0:000122   0.000098        122          1 getuid@/lib/libc.so.6               
+  0:000122   0.000098        122          1 ioctl@/lib/libc.so.6                
+  0:000122   0.000098        122          1 getopt_long@/lib/libc.so.6          
+  0:000122   0.000098        122          1 isatty@/lib/libc.so.6               
+  0:000122   0.000098        122          1 __xstat64@/lib/libc.so.6            
+  0:000091   0.000073         91          1 __errno_location@/lib/libc.so.6     
+  0:000091   0.000073         91          1 strstr@/lib/libc.so.6               
+  0:000031   0.000025         31          1 closedir@/lib/libc.so.6             
+  0:000000   0.000000          0          1 __libc_start_main@/lib/libc.so.6    
+  0:000000   0.000000          0          1 exit@/lib/libc.so.6
+</pre>
+<a id="Modifying_the_output"></a>
+<h3><span class="mw-headline">Modifying the output</span></h3>
+<p>To store output in a text file, enter the following command:</p>
+<pre>
+ latrace -o output.latrace ls
+</pre>
+<p>To change the <tt>libkrava1.so</tt> dependency to the <tt>libkrava2.so</tt>, enter one of the following commands:</p>
+<pre>
+ latrace -L krava1%krava2 ex
+ latrace -L krava1~libkrava2.so ex
+ latrace -L libkrava1.so=libkrava2.so ex
+</pre>
+<p>For C++ programs, use also the <tt>-d</tt> option to demangle the symbols.</p>
+<a id="Known_issues"></a>
+<h2><span class="mw-headline">Known issues</span></h2>
+<ul>
+<li>The latrace tool does not currently have any mechanism for handling stack mangling by the <tt>setjmp/longjmp</tt> calls. Thus, the tool can cause an application to crash. As a workaround, tell latrace to ignore the Glibc <tt>setjmp</tt> call with the <tt>-n</tt> option. Enter the following command:</li>
+</ul>
+<pre>
+ latrace -n _setjmp my-application
+</pre>
+<ul>
+<li>Catching calls to or from a specific library with <tt>-l</tt>, <tt>-t</tt>, or <tt>-f</tt> does not work quite as expected due to the LD_AUDIT feature limitations. To catch all calls, for example, from libmeegotouchcore to libQtCore, you must give both libraries. Enter the following command:</li>
+</ul>
+<pre>
+ latrace -d -l /usr/lib/libQtCore.so.4,/usr/lib/libmeegotouchcore.so.0 /usr/bin/widgetsgallery
+</pre>
+<ul>
+<li>The <tt>-s</tt> option for catching individual functions and methods requires a mangled name for C++ methods. Enter the following command:</li>
+</ul>
+<pre>
+ $ latrace -d -s _ZN7QObject11deleteLaterEv /usr/bin/widgetsgallery
+ 3939     QObject::deleteLater [/usr/lib/libQtCore.so.4]  
+</pre>
+<ul>
+<li>The latrace tool is picky about the given library name. For example, to get the correct output for the QtCore library, use <tt>readelf</tt>. Enter the following command:</li>
+</ul>
+<pre>
+ readelf -d /usr/bin/widgetsgallery|grep libQtCore
+</pre>
+<dl>
+<dd>Output example:</dd>
+</dl>
+<pre>
+ 0x00000001 (NEEDED)                     Shared library: [libQtCore.so.4]
+</pre>
+<ul>
+<li>The argument parsing <tt>-A</tt> option does not support the ARM hard-fp ABI. If the first arguments for a function or a method call are the floating points, bogus values are shown for them.</li>
+<li>The latrace tool still misses some features (such as extracting information from struct pointer args on return). These limitations prevent you from using the tool, for example, for checking file descriptor creation and deletion matches.</li>
+</ul>
+<a id="Limitations"></a>
+<h2><span class="mw-headline">Limitations</span></h2>
+<ul>
+<li>The LD_AUDIT-based tracing used in latrace misses function and C++ method calls that do not go through PLT, such as <tt>QObject::deleteLater</tt> calls through <tt>QObject::qt_metacall</tt>.</li>
+</ul>
+<p><b>Note</b>: The GDB and functracer tools do not have these limitations regarding the <tt>-a</tt> option.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tools, see the following links:</p>
+<ul>
+<li><a href="http://people.redhat.com/jolsa/latrace/latrace.html" class="external text" title="http://people.redhat.com/jolsa/latrace/latrace.html" rel="nofollow" target="_blank">The latrace manual page</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_GDB.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using GDB">Using GDB</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">Using strace</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_functracer.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using functracer">Using functracer</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

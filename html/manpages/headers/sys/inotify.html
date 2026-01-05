@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>inotify.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 2005, 2006, 2008, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_INOTIFY_H</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_INOTIFY_H  1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdint.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* Flags for the parameter of inotify_init1.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">IN_CLOEXEC</font> <font color="#4444FF">=</font> <font color="#FF0000">02000000</font>,
+<font color="#0000FF"><strong>#define IN_CLOEXEC IN_CLOEXEC</strong></font>
+    <font color="#2040A0">IN_NONBLOCK</font> <font color="#4444FF">=</font> <font color="#FF0000">04000</font>
+<font color="#0000FF"><strong>#define IN_NONBLOCK IN_NONBLOCK</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Structure describing an inotify event.  */</font>
+<strong>struct</strong> <font color="#2040A0">inotify_event</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">wd</font><font color="#4444FF">;</font>             <font color="#444444">/* Watch descriptor.  */</font>
+  <font color="#2040A0">uint32_t</font> <font color="#2040A0">mask</font><font color="#4444FF">;</font>  <font color="#444444">/* Watch mask.  */</font>
+  <font color="#2040A0">uint32_t</font> <font color="#2040A0">cookie</font><font color="#4444FF">;</font>        <font color="#444444">/* Cookie to synchronize two events.  */</font>
+  <font color="#2040A0">uint32_t</font> <font color="#2040A0">len</font><font color="#4444FF">;</font>           <font color="#444444">/* Length (including NULs) of name.  */</font>
+  <strong>char</strong> <font color="#2040A0">name</font> <font color="#2040A0">__flexarr</font><font color="#4444FF">;</font>   <font color="#444444">/* Name.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Supported events suitable for MASK parameter of INOTIFY_ADD_WATCH.  */</font>
+<font color="#0000FF"><strong>#define IN_ACCESS   0x00000001<font color="#444444">       /* File was accessed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MODIFY   0x00000002<font color="#444444">       /* File was modified.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_ATTRIB   0x00000004<font color="#444444">       /* Metadata changed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_CLOSE_WRITE      0x00000008<font color="#444444">       /* Writtable file was closed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_CLOSE_NOWRITE 0x00000010<font color="#444444">  /* Unwrittable file closed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_CLOSE    (IN_CLOSE_WRITE | IN_CLOSE_NOWRITE)<font color="#444444"> /* Close.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_OPEN             0x00000020<font color="#444444">       /* File was opened.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MOVED_FROM       0x00000040<font color="#444444">       /* File was moved from X.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MOVED_TO      0x00000080<font color="#444444">  /* File was moved to Y.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MOVE             (IN_MOVED_FROM | IN_MOVED_TO)<font color="#444444"> /* Moves.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_CREATE   0x00000100<font color="#444444">       /* Subfile was created.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_DELETE   0x00000200<font color="#444444">       /* Subfile was deleted.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_DELETE_SELF      0x00000400<font color="#444444">       /* Self was deleted.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MOVE_SELF        0x00000800<font color="#444444">       /* Self was moved.  */</font></strong></font>
+
+<font color="#444444">/* Events sent by the kernel.  */</font>
+<font color="#0000FF"><strong>#define IN_UNMOUNT  0x00002000<font color="#444444">       /* Backing fs was unmounted.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_Q_OVERFLOW       0x00004000<font color="#444444">       /* Event queued overflowed.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_IGNORED  0x00008000<font color="#444444">       /* File was ignored.  */</font></strong></font>
+
+<font color="#444444">/* Helper events.  */</font>
+<font color="#0000FF"><strong>#define IN_CLOSE    (IN_CLOSE_WRITE | IN_CLOSE_NOWRITE)<font color="#444444">      /* Close.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MOVE             (IN_MOVED_FROM | IN_MOVED_TO)  <font color="#444444">  /* Moves.  */</font></strong></font>
+
+<font color="#444444">/* Special flags.  */</font>
+<font color="#0000FF"><strong>#define IN_ONLYDIR  0x01000000     /* Only watch the path if it is a</strong></font>
+                                           <font color="#2040A0">directory</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define IN_DONT_FOLLOW      0x02000000<font color="#444444">       /* Do not follow a sym link.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_MASK_ADD         0x20000000     /* Add to the mask of an already</strong></font>
+                                           <font color="#2040A0">existing</font> <font color="#2040A0">watch</font>.  <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define IN_ISDIR    0x40000000<font color="#444444">       /* Event occurred against dir.  */</font></strong></font>
+<font color="#0000FF"><strong>#define IN_ONESHOT  0x80000000<font color="#444444">       /* Only send event once.  */</font></strong></font>
+
+<font color="#444444">/* All events which a program can wait on.  */</font>
+<font color="#0000FF"><strong>#define IN_ALL_EVENTS       (IN_ACCESS | IN_MODIFY | IN_ATTRIB | IN_CLOSE_WRITE  \</strong></font>
+                          <font color="#4444FF">|</font> <font color="#2040A0">IN_CLOSE_NOWRITE</font> <font color="#4444FF">|</font> <font color="#2040A0">IN_OPEN</font> <font color="#4444FF">|</font> <font color="#2040A0">IN_MOVED_FROM</font>             \
+                          <font color="#4444FF">|</font> <font color="#2040A0">IN_MOVED_TO</font> <font color="#4444FF">|</font> <font color="#2040A0">IN_CREATE</font> <font color="#4444FF">|</font> <font color="#2040A0">IN_DELETE</font>                    \
+                          <font color="#4444FF">|</font> <font color="#2040A0">IN_DELETE_SELF</font> <font color="#4444FF">|</font> <font color="#2040A0">IN_MOVE_SELF</font><font color="#4444FF">)</font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Create and initialize inotify instance.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inotify_init</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Create and initialize inotify instance.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inotify_init1</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Add watch of object NAME to inotify instance FD.  Notify about
+   events specified by MASK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inotify_add_watch</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">uint32_t</font> <font color="#2040A0">__mask</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove the watch specified by WD from the inotify instance FD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inotify_rm_watch</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>int</strong> <font color="#2040A0">__wd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* sys/inotify.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

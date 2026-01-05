@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of BTREE</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 1, 14], [0, 1, 1, 1, 1, 14], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>BTREE</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+btree - btree database access method <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;
+#include &lt;db.h&gt;
+</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The routine <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) is the library interface to database files. One of the supported file formats is btree files. The general description of the database access methods is in <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), this manual page describes only the btree specific information.
+<p>The btree data structure is a sorted, balanced tree structure storing associated key/data pairs.</p>
+<p>The btree access method specific data structure provided to <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) is defined in the <i>&lt;db.h&gt;</i> include file as follows:</p>
+<pre>
+
+typedef struct {
+    unsigned long flags;
+    unsigned int  cachesize;
+    int           maxkeypage;
+    int           minkeypage;
+    unsigned int  psize;
+    int         (*compare)(const DBT *key1, const DBT *key2);
+    size_t      (*prefix)(const DBT *key1, const DBT *key2);
+    int           lorder;
+} BTREEINFO;
+</pre>
+<p>The elements of this structure are as follows:</p>
+<dl compact="compact">
+<dt><i>flags</i></dt>
+<dd>The flag value is specified by <i>or</i>'ing any of the following values:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>R_DUP</b></dt>
+<dd>Permit duplicate keys in the tree, that is, permit insertion if the key to be inserted already exists in the tree. The default behavior, as described in <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), is to overwrite a matching key when inserting a new key or to fail if the <b>R_NOOVERWRITE</b> flag is specified. The <b>R_DUP</b> flag is overridden by the <b>R_NOOVERWRITE</b> flag, and if the <b>R_NOOVERWRITE</b> flag is specified, attempts to insert duplicate keys into the tree will fail.</dd>
+<dd>If the database contains duplicate keys, the order of retrieval of key/data pairs is undefined if the <i>get</i> routine is used, however, <i>seq</i> routine calls with the <b>R_CURSOR</b> flag set will always return the logical &quot;first&quot; of any group of duplicate keys.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>cachesize</i></dt>
+<dd>A suggested maximum size (in bytes) of the memory cache. This value is <i>only</i> advisory, and the access method will allocate more memory rather than fail. Since every search examines the root page of the tree, caching the most recently used pages substantially improves access time. In addition, physical writes are delayed as long as possible, so a moderate cache can reduce the number of I/O operations significantly. Obviously, using a cache increases (but only increases) the likelihood of corruption or lost data if the system crashes while a tree is being modified. If <i>cachesize</i> is 0 (no size is specified) a default cache is used.</dd>
+<dt><i>maxkeypage</i></dt>
+<dd>The maximum number of keys which will be stored on any single page. Not currently implemented.</dd>
+<dt><i>minkeypage</i></dt>
+<dd>The minimum number of keys which will be stored on any single page. This value is used to determine which keys will be stored on overflow pages, that is, if a key or data item is longer than the pagesize divided by the minkeypage value, it will be stored on overflow pages instead of in the page itself. If <i>minkeypage</i> is 0 (no minimum number of keys is specified) a value of 2 is used.</dd>
+<dt><i>psize</i></dt>
+<dd>Page size is the size (in bytes) of the pages used for nodes in the tree. The minimum page size is 512 bytes and the maximum page size is 64K. If <i>psize</i> is 0 (no page size is specified) a page size is chosen based on the underlying file system I/O block size.</dd>
+<dt><i>compare</i></dt>
+<dd>Compare is the key comparison function. It must return an integer less than, equal to, or greater than zero if the first key argument is considered to be respectively less than, equal to, or greater than the second key argument. The same comparison function must be used on a given tree every time it is opened. If <i>compare</i> is NULL (no comparison function is specified), the keys are compared lexically, with shorter keys considered less than longer keys.</dd>
+<dt><i>prefix</i></dt>
+<dd>Prefix is the prefix comparison function. If specified, this routine must return the number of bytes of the second key argument which are necessary to determine that it is greater than the first key argument. If the keys are equal, the key length should be returned. Note, the usefulness of this routine is very data-dependent, but, in some data sets can produce significantly reduced tree sizes and search times. If <i>prefix</i> is NULL (no prefix function is specified), <i>and</i> no comparison function is specified, a default lexical comparison routine is used. If <i>prefix</i> is NULL and a comparison routine is specified, no prefix comparison is done.</dd>
+<dt><i>lorder</i></dt>
+<dd>The byte order for integers in the stored database metadata. The number should represent the order as an integer; for example, big endian order would be the number 4,321. If <i>lorder</i> is 0 (no order is specified) the current host order is used.</dd>
+</dl>
+<p>If the file already exists (and the <b>O_TRUNC</b> flag is not specified), the values specified for the arguments <i>flags</i>, <i>lorder</i> and <i>psize</i> are ignored in favor of the values used when the tree was created.</p>
+<p>Forward sequential scans of a tree are from the least key to the greatest.</p>
+<p>Space freed up by deleting key/data pairs from the tree is never reclaimed, although it is normally made available for reuse. This means that the btree storage structure is grow-only. The only solutions are to avoid excessive deletions, or to create a fresh tree periodically from a scan of an existing one.</p>
+<p>Searches, insertions, and deletions in a btree will all complete in O lg base N where base is the average fill factor. Often, inserting ordered data into btrees results in a low fill factor. This implementation has been modified to make ordered insertion the best case, resulting in a much better than normal page fill factor. <a id="lbAE">&nbsp;</a></p>
+<h2>ERRORS</h2>
+The <i>btree</i> access method routines may fail and set <i>errno</i> for any of the errors specified for the library routine <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3). <a id="lbAF">&nbsp;</a>
+<h2>BUGS</h2>
+Only big and little endian byte order is supported. <a id="lbAG">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), <b><a href="../man3/hash.3.html">hash</a></b>(3), <b><a href="../man3/mpool.3.html">mpool</a></b>(3), <b><a href="../man3/recno.3.html">recno</a></b>(3)
+<p><i>The Ubiquitous B-tree</i>, Douglas Comer, ACM Comput. Surv. 11, 2 (June 1979), 121-138.</p>
+<p><i>Prefix B-trees</i>, Bayer and Unterauer, ACM Transactions on Database Systems, Vol. 2, 1 (March 1977), 11-26.</p>
+<p><i>The Art of Computer Programming Vol. 3: Sorting and Searching</i>, D.E. Knuth, 1968, pp 471-480. <a id="lbAH">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">ERRORS</a></dt>
+<dt><a href="#lbAF">BUGS</a></dt>
+<dt><a href="#lbAG">SEE ALSO</a></dt>
+<dt><a href="#lbAH">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

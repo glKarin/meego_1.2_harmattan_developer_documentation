@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MQ_NOTIFY</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 19], [0, 1, 1, 0, 3, 19], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MQ_NOTIFY</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+mq_notify - register for notification when a message is available <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/mqueue.html">mqueue.h</a>&gt;</b>
+
+<b>int mq_notify(mqd_t </b><i>mqdes</i><b>, const struct sigevent *</b><i>notification</i><b>);</b>
+</pre>
+<p>Link with <i>-lrt</i>. <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>mq_notify</b>() allows the calling process to register or unregister for delivery of an asynchronous notification when a new message arrives on the empty message queue referred to by the descriptor <i>mqdes</i>.
+<p>The <i>notification</i> argument is a pointer to a <i>sigevent</i> structure. For the definition and general details of this structure, see <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7).</p>
+<p>If <i>notification</i> is a non-NULL pointer, then <b>mq_notify</b>() registers the calling process to receive message notification. The <i>sigev_notify</i> field of the <i>sigevent</i> structure to which <i>notification</i> points specifies how notification is to be performed. This field has one of the following values:</p>
+<dl compact="compact">
+<dt><b>SIGEV_NONE</b></dt>
+<dd>A &quot;null&quot; notification: the calling process is registered as the target for notification, but when a message arrives, no notification is sent.</dd>
+<dt><b>SIGEV_SIGNAL</b></dt>
+<dd>Notify the process by sending the signal specified in <i>sigev_signo</i>. See <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) for general details. The <i>si_code</i> field of the <i>siginfo_t</i> structure will be set to <b>SI_MESGQ</b>. In addition, <i>si_pid</i> will be set to the PID of the process that sent the message, and <i>si_uid</i> will be set to the real user ID of the sending process.</dd>
+<dt><b>SIGEV_THREAD</b></dt>
+<dd>Upon message delivery, invoke <i>sigev_notify_function</i> as if it were the start function of a new thread. See <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) for details.</dd>
+</dl>
+<p>Only one process can be registered to receive notification from a message queue.</p>
+<p>If <i>notification</i> is NULL, and the calling process is currently registered to receive notifications for this message queue, then the registration is removed; another process can then register to receive a message notification for this queue.</p>
+<p>Message notification only occurs when a new message arrives and the queue was previously empty. If the queue was not empty at the time <b>mq_notify</b>() was called, then a notification will only occur after the queue is emptied and a new message arrives.</p>
+<p>If another process or thread is waiting to read a message from an empty queue using <b><a href="../man3/mq_receive.3.html">mq_receive</a></b>(3), then any message notification registration is ignored: the message is delivered to the process or thread calling <b><a href="../man3/mq_receive.3.html">mq_receive</a></b>(3), and the message notification registration remains in effect.</p>
+<p>Notification occurs once: after a notification is delivered, the notification registration is removed, and another process can register for message notification. If the notified process wishes to receive the next notification, it can use <b>mq_notify</b>() to request a further notification. This should be done before emptying all unread messages from the queue. (Placing the queue in nonblocking mode is useful for emptying the queue of messages without blocking once it is empty.) <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success <b>mq_notify</b>() returns 0; on error, -1 is returned, with <i>errno</i> set to indicate the error. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd>The descriptor specified in <i>mqdes</i> is invalid.</dd>
+<dt><b>EBUSY</b></dt>
+<dd>Another process has already registered to receive notification for this message queue.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>notification-&gt;sigev_notify</i> is not one of the permitted values; or <i>notification-&gt;sigev_notify</i> is <b>SIGEV_SIGNAL</b> and <i>notification-&gt;sigev_signo</i> is not a valid signal number.</dd>
+<dt><b>ENOMEM</b></dt>
+<dd>Insufficient memory.</dd>
+</dl>
+<p>POSIX.1-2008 says that an implementation <i>may</i> generate an <b>EINVAL</b> error if <i>notification</i> is NULL, and the caller is not currently registered to receive notifications for the queue <i>mqdes</i>. <a id="lbAG">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. <a id="lbAH">&nbsp;</a>
+<h2>EXAMPLE</h2>
+The following program registers a notification request for the message queue named in its command-line argument. Notification is performed by creating a thread. The thread executes a function which reads one message from the queue and then terminates the process.
+<pre>
+
+#include &lt;<a href="../headers/pthread.html">pthread.h</a>&gt;
+#include &lt;<a href="../headers/mqueue.html">mqueue.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;
+
+#define handle_error(msg) \
+    do { perror(msg); exit(EXIT_FAILURE); } while (0)
+
+static void                     /* Thread start function */
+tfunc(union sigval sv)
+{
+    struct mq_attr attr;
+    ssize_t nr;
+    void *buf;
+    mqd_t mqdes = *((mqd_t *) sv.sival_ptr);
+
+    /* Determine max. msg size; allocate buffer to receive msg */
+
+    if (mq_getattr(mqdes, &amp;attr) == -1)
+        handle_error(&quot;mq_getattr&quot;);
+    buf = malloc(attr.mq_msgsize);
+    if (buf == NULL)
+        handle_error(&quot;malloc&quot;);
+
+    nr = mq_receive(mqdes, buf, attr.mq_msgsize, NULL);
+    if (nr == -1)
+        handle_error(&quot;mq_receive&quot;);
+
+    printf(&quot;Read %ld bytes from MQ\n&quot;, (long) nr);
+    free(buf);
+    exit(EXIT_SUCCESS);         /* Terminate the process */
+}
+
+int
+main(int argc, char *argv[])
+{
+    mqd_t mqdes;
+    struct sigevent not;
+
+    if (argc != 2) {
+        fprintf(stderr, &quot;Usage: %s &lt;mq-name&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    mqdes = mq_open(argv[1], O_RDONLY);
+    if (mqdes == (mqd_t) -1)
+        handle_error(&quot;mq_open&quot;);
+
+    not.sigev_notify = SIGEV_THREAD;
+    not.sigev_notify_function = tfunc;
+    not.sigev_notify_attributes = NULL;
+    not.sigev_value.sival_ptr = &amp;mqdes;   /* Arg. to thread func. */
+    if (mq_notify(mqdes, &amp;not) == -1)
+        handle_error(&quot;mq_notify&quot;);
+
+    pause();    /* Process will be terminated by thread function */
+}
+</pre>
+<a id="lbAI">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/mq_close.3.html">mq_close</a></b>(3), <b><a href="../man3/mq_getattr.3.html">mq_getattr</a></b>(3), <b><a href="../man3/mq_open.3.html">mq_open</a></b>(3), <b><a href="../man3/mq_receive.3.html">mq_receive</a></b>(3), <b><a href="../man3/mq_send.3.html">mq_send</a></b>(3), <b><a href="../man3/mq_unlink.3.html">mq_unlink</a></b>(3), <b><a href="../man7/mq_overview.7.html">mq_overview</a></b>(7), <b><a href="../man7/sigevent.7.html">sigevent</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">EXAMPLE</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

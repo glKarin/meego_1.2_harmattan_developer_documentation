@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of MBSRTOWCS</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 10, 13], [0, 1, 1, 1, 10, 13], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>MBSRTOWCS</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+mbsrtowcs - convert a multibyte string to a wide-character string <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/wchar.html">wchar.h</a>&gt;</b>
+
+<b>size_t mbsrtowcs(wchar_t *</b><i>dest</i><b>, const char **</b><i>src</i><b>,</b>
+<b>                  size_t </b><i>len</i><b>, mbstate_t *</b><i>ps</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+If <i>dest</i> is not a NULL pointer, the <b>mbsrtowcs</b>() function converts the multibyte string <i>*src</i> to a wide-character string starting at <i>dest</i>. At most <i>len</i> wide characters are written to <i>dest</i>. The shift state <i>*ps</i> is updated. The conversion is effectively performed by repeatedly calling <i>mbrtowc(dest, *src, n, ps)</i> where <i>n</i> is some positive number, as long as this call succeeds, and then incrementing <i>dest</i> by one and <i>*src</i> by the number of bytes consumed. The conversion can stop for three reasons:
+<dl compact="compact">
+<dt>1.</dt>
+<dd>An invalid multibyte sequence has been encountered. In this case <i>*src</i> is left pointing to the invalid multibyte sequence, <i>(size_t)&nbsp;-1</i> is returned, and <i>errno</i> is set to <b>EILSEQ</b>.</dd>
+<dt>2.</dt>
+<dd><i>len</i> non-L'\0' wide characters have been stored at <i>dest</i>. In this case <i>*src</i> is left pointing to the next multibyte sequence to be converted, and the number of wide characters written to <i>dest</i> is returned.</dd>
+<dt>3.</dt>
+<dd>The multibyte string has been completely converted, including the terminating '\0' (which has the side effect of bringing back <i>*ps</i> to the initial state). In this case <i>*src</i> is set to NULL, and the number of wide characters written to <i>dest</i>, excluding the terminating L'\0' character, is returned.</dd>
+</dl>
+<p>If <i>dest</i> is NULL, <i>len</i> is ignored, and the conversion proceeds as above, except that the converted wide characters are not written out to memory, and that no length limit exists.</p>
+<p>In both of the above cases, if <i>ps</i> is a NULL pointer, a static anonymous state only known to the <b>mbsrtowcs</b>() function is used instead.</p>
+<p>The programmer must ensure that there is room for at least <i>len</i> wide characters at <i>dest</i>. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+The <b>mbsrtowcs</b>() function returns the number of wide characters that make up the converted part of the wide-character string, not including the terminating null wide character. If an invalid multibyte sequence was encountered, <i>(size_t)&nbsp;-1</i> is returned, and <i>errno</i> set to <b>EILSEQ</b>. <a id="lbAF">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+C99. <a id="lbAG">&nbsp;</a>
+<h2>NOTES</h2>
+The behavior of <b>mbsrtowcs</b>() depends on the <b>LC_CTYPE</b> category of the current locale.
+<p>Passing NULL as <i>ps</i> is not multithread safe. <a id="lbAH">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/iconv.3.html">iconv</a></b>(3), <b><a href="../man3/mbsnrtowcs.3.html">mbsnrtowcs</a></b>(3), <b><a href="../man3/mbstowcs.3.html">mbstowcs</a></b>(3) <a id="lbAI">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">CONFORMING TO</a></dt>
+<dt><a href="#lbAG">NOTES</a></dt>
+<dt><a href="#lbAH">SEE ALSO</a></dt>
+<dt><a href="#lbAI">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

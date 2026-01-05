@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SETRLIMIT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 52], [0, 1, 1, 0, 5, 52], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SETRLIMIT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+getrlimit, setrlimit - get/set resource limits <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/time.html">sys/time.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/sys/resource.html">sys/resource.h</a>&gt;</b>
+<p><b>int getrlimit(int</b> <i>resource</i><b>, struct rlimit *</b><i>rlim</i><b>);</b><br />
+<b>int setrlimit(int</b> <i>resource</i><b>, const struct rlimit *</b><i>rlim</i><b>);</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+<b>getrlimit</b>() and <b>setrlimit</b>() get and set resource limits respectively. Each resource has an associated soft and hard limit, as defined by the <i>rlimit</i> structure (the <i>rlim</i> argument to both <b>getrlimit</b>() and <b>setrlimit</b>()):
+<pre>
+struct rlimit {
+    rlim_t rlim_cur;  /* Soft limit */
+    rlim_t rlim_max;  /* Hard limit (ceiling for rlim_cur) */
+};
+
+</pre>
+The soft limit is the value that the kernel enforces for the corresponding resource. The hard limit acts as a ceiling for the soft limit: an unprivileged process may only set its soft limit to a value in the range from 0 up to the hard limit, and (irreversibly) lower its hard limit. A privileged process (under Linux: one with the <b>CAP_SYS_RESOURCE</b> capability) may make arbitrary changes to either limit value.
+<p>The value <b>RLIM_INFINITY</b> denotes no limit on a resource (both in the structure returned by <b>getrlimit</b>() and in the structure passed to <b>setrlimit</b>()).</p>
+<p><i>resource</i> must be one of:</p>
+<dl compact="compact">
+<dt><b>RLIMIT_AS</b></dt>
+<dd>The maximum size of the process's virtual memory (address space) in bytes. This limit affects calls to <b><a href="../man2/brk.2.html">brk</a></b>(2), <b><a href="../man2/mmap.2.html">mmap</a></b>(2) and <b><a href="../man2/mremap.2.html">mremap</a></b>(2), which fail with the error <b>ENOMEM</b> upon exceeding this limit. Also automatic stack expansion will fail (and generate a <b>SIGSEGV</b> that kills the process if no alternate stack has been made available via <b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2)). Since the value is a <i>long</i>, on machines with a 32-bit <i>long</i> either this limit is at most 2 GiB, or this resource is unlimited.</dd>
+<dt><b>RLIMIT_CORE</b></dt>
+<dd>Maximum size of <i>core</i> file. When 0 no core dump files are created. When nonzero, larger dumps are truncated to this size.</dd>
+<dt><b>RLIMIT_CPU</b></dt>
+<dd>CPU time limit in seconds. When the process reaches the soft limit, it is sent a <b>SIGXCPU</b> signal. The default action for this signal is to terminate the process. However, the signal can be caught, and the handler can return control to the main program. If the process continues to consume CPU time, it will be sent <b>SIGXCPU</b> once per second until the hard limit is reached, at which time it is sent <b>SIGKILL</b>. (This latter point describes Linux 2.2 through 2.6 behavior. Implementations vary in how they treat processes which continue to consume CPU time after reaching the soft limit. Portable applications that need to catch this signal should perform an orderly termination upon first receipt of <b>SIGXCPU</b>.)</dd>
+<dt><b>RLIMIT_DATA</b></dt>
+<dd>The maximum size of the process's data segment (initialized data, uninitialized data, and heap). This limit affects calls to <b><a href="../man2/brk.2.html">brk</a></b>(2) and <b><a href="../man2/sbrk.2.html">sbrk</a></b>(2), which fail with the error <b>ENOMEM</b> upon encountering the soft limit of this resource.</dd>
+<dt><b>RLIMIT_FSIZE</b></dt>
+<dd>The maximum size of files that the process may create. Attempts to extend a file beyond this limit result in delivery of a <b>SIGXFSZ</b> signal. By default, this signal terminates a process, but a process can catch this signal instead, in which case the relevant system call (e.g., <b><a href="../man2/write.2.html">write</a></b>(2), <b><a href="../man2/truncate.2.html">truncate</a></b>(2)) fails with the error <b>EFBIG</b>.</dd>
+<dt><b>RLIMIT_LOCKS</b> (Early Linux 2.4 only)</dt>
+<dd>A limit on the combined number of <b><a href="../man2/flock.2.html">flock</a></b>(2) locks and <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2) leases that this process may establish.</dd>
+<dt><b>RLIMIT_MEMLOCK</b></dt>
+<dd>The maximum number of bytes of memory that may be locked into RAM. In effect this limit is rounded down to the nearest multiple of the system page size. This limit affects <b><a href="../man2/mlock.2.html">mlock</a></b>(2) and <b><a href="../man2/mlockall.2.html">mlockall</a></b>(2) and the <b><a href="../man2/mmap.2.html">mmap</a></b>(2) <b>MAP_LOCKED</b> operation. Since Linux 2.6.9 it also affects the <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2) <b>SHM_LOCK</b> operation, where it sets a maximum on the total bytes in shared memory segments (see <b><a href="../man2/shmget.2.html">shmget</a></b>(2)) that may be locked by the real user ID of the calling process. The <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2) <b>SHM_LOCK</b> locks are accounted for separately from the per-process memory locks established by <b><a href="../man2/mlock.2.html">mlock</a></b>(2), <b><a href="../man2/mlockall.2.html">mlockall</a></b>(2), and <b><a href="../man2/mmap.2.html">mmap</a></b>(2) <b>MAP_LOCKED</b>; a process can lock bytes up to this limit in each of these two categories. In Linux kernels before 2.6.9, this limit controlled the amount of memory that could be locked by a privileged process. Since Linux 2.6.9, no limits are placed on the amount of memory that a privileged process may lock, and this limit instead governs the amount of memory that an unprivileged process may lock.</dd>
+<dt><b>RLIMIT_MSGQUEUE</b> (Since Linux 2.6.8)</dt>
+<dd>Specifies the limit on the number of bytes that can be allocated for POSIX message queues for the real user ID of the calling process. This limit is enforced for <b><a href="../man3/mq_open.3.html">mq_open</a></b>(3). Each message queue that the user creates counts (until it is removed) against this limit according to the formula:
+<pre>
+
+    bytes = attr.mq_maxmsg * sizeof(struct msg_msg *) +
+            attr.mq_maxmsg * attr.mq_msgsize
+
+</pre>
+where <i>attr</i> is the <i>mq_attr</i> structure specified as the fourth argument to <b><a href="../man3/mq_open.3.html">mq_open</a></b>(3).
+<p>The first addend in the formula, which includes <i>sizeof(struct msg_msg *)</i> (4 bytes on Linux/i386), ensures that the user cannot create an unlimited number of zero-length messages (such messages nevertheless each consume some system memory for bookkeeping overhead).</p>
+</dd>
+<dt><b>RLIMIT_NICE</b> (since Linux 2.6.12, but see BUGS below)</dt>
+<dd>Specifies a ceiling to which the process's nice value can be raised using <b><a href="../man2/setpriority.2.html">setpriority</a></b>(2) or <b><a href="../man2/nice.2.html">nice</a></b>(2). The actual ceiling for the nice value is calculated as <i>20&nbsp;-&nbsp;rlim_cur</i>. (This strangeness occurs because negative numbers cannot be specified as resource limit values, since they typically have special meanings. For example, <b>RLIM_INFINITY</b> typically is the same as -1.)</dd>
+<dt><b>RLIMIT_NOFILE</b></dt>
+<dd>Specifies a value one greater than the maximum file descriptor number that can be opened by this process. Attempts (<b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man2/pipe.2.html">pipe</a></b>(2), <b><a href="../man2/dup.2.html">dup</a></b>(2), etc.) to exceed this limit yield the error <b>EMFILE</b>. (Historically, this limit was named <b>RLIMIT_OFILE</b> on BSD.)</dd>
+<dt><b>RLIMIT_NPROC</b></dt>
+<dd>The maximum number of processes (or, more precisely on Linux, threads) that can be created for the real user ID of the calling process. Upon encountering this limit, <b><a href="../man2/fork.2.html">fork</a></b>(2) fails with the error <b>EAGAIN</b>.</dd>
+<dt><b>RLIMIT_RSS</b></dt>
+<dd>Specifies the limit (in pages) of the process's resident set (the number of virtual pages resident in RAM). This limit only has effect in Linux 2.4.x, x &lt; 30, and there only affects calls to <b><a href="../man2/madvise.2.html">madvise</a></b>(2) specifying <b>MADV_WILLNEED</b>.</dd>
+<dt><b>RLIMIT_RTPRIO</b> (Since Linux 2.6.12, but see BUGS)</dt>
+<dd>Specifies a ceiling on the real-time priority that may be set for this process using <b><a href="../man2/sched_setscheduler.2.html">sched_setscheduler</a></b>(2) and <b><a href="../man2/sched_setparam.2.html">sched_setparam</a></b>(2).</dd>
+<dt><b>RLIMIT_RTTIME</b> (Since Linux 2.6.25)</dt>
+<dd>Specifies a limit (in microseconds) on the amount of CPU time that a process scheduled under a real-time scheduling policy may consume without making a blocking system call. For the purpose of this limit, each time a process makes a blocking system call, the count of its consumed CPU time is reset to zero. The CPU time count is not reset if the process continues trying to use the CPU but is preempted, its time slice expires, or it calls <b><a href="../man2/sched_yield.2.html">sched_yield</a></b>(2).
+<p>Upon reaching the soft limit, the process is sent a <b>SIGXCPU</b> signal. If the process catches or ignores this signal and continues consuming CPU time, then <b>SIGXCPU</b> will be generated once each second until the hard limit is reached, at which point the process is sent a <b>SIGKILL</b> signal.</p>
+<p>The intended use of this limit is to stop a runaway real-time process from locking up the system.</p>
+</dd>
+<dt><b>RLIMIT_SIGPENDING</b> (Since Linux 2.6.8)</dt>
+<dd>Specifies the limit on the number of signals that may be queued for the real user ID of the calling process. Both standard and real-time signals are counted for the purpose of checking this limit. However, the limit is only enforced for <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2); it is always possible to use <b><a href="../man2/kill.2.html">kill</a></b>(2) to queue one instance of any of the signals that are not already queued to the process.</dd>
+<dt><b>RLIMIT_STACK</b></dt>
+<dd>The maximum size of the process stack, in bytes. Upon reaching this limit, a <b>SIGSEGV</b> signal is generated. To handle this signal, a process must employ an alternate signal stack (<b><a href="../man2/sigaltstack.2.html">sigaltstack</a></b>(2)).
+<p>Since Linux 2.6.23, this limit also determines the amount of space used for the process's command-line arguments and environment variables; for details, see <b><a href="../man2/execve.2.html">execve</a></b>(2).</p>
+</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EFAULT</b></dt>
+<dd><i>rlim</i> points outside the accessible address space.</dd>
+<dt><b>EINVAL</b></dt>
+<dd><i>resource</i> is not valid; or, for <b>setrlimit</b>(): <i>rlim-&gt;rlim_cur</i> was greater than <i>rlim-&gt;rlim_max</i>.</dd>
+<dt><b>EPERM</b></dt>
+<dd>An unprivileged process tried to use <b>setrlimit</b>() to increase a soft or hard limit above the current hard limit; the <b>CAP_SYS_RESOURCE</b> capability is required to do this. Or, the process tried to use <b>setrlimit</b>() to increase the soft or hard <b>RLIMIT_NOFILE</b> limit above the current kernel maximum (<b>NR_OPEN</b>).</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+SVr4, 4.3BSD, POSIX.1-2001. <b>RLIMIT_MEMLOCK</b> and <b>RLIMIT_NPROC</b> derive from BSD and are not specified in POSIX.1-2001; they are present on the BSDs and Linux, but on few other implementations. <b>RLIMIT_RSS</b> derives from BSD and is not specified in POSIX.1-2001; it is nevertheless present on most implementations. <b>RLIMIT_MSGQUEUE</b>, <b>RLIMIT_NICE</b>, <b>RLIMIT_RTPRIO</b>, <b>RLIMIT_RTTIME</b>, and <b>RLIMIT_SIGPENDING</b> are Linux-specific. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+A child process created via <b><a href="../man2/fork.2.html">fork</a></b>(2) inherits its parent's resource limits. Resource limits are preserved across <b><a href="../man2/execve.2.html">execve</a></b>(2).
+<p>One can set the resource limits of the shell using the built-in <i>ulimit</i> command (<i>limit</i> in <b>csh</b>(1)). The shell's resource limits are inherited by the processes that it creates to execute commands. <a id="lbAI">&nbsp;</a></p>
+<h2>BUGS</h2>
+In older Linux kernels, the <b>SIGXCPU</b> and <b>SIGKILL</b> signals delivered when a process encountered the soft and hard <b>RLIMIT_CPU</b> limits were delivered one (CPU) second later than they should have been. This was fixed in kernel 2.6.8.
+<p>In 2.6.x kernels before 2.6.17, a <b>RLIMIT_CPU</b> limit of 0 is wrongly treated as &quot;no limit&quot; (like <b>RLIM_INFINITY</b>). Since Linux 2.6.17, setting a limit of 0 does have an effect, but is actually treated as a limit of 1 second.</p>
+<p>A kernel bug means that <b>RLIMIT_RTPRIO</b> does not work in kernel 2.6.12; the problem is fixed in kernel 2.6.13.</p>
+<p>In kernel 2.6.12, there was an off-by-one mismatch between the priority ranges returned by <b><a href="../man2/getpriority.2.html">getpriority</a></b>(2) and <b>RLIMIT_NICE</b>. This had the effect that actual ceiling for the nice value was calculated as <i>19&nbsp;-&nbsp;rlim_cur</i>. This was fixed in kernel 2.6.13.</p>
+<p>Kernels before 2.4.22 did not diagnose the error <b>EINVAL</b> for <b>setrlimit</b>() when <i>rlim-&gt;rlim_cur</i> was greater than <i>rlim-&gt;rlim_max</i>. <a id="lbAJ">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/dup.2.html">dup</a></b>(2), <b><a href="../man2/fcntl.2.html">fcntl</a></b>(2), <b><a href="../man2/fork.2.html">fork</a></b>(2), <b><a href="../man2/getrusage.2.html">getrusage</a></b>(2), <b><a href="../man2/mlock.2.html">mlock</a></b>(2), <b><a href="../man2/mmap.2.html">mmap</a></b>(2), <b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man2/quotactl.2.html">quotactl</a></b>(2), <b><a href="../man2/sbrk.2.html">sbrk</a></b>(2), <b><a href="../man2/shmctl.2.html">shmctl</a></b>(2), <b><a href="../man2/sigqueue.2.html">sigqueue</a></b>(2), <b><a href="../man3/malloc.3.html">malloc</a></b>(3), <b><a href="../man3/ulimit.3.html">ulimit</a></b>(3), <b>core</b>(5), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/signal.7.html">signal</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">BUGS</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

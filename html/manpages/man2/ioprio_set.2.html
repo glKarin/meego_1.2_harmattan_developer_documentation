@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of IOPRIO_SET</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 2, 26], [0, 1, 1, 0, 2, 26], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>IOPRIO_SET</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+ioprio_get, ioprio_set - get/set I/O scheduling class and priority <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>int ioprio_get(int </b><i>which</i><b>, int </b><i>who</i><b>);</b>
+<b>int ioprio_set(int </b><i>which</i><b>, int </b><i>who</i><b>, int </b><i>ioprio</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The <b>ioprio_get</b>() and <b>ioprio_set</b>() system calls respectively get and set the I/O scheduling class and priority of one or more processes.
+<p>The <i>which</i> and <i>who</i> arguments identify the process(es) on which the system calls operate. The <i>which</i> argument determines how <i>who</i> is interpreted, and has one of the following values:</p>
+<dl compact="compact">
+<dt><b>IOPRIO_WHO_PROCESS</b></dt>
+<dd><i>who</i> is a process ID identifying a single process.</dd>
+<dt><b>IOPRIO_WHO_PGRP</b></dt>
+<dd><i>who</i> is a process group ID identifying all the members of a process group.</dd>
+<dt><b>IOPRIO_WHO_USER</b></dt>
+<dd><i>who</i> is a user ID identifying all of the processes that have a matching real UID.</dd>
+</dl>
+<p>If <i>which</i> is specified as <b>IOPRIO_WHO_PGRP</b> or <b>IOPRIO_WHO_USER</b> when calling <b>ioprio_get</b>(), and more than one process matches <i>who</i>, then the returned priority will be the highest one found among all of the matching processes. One priority is said to be higher than another one if it belongs to a higher priority class (<b>IOPRIO_CLASS_RT</b> is the highest priority class; <b>IOPRIO_CLASS_IDLE</b> is the lowest) or if it belongs to the same priority class as the other process but has a higher priority level (a lower priority number means a higher priority level).</p>
+<p>The <i>ioprio</i> argument given to <b>ioprio_set</b>() is a bit mask that specifies both the scheduling class and the priority to be assigned to the target process(es). The following macros are used for assembling and dissecting <i>ioprio</i> values:</p>
+<dl compact="compact">
+<dt><b>IOPRIO_PRIO_VALUE(</b><i>class</i><b>,</b> <i>data</i><b>)</b></dt>
+<dd>Given a scheduling <i>class</i> and priority (<i>data</i>), this macro combines the two values to produce an <i>ioprio</i> value, which is returned as the result of the macro.</dd>
+<dt><b>IOPRIO_PRIO_CLASS(</b><i>mask</i><b>)</b></dt>
+<dd>Given <i>mask</i> (an <i>ioprio</i> value), this macro returns its I/O class component, that is, one of the values <b>IOPRIO_CLASS_RT</b>, <b>IOPRIO_CLASS_BE</b>, or <b>IOPRIO_CLASS_IDLE</b>.</dd>
+<dt><b>IOPRIO_PRIO_DATA(</b><i>mask</i><b>)</b></dt>
+<dd>Given <i>mask</i> (an <i>ioprio</i> value), this macro returns its priority (<i>data</i>) component.</dd>
+</dl>
+<p>See the NOTES section for more information on scheduling classes and priorities.</p>
+<p>I/O priorities are supported for reads and for synchronous (<b>O_DIRECT</b>, <b>O_SYNC</b>) writes. I/O priorities are not supported for asynchronous writes because they are issued outside the context of the program dirtying the memory, and thus program-specific priorities do not apply. <a id="lbAE">&nbsp;</a></p>
+<h2>RETURN VALUE</h2>
+On success, <b>ioprio_get</b>() returns the <i>ioprio</i> value of the process with highest I/O priority of any of the processes that match the criteria specified in <i>which</i> and <i>who</i>. On error, -1 is returned, and <i>errno</i> is set to indicate the error.
+<p>On success, <b>ioprio_set</b>() returns 0. On error, -1 is returned, and <i>errno</i> is set to indicate the error. <a id="lbAF">&nbsp;</a></p>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd>Invalid value for <i>which</i> or <i>ioprio</i>. Refer to the NOTES section for available scheduler classes and priority levels for <i>ioprio</i>.</dd>
+<dt><b>EPERM</b></dt>
+<dd>The calling process does not have the privilege needed to assign this <i>ioprio</i> to the specified process(es). See the NOTES section for more information on required privileges for <b>ioprio_set</b>().</dd>
+<dt><b>ESRCH</b></dt>
+<dd>No process(es) could be found that matched the specification in <i>which</i> and <i>who</i>.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+These system calls have been available on Linux since kernel 2.6.13. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+These system calls are Linux-specific. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+Glibc does not provide wrapper for these system calls; call them using <b><a href="../man2/syscall.2.html">syscall</a></b>(2).
+<p>These system calls only have an effect when used in conjunction with an I/O scheduler that supports I/O priorities. As at kernel 2.6.17 the only such scheduler is the Completely Fair Queuing (CFQ) I/O scheduler. <a id="lbAJ">&nbsp;</a></p>
+<h3>Selecting an I/O Scheduler</h3>
+I/O Schedulers are selected on a per-device basis via the special file <i>/sys/block/&lt;device&gt;/queue/scheduler</i>.
+<p>One can view the current I/O scheduler via the <i>/sys</i> file system. For example, the following command displays a list of all schedulers currently loaded in the kernel:</p>
+<dl compact="compact">
+<dd>
+<pre>
+$<b> cat /sys/block/hda/queue/scheduler</b>
+noop anticipatory deadline [cfq]
+</pre></dd>
+</dl>
+<p>The scheduler surrounded by brackets is the one actually in use for the device (<i>hda</i> in the example). Setting another scheduler is done by writing the name of the new scheduler to this file. For example, the following command will set the scheduler for the <i>hda</i> device to <i>cfq</i>:</p>
+<dl compact="compact">
+<dd>
+<pre>
+$<b> su</b>
+Password:
+#<b> echo cfq &gt; /sys/block/hda/queue/scheduler</b>
+</pre></dd>
+</dl>
+<a id="lbAK">&nbsp;</a>
+<h3>The Completely Fair Queuing (CFQ) I/O Scheduler</h3>
+Since v3 (aka CFQ Time Sliced) CFQ implements I/O nice levels similar to those of CPU scheduling. These nice levels are grouped in three scheduling classes each one containing one or more priority levels:
+<dl compact="compact">
+<dt><b>IOPRIO_CLASS_RT</b> (1)</dt>
+<dd>This is the real-time I/O class. This scheduling class is given higher priority than any other class: processes from this class are given first access to the disk every time. Thus this I/O class needs to be used with some care: one I/O real-time process can starve the entire system. Within the real-time class, there are 8 levels of class data (priority) that determine exactly how much time this process needs the disk for on each service. The highest real-time priority level is 0; the lowest is 7. In the future this might change to be more directly mappable to performance, by passing in a desired data rate instead.</dd>
+<dt><b>IOPRIO_CLASS_BE</b> (2)</dt>
+<dd>This is the best-effort scheduling class, which is the default for any process that hasn't set a specific I/O priority. The class data (priority) determines how much I/O bandwidth the process will get. Best-effort priority levels are analogous to CPU nice values (see <b><a href="../man2/getpriority.2.html">getpriority</a></b>(2)). The priority level determines a priority relative to other processes in the best-effort scheduling class. Priority levels range from 0 (highest) to 7 (lowest).</dd>
+<dt><b>IOPRIO_CLASS_IDLE</b> (3)</dt>
+<dd>This is the idle scheduling class. Processes running at this level only get I/O time when no-one else needs the disk. The idle class has no class data. Attention is required when assigning this priority class to a process, since it may become starved if higher priority processes are constantly accessing the disk.</dd>
+</dl>
+<p>Refer to <i>Documentation/block/ioprio.txt</i> for more information on the CFQ I/O Scheduler and an example program. <a id="lbAL">&nbsp;</a></p>
+<h3>Required permissions to set I/O priorities</h3>
+Permission to change a process's priority is granted or denied based on two assertions:
+<dl compact="compact">
+<dt><b>Process ownership</b></dt>
+<dd>An unprivileged process may only set the I/O priority of a process whose real UID matches the real or effective UID of the calling process. A process which has the <b>CAP_SYS_NICE</b> capability can change the priority of any process.</dd>
+<dt><b>What is the desired priority</b></dt>
+<dd>Attempts to set very high priorities (<b>IOPRIO_CLASS_RT</b>) require the <b>CAP_SYS_ADMIN</b> capability. Kernel versions up to 2.6.24 also required <b>CAP_SYS_ADMIN</b> to set a very low priority (<b>IOPRIO_CLASS_IDLE</b>), but since Linux 2.6.25, this is no longer required.</dd>
+</dl>
+<p>A call to <b>ioprio_set</b>() must follow both rules, or the call will fail with the error <b>EPERM</b>. <a id="lbAM">&nbsp;</a></p>
+<h2>BUGS</h2>
+Glibc does not yet provide a suitable header file defining the function prototypes and macros described on this page. Suitable definitions can be found in <i>linux/ioprio.h</i>. <a id="lbAN">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/getpriority.2.html">getpriority</a></b>(2), <b><a href="../man2/open.2.html">open</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7)
+<p>Documentation/block/ioprio.txt in the kernel source tree. <a id="lbAO">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAJ">Selecting an I/O Scheduler</a></dt>
+<dt><a href="#lbAK">The Completely Fair Queuing (CFQ) I/O Scheduler</a></dt>
+<dt><a href="#lbAL">Required permissions to set I/O priorities</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAM">BUGS</a></dt>
+<dt><a href="#lbAN">SEE ALSO</a></dt>
+<dt><a href="#lbAO">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

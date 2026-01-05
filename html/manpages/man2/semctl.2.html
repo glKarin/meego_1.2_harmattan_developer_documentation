@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of SEMCTL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 5, 14], [0, 1, 1, 0, 5, 14], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>SEMCTL</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+semctl - semaphore control operations <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/sys/ipc.html">sys/ipc.h</a>&gt;</b>
+<b>#include &lt;<a href="../headers/sys/sem.html">sys/sem.h</a>&gt;</b>
+
+<b>int semctl(int </b><i>semid</i><b>, int </b><i>semnum</i><b>, int </b><i>cmd</i><b>, ...);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>semctl</b>() performs the control operation specified by <i>cmd</i> on the semaphore set identified by <i>semid</i>, or on the <i>semnum</i>-th semaphore of that set. (The semaphores in a set are numbered starting at 0.)
+<p>This function has three or four arguments, depending on <i>cmd</i>. When there are four, the fourth has the type <i>union semun</i>. The <i>calling program</i> must define this union as follows:</p>
+<pre>
+union semun {
+    int              val;    /* Value for SETVAL */
+    struct semid_ds *buf;    /* Buffer for IPC_STAT, IPC_SET */
+    unsigned short  *array;  /* Array for GETALL, SETALL */
+    struct seminfo  *__buf;  /* Buffer for IPC_INFO
+                                (Linux-specific) */
+};
+</pre>
+<p>The <i>semid_ds</i> data structure is defined in <i>&lt;<a href="../headers/sys/sem.html">sys/sem.h</a>&gt;</i> as follows:</p>
+<pre>
+
+struct semid_ds {
+    struct ipc_perm sem_perm;  /* Ownership and permissions */
+    time_t          sem_otime; /* Last semop time */
+    time_t          sem_ctime; /* Last change time */
+    unsigned short  sem_nsems; /* No. of semaphores in set */
+};
+</pre>
+<p>The <i>ipc_perm</i> structure is defined in <i>&lt;<a href="../headers/sys/ipc.html">sys/ipc.h</a>&gt;</i> as follows (the highlighted fields are settable using <b>IPC_SET</b>):</p>
+<pre>
+struct ipc_perm {
+    key_t          __key; /* Key supplied to <a href="../man2/semget.2.html">semget</a>(2) */
+    uid_t          <b>uid</b>;   /* Effective UID of owner */
+    gid_t          <b>gid</b>;   /* Effective GID of owner */
+    uid_t          cuid;  /* Effective UID of creator */
+    gid_t          cgid;  /* Effective GID of creator */
+    unsigned short <b>mode</b>;  /* Permissions */
+    unsigned short __seq; /* Sequence number */
+};
+</pre>
+<p>Valid values for <i>cmd</i> are:</p>
+<dl compact="compact">
+<dt><b>IPC_STAT</b></dt>
+<dd>Copy information from the kernel data structure associated with <i>semid</i> into the <i>semid_ds</i> structure pointed to by <i>arg.buf</i>. The argument <i>semnum</i> is ignored. The calling process must have read permission on the semaphore set.</dd>
+<dt><b>IPC_SET</b></dt>
+<dd>Write the values of some members of the <i>semid_ds</i> structure pointed to by <i>arg.buf</i> to the kernel data structure associated with this semaphore set, updating also its <i>sem_ctime</i> member. The following members of the structure are updated: <i>sem_perm.uid</i>, <i>sem_perm.gid</i>, and (the least significant 9 bits of) <i>sem_perm.mode</i>. The effective UID of the calling process must match the owner (<i>sem_perm.uid</i>) or creator (<i>sem_perm.cuid</i>) of the semaphore set, or the caller must be privileged. The argument <i>semnum</i> is ignored.</dd>
+<dt><b>IPC_RMID</b></dt>
+<dd>Immediately remove the semaphore set, awakening all processes blocked in <b><a href="../man2/semop.2.html">semop</a></b>(2) calls on the set (with an error return and <i>errno</i> set to <b>EIDRM</b>). The effective user ID of the calling process must match the creator or owner of the semaphore set, or the caller must be privileged. The argument <i>semnum</i> is ignored.</dd>
+<dt><b>IPC_INFO</b> (Linux-specific)</dt>
+<dd>Returns information about system-wide semaphore limits and parameters in the structure pointed to by <i>arg.__buf</i>. This structure is of type <i>seminfo</i>, defined in <i>&lt;<a href="../headers/sys/sem.html">sys/sem.h</a>&gt;</i> if the <b>_GNU_SOURCE</b> feature test macro is defined:
+<pre>
+
+struct  seminfo {
+    int semmap;  /* Number of entries in semaphore
+                    map; unused within kernel */
+    int semmni;  /* Maximum number of semaphore sets */
+    int semmns;  /* Maximum number of semaphores in all
+                    semaphore sets */
+    int semmnu;  /* System-wide maximum number of undo
+                    structures; unused within kernel */
+    int semmsl;  /* Maximum number of semaphores in a
+                    set */
+    int semopm;  /* Maximum number of operations for
+                    <a href="../man2/semop.2.html">semop</a>(2) */
+    int semume;  /* Maximum number of undo entries per
+                    process; unused within kernel */
+    int semusz;  /* Size of struct sem_undo */
+    int semvmx;  /* Maximum semaphore value */
+    int semaem;  /* Max. value that can be recorded for
+                    semaphore adjustment (SEM_UNDO) */
+};
+
+</pre>
+The <i>semmsl</i>, <i>semmns</i>, <i>semopm</i>, and <i>semmni</i> settings can be changed via <i>/proc/sys/kernel/sem</i>; see <b>proc</b>(5) for details.</dd>
+<dt><b>SEM_INFO</b> (Linux-specific)</dt>
+<dd>Returns a <i>seminfo</i> structure containing the same information as for <b>IPC_INFO</b>, except that the following fields are returned with information about system resources consumed by semaphores: the <i>semusz</i> field returns the number of semaphore sets that currently exist on the system; and the <i>semaem</i> field returns the total number of semaphores in all semaphore sets on the system.</dd>
+<dt><b>SEM_STAT</b> (Linux-specific)</dt>
+<dd>Returns a <i>semid_ds</i> structure as for <b>IPC_STAT</b>. However, the <i>semid</i> argument is not a semaphore identifier, but instead an index into the kernel's internal array that maintains information about all semaphore sets on the system.</dd>
+<dt><b>GETALL</b></dt>
+<dd>Return <b>semval</b> (i.e., the current value) for all semaphores of the set into <i>arg.array</i>. The argument <i>semnum</i> is ignored. The calling process must have read permission on the semaphore set.</dd>
+<dt><b>GETNCNT</b></dt>
+<dd>The system call returns the value of <b>semncnt</b> for the <i>semnum</i>-th semaphore of the set (i.e., the number of processes waiting for an increase of <b>semval</b> for the <i>semnum</i>-th semaphore of the set). The calling process must have read permission on the semaphore set.</dd>
+<dt><b>GETPID</b></dt>
+<dd>The system call returns the value of <b>sempid</b> for the <i>semnum</i>-th semaphore of the set (i.e., the PID of the process that executed the last <b><a href="../man2/semop.2.html">semop</a></b>(2) call for the <i>semnum</i>-th semaphore of the set). The calling process must have read permission on the semaphore set.</dd>
+<dt><b>GETVAL</b></dt>
+<dd>The system call returns the value of <b>semval</b> for the <i>semnum</i>-th semaphore of the set. The calling process must have read permission on the semaphore set.</dd>
+<dt><b>GETZCNT</b></dt>
+<dd>The system call returns the value of <b>semzcnt</b> for the <i>semnum</i>-th semaphore of the set (i.e., the number of processes waiting for <b>semval</b> of the <i>semnum</i>-th semaphore of the set to become 0). The calling process must have read permission on the semaphore set.</dd>
+<dt><b>SETALL</b></dt>
+<dd>Set <b>semval</b> for all semaphores of the set using <i>arg.array</i>, updating also the <i>sem_ctime</i> member of the <i>semid_ds</i> structure associated with the set. Undo entries (see <b><a href="../man2/semop.2.html">semop</a></b>(2)) are cleared for altered semaphores in all processes. If the changes to semaphore values would permit blocked <b><a href="../man2/semop.2.html">semop</a></b>(2) calls in other processes to proceed, then those processes are woken up. The argument <i>semnum</i> is ignored. The calling process must have alter (write) permission on the semaphore set.</dd>
+<dt><b>SETVAL</b></dt>
+<dd>Set the value of <b>semval</b> to <i>arg.val</i> for the <i>semnum</i>-th semaphore of the set, updating also the <i>sem_ctime</i> member of the <i>semid_ds</i> structure associated with the set. Undo entries are cleared for altered semaphores in all processes. If the changes to semaphore values would permit blocked <b><a href="../man2/semop.2.html">semop</a></b>(2) calls in other processes to proceed, then those processes are woken up. The calling process must have alter permission on the semaphore set.</dd>
+</dl>
+ipcs(1) program to provide information on allocated resources. In the future these may modified or moved to a /proc file system interface.
+<p>Various fields in a <i>struct semid_ds</i> were typed as <i>short</i> under Linux 2.2 and have become <i>long</i> under Linux 2.4. To take advantage of this, a recompilation under glibc-2.1.91 or later should suffice. (The kernel distinguishes old and new calls by an <b>IPC_64</b> flag in <i>cmd</i>.)</p>
+<p>In some earlier versions of glibc, the <i>semun</i> union was defined in <i>&lt;<a href="../headers/sys/sem.html">sys/sem.h</a>&gt;</i>, but POSIX.1-2001 requires that the caller define this union. On versions of glibc where this union is <i>not</i> defined, the macro <b>_SEM_SEMUN_UNDEFINED</b> is defined in <i>&lt;<a href="../headers/sys/sem.html">sys/sem.h</a>&gt;</i>.</p>
+<p>The following system limit on semaphore sets affects a <b>semctl</b>() call:</p>
+<dl compact="compact">
+<dt><b>SEMVMX</b></dt>
+<dd>Maximum value for <b>semval</b>: implementation dependent (32767).</dd>
+</dl>
+<p>For greater portability it is best to always call <b>semctl</b>() with four arguments. <a id="lbAI">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/ipc.2.html">ipc</a></b>(2), <b><a href="../man2/semget.2.html">semget</a></b>(2), <b><a href="../man2/semop.2.html">semop</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/sem_overview.7.html">sem_overview</a></b>(7), <b><a href="../man7/svipc.7.html">svipc</a></b>(7) <a id="lbAJ">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">SEE ALSO</a></dt>
+<dt><a href="#lbAJ">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

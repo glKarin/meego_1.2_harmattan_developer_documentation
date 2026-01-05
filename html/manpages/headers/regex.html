@@ -1,0 +1,661 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>regex.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Definitions for data structures and routines for the regular
+   expression library.
+   Copyright (C) 1985,1989-93,1995-98,2000,2001,2002,2003,2005,2006,2008
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _REGEX_H</strong></font>
+<font color="#0000FF"><strong>#define _REGEX_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;gnu/option-groups.h&gt;</font></strong></font>
+
+<font color="#444444">/* Allow the use in C++ code.  */</font>
+<font color="#0000FF"><strong>#ifdef __cplusplus</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C&quot;</font> <font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* The following two types have to be signed and unsigned integer type
+   wide enough to hold a value of a pointer.  For most ANSI compilers
+   ptrdiff_t and size_t should be likely OK.  Still size of these two
+   types is 2 for Microsoft C.  Ugh... */</font>
+<strong>typedef</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">s_reg_t</font><font color="#4444FF">;</font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">active_reg_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The following bits are used to determine the regexp syntax we
+   recognize.  The set/not-set meanings are chosen so that Emacs syntax
+   remains the value 0.  The bits are given in alphabetical order, and
+   the definitions shifted by one from the previous bit; thus, when we
+   add or remove a bit, only one other definition need change.  */</font>
+<strong>typedef</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">reg_syntax_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* If this bit is not set, then \ inside a bracket expression is literal.
+   If set, then such a \ quotes the following character.  */</font>
+<font color="#0000FF"><strong># define RE_BACKSLASH_ESCAPE_IN_LISTS ((unsigned long int) 1)</strong></font>
+
+<font color="#444444">/* If this bit is not set, then + and ? are operators, and \+ and \? are
+     literals.
+   If set, then \+ and \? are operators and + and ? are literals.  */</font>
+<font color="#0000FF"><strong># define RE_BK_PLUS_QM (RE_BACKSLASH_ESCAPE_IN_LISTS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then character classes are supported.  They are:
+     [:alpha:], [:upper:], [:lower:],  [:digit:], [:alnum:], [:xdigit:],
+     [:space:], [:print:], [:punct:], [:graph:], and [:cntrl:].
+   If not set, then character classes are not supported.  */</font>
+<font color="#0000FF"><strong># define RE_CHAR_CLASSES (RE_BK_PLUS_QM &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then ^ and $ are always anchors (outside bracket
+     expressions, of course).
+   If this bit is not set, then it depends:
+        ^  is an anchor if it is at the beginning of a regular
+           expression or after an open-group or an alternation operator;
+        $  is an anchor if it is at the end of a regular expression, or
+           before a close-group or an alternation operator.
+
+   This bit could be (re)combined with RE_CONTEXT_INDEP_OPS, because
+   POSIX draft 11.2 says that * etc. in leading positions is undefined.
+   We already implemented a previous draft which made those constructs
+   invalid, though, so we haven't changed the code back.  */</font>
+<font color="#0000FF"><strong># define RE_CONTEXT_INDEP_ANCHORS (RE_CHAR_CLASSES &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then special characters are always special
+     regardless of where they are in the pattern.
+   If this bit is not set, then special characters are special only in
+     some contexts; otherwise they are ordinary.  Specifically,
+     * + ? and intervals are only special when not after the beginning,
+     open-group, or alternation operator.  */</font>
+<font color="#0000FF"><strong># define RE_CONTEXT_INDEP_OPS (RE_CONTEXT_INDEP_ANCHORS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then *, +, ?, and { cannot be first in an re or
+     immediately after an alternation or begin-group operator.  */</font>
+<font color="#0000FF"><strong># define RE_CONTEXT_INVALID_OPS (RE_CONTEXT_INDEP_OPS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then . matches newline.
+   If not set, then it doesn't.  */</font>
+<font color="#0000FF"><strong># define RE_DOT_NEWLINE (RE_CONTEXT_INVALID_OPS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then . doesn't match NUL.
+   If not set, then it does.  */</font>
+<font color="#0000FF"><strong># define RE_DOT_NOT_NULL (RE_DOT_NEWLINE &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, nonmatching lists [^...] do not match newline.
+   If not set, they do.  */</font>
+<font color="#0000FF"><strong># define RE_HAT_LISTS_NOT_NEWLINE (RE_DOT_NOT_NULL &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, either \{...\} or {...} defines an
+     interval, depending on RE_NO_BK_BRACES.
+   If not set, \{, \}, {, and } are literals.  */</font>
+<font color="#0000FF"><strong># define RE_INTERVALS (RE_HAT_LISTS_NOT_NEWLINE &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, +, ? and | aren't recognized as operators.
+   If not set, they are.  */</font>
+<font color="#0000FF"><strong># define RE_LIMITED_OPS (RE_INTERVALS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, newline is an alternation operator.
+   If not set, newline is literal.  */</font>
+<font color="#0000FF"><strong># define RE_NEWLINE_ALT (RE_LIMITED_OPS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then `{...}' defines an interval, and \{ and \}
+     are literals.
+  If not set, then `\{...\}' defines an interval.  */</font>
+<font color="#0000FF"><strong># define RE_NO_BK_BRACES (RE_NEWLINE_ALT &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, (...) defines a group, and \( and \) are literals.
+   If not set, \(...\) defines a group, and ( and ) are literals.  */</font>
+<font color="#0000FF"><strong># define RE_NO_BK_PARENS (RE_NO_BK_BRACES &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then \&lt;digit&gt; matches &lt;digit&gt;.
+   If not set, then \&lt;digit&gt; is a back-reference.  */</font>
+<font color="#0000FF"><strong># define RE_NO_BK_REFS (RE_NO_BK_PARENS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then | is an alternation operator, and \| is literal.
+   If not set, then \| is an alternation operator, and | is literal.  */</font>
+<font color="#0000FF"><strong># define RE_NO_BK_VBAR (RE_NO_BK_REFS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then an ending range point collating higher
+     than the starting range point, as in [z-a], is invalid.
+   If not set, then when ending range point collates higher than the
+     starting range point, the range is ignored.  */</font>
+<font color="#0000FF"><strong># define RE_NO_EMPTY_RANGES (RE_NO_BK_VBAR &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then an unmatched ) is ordinary.
+   If not set, then an unmatched ) is invalid.  */</font>
+<font color="#0000FF"><strong># define RE_UNMATCHED_RIGHT_PAREN_ORD (RE_NO_EMPTY_RANGES &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, succeed as soon as we match the whole pattern,
+   without further backtracking.  */</font>
+<font color="#0000FF"><strong># define RE_NO_POSIX_BACKTRACKING (RE_UNMATCHED_RIGHT_PAREN_ORD &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, do not process the GNU regex operators.
+   If not set, then the GNU regex operators are recognized. */</font>
+<font color="#0000FF"><strong># define RE_NO_GNU_OPS (RE_NO_POSIX_BACKTRACKING &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, turn on internal regex debugging.
+   If not set, and debugging was on, turn it off.
+   This only works if regex.c is compiled -DDEBUG.
+   We define this bit always, so that all that's needed to turn on
+   debugging is to recompile regex.c; the calling code can always have
+   this bit set, and it won't affect anything in the normal case. */</font>
+<font color="#0000FF"><strong># define RE_DEBUG (RE_NO_GNU_OPS &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, a syntactically invalid interval is treated as
+   a string of ordinary characters.  For example, the ERE 'a{1' is
+   treated as 'a\{1'.  */</font>
+<font color="#0000FF"><strong># define RE_INVALID_INTERVAL_ORD (RE_DEBUG &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* EGLIBC: Old regex implementation does not support these.  */</font>
+<font color="#0000FF"><strong># ifdef __OPTION_POSIX_REGEXP_GLIBC</strong></font>
+<font color="#444444">/* If this bit is set, then ignore case when matching.
+   If not set, then case is significant.  */</font>
+<font color="#0000FF"><strong># define RE_ICASE (RE_INVALID_INTERVAL_ORD &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* This bit is used internally like RE_CONTEXT_INDEP_ANCHORS but only
+   for ^, because it is difficult to scan the regex backwards to find
+   whether ^ should be special.  */</font>
+<font color="#0000FF"><strong># define RE_CARET_ANCHORS_HERE (RE_ICASE &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then \{ cannot be first in an bre or
+   immediately after an alternation or begin-group operator.  */</font>
+<font color="#0000FF"><strong># define RE_CONTEXT_INVALID_DUP (RE_CARET_ANCHORS_HERE &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then no_sub will be set to 1 during
+   re_compile_pattern.  */</font>
+<font color="#0000FF"><strong># define RE_NO_SUB (RE_CONTEXT_INVALID_DUP &lt;&lt; 1)</strong></font>
+<font color="#0000FF"><strong># endif<font color="#444444"> /* __OPTION_POSIX_REGEXP_GLIBC */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* This global variable defines the particular regexp syntax to use (for
+   some interfaces).  When a regexp is compiled, the syntax used is
+   stored in the pattern buffer, so changing this does not affect
+   already-compiled regexps.  */</font>
+<strong>extern</strong> <font color="#2040A0">reg_syntax_t</font> <font color="#2040A0">re_syntax_options</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Define combinations of the above bits for the standard possibilities.
+   (The [[[ comments delimit what gets put into the Texinfo file, so
+   don't delete them!)  */</font>
+<font color="#444444">/* [[[begin syntaxes]]] */</font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_EMACS 0</strong></font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_AWK                                                      \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_BACKSLASH_ESCAPE_IN_LISTS</font>   <font color="#4444FF">|</font> <font color="#2040A0">RE_DOT_NOT_NULL</font>                   \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_PARENS</font>              <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_REFS</font>                     \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_VBAR</font>                <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_EMPTY_RANGES</font>                        \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_DOT_NEWLINE</font>              <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_ANCHORS</font>           \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_UNMATCHED_RIGHT_PAREN_ORD</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_GNU_OPS</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_GNU_AWK                                          \</strong></font>
+  <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">RE_SYNTAX_POSIX_EXTENDED</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_BACKSLASH_ESCAPE_IN_LISTS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_DEBUG</font><font color="#4444FF">)</font>      \
+   <font color="#4444FF">&amp;</font> ~<font color="#4444FF">(</font><font color="#2040A0">RE_DOT_NOT_NULL</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_INTERVALS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_OPS</font>         \
+       <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INVALID_OPS</font> <font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_AWK                                                \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_SYNTAX_POSIX_EXTENDED</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_BACKSLASH_ESCAPE_IN_LISTS</font>            \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_INTERVALS</font>          <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_GNU_OPS</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_GREP                                                     \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_BK_PLUS_QM</font>              <font color="#4444FF">|</font> <font color="#2040A0">RE_CHAR_CLASSES</font>                               \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_HAT_LISTS_NOT_NEWLINE</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_INTERVALS</font>                          \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NEWLINE_ALT</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_EGREP                                                    \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_CHAR_CLASSES</font>        <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_ANCHORS</font>                  \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_OPS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_HAT_LISTS_NOT_NEWLINE</font>                  \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NEWLINE_ALT</font>       <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_PARENS</font>                           \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_VBAR</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_EGREP                                              \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_SYNTAX_EGREP</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_INTERVALS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_BRACES</font>                  \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_INVALID_INTERVAL_ORD</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* P1003.2/D11.2, section 4.20.7.1, lines 5078ff.  */</font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_ED RE_SYNTAX_POSIX_BASIC</strong></font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_SED RE_SYNTAX_POSIX_BASIC</strong></font>
+
+<font color="#444444">/* Syntax bits common to both basic and extended POSIX regex syntax.  */</font>
+<font color="#0000FF"><strong>#define _RE_SYNTAX_POSIX_COMMON                                            \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">RE_CHAR_CLASSES</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_DOT_NEWLINE</font>      <font color="#4444FF">|</font> <font color="#2040A0">RE_DOT_NOT_NULL</font>           \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_INTERVALS</font>  <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_EMPTY_RANGES</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#ifdef __OPTION_POSIX_REGEXP_GLIBC</strong></font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_BASIC                                              \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">_RE_SYNTAX_POSIX_COMMON</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_BK_PLUS_QM</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INVALID_DUP</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_BASIC                                              \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">_RE_SYNTAX_POSIX_COMMON</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_BK_PLUS_QM</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Differs from ..._POSIX_BASIC only in that RE_BK_PLUS_QM becomes
+   RE_LIMITED_OPS, i.e., \? \+ \| are not recognized.  Actually, this
+   isn't minimal, since other operators, such as \`, aren't disabled.  */</font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_MINIMAL_BASIC                                      \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">_RE_SYNTAX_POSIX_COMMON</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_LIMITED_OPS</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_EXTENDED                                   \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">_RE_SYNTAX_POSIX_COMMON</font>  <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_ANCHORS</font>                        \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_OPS</font>   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_BRACES</font>                         \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_PARENS</font>        <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_VBAR</font>                           \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INVALID_OPS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_UNMATCHED_RIGHT_PAREN_ORD</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Differs from ..._POSIX_EXTENDED in that RE_CONTEXT_INDEP_OPS is
+   removed and RE_NO_BK_REFS is added.  */</font>
+<font color="#0000FF"><strong>#define RE_SYNTAX_POSIX_MINIMAL_EXTENDED                           \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">_RE_SYNTAX_POSIX_COMMON</font>  <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INDEP_ANCHORS</font>                        \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_CONTEXT_INVALID_OPS</font> <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_BRACES</font>                         \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_PARENS</font>        <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_REFS</font>                           \
+   <font color="#4444FF">|</font> <font color="#2040A0">RE_NO_BK_VBAR</font>         <font color="#4444FF">|</font> <font color="#2040A0">RE_UNMATCHED_RIGHT_PAREN_ORD</font><font color="#4444FF">)</font>
+<font color="#444444">/* [[[end syntaxes]]] */</font>
+
+<font color="#444444">/* Maximum number of duplicates an interval can allow.  Some systems
+   (erroneously) define this in other header files, but we want our
+   value, so remove any previous define.  */</font>
+<font color="#0000FF"><strong># ifdef RE_DUP_MAX</strong></font>
+<font color="#0000FF"><strong>#  undef RE_DUP_MAX</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#444444">/* If sizeof(int) == 2, then ((1 &lt;&lt; 15) - 1) overflows.  */</font>
+<font color="#0000FF"><strong># define RE_DUP_MAX (0x7fff)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* POSIX `cflags' bits (i.e., information for `regcomp').  */</font>
+
+<font color="#444444">/* If this bit is set, then use extended regular expression syntax.
+   If not set, then use basic regular expression syntax.  */</font>
+<font color="#0000FF"><strong>#define REG_EXTENDED 1</strong></font>
+
+<font color="#444444">/* If this bit is set, then ignore case when matching.
+   If not set, then case is significant.  */</font>
+<font color="#0000FF"><strong>#define REG_ICASE (REG_EXTENDED &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then anchors do not match at newline
+     characters in the string.
+   If not set, then anchors do match at newlines.  */</font>
+<font color="#0000FF"><strong>#define REG_NEWLINE (REG_ICASE &lt;&lt; 1)</strong></font>
+
+<font color="#444444">/* If this bit is set, then report only success or fail in regexec.
+   If not set, then returns differ between not matching and errors.  */</font>
+<font color="#0000FF"><strong>#define REG_NOSUB (REG_NEWLINE &lt;&lt; 1)</strong></font>
+
+
+<font color="#444444">/* POSIX `eflags' bits (i.e., information for regexec).  */</font>
+
+<font color="#444444">/* If this bit is set, then the beginning-of-line operator doesn't match
+     the beginning of the string (presumably because it's not the
+     beginning of a line).
+   If not set, then the beginning-of-line operator does match the
+     beginning of the string.  */</font>
+<font color="#0000FF"><strong>#define REG_NOTBOL 1</strong></font>
+
+<font color="#444444">/* Like REG_NOTBOL, except for the end-of-line.  */</font>
+<font color="#0000FF"><strong>#define REG_NOTEOL (1 &lt;&lt; 1)</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __OPTION_POSIX_REGEXP_GLIBC</strong></font>
+<font color="#444444">/* Use PMATCH[0] to delimit the start and end of the search in the
+   buffer.  */</font>
+<font color="#0000FF"><strong>#define REG_STARTEND (1 &lt;&lt; 2)</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* If any error codes are removed, changed, or added, update the
+   `re_error_msg' table in regex.c.  */</font>
+<strong>typedef</strong> <strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+<font color="#0000FF"><strong>#if defined _XOPEN_SOURCE || defined __USE_XOPEN2K</strong></font>
+  <font color="#2040A0">REG_ENOSYS</font> <font color="#4444FF">=</font> <font color="#4444FF">-</font><font color="#FF0000">1</font>,    <font color="#444444">/* This will never happen for this implementation.  */</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+  <font color="#2040A0">REG_NOERROR</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,        <font color="#444444">/* Success.  */</font>
+  <font color="#2040A0">REG_NOMATCH</font>,             <font color="#444444">/* Didn't find a match (for regexec).  */</font>
+
+  <font color="#444444">/* POSIX regcomp return error codes.  (In the order listed in the
+     standard.)  */</font>
+  <font color="#2040A0">REG_BADPAT</font>,              <font color="#444444">/* Invalid pattern.  */</font>
+  <font color="#2040A0">REG_ECOLLATE</font>,            <font color="#444444">/* Inalid collating element.  */</font>
+  <font color="#2040A0">REG_ECTYPE</font>,              <font color="#444444">/* Invalid character class name.  */</font>
+  <font color="#2040A0">REG_EESCAPE</font>,             <font color="#444444">/* Trailing backslash.  */</font>
+  <font color="#2040A0">REG_ESUBREG</font>,             <font color="#444444">/* Invalid back reference.  */</font>
+  <font color="#2040A0">REG_EBRACK</font>,              <font color="#444444">/* Unmatched left bracket.  */</font>
+  <font color="#2040A0">REG_EPAREN</font>,              <font color="#444444">/* Parenthesis imbalance.  */</font>
+  <font color="#2040A0">REG_EBRACE</font>,              <font color="#444444">/* Unmatched \{.  */</font>
+  <font color="#2040A0">REG_BADBR</font>,               <font color="#444444">/* Invalid contents of \{\}.  */</font>
+  <font color="#2040A0">REG_ERANGE</font>,              <font color="#444444">/* Invalid range end.  */</font>
+  <font color="#2040A0">REG_ESPACE</font>,              <font color="#444444">/* Ran out of memory.  */</font>
+  <font color="#2040A0">REG_BADRPT</font>,              <font color="#444444">/* No preceding re for repetition op.  */</font>
+
+  <font color="#444444">/* Error codes we've added.  */</font>
+  <font color="#2040A0">REG_EEND</font>,                <font color="#444444">/* Premature end.  */</font>
+  <font color="#2040A0">REG_ESIZE</font>,               <font color="#444444">/* Compiled pattern bigger than 2^16 bytes.  */</font>
+  <font color="#2040A0">REG_ERPAREN</font>              <font color="#444444">/* Unmatched ) or \); not returned from regcomp.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">reg_errcode_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This data structure represents a compiled pattern.  Before calling
+   the pattern compiler, the fields `buffer', `allocated', `fastmap',
+   `translate', and `no_sub' can be set.  After the pattern has been
+   compiled, the `re_nsub' field is available.  All other fields are
+   private to the regex routines.  */</font>
+
+<font color="#0000FF"><strong>#ifndef RE_TRANSLATE_TYPE</strong></font>
+<font color="#0000FF"><strong># define __RE_TRANSLATE_TYPE unsigned char *</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define RE_TRANSLATE_TYPE __RE_TRANSLATE_TYPE</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define __REPB_PREFIX(name) name</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define __REPB_PREFIX(name) __##name</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#444444">/* Space that holds the compiled pattern.  It is declared as
+     `unsigned char *' because its elements are sometimes used as
+     array indexes.  */</font>
+  <strong>unsigned</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">buffer</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Number of bytes to which `buffer' points.  */</font>
+  <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">allocated</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Number of bytes actually used in `buffer'.  */</font>
+  <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">used</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Syntax setting with which the pattern was compiled.  */</font>
+  <font color="#2040A0">reg_syntax_t</font> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">syntax</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Pointer to a fastmap, if any, otherwise zero.  re_search uses the
+     fastmap, if there is one, to skip over impossible starting points
+     for matches.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">fastmap</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Either a translate table to apply to all characters before
+     comparing them, or zero for no translation.  The translation is
+     applied to a pattern when it is compiled and to a string when it
+     is matched.  */</font>
+  <font color="#2040A0">__RE_TRANSLATE_TYPE</font> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">translate</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Number of subexpressions found by the compiler.  */</font>
+  <font color="#2040A0">size_t</font> <font color="#2040A0">re_nsub</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Zero if this pattern cannot match the empty string, one else.
+     Well, in truth it's used only in `re_search_2', to see whether or
+     not we should use the fastmap, so we don't set this absolutely
+     perfectly; see `re_compile_fastmap' (the `duplicate' case).  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">can_be_null</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* If REGS_UNALLOCATED, allocate space in the `regs' structure
+     for `max (RE_NREGS, re_nsub + 1)' groups.
+     If REGS_REALLOCATE, reallocate space if necessary.
+     If REGS_FIXED, use what's there.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define REGS_UNALLOCATED 0</strong></font>
+<font color="#0000FF"><strong># define REGS_REALLOCATE 1</strong></font>
+<font color="#0000FF"><strong># define REGS_FIXED 2</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">regs_allocated</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">2</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Set to zero when `regex_compile' compiles a pattern; set to one
+     by `re_compile_fastmap' if it updates the fastmap.  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">fastmap_accurate</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* If set, `re_match_2' does not return information about
+     subexpressions.  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">no_sub</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* If set, a beginning-of-line anchor doesn't match at the beginning
+     of the string.  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">not_bol</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Similarly for an end-of-line anchor.  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">not_eol</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* If true, an anchor at a newline matches.  */</font>
+  <strong>unsigned</strong> <font color="#2040A0">__REPB_PREFIX</font><font color="#4444FF">(</font><font color="#2040A0">newline_anchor</font><font color="#4444FF">)</font> <font color="#4444FF">:</font> <font color="#FF0000">1</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#2040A0">regex_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Type for byte offsets within the string.  POSIX mandates this.  */</font>
+<strong>typedef</strong> <strong>int</strong> <font color="#2040A0">regoff_t</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* This is the structure we store register match data in.  See
+   regex.texinfo for a full description of what registers match.  */</font>
+<strong>struct</strong> <font color="#2040A0">re_registers</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>unsigned</strong> <font color="#2040A0">num_regs</font><font color="#4444FF">;</font>
+  <font color="#2040A0">regoff_t</font> <font color="#4444FF">*</font><font color="#2040A0">start</font><font color="#4444FF">;</font>
+  <font color="#2040A0">regoff_t</font> <font color="#4444FF">*</font><font color="#2040A0">end</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* If `regs_allocated' is REGS_UNALLOCATED in the pattern buffer,
+   `re_match_2' returns information about at least this many registers
+   the first time a `regs' structure is passed.  */</font>
+<font color="#0000FF"><strong># ifndef RE_NREGS</strong></font>
+<font color="#0000FF"><strong>#  define RE_NREGS 30</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* POSIX specification for registers.  Aside from the different names than
+   `re_registers', POSIX uses an array of structures, instead of a
+   structure of arrays.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">regoff_t</font> <font color="#2040A0">rm_so</font><font color="#4444FF">;</font>  <font color="#444444">/* Byte offset from string's start to substring's start.  */</font>
+  <font color="#2040A0">regoff_t</font> <font color="#2040A0">rm_eo</font><font color="#4444FF">;</font>  <font color="#444444">/* Byte offset from string's start to substring's end.  */</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">regmatch_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Declarations for routines.  */</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Sets the current default syntax to SYNTAX, and return the old syntax.
+   You can also simply assign to the `re_syntax_options' variable.  */</font>
+<strong>extern</strong> <font color="#2040A0">reg_syntax_t</font> <font color="#2040A0">re_set_syntax</font> <font color="#4444FF">(</font><font color="#2040A0">reg_syntax_t</font> <font color="#2040A0">__syntax</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compile the regular expression PATTERN, with length LENGTH
+   and syntax given by the global `re_syntax_options', into the buffer
+   BUFFER.  Return NULL if successful, and an error string if not.  */</font>
+<strong>extern</strong> <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">re_compile_pattern</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__pattern</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__length</font>,
+                                       <strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Compile a fastmap for the compiled pattern in BUFFER; used to
+   accelerate searches.  Return 0 if successful and -2 if was an
+   internal error.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_compile_fastmap</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Search in the string STRING (with length LENGTH) for the pattern
+   compiled into BUFFER.  Start searching at position START, for RANGE
+   characters.  Return the starting position of the match, -1 for no
+   match, or -2 for an internal error.  Also return register
+   information in REGS (if REGS and BUFFER-&gt;no_sub are nonzero).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_search</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font>,
+                      <strong>int</strong> <font color="#2040A0">__length</font>, <strong>int</strong> <font color="#2040A0">__start</font>, <strong>int</strong> <font color="#2040A0">__range</font>,
+                      <strong>struct</strong> <font color="#2040A0">re_registers</font> <font color="#4444FF">*</font><font color="#2040A0">__regs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Like `re_search', but search in the concatenation of STRING1 and
+   STRING2.  Also, stop searching at index START + STOP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_search_2</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font>,
+                        <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string1</font>, <strong>int</strong> <font color="#2040A0">__length1</font>,
+                        <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string2</font>, <strong>int</strong> <font color="#2040A0">__length2</font>, <strong>int</strong> <font color="#2040A0">__start</font>,
+                        <strong>int</strong> <font color="#2040A0">__range</font>, <strong>struct</strong> <font color="#2040A0">re_registers</font> <font color="#4444FF">*</font><font color="#2040A0">__regs</font>, <strong>int</strong> <font color="#2040A0">__stop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Like `re_search', but return how many characters in STRING the regexp
+   in BUFFER matched, starting at position START.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_match</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font>,
+                     <strong>int</strong> <font color="#2040A0">__length</font>, <strong>int</strong> <font color="#2040A0">__start</font>, <strong>struct</strong> <font color="#2040A0">re_registers</font> <font color="#4444FF">*</font><font color="#2040A0">__regs</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Relates to `re_match' as `re_search_2' relates to `re_search'.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_match_2</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font>,
+                       <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string1</font>, <strong>int</strong> <font color="#2040A0">__length1</font>,
+                       <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string2</font>, <strong>int</strong> <font color="#2040A0">__length2</font>, <strong>int</strong> <font color="#2040A0">__start</font>,
+                       <strong>struct</strong> <font color="#2040A0">re_registers</font> <font color="#4444FF">*</font><font color="#2040A0">__regs</font>, <strong>int</strong> <font color="#2040A0">__stop</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Set REGS to hold NUM_REGS registers, storing them in STARTS and
+   ENDS.  Subsequent matches using BUFFER and REGS will use this memory
+   for recording register information.  STARTS and ENDS must be
+   allocated with malloc, and must each be at least `NUM_REGS * sizeof
+   (regoff_t)' bytes long.
+
+   If NUM_REGS == 0, then subsequent matches should allocate their own
+   register data.
+
+   Unless this function is called, the first search or match using
+   PATTERN_BUFFER will allocate its own register data, without
+   freeing the old data.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">re_set_registers</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">re_pattern_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font>,
+                              <strong>struct</strong> <font color="#2040A0">re_registers</font> <font color="#4444FF">*</font><font color="#2040A0">__regs</font>,
+                              <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__num_regs</font>,
+                              <font color="#2040A0">regoff_t</font> <font color="#4444FF">*</font><font color="#2040A0">__starts</font>, <font color="#2040A0">regoff_t</font> <font color="#4444FF">*</font><font color="#2040A0">__ends</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use GNU */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined _REGEX_RE_COMP || (defined _LIBC &amp;&amp; defined __USE_BSD)</strong></font>
+<font color="#0000FF"><strong># ifndef _CRAY</strong></font>
+<font color="#444444">/* 4.2 bsd compatibility.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">re_comp</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">re_exec</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* GCC 2.95 and later have &quot;__restrict&quot;; C99 compilers have
+   &quot;restrict&quot;, and &quot;configure&quot; may have defined &quot;restrict&quot;.  */</font>
+<font color="#0000FF"><strong>#ifndef __restrict</strong></font>
+<font color="#0000FF"><strong># if ! (2 &lt; __GNUC__ || (2 == __GNUC__ &amp;&amp; 95 &lt;= __GNUC_MINOR__))</strong></font>
+<font color="#0000FF"><strong>#  if defined restrict || 199901L &lt;= __STDC_VERSION__</strong></font>
+<font color="#0000FF"><strong>#   define __restrict restrict</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define __restrict</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* gcc 3.1 and up support the [restrict] syntax.  */</font>
+<font color="#0000FF"><strong>#ifndef __restrict_arr</strong></font>
+<font color="#0000FF"><strong># if (__GNUC__ &gt; 3 || (__GNUC__ == 3 &amp;&amp; __GNUC_MINOR__ &gt;= 1)) \</strong></font>
+     <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">!</font><font color="#2040A0">defined</font> <font color="#2040A0">__GNUG__</font>
+<font color="#0000FF"><strong>#  define __restrict_arr __restrict</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define __restrict_arr</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* POSIX compatibility.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">regcomp</font> <font color="#4444FF">(</font><font color="#2040A0">regex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__preg</font>,
+                    <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pattern</font>,
+                    <strong>int</strong> <font color="#2040A0">__cflags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">regexec</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">regex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__preg</font>,
+                    <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__string</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nmatch</font>,
+                    <font color="#2040A0">regmatch_t</font> <font color="#2040A0">__pmatch</font><font color="#4444FF">[</font><font color="#2040A0">__restrict_arr</font><font color="#4444FF">]</font>,
+                    <strong>int</strong> <font color="#2040A0">__eflags</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">regerror</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__errcode</font>, <strong>const</strong> <font color="#2040A0">regex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__preg</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__errbuf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__errbuf_size</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">regfree</font> <font color="#4444FF">(</font><font color="#2040A0">regex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__preg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __cplusplus</strong></font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* C++ */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* regex.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

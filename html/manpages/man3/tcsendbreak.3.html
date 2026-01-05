@@ -1,0 +1,397 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of TCSENDBREAK</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 15, 12], [0, 1, 1, 1, 15, 12], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>TCSENDBREAK</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+termios, tcgetattr, tcsetattr, tcsendbreak, tcdrain, tcflush, tcflow, cfmakeraw, cfgetospeed, cfgetispeed, cfsetispeed, cfsetospeed, cfsetspeed - get and set terminal attributes, line control, get and set baud rate <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/termios.html">termios.h</a>&gt;</b>
+<br /><b>#include &lt;<a href="../headers/unistd.html">unistd.h</a>&gt;</b>
+
+<b>int tcgetattr(int </b><i>fd</i><b>, struct termios *</b><i>termios_p</i><b>);</b>
+
+<b>int tcsetattr(int </b><i>fd</i><b>, int </b><i>optional_actions</i><b>,</b>
+<b>              const struct termios *</b><i>termios_p</i><b>);</b>
+
+<b>int tcsendbreak(int </b><i>fd</i><b>, int </b><i>duration</i><b>);</b>
+
+<b>int tcdrain(int </b><i>fd</i><b>);</b>
+
+<b>int tcflush(int </b><i>fd</i><b>, int </b><i>queue_selector</i><b>);</b>
+
+<b>int tcflow(int </b><i>fd</i><b>, int </b><i>action</i><b>);</b>
+
+<b>void cfmakeraw(struct termios *</b><i>termios_p</i><b>);</b>
+
+<b>speed_t cfgetispeed(const struct termios *</b><i>termios_p</i><b>);</b>
+
+<b>speed_t cfgetospeed(const struct termios *</b><i>termios_p</i><b>);</b>
+
+<b>int cfsetispeed(struct termios *</b><i>termios_p</i><b>, speed_t </b><i>speed</i><b>);</b>
+
+<b>int cfsetospeed(struct termios *</b><i>termios_p</i><b>, speed_t </b><i>speed</i><b>);</b>
+
+<b>int cfsetspeed(struct termios *</b><i>termios_p</i><b>, speed_t </b><i>speed</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>cfsetspeed</b>(), <b>cfmakeraw</b>(): _BSD_SOURCE <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The termios functions describe a general terminal interface that is provided to control asynchronous communications ports. <a id="lbAE">&nbsp;</a>
+<h3>The termios structure</h3>
+<p>Many of the functions described here have a <i>termios_p</i> argument that is a pointer to a <i>termios</i> structure. This structure contains at least the following members:</p>
+<pre>
+tcflag_t c_iflag;      /* input modes */
+tcflag_t c_oflag;      /* output modes */
+tcflag_t c_cflag;      /* control modes */
+tcflag_t c_lflag;      /* local modes */
+cc_t     c_cc[NCCS];   /* control chars */
+</pre>
+<p>The values that may be assigned to these fields are described below. In the case of the first four bit-mask fields, the definitions of some of the associated flags that may be set are only exposed if a specific feature test macro (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)) is defined, as noted in brackets (&quot;[]&quot;).</p>
+<p>In the descriptions below, &quot;not in POSIX&quot; means that the value is not specified in POSIX.1-2001, and &quot;XSI&quot; means that the value is specified in POSIX.1-2001 as part of the XSI extension.</p>
+<p><i>c_iflag</i> flag constants:</p>
+<dl compact="compact">
+<dt><b>IGNBRK</b></dt>
+<dd>Ignore BREAK condition on input.</dd>
+<dt><b>BRKINT</b></dt>
+<dd>If <b>IGNBRK</b> is set, a BREAK is ignored. If it is not set but <b>BRKINT</b> is set, then a BREAK causes the input and output queues to be flushed, and if the terminal is the controlling terminal of a foreground process group, it will cause a <b>SIGINT</b> to be sent to this foreground process group. When neither <b>IGNBRK</b> nor <b>BRKINT</b> are set, a BREAK reads as a null byte ('\0'), except when <b>PARMRK</b> is set, in which case it reads as the sequence \377 \0 \0.</dd>
+<dt><b>IGNPAR</b></dt>
+<dd>Ignore framing errors and parity errors.</dd>
+<dt><b>PARMRK</b></dt>
+<dd>If <b>IGNPAR</b> is not set, prefix a character with a parity error or framing error with \377 \0. If neither <b>IGNPAR</b> nor <b>PARMRK</b> is set, read a character with a parity error or framing error as \0.</dd>
+<dt><b>INPCK</b></dt>
+<dd>Enable input parity checking.</dd>
+<dt><b>ISTRIP</b></dt>
+<dd>Strip off eighth bit.</dd>
+<dt><b>INLCR</b></dt>
+<dd>Translate NL to CR on input.</dd>
+<dt><b>IGNCR</b></dt>
+<dd>Ignore carriage return on input.</dd>
+<dt><b>ICRNL</b></dt>
+<dd>Translate carriage return to newline on input (unless <b>IGNCR</b> is set).</dd>
+<dt><b>IUCLC</b></dt>
+<dd>(not in POSIX) Map uppercase characters to lowercase on input.</dd>
+<dt><b>IXON</b></dt>
+<dd>Enable XON/XOFF flow control on output.</dd>
+<dt><b>IXANY</b></dt>
+<dd>(XSI) Typing any character will restart stopped output. (The default is to allow just the START character to restart output.)</dd>
+<dt><b>IXOFF</b></dt>
+<dd>Enable XON/XOFF flow control on input.</dd>
+<dt><b>IMAXBEL</b></dt>
+<dd>(not in POSIX) Ring bell when input queue is full. Linux does not implement this bit, and acts as if it is always set.</dd>
+<dt><b>IUTF8</b> (since Linux 2.6.4)</dt>
+<dd>(not in POSIX) Input is UTF8; this allows character-erase to be correctly performed in cooked mode.</dd>
+</dl>
+<p><i>c_oflag</i> flag constants defined in POSIX.1:</p>
+<dl compact="compact">
+<dt><b>OPOST</b></dt>
+<dd>Enable implementation-defined output processing.</dd>
+</dl>
+<p>The remaining <i>c_oflag</i> flag constants are defined in POSIX.1-2001, unless marked otherwise.</p>
+<dl compact="compact">
+<dt><b>OLCUC</b></dt>
+<dd>(not in POSIX) Map lowercase characters to uppercase on output.</dd>
+<dt><b>ONLCR</b></dt>
+<dd>(XSI) Map NL to CR-NL on output.</dd>
+<dt><b>OCRNL</b></dt>
+<dd>Map CR to NL on output.</dd>
+<dt><b>ONOCR</b></dt>
+<dd>Don't output CR at column 0.</dd>
+<dt><b>ONLRET</b></dt>
+<dd>Don't output CR.</dd>
+<dt><b>OFILL</b></dt>
+<dd>Send fill characters for a delay, rather than using a timed delay.</dd>
+<dt><b>OFDEL</b></dt>
+<dd>(not in POSIX) Fill character is ASCII DEL (0177). If unset, fill character is ASCII NUL ('\0'). (Not implemented on Linux.)</dd>
+<dt><b>NLDLY</b></dt>
+<dd>Newline delay mask. Values are <b>NL0</b> and <b>NL1</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b> or <b>_XOPEN_SOURCE</b>]</dd>
+<dt><b>CRDLY</b></dt>
+<dd>Carriage return delay mask. Values are <b>CR0</b>, <b>CR1</b>, <b>CR2</b>, or <b>CR3</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b> or <b>_XOPEN_SOURCE</b>]</dd>
+<dt><b>TABDLY</b></dt>
+<dd>Horizontal tab delay mask. Values are <b>TAB0</b>, <b>TAB1</b>, <b>TAB2</b>, <b>TAB3</b> (or <b>XTABS</b>). A value of TAB3, that is, XTABS, expands tabs to spaces (with tab stops every eight columns). [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b> or <b>_XOPEN_SOURCE</b>]</dd>
+<dt><b>BSDLY</b></dt>
+<dd>Backspace delay mask. Values are <b>BS0</b> or <b>BS1</b>. (Has never been implemented.) [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b> or <b>_XOPEN_SOURCE</b>]</dd>
+<dt><b>VTDLY</b></dt>
+<dd>Vertical tab delay mask. Values are <b>VT0</b> or <b>VT1</b>.</dd>
+<dt><b>FFDLY</b></dt>
+<dd>Form feed delay mask. Values are <b>FF0</b> or <b>FF1</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b> or <b>_XOPEN_SOURCE</b>]</dd>
+</dl>
+<p><i>c_cflag</i> flag constants:</p>
+<dl compact="compact">
+<dt><b>CBAUD</b></dt>
+<dd>(not in POSIX) Baud speed mask (4+1 bits). [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>CBAUDEX</b></dt>
+<dd>(not in POSIX) Extra baud speed mask (1 bit), included in <b>CBAUD</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]
+<p>(POSIX says that the baud speed is stored in the <i>termios</i> structure without specifying where precisely, and provides <b>cfgetispeed</b>() and <b>cfsetispeed</b>() for getting at it. Some systems use bits selected by <b>CBAUD</b> in <i>c_cflag</i>, other systems use separate fields, for example, <i>sg_ispeed</i> and <i>sg_ospeed</i>.)</p>
+</dd>
+<dt><b>CSIZE</b></dt>
+<dd>Character size mask. Values are <b>CS5</b>, <b>CS6</b>, <b>CS7</b>, or <b>CS8</b>.</dd>
+<dt><b>CSTOPB</b></dt>
+<dd>Set two stop bits, rather than one.</dd>
+<dt><b>CREAD</b></dt>
+<dd>Enable receiver.</dd>
+<dt><b>PARENB</b></dt>
+<dd>Enable parity generation on output and parity checking for input.</dd>
+<dt><b>PARODD</b></dt>
+<dd>If set, then parity for input and output is odd; otherwise even parity is used.</dd>
+<dt><b>HUPCL</b></dt>
+<dd>Lower modem control lines after last process closes the device (hang up).</dd>
+<dt><b>CLOCAL</b></dt>
+<dd>Ignore modem control lines.</dd>
+<dt><b>LOBLK</b></dt>
+<dd>(not in POSIX) Block output from a noncurrent shell layer. For use by <b>shl</b> (shell layers). (Not implemented on Linux.)</dd>
+<dt><b>CIBAUD</b></dt>
+<dd>(not in POSIX) Mask for input speeds. The values for the <b>CIBAUD</b> bits are the same as the values for the <b>CBAUD</b> bits, shifted left <b>IBSHIFT</b> bits. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>] (Not implemented on Linux.)</dd>
+<dt><b>CMSPAR</b></dt>
+<dd>(not in POSIX) Use &quot;stick&quot; (mark/space) parity (supported on certain serial devices): if <b>PARODD</b> is set, the parity bit is always 1; if <b>PARODD</b> is not set, then the parity bit is always 0). [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>CRTSCTS</b></dt>
+<dd>(not in POSIX) Enable RTS/CTS (hardware) flow control. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+</dl>
+<p><i>c_lflag</i> flag constants:</p>
+<dl compact="compact">
+<dt><b>ISIG</b></dt>
+<dd>When any of the characters INTR, QUIT, SUSP, or DSUSP are received, generate the corresponding signal.</dd>
+<dt><b>ICANON</b></dt>
+<dd>Enable canonical mode (described below).</dd>
+<dt><b>XCASE</b></dt>
+<dd>(not in POSIX; not supported under Linux) If <b>ICANON</b> is also set, terminal is uppercase only. Input is converted to lowercase, except for characters preceded by \. On output, uppercase characters are preceded by \ and lowercase characters are converted to uppercase. [requires _BSD_SOURCE or _SVID_SOURCE or _XOPEN_SOURCE]</dd>
+<dt><b>ECHO</b></dt>
+<dd>Echo input characters.</dd>
+<dt><b>ECHOE</b></dt>
+<dd>If <b>ICANON</b> is also set, the ERASE character erases the preceding input character, and WERASE erases the preceding word.</dd>
+<dt><b>ECHOK</b></dt>
+<dd>If <b>ICANON</b> is also set, the KILL character erases the current line.</dd>
+<dt><b>ECHONL</b></dt>
+<dd>If <b>ICANON</b> is also set, echo the NL character even if ECHO is not set.</dd>
+<dt><b>ECHOCTL</b></dt>
+<dd>(not in POSIX) If <b>ECHO</b> is also set, ASCII control signals other than TAB, NL, START, and STOP are echoed as <b>^X</b>, where X is the character with ASCII code 0x40 greater than the control signal. For example, character 0x08 (BS) is echoed as <b>^H</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>ECHOPRT</b></dt>
+<dd>(not in POSIX) If <b>ICANON</b> and <b>IECHO</b> are also set, characters are printed as they are being erased. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>ECHOKE</b></dt>
+<dd>(not in POSIX) If <b>ICANON</b> is also set, KILL is echoed by erasing each character on the line, as specified by <b>ECHOE</b> and <b>ECHOPRT</b>. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>DEFECHO</b></dt>
+<dd>(not in POSIX) Echo only when a process is reading. (Not implemented on Linux.)</dd>
+<dt><b>FLUSHO</b></dt>
+<dd>(not in POSIX; not supported under Linux) Output is being flushed. This flag is toggled by typing the DISCARD character. [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>NOFLSH</b></dt>
+<dd>Disable flushing the input and output queues when generating signals for the INT, QUIT, and SUSP characters.</dd>
+<dt><b>TOSTOP</b></dt>
+<dd>Send the <b>SIGTTOU</b> signal to the process group of a background process which tries to write to its controlling terminal.</dd>
+<dt><b>PENDIN</b></dt>
+<dd>(not in POSIX; not supported under Linux) All characters in the input queue are reprinted when the next character is read. (<b>bash</b>(1) handles typeahead this way.) [requires <b>_BSD_SOURCE</b> or <b>_SVID_SOURCE</b>]</dd>
+<dt><b>IEXTEN</b></dt>
+<dd>Enable implementation-defined input processing. This flag, as well as <b>ICANON</b> must be enabled for the special characters EOL2, LNEXT, REPRINT, WERASE to be interpreted, and for the <b>IUCLC</b> flag to be effective.</dd>
+</dl>
+<p>The <i>c_cc</i> array defines the special control characters. The symbolic indices (initial values) and meaning are:</p>
+<dl compact="compact">
+<dt><b>VINTR</b></dt>
+<dd>(003, ETX, Ctrl-C, or also 0177, DEL, rubout) Interrupt character. Send a <b>SIGINT</b> signal. Recognized when <b>ISIG</b> is set, and then not passed as input.</dd>
+<dt><b>VQUIT</b></dt>
+<dd>(034, FS, Ctrl-\) Quit character. Send <b>SIGQUIT</b> signal. Recognized when <b>ISIG</b> is set, and then not passed as input.</dd>
+<dt><b>VERASE</b></dt>
+<dd>(0177, DEL, rubout, or 010, BS, Ctrl-H, or also #) Erase character. This erases the previous not-yet-erased character, but does not erase past EOF or beginning-of-line. Recognized when <b>ICANON</b> is set, and then not passed as input.</dd>
+<dt><b>VKILL</b></dt>
+<dd>(025, NAK, Ctrl-U, or Ctrl-X, or also @) Kill character. This erases the input since the last EOF or beginning-of-line. Recognized when <b>ICANON</b> is set, and then not passed as input.</dd>
+<dt><b>VEOF</b></dt>
+<dd>(004, EOT, Ctrl-D) End-of-file character. More precisely: this character causes the pending tty buffer to be sent to the waiting user program without waiting for end-of-line. If it is the first character of the line, the <b><a href="../man2/read.2.html">read</a></b>(2) in the user program returns 0, which signifies end-of-file. Recognized when <b>ICANON</b> is set, and then not passed as input.</dd>
+<dt><b>VMIN</b></dt>
+<dd>Minimum number of characters for noncanonical read.</dd>
+<dt><b>VEOL</b></dt>
+<dd>(0, NUL) Additional end-of-line character. Recognized when <b>ICANON</b> is set.</dd>
+<dt><b>VTIME</b></dt>
+<dd>Timeout in deciseconds for noncanonical read.</dd>
+<dt><b>VEOL2</b></dt>
+<dd>(not in POSIX; 0, NUL) Yet another end-of-line character. Recognized when <b>ICANON</b> is set.</dd>
+<dt><b>VSWTCH</b></dt>
+<dd>(not in POSIX; not supported under Linux; 0, NUL) Switch character. (Used by <b>shl</b> only.)</dd>
+<dt><b>VSTART</b></dt>
+<dd>(021, DC1, Ctrl-Q) Start character. Restarts output stopped by the Stop character. Recognized when <b>IXON</b> is set, and then not passed as input.</dd>
+<dt><b>VSTOP</b></dt>
+<dd>(023, DC3, Ctrl-S) Stop character. Stop output until Start character typed. Recognized when <b>IXON</b> is set, and then not passed as input.</dd>
+<dt><b>VSUSP</b></dt>
+<dd>(032, SUB, Ctrl-Z) Suspend character. Send <b>SIGTSTP</b> signal. Recognized when <b>ISIG</b> is set, and then not passed as input.</dd>
+<dt><b>VDSUSP</b></dt>
+<dd>(not in POSIX; not supported under Linux; 031, EM, Ctrl-Y) Delayed suspend character: send <b>SIGTSTP</b> signal when the character is read by the user program. Recognized when <b>IEXTEN</b> and <b>ISIG</b> are set, and the system supports job control, and then not passed as input.</dd>
+<dt><b>VLNEXT</b></dt>
+<dd>(not in POSIX; 026, SYN, Ctrl-V) Literal next. Quotes the next input character, depriving it of a possible special meaning. Recognized when <b>IEXTEN</b> is set, and then not passed as input.</dd>
+<dt><b>VWERASE</b></dt>
+<dd>(not in POSIX; 027, ETB, Ctrl-W) Word erase. Recognized when <b>ICANON</b> and <b>IEXTEN</b> are set, and then not passed as input.</dd>
+<dt><b>VREPRINT</b></dt>
+<dd>(not in POSIX; 022, DC2, Ctrl-R) Reprint unread characters. Recognized when <b>ICANON</b> and <b>IEXTEN</b> are set, and then not passed as input.</dd>
+<dt><b>VDISCARD</b></dt>
+<dd>(not in POSIX; not supported under Linux; 017, SI, Ctrl-O) Toggle: start/stop discarding pending output. Recognized when <b>IEXTEN</b> is set, and then not passed as input.</dd>
+<dt><b>VSTATUS</b></dt>
+<dd>(not in POSIX; not supported under Linux; status request: 024, DC4, Ctrl-T).</dd>
+</dl>
+<p>These symbolic subscript values are all different, except that <b>VTIME</b>, <b>VMIN</b> may have the same value as <b>VEOL</b>, <b>VEOF</b>, respectively. In noncanonical mode the special character meaning is replaced by the timeout meaning. For an explanation of <b>VMIN</b> and <b>VTIME</b>, see the description of noncanonical mode below. <a id="lbAF">&nbsp;</a></p>
+<h3>Retrieving and changing terminal settings</h3>
+<p><b>tcgetattr</b>() gets the parameters associated with the object referred by <i>fd</i> and stores them in the <i>termios</i> structure referenced by <i>termios_p</i>. This function may be invoked from a background process; however, the terminal attributes may be subsequently changed by a foreground process.</p>
+<p><b>tcsetattr</b>() sets the parameters associated with the terminal (unless support is required from the underlying hardware that is not available) from the <i>termios</i> structure referred to by <i>termios_p</i>. <i>optional_actions</i> specifies when the changes take effect:</p>
+<dl compact="compact">
+<dt><b>TCSANOW</b></dt>
+<dd>the change occurs immediately.</dd>
+<dt><b>TCSADRAIN</b></dt>
+<dd>the change occurs after all output written to <i>fd</i> has been transmitted. This function should be used when changing parameters that affect output.</dd>
+<dt><b>TCSAFLUSH</b></dt>
+<dd>the change occurs after all output written to the object referred by <i>fd</i> has been transmitted, and all input that has been received but not read will be discarded before the change is made.</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h3>Canonical and noncanonical mode</h3>
+The setting of the <b>ICANON</b> canon flag in <i>c_lflag</i> determines whether the terminal is operating in canonical mode (<b>ICANON</b> set) or noncanonical mode (<b>ICANON</b> unset). By default, <b>ICANON</b> set.
+<p>In canonical mode:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>Input is made available line by line. An input line is available when one of the line delimiters is typed (NL, EOL, EOL2; or EOF at the start of line). Except in the case of EOF, the line delimiter is included in the buffer returned by <b><a href="../man2/read.2.html">read</a></b>(2).</dd>
+<dt>*</dt>
+<dd>Line editing is enabled (ERASE, KILL; and if the <b>IEXTEN</b> flag is set: WERASE, REPRINT, LNEXT). A <b><a href="../man2/read.2.html">read</a></b>(2) returns at most one line of input; if the <b><a href="../man2/read.2.html">read</a></b>(2) requested fewer bytes than are available in the current line of input, then only as many bytes as requested are read, and the remaining characters will be available for a future <b><a href="../man2/read.2.html">read</a></b>(2).</dd>
+</dl>
+<p>In noncanonical mode input is available immediately (without the user having to type a line-delimiter character), and line editing is disabled. The settings of MIN (<i>c_cc[VMIN]</i>) and TIME (<i>c_cc[VTIME]</i>) determine the circumstances in which a <b><a href="../man2/read.2.html">read</a></b>(2) completes; there are four distinct cases:</p>
+<dl compact="compact">
+<dt>*</dt>
+<dd>MIN == 0; TIME == 0: If data is available, <b><a href="../man2/read.2.html">read</a></b>(2) returns immediately, with the lesser of the number of bytes available, or the number of bytes requested. If no data is available, <b><a href="../man2/read.2.html">read</a></b>(2) returns 0.</dd>
+<dt>*</dt>
+<dd>MIN &gt; 0; TIME == 0: <b><a href="../man2/read.2.html">read</a></b>(2) blocks until the lesser of MIN bytes or the number of bytes requested are available, and returns the lesser of these two values.</dd>
+<dt>*</dt>
+<dd>MIN == 0; TIME &gt; 0: TIME specifies the limit for a timer in tenths of a second. The timer is started when <b><a href="../man2/read.2.html">read</a></b>(2) is called. <b><a href="../man2/read.2.html">read</a></b>(2) returns either when at least one byte of data is available, or when the timer expires. If the timer expires without any input becoming available, <b><a href="../man2/read.2.html">read</a></b>(2) returns 0.</dd>
+<dt>*</dt>
+<dd>MIN &gt; 0; TIME &gt; 0: TIME specifies the limit for a timer in tenths of a second. Once an initial byte of input becomes available, the timer is restarted after each further byte is received. <b><a href="../man2/read.2.html">read</a></b>(2) returns either when the lesser of the number of bytes requested or MIN byte have been read, or when the inter-byte timeout expires. Because the timer is only started after the initial byte becomes available, at least one byte will be read.</dd>
+</dl>
+setserial(8).
+<p>The input and output baud rates are stored in the <i>termios</i> structure.</p>
+<p><b>cfgetospeed</b>() returns the output baud rate stored in the <i>termios</i> structure pointed to by <i>termios_p</i>.</p>
+<p><b>cfsetospeed</b>() sets the output baud rate stored in the <i>termios</i> structure pointed to by <i>termios_p</i> to <i>speed</i>, which must be one of these constants:</p>
+<pre>
+
+<b>        B0
+        B50
+        B75
+        B110
+        B134
+        B150
+        B200
+        B300
+        B600
+        B1200
+        B1800
+        B2400
+        B4800
+        B9600
+        B19200
+        B38400
+        B57600
+        B115200
+        B230400
+</b>
+</pre>
+The zero baud rate, <b>B0</b>, is used to terminate the connection. If B0 is specified, the modem control lines shall no longer be asserted. Normally, this will disconnect the line. <b>CBAUDEX</b> is a mask for the speeds beyond those defined in POSIX.1 (57600 and above). Thus, <b>B57600</b> &amp; <b>CBAUDEX</b> is nonzero.
+<p><b>cfgetispeed</b>() returns the input baud rate stored in the <i>termios</i> structure.</p>
+<p><b>cfsetispeed</b>() sets the input baud rate stored in the <i>termios</i> structure to <i>speed</i>, which must be specified as one of the <b>Bnnn</b> constants listed above for <b>cfsetospeed</b>(). If the input baud rate is set to zero, the input baud rate will be equal to the output baud rate.</p>
+<p><b>cfsetspeed</b>() is a 4.4BSD extension. It takes the same arguments as <b>cfsetispeed</b>(), and sets both input and output speed. stty(1), <b>console_ioctl</b>(4), <b>tty_ioctl</b>(4), <b>setserial</b>(8) <a id="lbAO">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">The termios structure</a></dt>
+<dt><a href="#lbAF">Retrieving and changing terminal settings</a></dt>
+<dt><a href="#lbAG">Canonical and noncanonical mode</a></dt>
+<dt><a href="#lbAH">Raw mode</a></dt>
+<dt><a href="#lbAI">Line control</a></dt>
+<dt><a href="#lbAJ">Line speed</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAK">RETURN VALUE</a></dt>
+<dt><a href="#lbAL">CONFORMING TO</a></dt>
+<dt><a href="#lbAM">NOTES</a></dt>
+<dt><a href="#lbAN">SEE ALSO</a></dt>
+<dt><a href="#lbAO">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

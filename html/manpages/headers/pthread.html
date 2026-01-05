@@ -1,0 +1,1212 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>pthread.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _PTHREAD_H</strong></font>
+<font color="#0000FF"><strong>#define _PTHREAD_H 1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;endian.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sched.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define __need_sigset_t</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;signal.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/pthreadtypes.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/setjmp.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/wordsize.h&gt;</font></strong></font>
+
+
+<font color="#444444">/* Detach state.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_CREATE_JOINABLE</font>,
+<font color="#0000FF"><strong>#define PTHREAD_CREATE_JOINABLE    PTHREAD_CREATE_JOINABLE</strong></font>
+  <font color="#2040A0">PTHREAD_CREATE_DETACHED</font>
+<font color="#0000FF"><strong>#define PTHREAD_CREATE_DETACHED    PTHREAD_CREATE_DETACHED</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Mutex types.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_MUTEX_TIMED_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_RECURSIVE_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_ERRORCHECK_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_ADAPTIVE_NP</font>
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+  ,
+  <font color="#2040A0">PTHREAD_MUTEX_NORMAL</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_TIMED_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_RECURSIVE</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_RECURSIVE_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_ERRORCHECK</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_ERRORCHECK_NP</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_DEFAULT</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_NORMAL</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+  <font color="#444444">/* For compatibility.  */</font>
+  , <font color="#2040A0">PTHREAD_MUTEX_FAST_NP</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_TIMED_NP</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Robust mutex or not flags.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_MUTEX_STALLED</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_STALLED_NP</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_STALLED</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_ROBUST</font>,
+  <font color="#2040A0">PTHREAD_MUTEX_ROBUST_NP</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_MUTEX_ROBUST</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* Mutex protocols.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_PRIO_NONE</font>,
+  <font color="#2040A0">PTHREAD_PRIO_INHERIT</font>,
+  <font color="#2040A0">PTHREAD_PRIO_PROTECT</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Mutex initializers.  */</font>
+<font color="#0000FF"><strong>#if __WORDSIZE == 64</strong></font>
+<font color="#0000FF"><strong># define PTHREAD_MUTEX_INITIALIZER \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_RECURSIVE_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_ERRORCHECK_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_ERRORCHECK_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_ADAPTIVE_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_ADAPTIVE_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># define PTHREAD_MUTEX_INITIALIZER \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_RECURSIVE_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_ERRORCHECK_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_ERRORCHECK_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  define PTHREAD_ADAPTIVE_MUTEX_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_MUTEX_ADAPTIVE_NP</font>, <font color="#FF0000">0</font>, <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Read-write lock types.  */</font>
+<font color="#0000FF"><strong>#if defined __USE_UNIX98 || defined __USE_XOPEN2K</strong></font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_RWLOCK_PREFER_READER_NP</font>,
+  <font color="#2040A0">PTHREAD_RWLOCK_PREFER_WRITER_NP</font>,
+  <font color="#2040A0">PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP</font>,
+  <font color="#2040A0">PTHREAD_RWLOCK_DEFAULT_NP</font> <font color="#4444FF">=</font> <font color="#2040A0">PTHREAD_RWLOCK_PREFER_READER_NP</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read-write lock initializers.  */</font>
+<font color="#0000FF"><strong># define PTHREAD_RWLOCK_INITIALIZER \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#0000FF"><strong>#  if __WORDSIZE == 64</strong></font>
+<font color="#0000FF"><strong>#   define PTHREAD_RWLOCK_WRITER_NONRECURSIVE_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>,                                       \
+        <font color="#2040A0">PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#    define PTHREAD_RWLOCK_WRITER_NONRECURSIVE_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP</font>, \
+      <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#   else</strong></font>
+<font color="#0000FF"><strong>#    define PTHREAD_RWLOCK_WRITER_NONRECURSIVE_INITIALIZER_NP \</strong></font>
+  <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>{</strong></font> <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#FF0000">0</font>, <font color="#2040A0">PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP</font>,\
+      <font color="#FF0000">0</font> <font color="#4444FF"><strong>}</strong></font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#   endif</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif <font color="#444444"> /* Unix98 or XOpen2K */</font></strong></font>
+
+
+<font color="#444444">/* Scheduler inheritance.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_INHERIT_SCHED</font>,
+<font color="#0000FF"><strong>#define PTHREAD_INHERIT_SCHED   PTHREAD_INHERIT_SCHED</strong></font>
+  <font color="#2040A0">PTHREAD_EXPLICIT_SCHED</font>
+<font color="#0000FF"><strong>#define PTHREAD_EXPLICIT_SCHED  PTHREAD_EXPLICIT_SCHED</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Scope handling.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_SCOPE_SYSTEM</font>,
+<font color="#0000FF"><strong>#define PTHREAD_SCOPE_SYSTEM    PTHREAD_SCOPE_SYSTEM</strong></font>
+  <font color="#2040A0">PTHREAD_SCOPE_PROCESS</font>
+<font color="#0000FF"><strong>#define PTHREAD_SCOPE_PROCESS   PTHREAD_SCOPE_PROCESS</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Process shared or private flag.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_PROCESS_PRIVATE</font>,
+<font color="#0000FF"><strong>#define PTHREAD_PROCESS_PRIVATE PTHREAD_PROCESS_PRIVATE</strong></font>
+  <font color="#2040A0">PTHREAD_PROCESS_SHARED</font>
+<font color="#0000FF"><strong>#define PTHREAD_PROCESS_SHARED  PTHREAD_PROCESS_SHARED</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+
+<font color="#444444">/* Conditional variable handling.  */</font>
+<font color="#0000FF"><strong>#define PTHREAD_COND_INITIALIZER { { 0, 0, 0, 0, 0, (void *) 0, 0, 0 } }</strong></font>
+
+
+<font color="#444444">/* Cleanup buffers */</font>
+<strong>struct</strong> <font color="#2040A0">_pthread_cleanup_buffer</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>             <font color="#444444">/* Function to call.  */</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font><font color="#4444FF">;</font>                            <font color="#444444">/* Its argument.  */</font>
+  <strong>int</strong> <font color="#2040A0">__canceltype</font><font color="#4444FF">;</font>                       <font color="#444444">/* Saved cancellation type. */</font>
+  <strong>struct</strong> <font color="#2040A0">_pthread_cleanup_buffer</font> <font color="#4444FF">*</font><font color="#2040A0">__prev</font><font color="#4444FF">;</font> <font color="#444444">/* Chaining of cleanup functions.  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Cancellation */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_CANCEL_ENABLE</font>,
+<font color="#0000FF"><strong>#define PTHREAD_CANCEL_ENABLE   PTHREAD_CANCEL_ENABLE</strong></font>
+  <font color="#2040A0">PTHREAD_CANCEL_DISABLE</font>
+<font color="#0000FF"><strong>#define PTHREAD_CANCEL_DISABLE  PTHREAD_CANCEL_DISABLE</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">PTHREAD_CANCEL_DEFERRED</font>,
+<font color="#0000FF"><strong>#define PTHREAD_CANCEL_DEFERRED    PTHREAD_CANCEL_DEFERRED</strong></font>
+  <font color="#2040A0">PTHREAD_CANCEL_ASYNCHRONOUS</font>
+<font color="#0000FF"><strong>#define PTHREAD_CANCEL_ASYNCHRONOUS        PTHREAD_CANCEL_ASYNCHRONOUS</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define PTHREAD_CANCELED ((void *) -1)</strong></font>
+
+
+<font color="#444444">/* Single execution handling.  */</font>
+<font color="#0000FF"><strong>#define PTHREAD_ONCE_INIT 0</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Value returned by 'pthread_barrier_wait' for one of the threads after
+   the required number of threads have called this function.
+   -1 is distinct from 0 and all errno constants */</font>
+<font color="#0000FF"><strong># define PTHREAD_BARRIER_SERIAL_THREAD -1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Create a new thread, starting with execution of START-ROUTINE
+   getting passed ARG.  Creation attributed come from ATTR.  The new
+   handle is stored in *NEWTHREAD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_create</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__newthread</font>,
+                           <font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                           <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__start_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font>,
+                           <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__arg</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Terminate calling thread.
+
+   The registered cleanup handlers are called via exception handling
+   so we cannot mark this function with __THROW.*/</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">pthread_exit</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__retval</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Make calling thread wait for termination of the thread TH.  The
+   exit status of the thread is stored in *THREAD_RETURN, if THREAD_RETURN
+   is not NULL.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_join</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__thread_return</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Check whether thread TH has terminated.  If yes return the status of
+   the thread in *THREAD_RETURN, if THREAD_RETURN is not NULL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_tryjoin_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__thread_return</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Make calling thread wait for termination of the thread TH, but only
+   until TIMEOUT.  The exit status of the thread is stored in
+   *THREAD_RETURN, if THREAD_RETURN is not NULL.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_timedjoin_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__thread_return</font>,
+                                 <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__abstime</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Indicate that the thread TH is never to be joined with PTHREAD_JOIN.
+   The resources of TH will therefore be freed immediately when it
+   terminates, instead of waiting for another thread to perform PTHREAD_JOIN
+   on it.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_detach</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Obtain the identifier of the current thread.  */</font>
+<strong>extern</strong> <font color="#2040A0">pthread_t</font> <font color="#2040A0">pthread_self</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Compare two thread identifiers.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_equal</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__thread1</font>, <font color="#2040A0">pthread_t</font> <font color="#2040A0">__thread2</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Thread attribute handling.  */</font>
+
+<font color="#444444">/* Initialize thread attribute *ATTR with default attributes
+   (detachstate is PTHREAD_JOINABLE, scheduling policy is SCHED_OTHER,
+    no user-provided stack).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy thread attribute *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get detach state attribute.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getdetachstate</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__detachstate</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set detach state attribute.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setdetachstate</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#2040A0">__detachstate</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get the size of the guard area created for stack overflow protection.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getguardsize</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                      <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__guardsize</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the size of the guard area created for stack overflow protection.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setguardsize</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                      <font color="#2040A0">size_t</font> <font color="#2040A0">__guardsize</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return in *PARAM the scheduling parameters of *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getschedparam</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                       <font color="#2040A0">__attr</font>,
+                                       <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__param</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set scheduling parameters (priority, etc) in *ATTR according to PARAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setschedparam</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                       <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                       <font color="#2040A0">__param</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return in *POLICY the scheduling policy of *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getschedpolicy</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                        <font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__policy</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set scheduling policy in *ATTR according to POLICY.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setschedpolicy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#2040A0">__policy</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return in *INHERIT the scheduling inheritance mode of *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getinheritsched</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                         <font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__inherit</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set scheduling inheritance mode in *ATTR according to INHERIT.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setinheritsched</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                         <strong>int</strong> <font color="#2040A0">__inherit</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Return in *SCOPE the scheduling contention scope of *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getscope</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                  <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__scope</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set scheduling contention scope in *ATTR according to SCOPE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setscope</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#2040A0">__scope</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the previously set address for the stack.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getstackaddr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                      <font color="#2040A0">__attr</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stackaddr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the starting address of the stack of the thread to be created.
+   Depending on whether the stack grows up or down the value must either
+   be higher or lower than all the address in the memory block.  The
+   minimal size of the block must be PTHREAD_STACK_MIN.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setstackaddr</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                      <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__stackaddr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the currently used minimal stack size.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getstacksize</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                      <font color="#2040A0">__attr</font>, <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stacksize</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Add information about the minimum stack size needed for the thread
+   to be started.  This size must never be less than PTHREAD_STACK_MIN
+   and must also not exceed the system limits.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setstacksize</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                      <font color="#2040A0">size_t</font> <font color="#2040A0">__stacksize</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Return the previously set address for the stack.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getstack</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                  <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stackaddr</font>,
+                                  <font color="#2040A0">size_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__stacksize</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The following two interfaces are intended to replace the last two.  They
+   require setting the address as well as the size since only setting the
+   address will make the implementation on some architectures impossible.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setstack</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__stackaddr</font>,
+                                  <font color="#2040A0">size_t</font> <font color="#2040A0">__stacksize</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Thread created with attribute ATTR will be limited to run only on
+   the processors represented in CPUSET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_setaffinity_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                                        <font color="#2040A0">__const</font> <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get bit set in CPUSET representing the processors threads created with
+   ATTR can run on.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_attr_getaffinity_np</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                                        <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Initialize thread attribute *ATTR with attributes corresponding to the
+   already running thread TH.  It shall be called on uninitialized ATTR
+   and destroyed with pthread_attr_destroy when no longer needed.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_getattr_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <font color="#2040A0">pthread_attr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Functions for scheduling control.  */</font>
+
+<font color="#444444">/* Set the scheduling parameters for TARGET_THREAD according to POLICY
+   and *PARAM.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setschedparam</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__target_thread</font>, <strong>int</strong> <font color="#2040A0">__policy</font>,
+                                  <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__param</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return in *POLICY and *PARAM the scheduling parameters for TARGET_THREAD. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_getschedparam</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__target_thread</font>,
+                                  <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__policy</font>,
+                                  <strong>struct</strong> <font color="#2040A0">sched_param</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__param</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the scheduling priority for TARGET_THREAD.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setschedprio</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__target_thread</font>, <strong>int</strong> <font color="#2040A0">__prio</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* Determine level of concurrency.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_getconcurrency</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set new concurrency level to LEVEL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setconcurrency</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__level</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Yield the processor to another thread or process.
+   This function is similar to the POSIX `sched_yield' function but
+   might be differently implemented in the case of a m-on-n thread
+   implementation.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_yield</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Limit specified thread TH to run only on the processors represented
+   in CPUSET.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setaffinity_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                                   <font color="#2040A0">__const</font> <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get bit set in CPUSET representing the processors TH can run on.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_getaffinity_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__cpusetsize</font>,
+                                   <font color="#2040A0">cpu_set_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cpuset</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Functions for handling initialization.  */</font>
+
+<font color="#444444">/* Guarantee that the initialization function INIT_ROUTINE will be called
+   only once, even if pthread_once is executed several times with the
+   same ONCE_CONTROL argument. ONCE_CONTROL must point to a static or
+   extern variable initialized to PTHREAD_ONCE_INIT.
+
+   The initialization functions might throw exception which is why
+   this function is not marked with __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_once</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_once_t</font> <font color="#4444FF">*</font><font color="#2040A0">__once_control</font>,
+                         <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__init_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Functions for handling cancellation.
+
+   Note that these functions are explicitly not marked to not throw an
+   exception in C++ code.  If cancellation is implemented by unwinding
+   this is necessary to have the compiler generate the unwind information.  */</font>
+
+<font color="#444444">/* Set cancelability state of current thread to STATE, returning old
+   state in *OLDSTATE if OLDSTATE is not NULL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setcancelstate</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__state</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__oldstate</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set cancellation state of current thread to TYPE, returning the old
+   type in *OLDTYPE if OLDTYPE is not NULL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setcanceltype</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__type</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__oldtype</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Cancel THREAD immediately or at the next possibility.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cancel</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__th</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Test for pending cancellation for the current thread and terminate
+   the thread as per pthread_exit(PTHREAD_CANCELED) if it has been
+   cancelled.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">pthread_testcancel</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Cancellation handling with integration into exception handling.  */</font>
+
+<strong>typedef</strong> <strong>struct</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__jmp_buf</font> <font color="#2040A0">__cancel_jmp_buf</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#2040A0">__mask_was_saved</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__cancel_jmp_buf</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__pad</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__aligned__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* No special attributes by default.  */</font>
+<font color="#0000FF"><strong>#ifndef __cleanup_fct_attribute</strong></font>
+<font color="#0000FF"><strong># define __cleanup_fct_attribute</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Structure to hold the cleanup handler information.  */</font>
+<strong>struct</strong> <font color="#2040A0">__pthread_cleanup_frame</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cancel_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__do_it</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__cancel_type</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __GNUC__ &amp;&amp; defined __EXCEPTIONS</strong></font>
+<font color="#0000FF"><strong># ifdef __cplusplus</strong></font>
+<font color="#444444">/* Class to handle cancellation handler invocation.  */</font>
+<font color="#2040A0">class</font> <font color="#2040A0">__pthread_cleanup_class</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cancel_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+  <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__do_it</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__cancel_type</font><font color="#4444FF">;</font>
+
+ <font color="#2040A0">public</font><font color="#4444FF">:</font>
+  <font color="#2040A0">__pthread_cleanup_class</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__fct</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+    <font color="#4444FF">:</font> <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__fct</font><font color="#4444FF">)</font>, <font color="#2040A0">__cancel_arg</font> <font color="#4444FF">(</font><font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <font color="#2040A0">__do_it</font> <font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>}</strong></font>
+  ~<font color="#2040A0">__pthread_cleanup_class</font> <font color="#4444FF">(</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font> <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">__do_it</font><font color="#4444FF">)</font> <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+  <strong>void</strong> <font color="#2040A0">__setdoit</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__newval</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">__do_it</font> <font color="#4444FF">=</font> <font color="#2040A0">__newval</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+  <strong>void</strong> <font color="#2040A0">__defer</font> <font color="#4444FF">(</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">pthread_setcanceltype</font> <font color="#4444FF">(</font><font color="#2040A0">PTHREAD_CANCEL_DEFERRED</font>,
+                                           <font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_type</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+  <strong>void</strong> <font color="#2040A0">__restore</font> <font color="#4444FF">(</font><font color="#4444FF">)</font> <strong>const</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">pthread_setcanceltype</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_type</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Install a cleanup handler: ROUTINE will be called with arguments ARG
+   when the thread is canceled or calls pthread_exit.  ROUTINE will also
+   be called with arguments ARG when the matching pthread_cleanup_pop
+   is executed with non-zero EXECUTE argument.
+
+   pthread_cleanup_push and pthread_cleanup_pop are macros and must always
+   be used in matching pairs at the same nesting level of braces.  */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_push(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#2040A0">__pthread_cleanup_class</font> <font color="#2040A0">__clframe</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font>, <font color="#2040A0">arg</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Remove a cleanup handler installed by the matching pthread_cleanup_push.
+   If EXECUTE is non-zero, the handler function is called. */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_pop(execute) \</strong></font>
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__setdoit</font> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                         \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#  ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Install a cleanup handler as pthread_cleanup_push does, but also
+   saves the current cancellation type and sets it to deferred
+   cancellation.  */</font>
+<font color="#0000FF"><strong>#   define pthread_cleanup_push_defer_np(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#2040A0">__pthread_cleanup_class</font> <font color="#2040A0">__clframe</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font>, <font color="#2040A0">arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                         \
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__defer</font> <font color="#4444FF">(</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Remove a cleanup handler as pthread_cleanup_pop does, but also
+   restores the cancellation type that was in effect when the matching
+   pthread_cleanup_push_defer was called.  */</font>
+<font color="#0000FF"><strong>#   define pthread_cleanup_pop_restore_np(execute) \</strong></font>
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__restore</font> <font color="#4444FF">(</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                     \
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__setdoit</font> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                         \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#444444">/* Function called to call the cleanup handler.  As an extern inline
+   function the compiler is free to decide inlining the change when
+   needed or fall back on the copy which must exist somewhere
+   else.  */</font>
+<font color="#2040A0">__extern_inline</font> <strong>void</strong>
+<font color="#2040A0">__pthread_cleanup_routine</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">__pthread_cleanup_frame</font> <font color="#4444FF">*</font><font color="#2040A0">__frame</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">__frame</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__do_it</font><font color="#4444FF">)</font>
+    <font color="#2040A0">__frame</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__frame</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/* Install a cleanup handler: ROUTINE will be called with arguments ARG
+   when the thread is canceled or calls pthread_exit.  ROUTINE will also
+   be called with arguments ARG when the matching pthread_cleanup_pop
+   is executed with non-zero EXECUTE argument.
+
+   pthread_cleanup_push and pthread_cleanup_pop are macros and must always
+   be used in matching pairs at the same nesting level of braces.  */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_push(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <strong>struct</strong> <font color="#2040A0">__pthread_cleanup_frame</font> <font color="#2040A0">__clframe</font>                               \
+      <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__cleanup__</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_cleanup_routine</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                \
+      <font color="#4444FF">=</font> <font color="#4444FF"><strong>{</strong></font> .<font color="#2040A0">__cancel_routine</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font><font color="#4444FF">)</font>, .<font color="#2040A0">__cancel_arg</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">arg</font><font color="#4444FF">)</font>,                  \
+          .<font color="#2040A0">__do_it</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove a cleanup handler installed by the matching pthread_cleanup_push.
+   If EXECUTE is non-zero, the handler function is called. */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_pop(execute) \</strong></font>
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__do_it</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                             \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#  ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Install a cleanup handler as pthread_cleanup_push does, but also
+   saves the current cancellation type and sets it to deferred
+   cancellation.  */</font>
+<font color="#0000FF"><strong>#   define pthread_cleanup_push_defer_np(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <strong>struct</strong> <font color="#2040A0">__pthread_cleanup_frame</font> <font color="#2040A0">__clframe</font>                               \
+      <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__cleanup__</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_cleanup_routine</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                \
+      <font color="#4444FF">=</font> <font color="#4444FF"><strong>{</strong></font> .<font color="#2040A0">__cancel_routine</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font><font color="#4444FF">)</font>, .<font color="#2040A0">__cancel_arg</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">arg</font><font color="#4444FF">)</font>,                  \
+          .<font color="#2040A0">__do_it</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>                                                      \
+    <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">pthread_setcanceltype</font> <font color="#4444FF">(</font><font color="#2040A0">PTHREAD_CANCEL_DEFERRED</font>,                     \
+                                  <font color="#4444FF">&amp;</font><font color="#2040A0">__clframe</font>.<font color="#2040A0">__cancel_type</font><font color="#4444FF">)</font>
+
+<font color="#444444">/* Remove a cleanup handler as pthread_cleanup_pop does, but also
+   restores the cancellation type that was in effect when the matching
+   pthread_cleanup_push_defer was called.  */</font>
+<font color="#0000FF"><strong>#   define pthread_cleanup_pop_restore_np(execute) \</strong></font>
+    <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">pthread_setcanceltype</font> <font color="#4444FF">(</font><font color="#2040A0">__clframe</font>.<font color="#2040A0">__cancel_type</font>, <font color="#2040A0">NULL</font><font color="#4444FF">)</font><font color="#4444FF">;</font>            \
+    <font color="#2040A0">__clframe</font>.<font color="#2040A0">__do_it</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                             \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#444444">/* Install a cleanup handler: ROUTINE will be called with arguments ARG
+   when the thread is canceled or calls pthread_exit.  ROUTINE will also
+   be called with arguments ARG when the matching pthread_cleanup_pop
+   is executed with non-zero EXECUTE argument.
+
+   pthread_cleanup_push and pthread_cleanup_pop are macros and must always
+   be used in matching pairs at the same nesting level of braces.  */</font>
+<font color="#0000FF"><strong># define pthread_cleanup_push(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#2040A0">__cancel_buf</font><font color="#4444FF">;</font>                                \
+    <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cancel_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                        \
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__cancel_arg</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                \
+    <strong>int</strong> <font color="#2040A0">not_first_call</font> <font color="#4444FF">=</font> <font color="#2040A0">__sigsetjmp</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">__jmp_buf_tag</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font>             \
+                                      <font color="#2040A0">__cancel_buf</font>.<font color="#2040A0">__cancel_jmp_buf</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>      \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">__builtin_expect</font> <font color="#4444FF">(</font><font color="#2040A0">not_first_call</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                                 \
+      <font color="#4444FF"><strong>{</strong></font>                                                                          \
+        <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+        <font color="#2040A0">__pthread_unwind_next</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                  \
+        <font color="#444444">/* NOTREACHED */</font>                                                 \
+      <font color="#4444FF"><strong>}</strong></font>                                                                          \
+                                                                              \
+    <font color="#2040A0">__pthread_register_cancel</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                  \
+    <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__pthread_register_cancel</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__cleanup_fct_attribute</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove a cleanup handler installed by the matching pthread_cleanup_push.
+   If EXECUTE is non-zero, the handler function is called. */</font>
+<font color="#0000FF"><strong># define pthread_cleanup_pop(execute) \</strong></font>
+      <strong>do</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#444444">/* Empty to allow label before pthread_cleanup_pop.  */</font>\
+    <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                       \
+    <font color="#2040A0">__pthread_unregister_cancel</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                        \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font>                                                        \
+      <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                          \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__pthread_unregister_cancel</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__cleanup_fct_attribute</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Install a cleanup handler as pthread_cleanup_push does, but also
+   saves the current cancellation type and sets it to deferred
+   cancellation.  */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_push_defer_np(routine, arg) \</strong></font>
+  <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>                                                                          \
+    <font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#2040A0">__cancel_buf</font><font color="#4444FF">;</font>                                \
+    <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__cancel_routine</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">routine</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                        \
+    <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__cancel_arg</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                \
+    <strong>int</strong> <font color="#2040A0">not_first_call</font> <font color="#4444FF">=</font> <font color="#2040A0">__sigsetjmp</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">__jmp_buf_tag</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font>             \
+                                      <font color="#2040A0">__cancel_buf</font>.<font color="#2040A0">__cancel_jmp_buf</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>      \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">__builtin_expect</font> <font color="#4444FF">(</font><font color="#2040A0">not_first_call</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                                 \
+      <font color="#4444FF"><strong>{</strong></font>                                                                          \
+        <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+        <font color="#2040A0">__pthread_unwind_next</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                  \
+        <font color="#444444">/* NOTREACHED */</font>                                                 \
+      <font color="#4444FF"><strong>}</strong></font>                                                                          \
+                                                                              \
+    <font color="#2040A0">__pthread_register_cancel_defer</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                            \
+    <strong>do</strong> <font color="#4444FF"><strong>{</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__pthread_register_cancel_defer</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__cleanup_fct_attribute</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove a cleanup handler as pthread_cleanup_pop does, but also
+   restores the cancellation type that was in effect when the matching
+   pthread_cleanup_push_defer was called.  */</font>
+<font color="#0000FF"><strong>#  define pthread_cleanup_pop_restore_np(execute) \</strong></font>
+      <strong>do</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font><font color="#444444">/* Empty to allow label before pthread_cleanup_pop.  */</font>\
+    <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                       \
+    <font color="#2040A0">__pthread_unregister_cancel_restore</font> <font color="#4444FF">(</font><font color="#4444FF">&amp;</font><font color="#2040A0">__cancel_buf</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                \
+    <strong>if</strong> <font color="#4444FF">(</font><font color="#2040A0">execute</font><font color="#4444FF">)</font>                                                        \
+      <font color="#2040A0">__cancel_routine</font> <font color="#4444FF">(</font><font color="#2040A0">__cancel_arg</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                          \
+  <font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__pthread_unregister_cancel_restore</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__cleanup_fct_attribute</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Internal interface to initiate cleanup.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">__pthread_unwind_next</font> <font color="#4444FF">(</font><font color="#2040A0">__pthread_unwind_buf_t</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__cleanup_fct_attribute</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># ifndef SHARED</strong></font>
+     <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__weak__</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong># endif</strong></font>
+     <font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Function used in the macros.  */</font>
+<strong>struct</strong> <font color="#2040A0">__jmp_buf_tag</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__sigsetjmp</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">__jmp_buf_tag</font> <font color="#4444FF">*</font><font color="#2040A0">__env</font>, <strong>int</strong> <font color="#2040A0">__savemask</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Mutex handling.  */</font>
+
+<font color="#444444">/* Initialize a mutex.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font>,
+                               <font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutexattr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy a mutex.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try locking a mutex.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_trylock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Lock a mutex.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_lock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Wait until lock becomes available, or specified time passes. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_timedlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__mutex</font>,
+                                    <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                    <font color="#2040A0">__abstime</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Unlock a mutex.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_unlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* Get the priority ceiling of MUTEX.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_getprioceiling</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font>
+                                         <font color="#2040A0">__restrict</font> <font color="#2040A0">__mutex</font>,
+                                         <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__prioceiling</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the priority ceiling of MUTEX to PRIOCEILING, return old
+   priority ceiling value in *OLD_CEILING.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_setprioceiling</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__mutex</font>,
+                                         <strong>int</strong> <font color="#2040A0">__prioceiling</font>,
+                                         <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__old_ceiling</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Declare the state protected by MUTEX as consistent.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_consistent_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutex_consistent_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Functions for handling mutex attributes.  */</font>
+
+<font color="#444444">/* Initialize mutex attribute object ATTR with default attributes
+   (kind is PTHREAD_MUTEX_TIMED_NP).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy mutex attribute object ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the process-shared flag of the mutex attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_getpshared</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font>
+                                         <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                         <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the process-shared flag of the mutex attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_setpshared</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                         <strong>int</strong> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_UNIX98</strong></font>
+<font color="#444444">/* Return in *KIND the mutex kind attribute in *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_gettype</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                      <font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__kind</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the mutex kind attribute in *ATTR to KIND (either PTHREAD_MUTEX_NORMAL,
+   PTHREAD_MUTEX_RECURSIVE, PTHREAD_MUTEX_ERRORCHECK, or
+   PTHREAD_MUTEX_DEFAULT).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_settype</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>, <strong>int</strong> <font color="#2040A0">__kind</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return in *PROTOCOL the mutex protocol attribute in *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_getprotocol</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font>
+                                          <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__protocol</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the mutex protocol attribute in *ATTR to PROTOCOL (either
+   PTHREAD_PRIO_NONE, PTHREAD_PRIO_INHERIT, or PTHREAD_PRIO_PROTECT).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_setprotocol</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#2040A0">__protocol</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return in *PRIOCEILING the mutex prioceiling attribute in *ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_getprioceiling</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font>
+                                             <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                             <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__prioceiling</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the mutex prioceiling attribute in *ATTR to PRIOCEILING.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_setprioceiling</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                             <strong>int</strong> <font color="#2040A0">__prioceiling</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Get the robustness flag of the mutex attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_getrobust</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__robustness</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_getrobust_np</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__robustness</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Set the robustness flag of the mutex attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_setrobust</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#2040A0">__robustness</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_mutexattr_setrobust_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_mutexattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                           <strong>int</strong> <font color="#2040A0">__robustness</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_UNIX98 || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Functions for handling read-write locks.  */</font>
+
+<font color="#444444">/* Initialize read-write lock RWLOCK using attributes ATTR, or use
+   the default values if later is NULL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__rwlock</font>,
+                                <font color="#2040A0">__const</font> <font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                <font color="#2040A0">__attr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy read-write lock RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Acquire read lock for RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_rdlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to acquire read lock for RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_tryrdlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Try to acquire read lock for RWLOCK or return after specfied time.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_timedrdlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__rwlock</font>,
+                                       <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                       <font color="#2040A0">__abstime</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Acquire write lock for RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_wrlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to acquire write lock for RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_trywrlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Try to acquire write lock for RWLOCK or return after specfied time.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_timedwrlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__rwlock</font>,
+                                       <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                       <font color="#2040A0">__abstime</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Unlock RWLOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlock_unlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__rwlock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Functions for handling read-write lock attributes.  */</font>
+
+<font color="#444444">/* Initialize attribute object ATTR with default values.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy attribute object ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return current setting of process-shared attribute of ATTR in PSHARED.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_getpshared</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font>
+                                          <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set process-shared attribute of ATTR to PSHARED.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_setpshared</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return current setting of reader/writer preference.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_getkind_np</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font>
+                                          <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pref</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set reader/write preference.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_rwlockattr_setkind_np</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_rwlockattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                          <strong>int</strong> <font color="#2040A0">__pref</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Functions for handling conditional variables.  */</font>
+
+<font color="#444444">/* Initialize condition variable COND using attributes ATTR, or use
+   the default values if later is NULL.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cond</font>,
+                              <font color="#2040A0">__const</font> <font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                              <font color="#2040A0">__cond_attr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy condition variable COND.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cond</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wake up one thread waiting for condition variable COND.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_signal</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cond</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wake up all threads waiting for condition variables COND.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_broadcast</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__cond</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait for condition variable COND to be signaled or broadcast.
+   MUTEX is assumed to be locked before.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_wait</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cond</font>,
+                              <font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__mutex</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait for condition variable COND to be signaled or broadcast until
+   ABSTIME.  MUTEX is assumed to be locked before.  ABSTIME is an
+   absolute time specification; zero is the beginning of the epoch
+   (00:00:00 GMT, January 1, 1970).
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_cond_timedwait</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_cond_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__cond</font>,
+                                   <font color="#2040A0">pthread_mutex_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__mutex</font>,
+                                   <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                   <font color="#2040A0">__abstime</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Functions for handling condition variable attributes.  */</font>
+
+<font color="#444444">/* Initialize condition variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy condition variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the process-shared flag of the condition variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_getpshared</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font>
+                                        <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the process-shared flag of the condition variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_setpshared</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                        <strong>int</strong> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Get the clock selected for the conditon variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_getclock</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font>
+                                      <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                      <font color="#2040A0">__clockid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__clock_id</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the clock selected for the conditon variable attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_condattr_setclock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_condattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                      <font color="#2040A0">__clockid_t</font> <font color="#2040A0">__clock_id</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Functions to handle spinlocks.  */</font>
+
+<font color="#444444">/* Initialize the spinlock LOCK.  If PSHARED is nonzero the spinlock can
+   be shared between different processes.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_spin_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_spinlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lock</font>, <strong>int</strong> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy the spinlock LOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_spin_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_spinlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait until spinlock LOCK is retrieved.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_spin_lock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_spinlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to lock spinlock LOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_spin_trylock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_spinlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Release spinlock LOCK.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_spin_unlock</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_spinlock_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lock</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Functions to handle barriers.  */</font>
+
+<font color="#444444">/* Initialize BARRIER with the attributes in ATTR.  The barrier is
+   opened when COUNT waiters arrived.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrier_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrier_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__barrier</font>,
+                                 <font color="#2040A0">__const</font> <font color="#2040A0">pthread_barrierattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>
+                                 <font color="#2040A0">__attr</font>, <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__count</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy a previously dynamically initialized barrier BARRIER.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrier_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrier_t</font> <font color="#4444FF">*</font><font color="#2040A0">__barrier</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Wait on barrier BARRIER.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrier_wait</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrier_t</font> <font color="#4444FF">*</font><font color="#2040A0">__barrier</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Initialize barrier attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrierattr_init</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrierattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy previously dynamically initialized barrier attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrierattr_destroy</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrierattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Get the process-shared flag of the barrier attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrierattr_getpshared</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">pthread_barrierattr_t</font> <font color="#4444FF">*</font>
+                                           <font color="#2040A0">__restrict</font> <font color="#2040A0">__attr</font>,
+                                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set the process-shared flag of the barrier attribute ATTR.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_barrierattr_setpshared</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_barrierattr_t</font> <font color="#4444FF">*</font><font color="#2040A0">__attr</font>,
+                                           <strong>int</strong> <font color="#2040A0">__pshared</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Functions for handling thread-specific data.  */</font>
+
+<font color="#444444">/* Create a key value identifying a location in the thread-specific
+   data area.  Each thread maintains a distinct thread-specific data
+   area.  DESTR_FUNCTION, if non-NULL, is called with the value
+   associated to that key when the key is destroyed.
+   DESTR_FUNCTION is not called if the value associated is NULL when
+   the key is destroyed.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_key_create</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_key_t</font> <font color="#4444FF">*</font><font color="#2040A0">__key</font>,
+                               <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__destr_function</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Destroy KEY.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_key_delete</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_key_t</font> <font color="#2040A0">__key</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return current value of the thread-specific data slot identified by KEY.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">pthread_getspecific</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_key_t</font> <font color="#2040A0">__key</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Store POINTER in the thread-specific data slot identified by KEY. */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_setspecific</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_key_t</font> <font color="#2040A0">__key</font>,
+                                <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__pointer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Get ID of CPU-time clock for thread THREAD_ID.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_getcpuclockid</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__thread_id</font>,
+                                  <font color="#2040A0">__clockid_t</font> <font color="#4444FF">*</font><font color="#2040A0">__clock_id</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Install handlers to be called when a new process is created with FORK.
+   The PREPARE handler is called in the parent process just before performing
+   FORK. The PARENT handler is called in the parent process just after FORK.
+   The CHILD handler is called in the child process.  Each of the three
+   handlers can be NULL, meaning that no handler needs to be called at that
+   point.
+   PTHREAD_ATFORK can be called several times, in which case the PREPARE
+   handlers are called in LIFO order (last added with PTHREAD_ATFORK,
+   first called before FORK), and the PARENT and CHILD handlers are called
+   in FIFO (first added, first called).  */</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">pthread_atfork</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__prepare</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>,
+                           <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__parent</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font>,
+                           <strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__child</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_EXTERN_INLINES</strong></font>
+<font color="#444444">/* Optimizations.  */</font>
+<font color="#2040A0">__extern_inline</font> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_equal</font> <font color="#4444FF">(</font><font color="#2040A0">pthread_t</font> <font color="#2040A0">__thread1</font>, <font color="#2040A0">pthread_t</font> <font color="#2040A0">__thread2</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__thread1</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">__thread2</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* pthread.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

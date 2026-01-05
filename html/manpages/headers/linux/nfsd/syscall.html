@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>syscall.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * include/linux/nfsd/syscall.h
+ *
+ * This file holds all declarations for the knfsd syscall interface.
+ *
+ * Copyright (C) 1995-1997 Olaf Kirch &lt;okir@monad.swb.de&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef NFSD_SYSCALL_H</strong></font>
+<font color="#0000FF"><strong>#define NFSD_SYSCALL_H</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/posix_types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/nfsd/const.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/nfsd/export.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/nfsd/nfsfh.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * Version of the syscall interface
+ */</font>
+<font color="#0000FF"><strong>#define NFSCTL_VERSION             0x0201</strong></font>
+
+<font color="#444444">/*
+ * These are the commands understood by nfsctl().
+ */</font>
+<font color="#0000FF"><strong>#define NFSCTL_SVC         0<font color="#444444"> /* This is a server process. */</font></strong></font>
+<font color="#0000FF"><strong>#define NFSCTL_ADDCLIENT   1<font color="#444444"> /* Add an NFS client. */</font></strong></font>
+<font color="#0000FF"><strong>#define NFSCTL_DELCLIENT   2<font color="#444444"> /* Remove an NFS client. */</font></strong></font>
+<font color="#0000FF"><strong>#define NFSCTL_EXPORT              3<font color="#444444"> /* export a file system. */</font></strong></font>
+<font color="#0000FF"><strong>#define NFSCTL_UNEXPORT            4<font color="#444444"> /* unexport a file system. */</font></strong></font>
+<font color="#444444">/*#define NFSCTL_UGIDUPDATE       5       / * update a client's uid/gid map. DISCARDED */</font>
+<font color="#444444">/*#define NFSCTL_GETFH            6       / * get an fh by ino DISCARDED */</font>
+<font color="#0000FF"><strong>#define NFSCTL_GETFD               7<font color="#444444"> /* get an fh by path (used by mountd) */</font></strong></font>
+<font color="#0000FF"><strong>#define    NFSCTL_GETFS            8<font color="#444444"> /* get an fh by path with max FH len */</font></strong></font>
+
+<font color="#444444">/* SVC */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_svc</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>short</strong>                <font color="#2040A0">svc_port</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">svc_nthreads</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* ADDCLIENT/DELCLIENT */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_client</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong>                   <font color="#2040A0">cl_ident</font><font color="#4444FF">[</font><font color="#2040A0">NFSCLNT_IDMAX</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">cl_naddr</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">in_addr</font>            <font color="#2040A0">cl_addrlist</font><font color="#4444FF">[</font><font color="#2040A0">NFSCLNT_ADDRMAX</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">cl_fhkeytype</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">cl_fhkeylen</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong>         <font color="#2040A0">cl_fhkey</font><font color="#4444FF">[</font><font color="#2040A0">NFSCLNT_KEYMAX</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* EXPORT/UNEXPORT */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_export</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong>                   <font color="#2040A0">ex_client</font><font color="#4444FF">[</font><font color="#2040A0">NFSCLNT_IDMAX</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>char</strong>                   <font color="#2040A0">ex_path</font><font color="#4444FF">[</font><font color="#2040A0">NFS_MAXPATHLEN</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__kernel_old_dev_t</font> <font color="#2040A0">ex_dev</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__kernel_ino_t</font>             <font color="#2040A0">ex_ino</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">ex_flags</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__kernel_uid_t</font>             <font color="#2040A0">ex_anon_uid</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__kernel_gid_t</font>             <font color="#2040A0">ex_anon_gid</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* GETFD */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_fdparm</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font>           <font color="#2040A0">gd_addr</font><font color="#4444FF">;</font>
+        <strong>char</strong>                   <font color="#2040A0">gd_path</font><font color="#4444FF">[</font><font color="#2040A0">NFS_MAXPATHLEN</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">gd_version</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* GETFS - GET Filehandle with Size */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_fsparm</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr</font>           <font color="#2040A0">gd_addr</font><font color="#4444FF">;</font>
+        <strong>char</strong>                   <font color="#2040A0">gd_path</font><font color="#4444FF">[</font><font color="#2040A0">NFS_MAXPATHLEN</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>int</strong>                    <font color="#2040A0">gd_maxlen</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * This is the argument union.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">nfsctl_arg</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>                    <font color="#2040A0">ca_version</font><font color="#4444FF">;</font>    <font color="#444444">/* safeguard */</font>
+        <strong>union</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>struct</strong> <font color="#2040A0">nfsctl_svc</font> <font color="#2040A0">u_svc</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#2040A0">nfsctl_client</font>      <font color="#2040A0">u_client</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#2040A0">nfsctl_export</font>      <font color="#2040A0">u_export</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#2040A0">nfsctl_fdparm</font>      <font color="#2040A0">u_getfd</font><font color="#4444FF">;</font>
+                <strong>struct</strong> <font color="#2040A0">nfsctl_fsparm</font>      <font color="#2040A0">u_getfs</font><font color="#4444FF">;</font>
+                <font color="#444444">/*
+                 * The following dummy member is needed to preserve binary compatibility
+                 * on platforms where alignof(void*)&gt;alignof(int).  It's needed because
+                 * this union used to contain a member (u_umap) which contained a
+                 * pointer.
+                 */</font>
+                <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">u_ptr</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">u</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define ca_svc             u.u_svc</strong></font>
+<font color="#0000FF"><strong>#define ca_client  u.u_client</strong></font>
+<font color="#0000FF"><strong>#define ca_export  u.u_export</strong></font>
+<font color="#0000FF"><strong>#define ca_getfd   u.u_getfd</strong></font>
+<font color="#0000FF"><strong>#define    ca_getfs        u.u_getfs</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>union</strong> <font color="#2040A0">nfsctl_res</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font>                       <font color="#2040A0">cr_getfh</font><font color="#4444FF">[</font><font color="#2040A0">NFS_FHSIZE</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">knfsd_fh</font>           <font color="#2040A0">cr_getfs</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* NFSD_SYSCALL_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

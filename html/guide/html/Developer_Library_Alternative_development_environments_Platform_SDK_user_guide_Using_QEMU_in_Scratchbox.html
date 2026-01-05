@@ -1,0 +1,241 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using QEMU in Scratchbox</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 0, 11]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using QEMU in Scratchbox</h1>
+<div id="bodyContent">
+<p>The Harmattan emulator (QEMU) provides access to an authentic Harmattan system without an actual Harmattan device. QEMU allows you to run and test applications in an environment practically identical to the device. Threre are separate versions of QEMU available for each Harmattan release:</p>
+<ul>
+<li>PR1.0</li>
+<li>PR1.1</li>
+<li>PR1.2</li>
+</ul>
+<a id="Installing_QEMU"></a>
+<h2><span class="mw-headline">Installing QEMU</span></h2>
+<ol>
+<li>Download <a href="http://harmattan-dev.nokia.com/d6.php" class="external text" title="http://harmattan-dev.nokia.com/d6.php" rel="nofollow" target="_blank">the compressed tar file</a>. There are separate QEMU images available for each Harmattan release, and an i686 32-bit and x86 64-bit version of each of them for different processors:
+<dl>
+<dd>
+<ul>
+<li>PR1.0 i686 32-bit</li>
+<li>PR1.0 x86 64-bit</li>
+<li>PR1.1 i686 32-bit</li>
+<li>PR1.1 x86 64-bit</li>
+<li>PR1.2 i686 32-bit</li>
+<li>PR1.2 x86 64-bit</li>
+</ul>
+</dd>
+</dl>
+</li>
+<li>To extract the file, enter the following command:
+<dl>
+<dd><code>$ tar -C &lt;your installation path&gt; -xvf &lt;qemu archive name&gt;</code></dd>
+</dl>
+</li>
+</ol>
+<a id="Running_applications_in_QEMU"></a>
+<h2><span class="mw-headline">Running applications in QEMU</span></h2>
+<p>To run an application in QEMU, you must package the application and copy it to QEMU. For instructions on packaging the application using MeeGo 1.2 Harmattan Platform SDK, see <a href="/docs/library/html/guide/html/Developer_Library_Alternative_development_environments_Platform_SDK_user_guide_Creating_and_running_your_first_application_with_Harmattan_Platform_SDK.html" title="Developer Library/Alternative development environments/Platform SDK user guide/Creating and running your first application with Harmattan Platform SDK">Creating and running your first application with Platform SDK</a>.</p>
+<ol>
+<li>To start QEMU, enter the following command:
+<dl>
+<dd><code>$ &lt;your installation path&gt;/run_qemu.sh</code></dd>
+</dl>
+</li>
+<li>To copy the created Debian package inside QEMU, enter the following command:
+<dl>
+<dd><code>$ scp -P6666 &lt;path&gt;/&lt;your application&gt;.deb root@localhost:/home/user</code></dd>
+</dl>
+</li>
+<li>To log into QEMU and install your application, enter the following command:
+<dl>
+<dd><code>$ ssh -p6666 root@localhost</code></dd>
+</dl>
+</li>
+<li>To install your package inside QEMU, enter the following command:
+<dl>
+<dd><code>QEMU_MR0:~# dpkg -i /home/user/&lt;your application&gt;.deb</code></dd>
+</dl>
+</li>
+<li>To change the user to normal user and start the application, enter the following commands:
+<dl>
+<dd><code>QEMU_MR0:~# su - user</code></dd>
+<dd><code>QEMU_MR0:~# &lt;your application&gt;</code></dd>
+</dl>
+</li>
+</ol>
+<a id="Using_QEMU_with_mouse_and_keyboard"></a>
+<h2><span class="mw-headline">Using QEMU with mouse and keyboard</span></h2>
+<p>You can use QEMU to emulate the device touch screen:</p>
+<ul>
+<li>To emulate touch-screen use, click the desired place on the emulator with the left mouse button.</li>
+</ul>
+<p>To close QEMU, click on the QEMU window's X button. QEMU displays the text "Shutting down" in the QEMU window title pane and closes shortly after this.</p>
+<p>Internet connection for QEMU is created automatically at QEMU run-time startup. The connection can only be used through the root console, not through QEMU graphical user interface.</p>
+<a id="Emulating_the_Harmattan_device_keys_with_the_computer_keyboard"></a>
+<h3><span class="mw-headline">Emulating the Harmattan device keys with the computer keyboard</span></h3>
+<p>The following table summarises how to emulate device keys or functions by using computer keyboard keys.</p>
+<table class="maintable">
+<caption><b>Key mapping between device and computer keyboard</b></caption>
+<tr>
+<th class="coltitle">Device key or function</th>
+<th class="coltitle">Computer key or shortkey</th>
+</tr>
+<tr>
+<td>
+<ul>
+<li>alphabet keys</li>
+<li>comma (,)</li>
+<li>period (.)</li>
+<li>space</li>
+<li>arrow keys</li>
+<li>enter</li>
+<li>backspace</li>
+</ul>
+</td>
+<td>Respective keys on the computer keyboard</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Shift key</td>
+</tr>
+<tr>
+<td>Ctrl</td>
+<td>Ctrl key</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Alt key</td>
+</tr>
+<tr>
+<td>power</td>
+<td>Esc</td>
+</tr>
+<tr>
+<td>keypad slider open/close</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>camera focus</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>camera take picture</td>
+<td>F5
+<p>Note: The actual camera function is not emulated.</p>
+</td>
+</tr>
+<tr>
+<td>volume down</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>volume up</td>
+<td>F8</td>
+</tr>
+<tr>
+<td>accelerometer X axis, negative</td>
+<td>1 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>accelerometer X axis, positive</td>
+<td>2 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>accelerometer Z axis, negative</td>
+<td>4 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>accelerometer Z axis, positive</td>
+<td>5 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>accelerometer Y axis, negative</td>
+<td>7 (in the numeric keypad)</td>
+</tr>
+<tr>
+<td>accelerometer Y axis, positive</td>
+<td>8 (in the numeric keypad)</td>
+</tr>
+</table>
+<p><br />
+<b>Note</b>: One push of the accelerometer key turns the acceleration by 50&nbsp;%.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

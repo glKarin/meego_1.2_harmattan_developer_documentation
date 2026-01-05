@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of FADVISE64</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 1, 1], [0, 1, 1, 0, 1, 1], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>FADVISE64</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+posix_fadvise - predeclare an access pattern for file data <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/fcntl.html">fcntl.h</a>&gt;</b>
+
+<b>int posix_fadvise(int </b><i>fd</i><b>, off_t </b><i>offset</i><b>, off_t </b><i>len</i><b>, int </b><i>advice</i><b>);</b>
+</pre>
+<p>Feature Test Macro Requirements for glibc (see <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7)):</p>
+<p><b>posix_fadvise</b>():</p>
+<dl compact="compact">
+<dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;600 || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd>
+</dl>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+Programs can use <b>posix_fadvise</b>() to announce an intention to access file data in a specific pattern in the future, thus allowing the kernel to perform appropriate optimizations.
+<p>The <i>advice</i> applies to a (not necessarily existent) region starting at <i>offset</i> and extending for <i>len</i> bytes (or until the end of the file if <i>len</i> is 0) within the file referred to by <i>fd</i>. The advice is not binding; it merely constitutes an expectation on behalf of the application.</p>
+<p>Permissible values for <i>advice</i> include:</p>
+<dl compact="compact">
+<dt><b>POSIX_FADV_NORMAL</b></dt>
+<dd>Indicates that the application has no advice to give about its access pattern for the specified data. If no advice is given for an open file, this is the default assumption.</dd>
+<dt><b>POSIX_FADV_SEQUENTIAL</b></dt>
+<dd>The application expects to access the specified data sequentially (with lower offsets read before higher ones).</dd>
+<dt><b>POSIX_FADV_RANDOM</b></dt>
+<dd>The specified data will be accessed in random order.</dd>
+<dt><b>POSIX_FADV_NOREUSE</b></dt>
+<dd>The specified data will be accessed only once.</dd>
+<dt><b>POSIX_FADV_WILLNEED</b></dt>
+<dd>The specified data will be accessed in the near future.</dd>
+<dt><b>POSIX_FADV_DONTNEED</b></dt>
+<dd>The specified data will not be accessed in the near future.</dd>
+</dl>
+<a id="lbAE">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+On success, zero is returned. On error, an error number is returned. <a id="lbAF">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EBADF</b></dt>
+<dd>The <i>fd</i> argument was not a valid file descriptor.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>An invalid value was specified for <i>advice</i>.</dd>
+<dt><b>ESPIPE</b></dt>
+<dd>The specified file descriptor refers to a pipe or FIFO. (Linux actually returns <b>EINVAL</b> in this case.)</dd>
+</dl>
+<a id="lbAG">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>posix_fadvise</b>() appeared in kernel 2.5.60. Glibc support has been provided since version 2.2. <a id="lbAH">&nbsp;</a>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001. Note that the type of the <i>len</i> argument was changed from <i>size_t</i> to <i>off_t</i> in POSIX.1-2003 TC1. <a id="lbAI">&nbsp;</a>
+<h2>NOTES</h2>
+Under Linux, <b>POSIX_FADV_NORMAL</b> sets the readahead window to the default size for the backing device; <b>POSIX_FADV_SEQUENTIAL</b> doubles this size, and <b>POSIX_FADV_RANDOM</b> disables file readahead entirely. These changes affect the entire file, not just the specified region (but other open file handles to the same file are unaffected).
+<p><b>POSIX_FADV_WILLNEED</b> initiates a nonblocking read of the specified region into the page cache. The amount of data read may be decreased by the kernel depending on virtual memory load. (A few megabytes will usually be fully satisfied, and more is rarely useful.)</p>
+<p>In kernels before 2.6.18, <b>POSIX_FADV_NOREUSE</b> had the same semantics as <b>POSIX_FADV_WILLNEED</b>. This was probably a bug; since kernel 2.6.18, this flag is a no-op.</p>
+<p><b>POSIX_FADV_DONTNEED</b> attempts to free cached pages associated with the specified region. This is useful, for example, while streaming large files. A program may periodically request the kernel to free cached data that has already been used, so that more useful cached pages are not discarded instead.</p>
+<p>Pages that have not yet been written out will be unaffected, so if the application wishes to guarantee that pages will be released, it should call <b><a href="../man2/fsync.2.html">fsync</a></b>(2) or <b><a href="../man2/fdatasync.2.html">fdatasync</a></b>(2) first. <a id="lbAJ">&nbsp;</a></p>
+<h2>BUGS</h2>
+In kernels before 2.6.6, if <i>len</i> was specified as 0, then this was interpreted literally as &quot;zero bytes&quot;, rather than as meaning &quot;all bytes through to the end of the file&quot;. <a id="lbAK">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/readahead.2.html">readahead</a></b>(2), <b><a href="../man2/sync_file_range.2.html">sync_file_range</a></b>(2), <b><a href="../man3/posix_fallocate.3.html">posix_fallocate</a></b>(3), <b>posix_madvise</b>(3), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7) <a id="lbAL">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUE</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">VERSIONS</a></dt>
+<dt><a href="#lbAH">CONFORMING TO</a></dt>
+<dt><a href="#lbAI">NOTES</a></dt>
+<dt><a href="#lbAJ">BUGS</a></dt>
+<dt><a href="#lbAK">SEE ALSO</a></dt>
+<dt><a href="#lbAL">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

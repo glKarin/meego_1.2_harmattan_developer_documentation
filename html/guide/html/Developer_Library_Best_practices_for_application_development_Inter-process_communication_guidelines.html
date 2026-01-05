@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Inter-process communication guidelines</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 2]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Inter-process communication guidelines</h1>
+<div id="bodyContent">
+<p>Inter-process communication (IPC) refers to methods of delivering information between different processes on a device or between devices on a network. Common methods for IPC include saving data into files, socket connections, message queues, and shared memory segments. As a Linux-based system, a Harmattan device can use many of the usual IPC techniques in Linux. In addition to the direct methods described above, Harmattan devices can also use <a href="#D-Bus_in_Harmattan" title="">D-Bus</a>, which is a higher-level point-to-point protocol for IPC.</p>
+<p>The following table presents different inter-process communication approaches and their performance. From the performance point of view, every communication approach can be described in terms of latency and throughput, or how quickly the IPC type reacts to events and how much transfer communication capacity the IPC type has. Latency is usually unadjustable, but throughput is affected by other factors, such as connection type (local or remote) and device hardware. It is also common to combine multiple IPC approaches, for example, for delivering event notification and data separately.</p>
+<table class="maintable">
+<caption><b>Different IPC approaches and their performance</b></caption>
+<tr>
+<th class="coltitle">IPC name</th>
+<th class="coltitle">Latency</th>
+<th class="coltitle">Throughput</th>
+<th class="coltitle">Description</th>
+</tr>
+<tr>
+<td>Signal</td>
+<td>Low</td>
+<td>n/a</td>
+<td>Can be used only for notification, traditionally - to push process to change its state.</td>
+</tr>
+<tr>
+<td>Socket</td>
+<td>Moderate</td>
+<td>Moderate</td>
+<td>Only one mechanism which works for remote nodes, not very fast but universal.</td>
+</tr>
+<tr>
+<td>D-Bus</td>
+<td>High</td>
+<td>High</td>
+<td>A high-level protocol that increases latency and reduces throughput compared to when using base sockets, gains in increased ease of use.</td>
+</tr>
+<tr>
+<td>Shared memory</td>
+<td>n/a</td>
+<td>High</td>
+<td>Data saved in-between process runs (due to swapping access time) can have non-constant access latency.</td>
+</tr>
+<tr>
+<td>Mapped files</td>
+<td>n/a</td>
+<td>High</td>
+<td>Data can be saved in-between device boots.</td>
+</tr>
+<tr>
+<td>Message queue</td>
+<td>Low</td>
+<td>Moderate</td>
+<td>Data saved in-between process runs. The message size is limited but there is less overhead to handle messages.</td>
+</tr>
+</table>
+<p>As a general guideline, aim to design your applications so that they use IPC in as limited a manner as possible, due to the increasing overhead and complexity. For more information about IPC considerations, see <a href="#Guidelines_for_IPC_optimisation" title="">Guidelines for IPC optimisation</a>.</p>
+<p>For a more detailed overview on how inter-process communications work on UNIX systems, see <a href="http://beej.us/guide/bgipc/output/html/singlepage/bgipc.html" class="external text" title="http://beej.us/guide/bgipc/output/html/singlepage/bgipc.html" rel="nofollow" target="_blank">Beej's Guide to Unix IPC</a>.</p>
+<a id="D-Bus_in_Harmattan"></a>
+<h2><span class="mw-headline">D-Bus in Harmattan</span></h2>
+<p>D-Bus is a inter-process communication method for local communication between processes. While it is not as quick as direct socket connections or similar methods, D-Bus is a lightweight component with good performance and flexibility. D-Bus has language bindings for Qt, GLib, Python, and other languages supported in Harmattan.</p>
+<p>D-Bus operates a <tt>dbus daemon</tt> that runs the bus that the inter-process messages are transported on. The applications that connect to D-Bus are considered as clients, and their communication points to the bus are called objects.</p>
+<p>For more information on D-Bus, see the following articles on freedesktop.org:</p>
+<ul>
+<li><a href="http://www.freedesktop.org/wiki/IntroductionToDBus" class="external text" title="http://www.freedesktop.org/wiki/IntroductionToDBus" rel="nofollow" target="_blank">Introduction to D-Bus</a></li>
+<li><a href="http://dbus.freedesktop.org/doc/dbus-tutorial.html" class="external text" title="http://dbus.freedesktop.org/doc/dbus-tutorial.html" rel="nofollow" target="_blank">D-Bus tutorial</a></li>
+</ul>
+<p>For examples on using D-Bus in Harmattan applications, see the following section:</p>
+<ul>
+<li><a href="Developer_Library_Developing_for_Harmattan_Launching_another_application_from_your_application.html#Using_D-Bus_to_launch_applications" title="Developer Library/Developing for Harmattan/Launching another application from your application">Using D-Bus to launch applications</a></li>
+</ul>
+<a id="Guidelines_for_IPC_optimisation"></a>
+<h2><span class="mw-headline">Guidelines for IPC optimisation</span></h2>
+<p>The following list provides guidelines for IPC optimisation:</p>
+<ul>
+<li>Try to avoid communication as much as possible, cache data locally.</li>
+<li>Profile data exchange carefully. For example, strace is an excellent tool for troubleshooting the frame of one or several processes.</li>
+<li>If you have to send a large amount of data, do the following:
+<ul>
+<li>If there is only one consumer, you can use point-to-point connection (D-Bus, sockets). You can also use <tt>sendfile</tt> to minimise the load on the sender side.</li>
+<li>If there are multiple consumers, you can provide a key to data access. A common mistake is to use D-Bus to share a large array, avatars or pictures. You can even prepare a temporary file and share the path to the file to prevent jamming the device when clients try to access your databases or allocate memory for communication.</li>
+</ul>
+</li>
+<li>Batching, or concatenating, messages saves a lot of some resources, usually CPU and use-time, but it may also have an impact on other resources, such as latency and memory. Consider the effects before using this approach.</li>
+<li>In most cases, message broadcasting places a heavy load on the system because it affects many components. It is also difficult to locate which component is not working correctly. The system must have a number of applications in the memory to allow message handling. This leads to active exchange between RAM and swap which sometimes causes "swap trashing" (constant swapping for minimal added value).</li>
+<li>In addition to performance rules, the use time can be easily influenced by sending or receiving messages if you communicate outside the device and need to wake up WiFi or GSM hardware. In these cases, you can use batching and the heartbeat service.</li>
+<li>Adjust the required system settings. For example, you can increase the latency of sockets and D-Bus five times by using smaller buffers: <tt>rmem_default = 64K</tt> and <tt>wmem_default = 16K</tt>.</li>
+<li>Implement API-specific optimisation:
+<ul>
+<li>Signals - the signal handler must avoid memory allocation, so ideally you need to write event into pipe or variable and handle it in the main application loop.</li>
+<li>Sockets - the <code>setsockopt</code> function is useful for adjusting latency and throughput.</li>
+<li>Shared memory - memory can be swapped out. In very critical cases, you may need constant access latency to memory, which can be done by locking the memory (in other words, making it non-swappable) using the <code>mlock</code> call. However, since locking large amounts of memory with <code>mlock</code> may be dangerous for the rest of system, avoid using <code>mlock</code> unless it is required for security reasons (for example, for private keys in cryptographic programs).</li>
+<li>Mapped files - to improve memory handling performance, adjust the <code>mmap</code> flags according to the use case and use <code>madvise</code>.</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

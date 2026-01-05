@@ -1,0 +1,459 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>resolv.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * Copyright (c) 1983, 1987, 1989
+ *    The Regents of the University of California.  All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 4. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ */</font>
+
+<font color="#444444">/*
+ * Portions Copyright (c) 1996-1999 by Internet Software Consortium.
+ *
+ * Permission to use, copy, modify, and distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND INTERNET SOFTWARE CONSORTIUM DISCLAIMS
+ * ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL INTERNET SOFTWARE
+ * CONSORTIUM BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+ * DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+ * PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
+ * ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
+ * SOFTWARE.
+ */</font>
+
+<font color="#444444">/*
+ *      @(#)resolv.h    8.1 (Berkeley) 6/2/93
+ *      $BINDId: resolv.h,v 8.31 2000/03/30 20:16:50 vixie Exp $
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _RESOLV_H_</strong></font>
+
+<font color="#444444">/* These headers are needed for types used in the `struct res_state'
+   declaration.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;netinet/in.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __need_res_state</strong></font>
+<font color="#0000FF"><strong># define _RESOLV_H_</strong></font>
+
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/param.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/cdefs.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;arpa/nameser.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef __res_state_defined</strong></font>
+<font color="#0000FF"><strong># define __res_state_defined</strong></font>
+
+<strong>typedef</strong> <strong>enum</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">res_goahead</font>, <font color="#2040A0">res_nextns</font>, <font color="#2040A0">res_modified</font>, <font color="#2040A0">res_done</font>, <font color="#2040A0">res_error</font> <font color="#4444FF"><strong>}</strong></font>
+        <font color="#2040A0">res_sendhookact</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <font color="#2040A0">res_sendhookact</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">res_send_qhook</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font> <strong>const</strong> <font color="#4444FF">*</font><font color="#2040A0">__ns</font>,
+                                           <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__query</font>,
+                                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__querylen</font>,
+                                           <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__ans</font>,
+                                           <strong>int</strong> <font color="#2040A0">__anssiz</font>,
+                                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__resplen</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <font color="#2040A0">res_sendhookact</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">res_send_rhook</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>const</strong> <strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font><font color="#2040A0">__ns</font>,
+                                           <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__query</font>,
+                                           <strong>int</strong> <font color="#2040A0">__querylen</font>,
+                                           <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__ans</font>,
+                                           <strong>int</strong> <font color="#2040A0">__anssiz</font>,
+                                           <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__resplen</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Global defines and variables for resolver stub.
+ */</font>
+<font color="#0000FF"><strong># define MAXNS                     3<font color="#444444"> /* max # name servers we'll track */</font></strong></font>
+<font color="#0000FF"><strong># define MAXDFLSRCH                3<font color="#444444"> /* # default domain levels to try */</font></strong></font>
+<font color="#0000FF"><strong># define MAXDNSRCH         6<font color="#444444"> /* max # domains in search path */</font></strong></font>
+<font color="#0000FF"><strong># define LOCALDOMAINPARTS  2<font color="#444444"> /* min levels in name that is &quot;local&quot; */</font></strong></font>
+
+<font color="#0000FF"><strong># define RES_TIMEOUT               5<font color="#444444"> /* min. seconds between retries */</font></strong></font>
+<font color="#0000FF"><strong># define MAXRESOLVSORT             10<font color="#444444">        /* number of net to sort on */</font></strong></font>
+<font color="#0000FF"><strong># define RES_MAXNDOTS              15<font color="#444444">        /* should reflect bit field size */</font></strong></font>
+<font color="#0000FF"><strong># define RES_MAXRETRANS            30<font color="#444444">        /* only for resolv.conf/RES_OPTIONS */</font></strong></font>
+<font color="#0000FF"><strong># define RES_MAXRETRY              5<font color="#444444"> /* only for resolv.conf/RES_OPTIONS */</font></strong></font>
+<font color="#0000FF"><strong># define RES_DFLRETRY              2<font color="#444444"> /* Default #/tries. */</font></strong></font>
+<font color="#0000FF"><strong># define RES_MAXTIME               65535<font color="#444444">     /* Infinity, in milliseconds. */</font></strong></font>
+
+<strong>struct</strong> <font color="#2040A0">__res_state</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>    <font color="#2040A0">retrans</font><font color="#4444FF">;</font>               <font color="#444444">/* retransmition time interval */</font>
+        <strong>int</strong>    <font color="#2040A0">retry</font><font color="#4444FF">;</font>                 <font color="#444444">/* number of times to retransmit */</font>
+        <font color="#2040A0">u_long</font>     <font color="#2040A0">options</font><font color="#4444FF">;</font>               <font color="#444444">/* option flags - see below. */</font>
+        <strong>int</strong>    <font color="#2040A0">nscount</font><font color="#4444FF">;</font>               <font color="#444444">/* number of name servers */</font>
+        <strong>struct</strong> <font color="#2040A0">sockaddr_in</font>
+                <font color="#2040A0">nsaddr_list</font><font color="#4444FF">[</font><font color="#2040A0">MAXNS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>       <font color="#444444">/* address of name server */</font>
+<font color="#0000FF"><strong># define nsaddr    nsaddr_list[0]  <font color="#444444">  /* for backward compatibility */</font></strong></font>
+        <font color="#2040A0">u_short</font>    <font color="#2040A0">id</font><font color="#4444FF">;</font>                    <font color="#444444">/* current message id */</font>
+        <font color="#444444">/* 2 byte hole here.  */</font>
+        <strong>char</strong>   <font color="#4444FF">*</font><font color="#2040A0">dnsrch</font><font color="#4444FF">[</font><font color="#2040A0">MAXDNSRCH</font><font color="#4444FF">+</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>        <font color="#444444">/* components of domain to search */</font>
+        <strong>char</strong>   <font color="#2040A0">defdname</font><font color="#4444FF">[</font><font color="#FF0000">256</font><font color="#4444FF">]</font><font color="#4444FF">;</font>            <font color="#444444">/* default domain (deprecated) */</font>
+        <font color="#2040A0">u_long</font>     <font color="#2040A0">pfcode</font><font color="#4444FF">;</font>                        <font color="#444444">/* RES_PRF_ flags - see below. */</font>
+        <strong>unsigned</strong> <font color="#2040A0">ndots</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>            <font color="#444444">/* threshold for initial abs. query */</font>
+        <strong>unsigned</strong> <font color="#2040A0">nsort</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>            <font color="#444444">/* number of elements in sort_list[] */</font>
+        <strong>unsigned</strong> <font color="#2040A0">ipv6_unavail</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>     <font color="#444444">/* connecting to IPv6 server failed */</font>
+        <strong>unsigned</strong> <font color="#2040A0">unused</font><font color="#4444FF">:</font><font color="#FF0000">23</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>struct</strong> <font color="#2040A0">in_addr</font>    <font color="#2040A0">addr</font><font color="#4444FF">;</font>
+                <font color="#2040A0">u_int32_t</font>  <font color="#2040A0">mask</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">sort_list</font><font color="#4444FF">[</font><font color="#2040A0">MAXRESOLVSORT</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#444444">/* 4 byte hole here on 64-bit architectures.  */</font>
+        <font color="#2040A0">res_send_qhook</font> <font color="#2040A0">qhook</font><font color="#4444FF">;</font>             <font color="#444444">/* query hook */</font>
+        <font color="#2040A0">res_send_rhook</font> <font color="#2040A0">rhook</font><font color="#4444FF">;</font>             <font color="#444444">/* response hook */</font>
+        <strong>int</strong>    <font color="#2040A0">res_h_errno</font><font color="#4444FF">;</font>           <font color="#444444">/* last one set for this context */</font>
+        <strong>int</strong>    <font color="#2040A0">_vcsock</font><font color="#4444FF">;</font>               <font color="#444444">/* PRIVATE: for res_send VC i/o */</font>
+        <font color="#2040A0">u_int</font>      <font color="#2040A0">_flags</font><font color="#4444FF">;</font>                        <font color="#444444">/* PRIVATE: see below */</font>
+        <font color="#444444">/* 4 byte hole here on 64-bit architectures.  */</font>
+        <strong>union</strong> <font color="#4444FF"><strong>{</strong></font>
+                <strong>char</strong>   <font color="#2040A0">pad</font><font color="#4444FF">[</font><font color="#FF0000">52</font><font color="#4444FF">]</font><font color="#4444FF">;</font>  <font color="#444444">/* On an i386 this means 512b total. */</font>
+                <strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>
+                        <font color="#2040A0">u_int16_t</font>          <font color="#2040A0">nscount</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">u_int16_t</font>          <font color="#2040A0">nsmap</font><font color="#4444FF">[</font><font color="#2040A0">MAXNS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                        <strong>int</strong>                    <font color="#2040A0">nssocks</font><font color="#4444FF">[</font><font color="#2040A0">MAXNS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">u_int16_t</font>          <font color="#2040A0">nscount6</font><font color="#4444FF">;</font>
+                        <font color="#2040A0">u_int16_t</font>          <font color="#2040A0">nsinit</font><font color="#4444FF">;</font>
+                        <strong>struct</strong> <font color="#2040A0">sockaddr_in6</font>       <font color="#4444FF">*</font><font color="#2040A0">nsaddrs</font><font color="#4444FF">[</font><font color="#2040A0">MAXNS</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef _LIBC</strong></font>
+                        <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong>      <font color="#2040A0">initstamp</font>
+                          <font color="#2040A0">__attribute__</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">packed</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+                        <strong>unsigned</strong> <strong>int</strong>          <font color="#2040A0">_initstamp</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+                <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">_ext</font><font color="#4444FF">;</font>
+        <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">_u</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>typedef</strong> <strong>struct</strong> <font color="#2040A0">__res_state</font> <font color="#4444FF">*</font><font color="#2040A0">res_state</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># undef __need_res_state</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef _RESOLV_H_</strong></font>
+<font color="#444444">/*
+ * Revision information.  This is the release date in YYYYMMDD format.
+ * It can change every day so the right thing to do with it is use it
+ * in preprocessor commands such as &quot;#if (__RES &gt; 19931104)&quot;.  Do not
+ * compare for equality; rather, use it to determine whether your resolver
+ * is new enough to contain a certain feature.
+ */</font>
+
+<font color="#0000FF"><strong>#define    __RES   19991006</strong></font>
+
+<font color="#444444">/*
+ * Resolver configuration file.
+ * Normally not present, but may contain the address of the
+ * inital name server(s) to query and the domain search list.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _PATH_RESCONF</strong></font>
+<font color="#0000FF"><strong>#define _PATH_RESCONF        <font color="#008000">&quot;/etc/resolv.conf&quot;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">res_sym</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>    <font color="#2040A0">number</font><font color="#4444FF">;</font>                <font color="#444444">/* Identifying number, like T_MX */</font>
+        <strong>char</strong> <font color="#4444FF">*</font>     <font color="#2040A0">name</font><font color="#4444FF">;</font>          <font color="#444444">/* Its symbolic name, like &quot;MX&quot; */</font>
+        <strong>char</strong> <font color="#4444FF">*</font>     <font color="#2040A0">humanname</font><font color="#4444FF">;</font>     <font color="#444444">/* Its fun name, like &quot;mail exchanger&quot; */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ * Resolver flags (used to be discrete per-module statics ints).
+ */</font>
+<font color="#0000FF"><strong>#define    RES_F_VC        0x00000001<font color="#444444">        /* socket is TCP */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_F_CONN      0x00000002<font color="#444444">        /* socket is connected */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_F_EDNS0ERR     0x00000004<font color="#444444">        /* EDNS0 caused errors */</font></strong></font>
+
+<font color="#444444">/* res_findzonecut() options */</font>
+<font color="#0000FF"><strong>#define    RES_EXHAUSTIVE  0x00000001<font color="#444444">        /* always do all queries */</font></strong></font>
+
+<font color="#444444">/*
+ * Resolver options (keep these in synch with res_debug.c, please)
+ */</font>
+<font color="#0000FF"><strong>#define RES_INIT   0x00000001<font color="#444444">        /* address initialized */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_DEBUG  0x00000002<font color="#444444">        /* print debug messages */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_AAONLY 0x00000004<font color="#444444">        /* authoritative answers only (!IMPL)*/</font></strong></font>
+<font color="#0000FF"><strong>#define RES_USEVC  0x00000008<font color="#444444">        /* use virtual circuit */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_PRIMARY        0x00000010<font color="#444444">        /* query primary server only (!IMPL) */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_IGNTC  0x00000020<font color="#444444">        /* ignore trucation errors */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_RECURSE        0x00000040<font color="#444444">        /* recursion desired */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_DEFNAMES       0x00000080<font color="#444444">        /* use default domain name */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_STAYOPEN       0x00000100<font color="#444444">        /* Keep TCP socket open */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_DNSRCH 0x00000200<font color="#444444">        /* search up local domain tree */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_INSECURE1   0x00000400<font color="#444444">        /* type 1 security disabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_INSECURE2   0x00000800<font color="#444444">        /* type 2 security disabled */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_NOALIASES   0x00001000<font color="#444444">        /* shuts off HOSTALIASES feature */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_USE_INET6   0x00002000<font color="#444444">        /* use/map IPv6 in gethostbyname() */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_ROTATE 0x00004000<font color="#444444">        /* rotate ns list after each query */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_NOCHECKNAME 0x00008000<font color="#444444">        /* do not check names for sanity. */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_KEEPTSIG    0x00010000<font color="#444444">        /* do not strip TSIG records */</font></strong></font>
+<font color="#0000FF"><strong>#define    RES_BLAST       0x00020000<font color="#444444">        /* blast all recursive servers */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_USEBSTRING     0x00040000      /* IPv6 reverse lookup with byte</strong></font>
+                                           <font color="#2040A0">strings</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define RES_NOIP6DOTINT    0x00080000      /* Do not use .ip6.int in IPv6</strong></font>
+                                           <font color="#2040A0">reverse</font> <font color="#2040A0">lookup</font> <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define RES_USE_EDNS0      0x00100000<font color="#444444">        /* Use EDNS0.  */</font></strong></font>
+<font color="#0000FF"><strong>#define RES_SNGLKUP        0x00200000<font color="#444444">        /* one outstanding request at a time */</font></strong></font>
+
+<font color="#0000FF"><strong>#define RES_DEFAULT        (RES_RECURSE|RES_DEFNAMES|RES_DNSRCH|RES_NOIP6DOTINT)</strong></font>
+
+<font color="#444444">/*
+ * Resolver &quot;pfcode&quot; values.  Used by dig.
+ */</font>
+<font color="#0000FF"><strong>#define RES_PRF_STATS      0x00000001</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_UPDATE     0x00000002</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_CLASS   0x00000004</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_CMD        0x00000008</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_QUES       0x00000010</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_ANS        0x00000020</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_AUTH       0x00000040</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_ADD        0x00000080</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_HEAD1      0x00000100</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_HEAD2      0x00000200</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_TTLID      0x00000400</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_HEADX      0x00000800</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_QUERY      0x00001000</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_REPLY      0x00002000</strong></font>
+<font color="#0000FF"><strong>#define RES_PRF_INIT       0x00004000</strong></font>
+<font color="#444444">/*                        0x00008000      */</font>
+
+<font color="#444444">/* Things involving an internal (static) resolver context. */</font>
+<font color="#2040A0">__BEGIN_DECLS</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">__res_state</font> <font color="#4444FF">*</font><font color="#2040A0">__res_state</font><font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_DECLS</font>
+<font color="#0000FF"><strong>#define _res (*__res_state())</strong></font>
+
+<font color="#0000FF"><strong>#ifndef __BIND_NOSTATIC</strong></font>
+<font color="#0000FF"><strong>#define fp_nquery          __fp_nquery</strong></font>
+<font color="#0000FF"><strong>#define fp_query           __fp_query</strong></font>
+<font color="#0000FF"><strong>#define hostalias          __hostalias</strong></font>
+<font color="#0000FF"><strong>#define p_query                    __p_query</strong></font>
+<font color="#0000FF"><strong>#define res_close          __res_close</strong></font>
+<font color="#0000FF"><strong>#define res_init           __res_init</strong></font>
+<font color="#0000FF"><strong>#define res_isourserver            __res_isourserver</strong></font>
+<font color="#0000FF"><strong>#define res_mkquery                __res_mkquery</strong></font>
+<font color="#0000FF"><strong>#define res_query          __res_query</strong></font>
+<font color="#0000FF"><strong>#define res_querydomain            __res_querydomain</strong></font>
+<font color="#0000FF"><strong>#define res_search         __res_search</strong></font>
+<font color="#0000FF"><strong>#define res_send           __res_send</strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+<strong>void</strong>           <font color="#2040A0">fp_nquery</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">fp_query</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">hostalias</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">p_query</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">res_close</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_init</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_isourserver</font> <font color="#4444FF">(</font><strong>const</strong> <strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_mkquery</font> <font color="#4444FF">(</font><strong>int</strong>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                             <strong>int</strong>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_query</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_querydomain</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>,
+                                 <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_search</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_send</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_DECLS</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#define b64_ntop           __b64_ntop</strong></font>
+<font color="#0000FF"><strong>#define b64_pton           __b64_pton</strong></font>
+<font color="#0000FF"><strong>#define dn_comp                    __dn_comp</strong></font>
+<font color="#0000FF"><strong>#define dn_count_labels            __dn_count_labels</strong></font>
+<font color="#0000FF"><strong>#define dn_expand          __dn_expand</strong></font>
+<font color="#0000FF"><strong>#define dn_skipname                __dn_skipname</strong></font>
+<font color="#0000FF"><strong>#define fp_resstat         __fp_resstat</strong></font>
+<font color="#0000FF"><strong>#define loc_aton           __loc_aton</strong></font>
+<font color="#0000FF"><strong>#define loc_ntoa           __loc_ntoa</strong></font>
+<font color="#0000FF"><strong>#define p_cdname           __p_cdname</strong></font>
+<font color="#0000FF"><strong>#define p_cdnname          __p_cdnname</strong></font>
+<font color="#0000FF"><strong>#define p_class                    __p_class</strong></font>
+<font color="#0000FF"><strong>#define p_fqname           __p_fqname</strong></font>
+<font color="#0000FF"><strong>#define p_fqnname          __p_fqnname</strong></font>
+<font color="#0000FF"><strong>#define p_option           __p_option</strong></font>
+<font color="#0000FF"><strong>#define p_secstodate               __p_secstodate</strong></font>
+<font color="#0000FF"><strong>#define p_section          __p_section</strong></font>
+<font color="#0000FF"><strong>#define p_time                     __p_time</strong></font>
+<font color="#0000FF"><strong>#define p_type                     __p_type</strong></font>
+<font color="#0000FF"><strong>#define p_rcode                    __p_rcode</strong></font>
+<font color="#0000FF"><strong>#define putlong                    __putlong</strong></font>
+<font color="#0000FF"><strong>#define putshort           __putshort</strong></font>
+<font color="#0000FF"><strong>#define res_dnok           __res_dnok</strong></font>
+<font color="#0000FF"><strong>#define res_hnok           __res_hnok</strong></font>
+<font color="#0000FF"><strong>#define res_hostalias              __res_hostalias</strong></font>
+<font color="#0000FF"><strong>#define res_mailok         __res_mailok</strong></font>
+<font color="#0000FF"><strong>#define res_nameinquery            __res_nameinquery</strong></font>
+<font color="#0000FF"><strong>#define res_nclose         __res_nclose</strong></font>
+<font color="#0000FF"><strong>#define res_ninit          __res_ninit</strong></font>
+<font color="#0000FF"><strong>#define res_nmkquery               __res_nmkquery</strong></font>
+<font color="#0000FF"><strong>#define res_npquery                __res_npquery</strong></font>
+<font color="#0000FF"><strong>#define res_nquery         __res_nquery</strong></font>
+<font color="#0000FF"><strong>#define res_nquerydomain   __res_nquerydomain</strong></font>
+<font color="#0000FF"><strong>#define res_nsearch                __res_nsearch</strong></font>
+<font color="#0000FF"><strong>#define res_nsend          __res_nsend</strong></font>
+<font color="#0000FF"><strong>#define res_nisourserver   __res_nisourserver</strong></font>
+<font color="#0000FF"><strong>#define res_ownok          __res_ownok</strong></font>
+<font color="#0000FF"><strong>#define res_queriesmatch   __res_queriesmatch</strong></font>
+<font color="#0000FF"><strong>#define res_randomid               __res_randomid</strong></font>
+<font color="#0000FF"><strong>#define sym_ntop           __sym_ntop</strong></font>
+<font color="#0000FF"><strong>#define sym_ntos           __sym_ntos</strong></font>
+<font color="#0000FF"><strong>#define sym_ston           __sym_ston</strong></font>
+<font color="#2040A0">__BEGIN_DECLS</font>
+<strong>int</strong>            <font color="#2040A0">res_hnok</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_ownok</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_mailok</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_dnok</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">sym_ston</font> <font color="#4444FF">(</font><strong>const</strong> <strong>struct</strong> <font color="#2040A0">res_sym</font> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">sym_ntos</font> <font color="#4444FF">(</font><strong>const</strong> <strong>struct</strong> <font color="#2040A0">res_sym</font> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">sym_ntop</font> <font color="#4444FF">(</font><strong>const</strong> <strong>struct</strong> <font color="#2040A0">res_sym</font> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">b64_ntop</font> <font color="#4444FF">(</font><font color="#2040A0">u_char</font> <strong>const</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">b64_pton</font> <font color="#4444FF">(</font><strong>char</strong> <strong>const</strong> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">loc_aton</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__ascii</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__binary</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">loc_ntoa</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__binary</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__ascii</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">dn_skipname</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">putlong</font> <font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">putshort</font> <font color="#4444FF">(</font><font color="#2040A0">u_int16_t</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_class</font> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_time</font> <font color="#4444FF">(</font><font color="#2040A0">u_int32_t</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_type</font> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_rcode</font> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>        <font color="#2040A0">p_cdnname</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>        <font color="#2040A0">p_cdname</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>        <font color="#2040A0">p_fqnname</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__cp</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#2040A0">__msg</font>,
+                           <strong>int</strong>, <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>        <font color="#2040A0">p_fqname</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_option</font> <font color="#4444FF">(</font><font color="#2040A0">u_long</font> <font color="#2040A0">__option</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>char</strong> <font color="#4444FF">*</font>             <font color="#2040A0">p_secstodate</font> <font color="#4444FF">(</font><font color="#2040A0">u_long</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">dn_count_labels</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">dn_comp</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">dn_expand</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                           <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">u_int</font>              <font color="#2040A0">res_randomid</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nameinquery</font> <font color="#4444FF">(</font><strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>,
+                                 <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_queriesmatch</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                                  <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">p_section</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__section</font>, <strong>int</strong> <font color="#2040A0">__opcode</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Things involving a resolver context. */</font>
+<strong>int</strong>            <font color="#2040A0">res_ninit</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nisourserver</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">res_state</font>,
+                                  <strong>const</strong> <strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">fp_resstat</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">res_state</font>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">res_npquery</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">res_state</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">FILE</font> <font color="#4444FF">*</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>      <font color="#2040A0">res_hostalias</font> <font color="#4444FF">(</font><strong>const</strong> <font color="#2040A0">res_state</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>char</strong> <font color="#4444FF">*</font>, <font color="#2040A0">size_t</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nquery</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nsearch</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nquerydomain</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>,
+                                  <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nmkquery</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font>, <strong>int</strong>, <strong>const</strong> <strong>char</strong> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>int</strong>,
+                              <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>,
+                              <strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>int</strong>            <font color="#2040A0">res_nsend</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font>, <strong>const</strong> <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong>, <font color="#2040A0">u_char</font> <font color="#4444FF">*</font>, <strong>int</strong><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>void</strong>           <font color="#2040A0">res_nclose</font> <font color="#4444FF">(</font><font color="#2040A0">res_state</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_DECLS</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* !_RESOLV_H_ */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

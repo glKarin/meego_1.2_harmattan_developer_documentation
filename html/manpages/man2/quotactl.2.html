@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of QUOTACTL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 0, 3, 76], [0, 1, 1, 0, 3, 76], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>QUOTACTL</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+quotactl - manipulate disk quotas <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/quota.html">sys/quota.h</a>&gt;</b>
+<b>#include &lt;xfs/xqm.h&gt;</b>
+
+<b>int quotactl(int </b><i>cmd</i><b>, const char *</b><i>special</i><b>, int </b><i>id</i><b>, caddr_t </b><i>addr</i><b>);</b>
+</pre>
+quotacheck(8) program. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).
+<dl>
+<dt><b>Q_QUOTAOFF</b></dt>
+<dd>Turn off quotas for a file system. The <i>addr</i> and <i>id</i> arguments are ignored. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_GETQUOTA</b></dt>
+<dd>Get disk quota limits and current usage for user or group <i>id</i>. The <i>addr</i> argument is a pointer to a <i>dqblk</i> structure defined in <i>&lt;<a href="../headers/sys/quota.html">sys/quota.h</a>&gt;</i> as follows:</dd>
+</dl>
+<pre>
+
+/* uint64_t is an unsigned 64-bit integer;
+   uint32_t is an unsigned 32-bit integer */
+
+struct dqblk {          /* Definition since Linux 2.4.22 */
+    uint64_t dqb_bhardlimit;   /* absolute limit on disk
+                                  quota blocks alloc */
+    uint64_t dqb_bsoftlimit;   /* preferred limit on
+                                  disk quota blocks */
+    uint64_t dqb_curspace;     /* current quota block
+                                  count */
+    uint64_t dqb_ihardlimit;   /* maximum number of
+                                  allocated inodes */
+    uint64_t dqb_isoftlimit;   /* preferred inode limit */
+    uint64_t dqb_curinodes;    /* current number of
+                                  allocated inodes */
+    uint64_t dqb_btime;        /* time limit for excessive
+                                  disk use */
+    uint64_t dqb_itime;        /* time limit for excessive
+                                  files */
+    uint32_t dqb_valid;        /* bit mask of QIF_*
+                                  constants */
+};
+
+/* Flags in dqb_valid that indicate which fields in
+   dqblk structure are valid. */
+
+#define QIF_BLIMITS   1
+#define QIF_SPACE     2
+#define QIF_ILIMITS   4
+#define QIF_INODES    8
+#define QIF_BTIME     16
+#define QIF_ITIME     32
+#define QIF_LIMITS    (QIF_BLIMITS | QIF_ILIMITS)
+#define QIF_USAGE     (QIF_SPACE | QIF_INODES)
+#define QIF_TIMES     (QIF_BTIME | QIF_ITIME)
+#define QIF_ALL       (QIF_LIMITS | QIF_USAGE | QIF_TIMES)
+
+</pre>
+The <i>dqb_valid</i> field is a bit mask that is set to indicate the entries in the <i>dqblk</i> structure that are valid. Currently, the kernel fills in all entries of the <i>dqblk</i> structure and marks them as valid in the <i>dqb_valid</i> field. Unprivileged users may retrieve only their own quotas; a privileged user (<b>CAP_SYS_ADMIN</b>) can retrieve the quotas of any user.
+<dl>
+<dt><b>Q_SETQUOTA</b></dt>
+<dd>Set quota information for user or group <i>id</i>, using the information supplied in the <i>dqblk</i> structure pointed to by <i>addr</i>. The <i>dqb_valid</i> field of the <i>dqblk</i> structure indicates which entries in the structure have been set by the caller. This operation supersedes the <b>Q_SETQLIM</b> and <b>Q_SETUSE</b> operations in the previous quota interfaces. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_GETINFO</b></dt>
+<dd>Get information (like grace times) about quotafile. The <i>addr</i> argument should be a pointer to a <i>dqinfo</i> structure. This structure is defined in <i>&lt;<a href="../headers/sys/quota.html">sys/quota.h</a>&gt;</i> as follows:</dd>
+</dl>
+<pre>
+
+/* uint64_t is an unsigned 64-bit integer;
+   uint32_t is an unsigned 32-bit integer */
+
+struct dqinfo {         /* Defined since kernel 2.4.22 */
+    uint64_t dqi_bgrace;    /* Time before block soft limit
+                               becomes hard limit */
+
+    uint64_t dqi_igrace;    /* Time before inode soft limit
+                               becomes hard limit */
+    uint32_t dqi_flags;     /* Flags for quotafile
+                               (DQF_*) */
+    uint32_t dqi_valid;
+};
+
+/* Bits for dqi_flags */
+
+/* Quota format QFMT_VFS_OLD */
+
+#define V1_DQF_RSQUASH  1   /* Root squash enabled */
+
+/* Other quota formats have no dqi_flags bits defined */
+
+/* Flags in dqi_valid that indicate which fields in
+   dqinfo structure are valid. */
+
+# define IIF_BGRACE     1
+# define IIF_IGRACE     2
+# define IIF_FLAGS      4
+# define IIF_ALL        (IIF_BGRACE | IIF_IGRACE | IIF_FLAGS)
+
+</pre>
+The <i>dqi_valid</i> field in the <i>dqinfo</i> structure indicates the entries in the structure that are valid. Currently, the kernel fills in all entries of the <i>dqinfo</i> structure and marks them all as valid in the <i>dqi_valid</i> field. The <i>id</i> argument is ignored.
+<dl>
+<dt><b>Q_SETINFO</b></dt>
+<dd>Set information about quotafile. The <i>addr</i> argument should be a pointer to a <i>dqinfo</i> structure. The <i>dqi_valid</i> field of the <i>dqinfo</i> structure indicates the entries in the structure that have been set by the caller. This operation supersedes the <b>Q_SETGRACE</b> and <b>Q_SETFLAGS</b> operations in the previous quota interfaces. The <i>id</i> argument is ignored. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_GETFMT</b></dt>
+<dd>Get quota format used on the specified file system. The <i>addr</i> argument should be a pointer to a 4-byte buffer where the format number will be stored.</dd>
+<dt><b>Q_SYNC</b></dt>
+<dd>Update the on-disk copy of quota usages for a file system. If <i>special</i> is NULL, then all file systems with active quotas are sync'ed. The <i>addr</i> and <i>id</i> arguments are ignored.</dd>
+<dt><b>Q_GETSTATS</b></dt>
+<dd>Get statistics and other generic information about the quota subsystem. The <i>addr</i> argument should be a pointer to a <i>dqstats</i> structure in which data should be stored. This structure is defined in <i>&lt;<a href="../headers/sys/quota.html">sys/quota.h</a>&gt;.</i> The <i>special</i> and <i>id</i> arguments are ignored. This operation is obsolete and not supported by recent kernels. Files in <i>/proc/sys/fs/quota/</i> carry the information instead.</dd>
+</dl>
+<p>For XFS file systems making use of the XFS Quota Manager (XQM), the above commands are bypassed and the following commands are used:</p>
+<dl compact="compact">
+<dt><b>Q_XQUOTAON</b></dt>
+<dd>Turn on quotas for an XFS file system. XFS provides the ability to turn on/off quota limit enforcement with quota accounting. Therefore, XFS expects <i>addr</i> to be a pointer to an <i>unsigned int</i> that contains either the flags <b>XFS_QUOTA_UDQ_ACCT</b> and/or <b>XFS_QUOTA_UDQ_ENFD</b> (for user quota), or <b>XFS_QUOTA_GDQ_ACCT</b> and/or <b>XFS_QUOTA_GDQ_ENFD</b> (for group quota), as defined in <i>&lt;xfs/xqm.h&gt;</i>. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_XQUOTAOFF</b></dt>
+<dd>Turn off quotas for an XFS file system. As with <b>Q_QUOTAON</b>, XFS file systems expect a pointer to an <i>unsigned int</i> that specifies whether quota accounting and/or limit enforcement need to be turned off. This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_XGETQUOTA</b></dt>
+<dd>Get disk quota limits and current usage for user <i>id</i>. The <i>addr</i> argument is a pointer to an <i>fs_disk_quota</i> structure (defined in <i>&lt;xfs/xqm.h&gt;</i>). Unprivileged users may retrieve only their own quotas; a privileged user (<b>CAP_SYS_ADMIN</b>) may retrieve the quotas of any user.</dd>
+<dt><b>Q_XSETQLIM</b></dt>
+<dd>Set disk quota limits for user <i>id</i>. The <i>addr</i> argument is a pointer to an <i>fs_disk_quota</i> structure (defined in <i>&lt;xfs/xqm.h&gt;</i>). This operation requires privilege (<b>CAP_SYS_ADMIN</b>).</dd>
+<dt><b>Q_XGETQSTAT</b></dt>
+<dd>Returns an <i>fs_quota_stat</i> structure containing XFS file system specific quota information. This is useful for finding out how much space is used to store quota information, and also to get quotaon/off status of a given local XFS file system.</dd>
+<dt><b>Q_XQUOTARM</b></dt>
+<dd>Free the disk space taken by disk quotas. Quotas must have already been turned off.</dd>
+</dl>
+<p>There is no command equivalent to <b>Q_SYNC</b> for XFS since <b>sync</b>(1) writes quota information to disk (in addition to the other file system metadata that it writes out). quota(1), <b><a href="../man2/getrlimit.2.html">getrlimit</a></b>(2), <b>quotacheck</b>(8), <b>quotaon</b>(8) <a id="lbAH">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">RETURN VALUES</a></dt>
+<dt><a href="#lbAF">ERRORS</a></dt>
+<dt><a href="#lbAG">SEE ALSO</a></dt>
+<dt><a href="#lbAH">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

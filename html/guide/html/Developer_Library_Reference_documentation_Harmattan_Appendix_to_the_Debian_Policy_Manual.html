@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Harmattan Appendix to the Debian Policy Manual</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 9, 2]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Harmattan Appendix to the Debian Policy Manual</h1>
+<div id="bodyContent">
+<p>MeeGo 1.2 Harmattan platform uses Debian packages to install additional software. Most of the Debian Policy for packages applies to Harmattan unchanged; the differences are described in this section.</p>
+<a id="User_visible_packages"></a>
+<h2><span class="mw-headline">User visible packages</span></h2>
+<p>The Package Manager only shows packages that are marked to be user visible. This has been done to hide the existence of the hundreds of system packages that make up the operating system itself. The invisible packages are still managed by the Package Manager, but only indirectly through dependencies, and so on.</p>
+<p>To mark a package as user visible, use the <code>visible</code> flag:</p>
+<pre>
+XB-Maemo-Flags: visible
+</pre>
+<p>See below about details of additional fields like <code>Maemo-Flags</code>.</p>
+<a id="Additional_control_fields"></a>
+<h2><span class="mw-headline">Additional control fields</span></h2>
+<p>The Harmattan package manager can make use of some additional fields in the control fields of a package. These fields generally start with a <code>Maemo-</code> or <code>MeeGo-</code> prefix.</p>
+<p>To get these fields into your .deb files, include them with a <code>XB-</code> prefix in your <code>debian/control</code> file. See the <a href="http://www.debian.org/doc/debian-policy/ch-controlfields.html#s5.7" class="external text" title="http://www.debian.org/doc/debian-policy/ch-controlfields.html#s5.7" rel="nofollow" target="_blank">Debian Policy Manual, section 5.7</a>.</p>
+<p>If you are using a tool that creates the source packages for you, see the documentation of that tool for how to include these fields into the package.</p>
+<a id="Pretty_names"></a>
+<h3><span class="mw-headline">Pretty names</span></h3>
+<p>A package can have a pretty name. This name is displayed in the UI instead of the real package name.</p>
+<p>You can specify the pretty name with the <code>Maemo-Display-Name</code> field.</p>
+<a id="Upgrade_descriptions"></a>
+<h3><span class="mw-headline">Upgrade descriptions</span></h3>
+<p><b>Note</b>: Nokia Store does not currently support upgrade descriptions for Harmattan applications.</p>
+<p>A package can have a separate description to be used when a upgrade for it is displayed. This description explains what is new in this version of the package.</p>
+<p>You can specify the upgrade description with the <code>Maemo-Upgrade-Description</code> field. It is formatted like the normal <code>Description</code> field.</p>
+<a id="Localised_names_and_descriptions"></a>
+<h3><span class="mw-headline">Localised names and descriptions</span></h3>
+<p>The <code>Maemo-Display-Name</code>, <code>Description</code>, and <code>Maemo-Upgrade-Description</code> fields can be provided in more than one language.</p>
+<p>When the current locale is LOC (for example, "de_DE"), the Package Manager first tries <code>Description-LOC</code> to find the short and long descriptions of a package, and falls back to <code>Description</code> when that field does not exist. Like the rest of the control file, the values for these fields must be encoded in UTF-8.</p>
+<a id="Icons"></a>
+<h3><span class="mw-headline">Icons</span></h3>
+<p>A package can have an icon that is displayed next to its name by the Package Manager. Icons are included in the control information of a package as a base64 encoded field named Maemo-Icon-26.</p>
+<p>The image format of the icon must be PNG and the maximum dimensions for the icon are 64 x 64 pixels, which is the recommended native size. The minimum dimensions for the icon are 26 x 26 pixels.</p>
+<a id="Flags"></a>
+<h3><span class="mw-headline">Flags</span></h3>
+<p>A package can specify certain flags, using the <code>Maemo-Flags</code> field.</p>
+<p>The value of the <code>Maemo-Flags</code> field must be a comma separated list of one or more words. The following value is allowed:</p>
+<ul>
+<li><code>visible</code>
+<dl>
+<dd>The package is visible in the Package Manager UI. See above "User visible packages" for more information about this.</dd>
+</dl>
+</li>
+</ul>
+<a id="MeeGo-Desktop-Entry-Filename"></a>
+<h3><span class="mw-headline">MeeGo-Desktop-Entry-Filename</span></h3>
+<p>The value is the filename of the Desktop Entry of this package. It can either be a absolute filename or relative to <code>/usr/share/applications</code>. The ".desktop" extension can be omitted, too.</p>
+<p>If you want your application entry in the launcher to be reliably integrated with the Package Manager, you need to specify this field, even if the name of your desktop entry file is the same as your package name.</p>
+<p>Examples:</p>
+<pre>
+MeeGo-Desktop-Entry-Filename: calc
+MeeGo-Desktop-Entry-Filename: /usr/share/meegotouch/applicationextensions/calc.desktop
+</pre>
+<a id="MeeGo-Desktop-Entry"></a>
+<h3><span class="mw-headline">MeeGo-Desktop-Entry</span></h3>
+<p>The value is a Desktop Entry content, encoded like the <code>Description</code> field. This value is used when creating Desktop Entries for this package before the package is installed, for example to show download progress in the launcher. It must contain everything that is necessary to correctly display the entry in the launcher, but does not need to contain anything else, such as how to actually launch the application.</p>
+<p>Empty lines at the start of the value are removed. Example:</p>
+<pre>
+MeeGo-Desktop-Entry:
+ [Desktop Entry]
+ Type=Application
+ Name=Calculator
+ Icon=icon-l-calculator
+</pre>
+<p>Note the extra space at the beginning of each line.</p>
+<p>If this field is omitted, it defaults to something minimal but useful, such as</p>
+<pre>
+[Desktop Entry]
+Type=Application
+</pre>
+<p>In both cases, the Name field can be omitted. If omitted, the Name is filled in based on the <code>Maemo-Display-Name</code> field.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

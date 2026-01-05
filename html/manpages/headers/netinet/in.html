@@ -1,0 +1,642 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>in.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2001, 2003, 2004, 2006, 2007, 2008
+   Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#0000FF"><strong>#ifndef    _NETINET_IN_H</strong></font>
+<font color="#0000FF"><strong>#define    _NETINET_IN_H   1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdint.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/socket.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/types.h&gt;</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Standard well-defined IP protocols.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">IPPROTO_IP</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,          <font color="#444444">/* Dummy protocol for TCP.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_IP         IPPROTO_IP</strong></font>
+    <font color="#2040A0">IPPROTO_HOPOPTS</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,   <font color="#444444">/* IPv6 Hop-by-Hop options.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_HOPOPTS            IPPROTO_HOPOPTS</strong></font>
+    <font color="#2040A0">IPPROTO_ICMP</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,        <font color="#444444">/* Internet Control Message Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_ICMP               IPPROTO_ICMP</strong></font>
+    <font color="#2040A0">IPPROTO_IGMP</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,        <font color="#444444">/* Internet Group Management Protocol. */</font>
+<font color="#0000FF"><strong>#define IPPROTO_IGMP               IPPROTO_IGMP</strong></font>
+    <font color="#2040A0">IPPROTO_IPIP</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,        <font color="#444444">/* IPIP tunnels (older KA9Q tunnels use 94).  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_IPIP               IPPROTO_IPIP</strong></font>
+    <font color="#2040A0">IPPROTO_TCP</font> <font color="#4444FF">=</font> <font color="#FF0000">6</font>,         <font color="#444444">/* Transmission Control Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_TCP                IPPROTO_TCP</strong></font>
+    <font color="#2040A0">IPPROTO_EGP</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,         <font color="#444444">/* Exterior Gateway Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_EGP                IPPROTO_EGP</strong></font>
+    <font color="#2040A0">IPPROTO_PUP</font> <font color="#4444FF">=</font> <font color="#FF0000">12</font>,        <font color="#444444">/* PUP protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_PUP                IPPROTO_PUP</strong></font>
+    <font color="#2040A0">IPPROTO_UDP</font> <font color="#4444FF">=</font> <font color="#FF0000">17</font>,        <font color="#444444">/* User Datagram Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_UDP                IPPROTO_UDP</strong></font>
+    <font color="#2040A0">IPPROTO_IDP</font> <font color="#4444FF">=</font> <font color="#FF0000">22</font>,        <font color="#444444">/* XNS IDP protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_IDP                IPPROTO_IDP</strong></font>
+    <font color="#2040A0">IPPROTO_TP</font> <font color="#4444FF">=</font> <font color="#FF0000">29</font>,         <font color="#444444">/* SO Transport Protocol Class 4.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_TP         IPPROTO_TP</strong></font>
+    <font color="#2040A0">IPPROTO_DCCP</font> <font color="#4444FF">=</font> <font color="#FF0000">33</font>,       <font color="#444444">/* Datagram Congestion Control Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_DCCP               IPPROTO_DCCP</strong></font>
+    <font color="#2040A0">IPPROTO_IPV6</font> <font color="#4444FF">=</font> <font color="#FF0000">41</font>,     <font color="#444444">/* IPv6 header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_IPV6               IPPROTO_IPV6</strong></font>
+    <font color="#2040A0">IPPROTO_ROUTING</font> <font color="#4444FF">=</font> <font color="#FF0000">43</font>,  <font color="#444444">/* IPv6 routing header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_ROUTING            IPPROTO_ROUTING</strong></font>
+    <font color="#2040A0">IPPROTO_FRAGMENT</font> <font color="#4444FF">=</font> <font color="#FF0000">44</font>, <font color="#444444">/* IPv6 fragmentation header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_FRAGMENT   IPPROTO_FRAGMENT</strong></font>
+    <font color="#2040A0">IPPROTO_RSVP</font> <font color="#4444FF">=</font> <font color="#FF0000">46</font>,       <font color="#444444">/* Reservation Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_RSVP               IPPROTO_RSVP</strong></font>
+    <font color="#2040A0">IPPROTO_GRE</font> <font color="#4444FF">=</font> <font color="#FF0000">47</font>,        <font color="#444444">/* General Routing Encapsulation.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_GRE                IPPROTO_GRE</strong></font>
+    <font color="#2040A0">IPPROTO_ESP</font> <font color="#4444FF">=</font> <font color="#FF0000">50</font>,      <font color="#444444">/* encapsulating security payload.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_ESP                IPPROTO_ESP</strong></font>
+    <font color="#2040A0">IPPROTO_AH</font> <font color="#4444FF">=</font> <font color="#FF0000">51</font>,       <font color="#444444">/* authentication header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_AH         IPPROTO_AH</strong></font>
+    <font color="#2040A0">IPPROTO_ICMPV6</font> <font color="#4444FF">=</font> <font color="#FF0000">58</font>,   <font color="#444444">/* ICMPv6.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_ICMPV6             IPPROTO_ICMPV6</strong></font>
+    <font color="#2040A0">IPPROTO_NONE</font> <font color="#4444FF">=</font> <font color="#FF0000">59</font>,     <font color="#444444">/* IPv6 no next header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_NONE               IPPROTO_NONE</strong></font>
+    <font color="#2040A0">IPPROTO_DSTOPTS</font> <font color="#4444FF">=</font> <font color="#FF0000">60</font>,  <font color="#444444">/* IPv6 destination options.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_DSTOPTS            IPPROTO_DSTOPTS</strong></font>
+    <font color="#2040A0">IPPROTO_MTP</font> <font color="#4444FF">=</font> <font color="#FF0000">92</font>,        <font color="#444444">/* Multicast Transport Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_MTP                IPPROTO_MTP</strong></font>
+    <font color="#2040A0">IPPROTO_ENCAP</font> <font color="#4444FF">=</font> <font color="#FF0000">98</font>,      <font color="#444444">/* Encapsulation Header.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_ENCAP              IPPROTO_ENCAP</strong></font>
+    <font color="#2040A0">IPPROTO_PIM</font> <font color="#4444FF">=</font> <font color="#FF0000">103</font>,       <font color="#444444">/* Protocol Independent Multicast.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_PIM                IPPROTO_PIM</strong></font>
+    <font color="#2040A0">IPPROTO_COMP</font> <font color="#4444FF">=</font> <font color="#FF0000">108</font>,      <font color="#444444">/* Compression Header Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_COMP               IPPROTO_COMP</strong></font>
+    <font color="#2040A0">IPPROTO_SCTP</font> <font color="#4444FF">=</font> <font color="#FF0000">132</font>,      <font color="#444444">/* Stream Control Transmission Protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_SCTP               IPPROTO_SCTP</strong></font>
+    <font color="#2040A0">IPPROTO_UDPLITE</font> <font color="#4444FF">=</font> <font color="#FF0000">136</font>, <font color="#444444">/* UDP-Lite protocol.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_UDPLITE            IPPROTO_UDPLITE</strong></font>
+    <font color="#2040A0">IPPROTO_RAW</font> <font color="#4444FF">=</font> <font color="#FF0000">255</font>,       <font color="#444444">/* Raw IP packets.  */</font>
+<font color="#0000FF"><strong>#define IPPROTO_RAW                IPPROTO_RAW</strong></font>
+    <font color="#2040A0">IPPROTO_MAX</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Type to represent a port.  */</font>
+<strong>typedef</strong> <font color="#2040A0">uint16_t</font> <font color="#2040A0">in_port_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Standard well-known ports.  */</font>
+<strong>enum</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">IPPORT_ECHO</font> <font color="#4444FF">=</font> <font color="#FF0000">7</font>,              <font color="#444444">/* Echo service.  */</font>
+    <font color="#2040A0">IPPORT_DISCARD</font> <font color="#4444FF">=</font> <font color="#FF0000">9</font>,           <font color="#444444">/* Discard transmissions service.  */</font>
+    <font color="#2040A0">IPPORT_SYSTAT</font> <font color="#4444FF">=</font> <font color="#FF0000">11</font>,           <font color="#444444">/* System status service.  */</font>
+    <font color="#2040A0">IPPORT_DAYTIME</font> <font color="#4444FF">=</font> <font color="#FF0000">13</font>,  <font color="#444444">/* Time of day service.  */</font>
+    <font color="#2040A0">IPPORT_NETSTAT</font> <font color="#4444FF">=</font> <font color="#FF0000">15</font>,  <font color="#444444">/* Network status service.  */</font>
+    <font color="#2040A0">IPPORT_FTP</font> <font color="#4444FF">=</font> <font color="#FF0000">21</font>,              <font color="#444444">/* File Transfer Protocol.  */</font>
+    <font color="#2040A0">IPPORT_TELNET</font> <font color="#4444FF">=</font> <font color="#FF0000">23</font>,           <font color="#444444">/* Telnet protocol.  */</font>
+    <font color="#2040A0">IPPORT_SMTP</font> <font color="#4444FF">=</font> <font color="#FF0000">25</font>,             <font color="#444444">/* Simple Mail Transfer Protocol.  */</font>
+    <font color="#2040A0">IPPORT_TIMESERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">37</font>,       <font color="#444444">/* Timeserver service.  */</font>
+    <font color="#2040A0">IPPORT_NAMESERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">42</font>,       <font color="#444444">/* Domain Name Service.  */</font>
+    <font color="#2040A0">IPPORT_WHOIS</font> <font color="#4444FF">=</font> <font color="#FF0000">43</font>,            <font color="#444444">/* Internet Whois service.  */</font>
+    <font color="#2040A0">IPPORT_MTP</font> <font color="#4444FF">=</font> <font color="#FF0000">57</font>,
+
+    <font color="#2040A0">IPPORT_TFTP</font> <font color="#4444FF">=</font> <font color="#FF0000">69</font>,             <font color="#444444">/* Trivial File Transfer Protocol.  */</font>
+    <font color="#2040A0">IPPORT_RJE</font> <font color="#4444FF">=</font> <font color="#FF0000">77</font>,
+    <font color="#2040A0">IPPORT_FINGER</font> <font color="#4444FF">=</font> <font color="#FF0000">79</font>,           <font color="#444444">/* Finger service.  */</font>
+    <font color="#2040A0">IPPORT_TTYLINK</font> <font color="#4444FF">=</font> <font color="#FF0000">87</font>,
+    <font color="#2040A0">IPPORT_SUPDUP</font> <font color="#4444FF">=</font> <font color="#FF0000">95</font>,           <font color="#444444">/* SUPDUP protocol.  */</font>
+
+
+    <font color="#2040A0">IPPORT_EXECSERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">512</font>,      <font color="#444444">/* execd service.  */</font>
+    <font color="#2040A0">IPPORT_LOGINSERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">513</font>,     <font color="#444444">/* rlogind service.  */</font>
+    <font color="#2040A0">IPPORT_CMDSERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">514</font>,
+    <font color="#2040A0">IPPORT_EFSSERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">520</font>,
+
+    <font color="#444444">/* UDP ports.  */</font>
+    <font color="#2040A0">IPPORT_BIFFUDP</font> <font color="#4444FF">=</font> <font color="#FF0000">512</font>,
+    <font color="#2040A0">IPPORT_WHOSERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">513</font>,
+    <font color="#2040A0">IPPORT_ROUTESERVER</font> <font color="#4444FF">=</font> <font color="#FF0000">520</font>,
+
+    <font color="#444444">/* Ports less than this value are reserved for privileged processes.  */</font>
+    <font color="#2040A0">IPPORT_RESERVED</font> <font color="#4444FF">=</font> <font color="#FF0000">1024</font>,
+
+    <font color="#444444">/* Ports greater this value are reserved for (non-privileged) servers.  */</font>
+    <font color="#2040A0">IPPORT_USERRESERVED</font> <font color="#4444FF">=</font> <font color="#FF0000">5000</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Internet address.  */</font>
+<strong>typedef</strong> <font color="#2040A0">uint32_t</font> <font color="#2040A0">in_addr_t</font><font color="#4444FF">;</font>
+<strong>struct</strong> <font color="#2040A0">in_addr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">in_addr_t</font> <font color="#2040A0">s_addr</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Definitions of the bits in an Internet address integer.
+
+   On subnets, host and network parts are found according to
+   the subnet mask, not these masks.  */</font>
+
+<font color="#0000FF"><strong>#define    IN_CLASSA(a)            ((((in_addr_t)(a)) &amp; 0x80000000) == 0)</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSA_NET           0xff000000</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSA_NSHIFT        24</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSA_HOST          (0xffffffff &amp; ~IN_CLASSA_NET)</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSA_MAX           128</strong></font>
+
+<font color="#0000FF"><strong>#define    IN_CLASSB(a)            ((((in_addr_t)(a)) &amp; 0xc0000000) == 0x80000000)</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSB_NET           0xffff0000</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSB_NSHIFT        16</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSB_HOST          (0xffffffff &amp; ~IN_CLASSB_NET)</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSB_MAX           65536</strong></font>
+
+<font color="#0000FF"><strong>#define    IN_CLASSC(a)            ((((in_addr_t)(a)) &amp; 0xe0000000) == 0xc0000000)</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSC_NET           0xffffff00</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSC_NSHIFT        8</strong></font>
+<font color="#0000FF"><strong>#define    IN_CLASSC_HOST          (0xffffffff &amp; ~IN_CLASSC_NET)</strong></font>
+
+<font color="#0000FF"><strong>#define    IN_CLASSD(a)            ((((in_addr_t)(a)) &amp; 0xf0000000) == 0xe0000000)</strong></font>
+<font color="#0000FF"><strong>#define    IN_MULTICAST(a)         IN_CLASSD(a)</strong></font>
+
+<font color="#0000FF"><strong>#define    IN_EXPERIMENTAL(a)      ((((in_addr_t)(a)) &amp; 0xe0000000) == 0xe0000000)</strong></font>
+<font color="#0000FF"><strong>#define    IN_BADCLASS(a)          ((((in_addr_t)(a)) &amp; 0xf0000000) == 0xf0000000)</strong></font>
+
+<font color="#444444">/* Address to accept any incoming messages.  */</font>
+<font color="#0000FF"><strong>#define    INADDR_ANY              ((in_addr_t) 0x00000000)</strong></font>
+<font color="#444444">/* Address to send to all hosts.  */</font>
+<font color="#0000FF"><strong>#define    INADDR_BROADCAST        ((in_addr_t) 0xffffffff)</strong></font>
+<font color="#444444">/* Address indicating an error return.  */</font>
+<font color="#0000FF"><strong>#define    INADDR_NONE             ((in_addr_t) 0xffffffff)</strong></font>
+
+<font color="#444444">/* Network number for local host loopback.  */</font>
+<font color="#0000FF"><strong>#define    IN_LOOPBACKNET          127</strong></font>
+<font color="#444444">/* Address to loopback in software to local host.  */</font>
+<font color="#0000FF"><strong>#ifndef INADDR_LOOPBACK</strong></font>
+<font color="#0000FF"><strong># define INADDR_LOOPBACK   ((in_addr_t) 0x7f000001)<font color="#444444"> /* Inet 127.0.0.1.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#444444">/* Defines for Multicast INADDR.  */</font>
+<font color="#0000FF"><strong>#define INADDR_UNSPEC_GROUP        ((in_addr_t) 0xe0000000)<font color="#444444"> /* 224.0.0.0 */</font></strong></font>
+<font color="#0000FF"><strong>#define INADDR_ALLHOSTS_GROUP      ((in_addr_t) 0xe0000001)<font color="#444444"> /* 224.0.0.1 */</font></strong></font>
+<font color="#0000FF"><strong>#define INADDR_ALLRTRS_GROUP    ((in_addr_t) 0xe0000002)<font color="#444444"> /* 224.0.0.2 */</font></strong></font>
+<font color="#0000FF"><strong>#define INADDR_MAX_LOCAL_GROUP  ((in_addr_t) 0xe00000ff)<font color="#444444"> /* 224.0.0.255 */</font></strong></font>
+
+
+<font color="#444444">/* IPv6 address */</font>
+<strong>struct</strong> <font color="#2040A0">in6_addr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>union</strong>
+      <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">uint8_t</font>    <font color="#2040A0">__u6_addr8</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+        <font color="#2040A0">uint16_t</font> <font color="#2040A0">__u6_addr16</font><font color="#4444FF">[</font><font color="#FF0000">8</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">uint32_t</font> <font color="#2040A0">__u6_addr32</font><font color="#4444FF">[</font><font color="#FF0000">4</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+      <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__in6_u</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#define s6_addr                    __in6_u.__u6_addr8</strong></font>
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#0000FF"><strong># define s6_addr16         __in6_u.__u6_addr16</strong></font>
+<font color="#0000FF"><strong># define s6_addr32         __in6_u.__u6_addr32</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>const</strong> <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#2040A0">in6addr_any</font><font color="#4444FF">;</font>        <font color="#444444">/* :: */</font>
+<strong>extern</strong> <strong>const</strong> <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#2040A0">in6addr_loopback</font><font color="#4444FF">;</font>   <font color="#444444">/* ::1 */</font>
+<font color="#0000FF"><strong>#define IN6ADDR_ANY_INIT { { { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 } } }</strong></font>
+<font color="#0000FF"><strong>#define IN6ADDR_LOOPBACK_INIT { { { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 } } }</strong></font>
+
+<font color="#0000FF"><strong>#define INET_ADDRSTRLEN 16</strong></font>
+<font color="#0000FF"><strong>#define INET6_ADDRSTRLEN 46</strong></font>
+
+
+<font color="#444444">/* Structure describing an Internet socket address.  */</font>
+<strong>struct</strong> <font color="#2040A0">sockaddr_in</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__SOCKADDR_COMMON</font> <font color="#4444FF">(</font><font color="#2040A0">sin_</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <font color="#2040A0">in_port_t</font> <font color="#2040A0">sin_port</font><font color="#4444FF">;</font>                   <font color="#444444">/* Port number.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">sin_addr</font><font color="#4444FF">;</font>             <font color="#444444">/* Internet address.  */</font>
+
+    <font color="#444444">/* Pad to size of `struct sockaddr'.  */</font>
+    <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">sin_zero</font><font color="#4444FF">[</font><strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sockaddr</font><font color="#4444FF">)</font> <font color="#4444FF">-</font>
+                           <font color="#2040A0">__SOCKADDR_COMMON_SIZE</font> <font color="#4444FF">-</font>
+                           <strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">in_port_t</font><font color="#4444FF">)</font> <font color="#4444FF">-</font>
+                           <strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">in_addr</font><font color="#4444FF">)</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Ditto, for IPv6.  */</font>
+<strong>struct</strong> <font color="#2040A0">sockaddr_in6</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">__SOCKADDR_COMMON</font> <font color="#4444FF">(</font><font color="#2040A0">sin6_</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+    <font color="#2040A0">in_port_t</font> <font color="#2040A0">sin6_port</font><font color="#4444FF">;</font>  <font color="#444444">/* Transport layer port # */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">sin6_flowinfo</font><font color="#4444FF">;</font>       <font color="#444444">/* IPv6 flow information */</font>
+    <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#2040A0">sin6_addr</font><font color="#4444FF">;</font>   <font color="#444444">/* IPv6 address */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">sin6_scope_id</font><font color="#4444FF">;</font>       <font color="#444444">/* IPv6 scope-id */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#444444">/* IPv4 multicast request.  */</font>
+<strong>struct</strong> <font color="#2040A0">ip_mreq</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* IP multicast address of group.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imr_multiaddr</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Local IP address of interface.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imr_interface</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ip_mreq_source</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* IP multicast address of group.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imr_multiaddr</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* IP address of source.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imr_interface</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* IP address of interface.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imr_sourceaddr</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Likewise, for IPv6.  */</font>
+<strong>struct</strong> <font color="#2040A0">ipv6_mreq</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* IPv6 multicast address of group */</font>
+    <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#2040A0">ipv6mr_multiaddr</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* local interface */</font>
+    <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">ipv6mr_interface</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#444444">/* Multicast group request.  */</font>
+<strong>struct</strong> <font color="#2040A0">group_req</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Interface index.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">gr_interface</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Group address.  */</font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">gr_group</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">group_source_req</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Interface index.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">gsr_interface</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Group address.  */</font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">gsr_group</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Source address.  */</font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">gsr_source</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Full-state filter operations.  */</font>
+<strong>struct</strong> <font color="#2040A0">ip_msfilter</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* IP multicast address of group.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imsf_multiaddr</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Local IP address of interface.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imsf_interface</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Filter mode.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">imsf_fmode</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Number of source addresses.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">imsf_numsrc</font><font color="#4444FF">;</font>
+    <font color="#444444">/* Source addresses.  */</font>
+    <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">imsf_slist</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define IP_MSFILTER_SIZE(numsrc) (sizeof (struct ip_msfilter) \</strong></font>
+                                  <font color="#4444FF">-</font> <strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">in_addr</font><font color="#4444FF">)</font>                \
+                                  <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#2040A0">numsrc</font><font color="#4444FF">)</font> <font color="#4444FF">*</font> <strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">in_addr</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<strong>struct</strong> <font color="#2040A0">group_filter</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#444444">/* Interface index.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">gf_interface</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Group address.  */</font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">gf_group</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Filter mode.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">gf_fmode</font><font color="#4444FF">;</font>
+
+    <font color="#444444">/* Number of source addresses.  */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">gf_numsrc</font><font color="#4444FF">;</font>
+    <font color="#444444">/* Source addresses.  */</font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">gf_slist</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define GROUP_FILTER_SIZE(numsrc) (sizeof (struct group_filter) \</strong></font>
+                                   <font color="#4444FF">-</font> <strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sockaddr_storage</font><font color="#4444FF">)</font>              \
+                                   <font color="#4444FF">+</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">numsrc</font><font color="#4444FF">)</font>                                   \
+                                      <font color="#4444FF">*</font> <strong>sizeof</strong> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">sockaddr_storage</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Get system-specific definitions.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/in.h&gt;</font></strong></font>
+
+<font color="#444444">/* Functions to convert between host and network byte order.
+
+   Please note that these functions normally take `unsigned long int' or
+   `unsigned short int' values as arguments and also return them.  But
+   this was a short-sighted decision since on different systems the types
+   may have different representations but the values are always the same.  */</font>
+
+<strong>extern</strong> <font color="#2040A0">uint32_t</font> <font color="#2040A0">ntohl</font> <font color="#4444FF">(</font><font color="#2040A0">uint32_t</font> <font color="#2040A0">__netlong</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uint16_t</font> <font color="#2040A0">ntohs</font> <font color="#4444FF">(</font><font color="#2040A0">uint16_t</font> <font color="#2040A0">__netshort</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uint32_t</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#2040A0">uint32_t</font> <font color="#2040A0">__hostlong</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uint16_t</font> <font color="#2040A0">htons</font> <font color="#4444FF">(</font><font color="#2040A0">uint16_t</font> <font color="#2040A0">__hostshort</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;endian.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get machine dependent optimized versions of byte swapping functions.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/byteswap.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __OPTIMIZE__</strong></font>
+<font color="#444444">/* We can optimize calls to the conversion functions.  Either nothing has
+   to be done or we are using directly the byte-swapping functions which
+   often can be inlined.  */</font>
+<font color="#0000FF"><strong># if __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+<font color="#444444">/* The host byte order is the same as network byte order,
+   so these functions are all just identity.  */</font>
+<font color="#0000FF"><strong># define ntohl(x)  (x)</strong></font>
+<font color="#0000FF"><strong># define ntohs(x)  (x)</strong></font>
+<font color="#0000FF"><strong># define htonl(x)  (x)</strong></font>
+<font color="#0000FF"><strong># define htons(x)  (x)</strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+<font color="#0000FF"><strong>#   define ntohl(x)        __bswap_32 (x)</strong></font>
+<font color="#0000FF"><strong>#   define ntohs(x)        __bswap_16 (x)</strong></font>
+<font color="#0000FF"><strong>#   define htonl(x)        __bswap_32 (x)</strong></font>
+<font color="#0000FF"><strong>#   define htons(x)        __bswap_16 (x)</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_UNSPECIFIED(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                  \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                   \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                   \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_LOOPBACK(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                  \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                   \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font>                                   \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MULTICAST(a) (((__const uint8_t *) (a))[0] == 0xff)</strong></font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_LINKLOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">0xffc00000</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                   \
+         <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">0xfe800000</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_SITELOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">0xffc00000</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                   \
+         <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">0xfec00000</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_V4MAPPED(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>                                \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>                         \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">htonl</font> <font color="#4444FF">(</font><font color="#FF0000">0xffff</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_V4COMPAT(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>                                \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>                         \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0</font><font color="#4444FF">)</font>                         \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">ntohl</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#4444FF">&gt;</font> <font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_ARE_ADDR_EQUAL(a,b) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">0</font><font color="#4444FF">]</font><font color="#4444FF">)</font>     \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font><font color="#4444FF">)</font>  \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">2</font><font color="#4444FF">]</font><font color="#4444FF">)</font>  \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">b</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_GNU</strong></font>
+<font color="#444444">/* Bind socket to a privileged IP port.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">bindresvport</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sockfd</font>, <strong>struct</strong> <font color="#2040A0">sockaddr_in</font> <font color="#4444FF">*</font><font color="#2040A0">__sock_in</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The IPv6 version of this function.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">bindresvport6</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__sockfd</font>, <strong>struct</strong> <font color="#2040A0">sockaddr_in6</font> <font color="#4444FF">*</font><font color="#2040A0">__sock_in</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MC_NODELOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">IN6_IS_ADDR_MULTICAST</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font>                                       \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#FF0000">0xf</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0x1</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MC_LINKLOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">IN6_IS_ADDR_MULTICAST</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font>                                       \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#FF0000">0xf</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0x2</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MC_SITELOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">IN6_IS_ADDR_MULTICAST</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font>                                       \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#FF0000">0xf</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0x5</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MC_ORGLOCAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">IN6_IS_ADDR_MULTICAST</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font>                                       \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#FF0000">0xf</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0x8</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define IN6_IS_ADDR_MC_GLOBAL(a) \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">IN6_IS_ADDR_MULTICAST</font><font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font>                                       \
+         <font color="#4444FF">&amp;</font><font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">a</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">[</font><font color="#FF0000">1</font><font color="#4444FF">]</font> <font color="#4444FF">&amp;</font> <font color="#FF0000">0xf</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#FF0000">0xe</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* IPv6 packet information.  */</font>
+<strong>struct</strong> <font color="#2040A0">in6_pktinfo</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#2040A0">ipi6_addr</font><font color="#4444FF">;</font>   <font color="#444444">/* src/dst IPv6 address */</font>
+    <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">ipi6_ifindex</font><font color="#4444FF">;</font>       <font color="#444444">/* send/recv interface index */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* IPv6 MTU information.  */</font>
+<strong>struct</strong> <font color="#2040A0">ip6_mtuinfo</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>struct</strong> <font color="#2040A0">sockaddr_in6</font> <font color="#2040A0">ip6m_addr</font><font color="#4444FF">;</font> <font color="#444444">/* dst address including zone ID */</font>
+    <font color="#2040A0">uint32_t</font> <font color="#2040A0">ip6m_mtu</font><font color="#4444FF">;</font>               <font color="#444444">/* path MTU in host byte order */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Obsolete hop-by-hop and Destination Options Processing (RFC 2292).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_option_space</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__nbytes</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_option_init</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__bp</font>, <strong>struct</strong> <font color="#2040A0">cmsghdr</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__cmsgp</font>,
+                              <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_option_append</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">cmsghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__cmsg</font>,
+                                <font color="#2040A0">__const</font> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#2040A0">__typep</font>, <strong>int</strong> <font color="#2040A0">__multx</font>,
+                                <strong>int</strong> <font color="#2040A0">__plusy</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#2040A0">inet6_option_alloc</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">cmsghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__cmsg</font>, <strong>int</strong> <font color="#2040A0">__datalen</font>,
+                                    <strong>int</strong> <font color="#2040A0">__multx</font>, <strong>int</strong> <font color="#2040A0">__plusy</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_option_next</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">cmsghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__cmsg</font>,
+                              <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__tptrp</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_option_find</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">cmsghdr</font> <font color="#4444FF">*</font><font color="#2040A0">__cmsg</font>,
+                              <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__tptrp</font>, <strong>int</strong> <font color="#2040A0">__type</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_deprecated__</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Hop-by-Hop and Destination Options Processing (RFC 3542).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_init</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__extbuf</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__extlen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_append</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__extbuf</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__extlen</font>, <strong>int</strong> <font color="#2040A0">__offset</font>,
+                             <font color="#2040A0">uint8_t</font> <font color="#2040A0">__type</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__len</font>, <font color="#2040A0">uint8_t</font> <font color="#2040A0">__align</font>,
+                             <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__databufp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_finish</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__extbuf</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__extlen</font>, <strong>int</strong> <font color="#2040A0">__offset</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_set_val</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__databuf</font>, <strong>int</strong> <font color="#2040A0">__offset</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__val</font>,
+                              <font color="#2040A0">socklen_t</font> <font color="#2040A0">__vallen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_next</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__extbuf</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__extlen</font>, <strong>int</strong> <font color="#2040A0">__offset</font>,
+                           <font color="#2040A0">uint8_t</font> <font color="#4444FF">*</font><font color="#2040A0">__typep</font>, <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lenp</font>,
+                           <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__databufp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_find</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__extbuf</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__extlen</font>, <strong>int</strong> <font color="#2040A0">__offset</font>,
+                           <font color="#2040A0">uint8_t</font> <font color="#2040A0">__type</font>, <font color="#2040A0">socklen_t</font> <font color="#4444FF">*</font><font color="#2040A0">__lenp</font>,
+                           <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__databufp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_opt_get_val</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__databuf</font>, <strong>int</strong> <font color="#2040A0">__offset</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__val</font>,
+                              <font color="#2040A0">socklen_t</font> <font color="#2040A0">__vallen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Routing Header Option (RFC 3542).  */</font>
+<strong>extern</strong> <font color="#2040A0">socklen_t</font> <font color="#2040A0">inet6_rth_space</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__type</font>, <strong>int</strong> <font color="#2040A0">__segments</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">inet6_rth_init</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__bp</font>, <font color="#2040A0">socklen_t</font> <font color="#2040A0">__bp_len</font>, <strong>int</strong> <font color="#2040A0">__type</font>,
+                             <strong>int</strong> <font color="#2040A0">__segments</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_rth_add</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__bp</font>, <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#4444FF">*</font><font color="#2040A0">__addr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_rth_reverse</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__in</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__out</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">inet6_rth_segments</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__bp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">in6_addr</font> <font color="#4444FF">*</font><font color="#2040A0">inet6_rth_getaddr</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__bp</font>, <strong>int</strong> <font color="#2040A0">__index</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Multicast source filter support.  */</font>
+
+<font color="#444444">/* Get IPv4 source filter.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getipv4sourcefilter</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__s</font>, <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">__interface_addr</font>,
+                                <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">__group</font>, <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__fmode</font>,
+                                <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__numsrc</font>, <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#4444FF">*</font><font color="#2040A0">__slist</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set IPv4 source filter.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setipv4sourcefilter</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__s</font>, <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">__interface_addr</font>,
+                                <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#2040A0">__group</font>, <font color="#2040A0">uint32_t</font> <font color="#2040A0">__fmode</font>,
+                                <font color="#2040A0">uint32_t</font> <font color="#2040A0">__numsrc</font>,
+                                <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">in_addr</font> <font color="#4444FF">*</font><font color="#2040A0">__slist</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Get source filter.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getsourcefilter</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__s</font>, <font color="#2040A0">uint32_t</font> <font color="#2040A0">__interface_addr</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#4444FF">*</font><font color="#2040A0">__group</font>,
+                            <font color="#2040A0">socklen_t</font> <font color="#2040A0">__grouplen</font>, <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__fmode</font>,
+                            <font color="#2040A0">uint32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__numsrc</font>,
+                            <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#4444FF">*</font><font color="#2040A0">__slist</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set source filter.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setsourcefilter</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__s</font>, <font color="#2040A0">uint32_t</font> <font color="#2040A0">__interface_addr</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sockaddr</font> <font color="#4444FF">*</font><font color="#2040A0">__group</font>,
+                            <font color="#2040A0">socklen_t</font> <font color="#2040A0">__grouplen</font>, <font color="#2040A0">uint32_t</font> <font color="#2040A0">__fmode</font>,
+                            <font color="#2040A0">uint32_t</font> <font color="#2040A0">__numsrc</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#4444FF">*</font><font color="#2040A0">__slist</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* use GNU */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* netinet/in.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

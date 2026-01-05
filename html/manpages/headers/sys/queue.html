@@ -1,0 +1,649 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>queue.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * Copyright (c) 1991, 1993
+ *      The Regents of the University of California.  All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 3. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ *
+ *      @(#)queue.h     8.5 (Berkeley) 8/20/94
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _SYS_QUEUE_H_</strong></font>
+<font color="#0000FF"><strong>#define    _SYS_QUEUE_H_</strong></font>
+
+<font color="#444444">/*
+ * This file defines five types of data structures: singly-linked lists,
+ * lists, simple queues, tail queues, and circular queues.
+ *
+ * A singly-linked list is headed by a single forward pointer. The
+ * elements are singly linked for minimum space and pointer manipulation
+ * overhead at the expense of O(n) removal for arbitrary elements. New
+ * elements can be added to the list after an existing element or at the
+ * head of the list.  Elements being removed from the head of the list
+ * should use the explicit macro for this purpose for optimum
+ * efficiency. A singly-linked list may only be traversed in the forward
+ * direction.  Singly-linked lists are ideal for applications with large
+ * datasets and few or no removals or for implementing a LIFO queue.
+ *
+ * A list is headed by a single forward pointer (or an array of forward
+ * pointers for a hash table header). The elements are doubly linked
+ * so that an arbitrary element can be removed without a need to
+ * traverse the list. New elements can be added to the list before
+ * or after an existing element or at the head of the list. A list
+ * may only be traversed in the forward direction.
+ *
+ * A simple queue is headed by a pair of pointers, one the head of the
+ * list and the other to the tail of the list. The elements are singly
+ * linked to save space, so elements can only be removed from the
+ * head of the list. New elements can be added to the list after
+ * an existing element, at the head of the list, or at the end of the
+ * list. A simple queue may only be traversed in the forward direction.
+ *
+ * A tail queue is headed by a pair of pointers, one to the head of the
+ * list and the other to the tail of the list. The elements are doubly
+ * linked so that an arbitrary element can be removed without a need to
+ * traverse the list. New elements can be added to the list before or
+ * after an existing element, at the head of the list, or at the end of
+ * the list. A tail queue may be traversed in either direction.
+ *
+ * A circle queue is headed by a pair of pointers, one to the head of the
+ * list and the other to the tail of the list. The elements are doubly
+ * linked so that an arbitrary element can be removed without a need to
+ * traverse the list. New elements can be added to the list before or after
+ * an existing element, at the head of the list, or at the end of the list.
+ * A circle queue may be traversed in either direction, but has a more
+ * complex end of list detection.
+ *
+ * For details on the use of these macros, see the queue(3) manual page.
+ */</font>
+
+<font color="#444444">/*
+ * List definitions.
+ */</font>
+<font color="#0000FF"><strong>#define    LIST_HEAD(name, type)                                           \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">lh_first</font><font color="#4444FF">;</font>       <font color="#444444">/* first element */</font>                        \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    LIST_HEAD_INITIALIZER(head)                                     \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">NULL</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    LIST_ENTRY(type)                                                \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">le_next</font><font color="#4444FF">;</font>        <font color="#444444">/* next element */</font>                 \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">le_prev</font><font color="#4444FF">;</font>   <font color="#444444">/* address of previous next element */</font>     \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * List functions.
+ */</font>
+<font color="#0000FF"><strong>#define    LIST_INIT(head) do {                                            \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                      \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    LIST_INSERT_AFTER(listelm, elm, field) do {                     \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>    \
+                <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font>            \
+                    <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">;</font>                                \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">;</font>           \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    LIST_INSERT_BEFORE(listelm, elm, field) do {                    \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font><font color="#4444FF">;</font>            \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                           \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">;</font>           \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    LIST_INSERT_HEAD(head, elm, field) do {                         \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>         \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">;</font>\
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                     \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font><font color="#4444FF">;</font>                        \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    LIST_REMOVE(elm, field) do {                                    \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>                               \
+                <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font>                        \
+                    <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font><font color="#4444FF">;</font>                         \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">;</font>                   \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    LIST_FOREACH(var, head, field)                                  \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">lh_first</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                         \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                 \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">le_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * List access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    LIST_EMPTY(head)                ((head)-&gt;lh_first == NULL)</strong></font>
+<font color="#0000FF"><strong>#define    LIST_FIRST(head)                ((head)-&gt;lh_first)</strong></font>
+<font color="#0000FF"><strong>#define    LIST_NEXT(elm, field)           ((elm)-&gt;field.le_next)</strong></font>
+
+
+<font color="#444444">/*
+ * Singly-linked List definitions.
+ */</font>
+<font color="#0000FF"><strong>#define    SLIST_HEAD(name, type)                                          \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">slh_first</font><font color="#4444FF">;</font>      <font color="#444444">/* first element */</font>                        \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    SLIST_HEAD_INITIALIZER(head)                                    \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">NULL</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    SLIST_ENTRY(type)                                               \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">sle_next</font><font color="#4444FF">;</font>       <font color="#444444">/* next element */</font>                 \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Singly-linked List functions.
+ */</font>
+<font color="#0000FF"><strong>#define    SLIST_INIT(head) do {                                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                     \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SLIST_INSERT_AFTER(slistelm, elm, field) do {                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">slistelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">;</font>         \
+        <font color="#4444FF">(</font><font color="#2040A0">slistelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                              \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SLIST_INSERT_HEAD(head, elm, field) do {                        \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font><font color="#4444FF">;</font>                       \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                    \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SLIST_REMOVE_HEAD(head, field) do {                             \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">;</font>           \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SLIST_REMOVE(head, elm, type, field) do {                       \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                               \
+                <font color="#2040A0">SLIST_REMOVE_HEAD</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>, <font color="#2040A0">field</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                    \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+        <strong>else</strong> <font color="#4444FF"><strong>{</strong></font>                                                            \
+                <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font><font color="#4444FF">;</font>            \
+                <strong>while</strong><font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                  \
+                        <font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">;</font>         \
+                <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font> <font color="#4444FF">=</font>                          \
+                    <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">;</font>          \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SLIST_FOREACH(var, head, field)                                 \</strong></font>
+        <strong>for</strong><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">slh_first</font><font color="#4444FF">;</font> <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font> <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sle_next</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Singly-linked List access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    SLIST_EMPTY(head)       ((head)-&gt;slh_first == NULL)</strong></font>
+<font color="#0000FF"><strong>#define    SLIST_FIRST(head)       ((head)-&gt;slh_first)</strong></font>
+<font color="#0000FF"><strong>#define    SLIST_NEXT(elm, field)  ((elm)-&gt;field.sle_next)</strong></font>
+
+
+<font color="#444444">/*
+ * Singly-linked Tail queue declarations.
+ */</font>
+<font color="#0000FF"><strong>#define    STAILQ_HEAD(name, type)                                 \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">stqh_first</font><font color="#4444FF">;</font>     <font color="#444444">/* first element */</font>                        \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">stqh_last</font><font color="#4444FF">;</font> <font color="#444444">/* addr of last next element */</font>            \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    STAILQ_HEAD_INITIALIZER(head)                                   \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">NULL</font>, <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>.<font color="#2040A0">stqh_first</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    STAILQ_ENTRY(type)                                              \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">stqe_next</font><font color="#4444FF">;</font>      <font color="#444444">/* next element */</font>                 \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Singly-linked Tail queue functions.
+ */</font>
+<font color="#0000FF"><strong>#define    STAILQ_INIT(head) do {                                          \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">;</font>                              \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_INSERT_HEAD(head, elm, field) do {                       \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>     \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">;</font>             \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                   \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_INSERT_TAIL(head, elm, field) do {                       \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                   \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                       \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">;</font>                     \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_INSERT_AFTER(head, listelm, elm, field) do {             \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>\
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">;</font>             \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                              \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_REMOVE_HEAD(head, field) do {                            \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font> \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">;</font>                      \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_REMOVE(head, elm, type, field) do {                      \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                              \
+                <font color="#2040A0">STAILQ_REMOVE_HEAD</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>, <font color="#2040A0">field</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                   \
+        <font color="#4444FF"><strong>}</strong></font> <strong>else</strong> <font color="#4444FF"><strong>{</strong></font>                                                     \
+                <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">;</font>           \
+                <strong>while</strong> <font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                        \
+                        <font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">;</font>                \
+                <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font> <font color="#4444FF">=</font>                           \
+                        <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font> \
+                            <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">;</font> \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_FOREACH(var, head, field)                                \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                 \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">stqe_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    STAILQ_CONCAT(head1, head2) do {                                \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">STAILQ_EMPTY</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                                       \
+                <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">head1</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_first</font><font color="#4444FF">;</font>                \
+                <font color="#4444FF">(</font><font color="#2040A0">head1</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">stqh_last</font><font color="#4444FF">;</font>              \
+                <font color="#2040A0">STAILQ_INIT</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                     \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Singly-linked Tail queue access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    STAILQ_EMPTY(head)      ((head)-&gt;stqh_first == NULL)</strong></font>
+<font color="#0000FF"><strong>#define    STAILQ_FIRST(head)      ((head)-&gt;stqh_first)</strong></font>
+<font color="#0000FF"><strong>#define    STAILQ_NEXT(elm, field) ((elm)-&gt;field.stqe_next)</strong></font>
+
+
+<font color="#444444">/*
+ * Simple queue definitions.
+ */</font>
+<font color="#0000FF"><strong>#define    SIMPLEQ_HEAD(name, type)                                        \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">sqh_first</font><font color="#4444FF">;</font>      <font color="#444444">/* first element */</font>                        \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">sqh_last</font><font color="#4444FF">;</font>  <font color="#444444">/* addr of last next element */</font>            \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_HEAD_INITIALIZER(head)                                  \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">NULL</font>, <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>.<font color="#2040A0">sqh_first</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_ENTRY(type)                                             \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">sqe_next</font><font color="#4444FF">;</font>       <font color="#444444">/* next element */</font>                 \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Simple queue functions.
+ */</font>
+<font color="#0000FF"><strong>#define    SIMPLEQ_INIT(head) do {                                         \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                     \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">;</font>                                \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_INSERT_HEAD(head, elm, field) do {                      \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>       \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">;</font>               \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                    \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_INSERT_TAIL(head, elm, field) do {                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                        \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">;</font>                       \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_INSERT_AFTER(head, listelm, elm, field) do {            \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>\
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">;</font>               \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_REMOVE_HEAD(head, field) do {                           \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font> \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">;</font>                        \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_REMOVE(head, elm, type, field) do {                     \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                               \
+                <font color="#2040A0">SIMPLEQ_REMOVE_HEAD</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>, <font color="#2040A0">field</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                  \
+        <font color="#4444FF"><strong>}</strong></font> <strong>else</strong> <font color="#4444FF"><strong>{</strong></font>                                                     \
+                <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">;</font>            \
+                <strong>while</strong> <font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                 \
+                        <font color="#2040A0">curelm</font> <font color="#4444FF">=</font> <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">;</font>         \
+                <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font> <font color="#4444FF">=</font>                            \
+                        <font color="#2040A0">curelm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font> \
+                            <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">curelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">;</font> \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    SIMPLEQ_FOREACH(var, head, field)                               \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">sqh_first</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                 \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">sqe_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Simple queue access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    SIMPLEQ_EMPTY(head)             ((head)-&gt;sqh_first == NULL)</strong></font>
+<font color="#0000FF"><strong>#define    SIMPLEQ_FIRST(head)             ((head)-&gt;sqh_first)</strong></font>
+<font color="#0000FF"><strong>#define    SIMPLEQ_NEXT(elm, field)        ((elm)-&gt;field.sqe_next)</strong></font>
+
+
+<font color="#444444">/*
+ * Tail queue definitions.
+ */</font>
+<font color="#0000FF"><strong>#define    _TAILQ_HEAD(name, type, qual)                                   \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <font color="#2040A0">qual</font> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">tqh_first</font><font color="#4444FF">;</font>            <font color="#444444">/* first element */</font>                \
+        <font color="#2040A0">qual</font> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">qual</font> <font color="#4444FF">*</font><font color="#2040A0">tqh_last</font><font color="#4444FF">;</font>      <font color="#444444">/* addr of last next element */</font>    \
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#define TAILQ_HEAD(name, type)     _TAILQ_HEAD(name, struct type,)</strong></font>
+
+<font color="#0000FF"><strong>#define    TAILQ_HEAD_INITIALIZER(head)                                    \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">NULL</font>, <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font>.<font color="#2040A0">tqh_first</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    _TAILQ_ENTRY(type, qual)                                        \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <font color="#2040A0">qual</font> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>             <font color="#444444">/* next element */</font>         \
+        <font color="#2040A0">qual</font> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">qual</font> <font color="#4444FF">*</font><font color="#2040A0">tqe_prev</font><font color="#4444FF">;</font>      <font color="#444444">/* address of previous next element */</font>\
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#0000FF"><strong>#define TAILQ_ENTRY(type)  _TAILQ_ENTRY(struct type,)</strong></font>
+
+<font color="#444444">/*
+ * Tail queue functions.
+ */</font>
+<font color="#0000FF"><strong>#define    TAILQ_INIT(head) do {                                           \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                     \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">;</font>                                \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_INSERT_HEAD(head, elm, field) do {                        \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>       \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font>                       \
+                    <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>                               \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>               \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">;</font>                      \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_INSERT_TAIL(head, elm, field) do {                        \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font> <font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">;</font>                                    \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">;</font>                        \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                        \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>                       \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_INSERT_AFTER(head, listelm, elm, field) do {              \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>\
+                <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font>              \
+                    <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>                               \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>               \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>         \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_INSERT_BEFORE(listelm, elm, field) do {                   \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font><font color="#4444FF">;</font>          \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                          \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">&amp;</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>         \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_REMOVE(head, elm, field) do {                             \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font>                            \
+                <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font>              \
+                    <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font><font color="#4444FF">;</font>                                \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font><font color="#4444FF">;</font>                \
+        <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">;</font>                 \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_FOREACH(var, head, field)                                 \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                 \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_FOREACH_REVERSE(var, head, headname, field)               \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">headname</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>       \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                                 \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">headname</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    TAILQ_CONCAT(head1, head2, field) do {                          \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">!</font><font color="#2040A0">TAILQ_EMPTY</font><font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>{</strong></font>                                  \
+                <font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#2040A0">head1</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">;</font>          \
+                <font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head1</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">;</font>  \
+                <font color="#4444FF">(</font><font color="#2040A0">head1</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">;</font>                        \
+                <font color="#2040A0">TAILQ_INIT</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                      \
+        <font color="#4444FF"><strong>}</strong></font>                                                          \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Tail queue access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    TAILQ_EMPTY(head)               ((head)-&gt;tqh_first == NULL)</strong></font>
+<font color="#0000FF"><strong>#define    TAILQ_FIRST(head)               ((head)-&gt;tqh_first)</strong></font>
+<font color="#0000FF"><strong>#define    TAILQ_NEXT(elm, field)          ((elm)-&gt;field.tqe_next)</strong></font>
+
+<font color="#0000FF"><strong>#define    TAILQ_LAST(head, headname) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">headname</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define    TAILQ_PREV(elm, headname, field) \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">headname</font> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">tqe_prev</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">tqh_last</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+
+<font color="#444444">/*
+ * Circular queue definitions.
+ */</font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_HEAD(name, type)                                        \</strong></font>
+<strong>struct</strong> <font color="#2040A0">name</font> <font color="#4444FF"><strong>{</strong></font>                                                                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">cqh_first</font><font color="#4444FF">;</font>              <font color="#444444">/* first element */</font>                \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">cqh_last</font><font color="#4444FF">;</font>               <font color="#444444">/* last element */</font>         \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_HEAD_INITIALIZER(head)                                  \</strong></font>
+        <font color="#4444FF"><strong>{</strong></font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#2040A0">head</font>, <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">&amp;</font><font color="#2040A0">head</font> <font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_ENTRY(type)                                             \</strong></font>
+<strong>struct</strong> <font color="#4444FF"><strong>{</strong></font>                                                          \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">cqe_next</font><font color="#4444FF">;</font>               <font color="#444444">/* next element */</font>         \
+        <strong>struct</strong> <font color="#2040A0">type</font> <font color="#4444FF">*</font><font color="#2040A0">cqe_prev</font><font color="#4444FF">;</font>               <font color="#444444">/* previous element */</font>             \
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#444444">/*
+ * Circular queue functions.
+ */</font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_INIT(head) do {                                         \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                              \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_INSERT_AFTER(head, listelm, elm, field) do {            \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">;</font>          \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                             \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>  \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_INSERT_BEFORE(head, listelm, elm, field) do {           \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">;</font>          \
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                            \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>  \
+        <font color="#4444FF">(</font><font color="#2040A0">listelm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                               \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_INSERT_HEAD(head, elm, field) do {                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font><font color="#4444FF">;</font>                       \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                             \
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                         \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                             \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>               \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                    \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_INSERT_TAIL(head, elm, field) do {                      \</strong></font>
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                             \
+        <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font><font color="#4444FF">;</font>                        \
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                        \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                            \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                \
+        <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                     \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_REMOVE(head, elm, field) do {                           \</strong></font>
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                       \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">;</font>                \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font>                      \
+                    <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">;</font>                                \
+        <strong>if</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                       \
+                <font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">;</font>               \
+        <strong>else</strong>                                                           \
+                <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font>                      \
+                    <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">;</font>                                \
+<font color="#4444FF"><strong>}</strong></font> <strong>while</strong> <font color="#4444FF">(</font><font color="#444444">/*CONSTCOND*/</font><font color="#FF0000">0</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_FOREACH(var, head, field)                               \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                                \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>const</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                              \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#define    CIRCLEQ_FOREACH_REVERSE(var, head, field)                       \</strong></font>
+        <strong>for</strong> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                         \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">!</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>const</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">;</font>                              \
+                <font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">var</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Circular queue access methods.
+ */</font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_EMPTY(head)             ((head)-&gt;cqh_first == (void *)(head))</strong></font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_FIRST(head)             ((head)-&gt;cqh_first)</strong></font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_LAST(head)              ((head)-&gt;cqh_last)</strong></font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_NEXT(elm, field)        ((elm)-&gt;field.cqe_next)</strong></font>
+<font color="#0000FF"><strong>#define    CIRCLEQ_PREV(elm, field)        ((elm)-&gt;field.cqe_prev)</strong></font>
+
+<font color="#0000FF"><strong>#define CIRCLEQ_LOOP_NEXT(head, elm, field)                                \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                      \
+            ? <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_first</font><font color="#4444FF">)</font>                                  \
+            <font color="#4444FF">:</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_next</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define CIRCLEQ_LOOP_PREV(head, elm, field)                                \</strong></font>
+        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font> <font color="#4444FF">=</font><font color="#4444FF">=</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">)</font>                      \
+            ? <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">head</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">cqh_last</font><font color="#4444FF">)</font>                                   \
+            <font color="#4444FF">:</font> <font color="#4444FF">(</font><font color="#2040A0">elm</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">field</font>.<font color="#2040A0">cqe_prev</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* sys/queue.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>aio.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1996-2000,2003,2004,2007 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ * ISO/IEC 9945-1:1996 6.7: Asynchronous Input and Output
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _AIO_H</strong></font>
+<font color="#0000FF"><strong>#define _AIO_H     1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;fcntl.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;signal.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;time.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Asynchronous I/O control block.  */</font>
+<strong>struct</strong> <font color="#2040A0">aiocb</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">aio_fildes</font><font color="#4444FF">;</font>             <font color="#444444">/* File desriptor.  */</font>
+  <strong>int</strong> <font color="#2040A0">aio_lio_opcode</font><font color="#4444FF">;</font>         <font color="#444444">/* Operation to be performed.  */</font>
+  <strong>int</strong> <font color="#2040A0">aio_reqprio</font><font color="#4444FF">;</font>            <font color="#444444">/* Request priority offset.  */</font>
+  <strong>volatile</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">aio_buf</font><font color="#4444FF">;</font>        <font color="#444444">/* Location of buffer.  */</font>
+  <font color="#2040A0">size_t</font> <font color="#2040A0">aio_nbytes</font><font color="#4444FF">;</font>              <font color="#444444">/* Length of transfer.  */</font>
+  <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#2040A0">aio_sigevent</font><font color="#4444FF">;</font>  <font color="#444444">/* Signal number and value.  */</font>
+
+  <font color="#444444">/* Internal members.  */</font>
+  <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__next_prio</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__abs_prio</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__policy</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__error_code</font><font color="#4444FF">;</font>
+  <font color="#2040A0">__ssize_t</font> <font color="#2040A0">__return_value</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+  <font color="#2040A0">__off_t</font> <font color="#2040A0">aio_offset</font><font color="#4444FF">;</font>             <font color="#444444">/* File offset.  */</font>
+  <strong>char</strong> <font color="#2040A0">__pad</font><font color="#4444FF">[</font><strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">__off64_t</font><font color="#4444FF">)</font> <font color="#4444FF">-</font> <strong>sizeof</strong> <font color="#4444FF">(</font><font color="#2040A0">__off_t</font><font color="#4444FF">)</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+  <font color="#2040A0">__off64_t</font> <font color="#2040A0">aio_offset</font><font color="#4444FF">;</font>           <font color="#444444">/* File offset.  */</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+  <strong>char</strong> <font color="#2040A0">__unused</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* The same for the 64bit offsets.  Please note that the members aio_fildes
+   to __return_value have to be the same in aiocb and aiocb64.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>struct</strong> <font color="#2040A0">aiocb64</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>int</strong> <font color="#2040A0">aio_fildes</font><font color="#4444FF">;</font>             <font color="#444444">/* File desriptor.  */</font>
+  <strong>int</strong> <font color="#2040A0">aio_lio_opcode</font><font color="#4444FF">;</font>         <font color="#444444">/* Operation to be performed.  */</font>
+  <strong>int</strong> <font color="#2040A0">aio_reqprio</font><font color="#4444FF">;</font>            <font color="#444444">/* Request priority offset.  */</font>
+  <strong>volatile</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">aio_buf</font><font color="#4444FF">;</font>        <font color="#444444">/* Location of buffer.  */</font>
+  <font color="#2040A0">size_t</font> <font color="#2040A0">aio_nbytes</font><font color="#4444FF">;</font>              <font color="#444444">/* Length of transfer.  */</font>
+  <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#2040A0">aio_sigevent</font><font color="#4444FF">;</font>  <font color="#444444">/* Signal number and value.  */</font>
+
+  <font color="#444444">/* Internal members.  */</font>
+  <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__next_prio</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__abs_prio</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__policy</font><font color="#4444FF">;</font>
+  <strong>int</strong> <font color="#2040A0">__error_code</font><font color="#4444FF">;</font>
+  <font color="#2040A0">__ssize_t</font> <font color="#2040A0">__return_value</font><font color="#4444FF">;</font>
+
+  <font color="#2040A0">__off64_t</font> <font color="#2040A0">aio_offset</font><font color="#4444FF">;</font>           <font color="#444444">/* File offset.  */</font>
+  <strong>char</strong> <font color="#2040A0">__unused</font><font color="#4444FF">[</font><font color="#FF0000">32</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* To customize the implementation one can use the following struct.
+   This implementation follows the one in Irix.  */</font>
+<strong>struct</strong> <font color="#2040A0">aioinit</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>int</strong> <font color="#2040A0">aio_threads</font><font color="#4444FF">;</font>          <font color="#444444">/* Maximal number of threads.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_num</font><font color="#4444FF">;</font>              <font color="#444444">/* Number of expected simultanious requests. */</font>
+    <strong>int</strong> <font color="#2040A0">aio_locks</font><font color="#4444FF">;</font>            <font color="#444444">/* Not used.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_usedba</font><font color="#4444FF">;</font>           <font color="#444444">/* Not used.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_debug</font><font color="#4444FF">;</font>            <font color="#444444">/* Not used.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_numusers</font><font color="#4444FF">;</font>         <font color="#444444">/* Not used.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_idle_time</font><font color="#4444FF">;</font>                <font color="#444444">/* Number of seconds before idle thread
+                                   terminates.  */</font>
+    <strong>int</strong> <font color="#2040A0">aio_reserved</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Return values of cancelation function.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">AIO_CANCELED</font>,
+<font color="#0000FF"><strong>#define AIO_CANCELED AIO_CANCELED</strong></font>
+  <font color="#2040A0">AIO_NOTCANCELED</font>,
+<font color="#0000FF"><strong>#define AIO_NOTCANCELED AIO_NOTCANCELED</strong></font>
+  <font color="#2040A0">AIO_ALLDONE</font>
+<font color="#0000FF"><strong>#define AIO_ALLDONE AIO_ALLDONE</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Operation codes for `aio_lio_opcode'.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">LIO_READ</font>,
+<font color="#0000FF"><strong>#define LIO_READ LIO_READ</strong></font>
+  <font color="#2040A0">LIO_WRITE</font>,
+<font color="#0000FF"><strong>#define LIO_WRITE LIO_WRITE</strong></font>
+  <font color="#2040A0">LIO_NOP</font>
+<font color="#0000FF"><strong>#define LIO_NOP LIO_NOP</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Synchronization options for `lio_listio' function.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">LIO_WAIT</font>,
+<font color="#0000FF"><strong>#define LIO_WAIT LIO_WAIT</strong></font>
+  <font color="#2040A0">LIO_NOWAIT</font>
+<font color="#0000FF"><strong>#define LIO_NOWAIT LIO_NOWAIT</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Allow user to specify optimization.  */</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">aio_init</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aioinit</font> <font color="#4444FF">*</font><font color="#2040A0">__init</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifndef __USE_FILE_OFFSET64</strong></font>
+<font color="#444444">/* Enqueue read request for given number of bytes and the given priority.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_read</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Enqueue write request for given number of bytes and the given priority.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_write</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Initiate list of I/O requests.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lio_listio</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mode</font>,
+                       <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#2040A0">__restrict_arr</font><font color="#4444FF">]</font>,
+                       <strong>int</strong> <font color="#2040A0">__nent</font>, <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sig</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Retrieve error status associated with AIOCBP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_error</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return status associated with AIOCBP.  */</font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">aio_return</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Try to cancel asynchronous I/O requests outstanding against file
+   descriptor FILDES.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_cancel</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fildes</font>, <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Suspend calling thread until at least one of the asynchronous I/O
+   operations referenced by LIST has completed.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_suspend</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__nent</font>,
+                        <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timeout</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Force all operations associated with file desriptor described by
+   `aio_fildes' member of AIOCBP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_fsync</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__operation</font>, <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+<font color="#0000FF"><strong># ifdef __REDIRECT_NTH</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_read</font>, <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>, <font color="#2040A0">aio_read64</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_write</font>, <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>, <font color="#2040A0">aio_write64</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">lio_listio</font>,
+                           <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mode</font>,
+                            <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#2040A0">__restrict_arr</font><font color="#4444FF">]</font>,
+                            <strong>int</strong> <font color="#2040A0">__nent</font>, <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sig</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">lio_listio64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_error</font>, <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">aio_error64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_return</font>, <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>,
+                                 <font color="#2040A0">aio_return64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_cancel</font>,
+                           <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fildes</font>, <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">aio_cancel64</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_suspend</font>,
+                           <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__nent</font>,
+                            <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timeout</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">aio_suspend64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT_NTH</font> <font color="#4444FF">(</font><font color="#2040A0">aio_fsync</font>,
+                           <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__operation</font>, <strong>struct</strong> <font color="#2040A0">aiocb</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>,
+                           <font color="#2040A0">aio_fsync64</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define aio_read aio_read64</strong></font>
+<font color="#0000FF"><strong>#  define aio_write aio_write64</strong></font>
+<font color="#0000FF"><strong>#  define lio_listio lio_listio64</strong></font>
+<font color="#0000FF"><strong>#  define aio_error aio_error64</strong></font>
+<font color="#0000FF"><strong>#  define aio_return aio_return64</strong></font>
+<font color="#0000FF"><strong>#  define aio_cancel aio_cancel64</strong></font>
+<font color="#0000FF"><strong>#  define aio_suspend aio_suspend64</strong></font>
+<font color="#0000FF"><strong>#  define aio_fsync aio_fsync64</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_read64</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_write64</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lio_listio64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__mode</font>,
+                         <strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#2040A0">__restrict_arr</font><font color="#4444FF">]</font>,
+                         <strong>int</strong> <font color="#2040A0">__nent</font>, <strong>struct</strong> <font color="#2040A0">sigevent</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sig</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_error64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">__ssize_t</font> <font color="#2040A0">aio_return64</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_cancel64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fildes</font>, <strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_suspend64</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#2040A0">__list</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__nent</font>,
+                          <font color="#2040A0">__const</font> <strong>struct</strong> <font color="#2040A0">timespec</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__timeout</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">aio_fsync64</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__operation</font>, <strong>struct</strong> <font color="#2040A0">aiocb64</font> <font color="#4444FF">*</font><font color="#2040A0">__aiocbp</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* aio.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

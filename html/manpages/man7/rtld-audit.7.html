@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RTLD-AUDIT</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RTLD-AUDIT</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+rtld-audit - auditing API for the dynamic linker <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#define _GNU_SOURCE</b> /* See <a href="../man7/feature_test_macros.7.html">feature_test_macros</a>(7) */
+<p><b>#include &lt;<a href="../headers/link.html">link.h</a>&gt;</b> <a id="lbAD">&nbsp;</a></p>
+<h2>DESCRIPTION</h2>
+The GNU dynamic linker (run-time linker) provides an auditing API that allows an application to be notified when various dynamic linking events occur. This API is very similar to the auditing interface provided by the Solaris run-time linker. The necessary constants and prototypes are defined by including <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>.
+<p>To use this interface, the programmer creates a shared library that implements a standard set of function names. Not all of the functions need to be implemented: in most cases, if the programmer is not interested in a particular class of auditing event, then no implementation needs to be provided for the corresponding auditing function.</p>
+<p>To employ the auditing interface, the environment variable <b>LD_AUDIT</b> must be defined to contain a colon-separated list of shared libraries, each of which can implement (parts of) the auditing API. When an auditable event occurs, the corresponding function is invoked in each library, in the order that the libraries are listed. <a id="lbAE">&nbsp;</a></p>
+<h3>la_version()</h3>
+<pre>
+<b>unsigned int la_version(unsigned int </b><i>version</i><b>);</b>
+</pre>
+<p>This is the only function that <i>must</i> be defined by an auditing library: it performs the initial handshake between the dynamic linker and the auditing library. When invoking this function, the dynamic linker passes, in <i>version</i>, the highest version of the auditing interface that the linker supports. If necessary, the auditing library can check that this version is sufficient for its requirements.</p>
+<p>As its function result, this function should return the version of the auditing interface that this auditing library expects to use (returning <i>version</i> is acceptable). If the returned value is 0, or a version that is greater than that supported by the dynamic linker, then the audit library is ignored. <a id="lbAF">&nbsp;</a></p>
+<h3>la_objsearch()</h3>
+<pre>
+<b>char *la_objsearch(const char *</b><i>name</i><b>, uintptr_t *</b><i>cookie</i><b>,</b>
+<b>                   unsigned int </b><i>flag</i><b>);</b>
+</pre>
+<p>The dynamic linker invokes this function to inform the auditing library that it is about to search for a shared object. The <i>name</i> argument is the filename or pathname that is to be searched for. <i>cookie</i> identifies the shared object that initiated the search. <i>flag</i> is set to one of the following values:</p>
+<dl compact="compact">
+<dt><b>LA_SER_ORIG</b></dt>
+<dd>This is the original name that is being searched for. Typically, this name comes from an ELF <b>DT_NEEDED</b> entry, or is the <i>filename</i> argument given to <b><a href="../man3/dlopen.3.html">dlopen</a></b>(3).</dd>
+<dt><b>LA_SER_LIBPATH</b></dt>
+<dd><i>name</i> was created using a directory specified in <b>LD_LIBRARY_PATH</b>.</dd>
+<dt><b>LA_SER_RUNPATH</b></dt>
+<dd><i>name</i> was created using a directory specified in an ELF <b>DT_RPATH</b> or <b>DT_RUNPATH</b> list.</dd>
+<dt><b>LA_SER_CONFIG</b></dt>
+<dd><i>name</i> was found via the <b>ldconfig</b>(8) cache (<i>/etc/ld.so.cache</i>).</dd>
+<dt><b>LA_SER_DEFAULT</b></dt>
+<dd><i>name</i> was found via a search of one of the default directories.</dd>
+<dt><b>LA_SER_SECURE</b></dt>
+<dd><i>name</i> is specific to a secure object (unused on Linux).</dd>
+</dl>
+<p>As its function result, <b>la_objsearch</b>() returns the pathname that the dynamic linker should use for further processing. If NULL is returned, then this pathname is ignored for further processing. If this audit library simply intends to monitor search paths, then <i>name</i> should be returned. dlmopen(3).</p>
+<p><i>cookie</i> is a pointer to an identifier for this object. The identifier is provided to later calls to functions in the auditing library in order to identify this object. This identifier is initialized to point to object's link map, but the audit library can change the identifier to some other value that it may prefer to use to identify the object.</p>
+<p>As its return value, <b>la_objopen</b>() returns a bit mask created by ORing zero or more of the following constants, which allow the auditing library to select the objects to be monitored by <b>la_symbind*</b>():</p>
+<dl compact="compact">
+<dt><b>LA_FLG_BINDTO</b></dt>
+<dd>Audit symbol bindings to this object.</dd>
+<dt><b>LA_FLG_BINDFROM</b></dt>
+<dd>Audit symbol bindings from this object.</dd>
+</dl>
+<p>A return value of 0 from <b>la_objopen</b>() indicates that no symbol bindings should be audited for this object. <a id="lbAI">&nbsp;</a></p>
+<h3>la_objclose()</h3>
+<pre>
+<b>unsigned int la_objclose(uintptr_t *</b><i>cookie);</i>
+</pre>
+<p>The dynamic linker invokes this function after any finalization code for the object has been executed, before the object is unloaded. The <i>cookie</i> argument is the identifier obtained from a previous invocation of <b>la_objopen</b>().</p>
+<p>In the current implementation, the value returned by <b>la_objclose</b>() is ignored. <a id="lbAJ">&nbsp;</a></p>
+<h3>la_preinit()</h3>
+<pre>
+<b>void la_preinit(uintptr_t *</b><i>cookie</i><b>);</b>
+</pre>
+<p>The dynamic linker invokes this function after all shared objects have been loaded, before control is passed to the application (i.e., before calling <i>main</i>()). Note that <i>main</i>() may still later dynamically load objects using <b><a href="../man3/dlopen.3.html">dlopen</a></b>(3). <a id="lbAK">&nbsp;</a></p>
+<h3>la_symbind*()</h3>
+<pre>
+<b>uintptr_t la_symbind32(Elf32_Sym *</b><i>sym</i><b>, unsigned int </b><i>ndx</i><b>,</b>
+<b>                       uintptr_t *</b><i>refcook</i><b>, uintptr_t *</b><i>defcook</i><b>,</b>
+<b>                       unsigned int *</b><i>flags</i><b>, const char *</b><i>symname</i><b>);</b>
+<b>uintptr_t la_symbind64(Elf64_Sym *</b><i>sym</i><b>, unsigned int </b><i>ndx</i><b>,</b>
+<b>                       uintptr_t *</b><i>refcook</i><b>, uintptr_t *</b><i>defcook</i><b>,</b>
+<b>                       unsigned int *</b><i>flags</i><b>, const char *</b><i>symname</i><b>);</b>
+</pre>
+<p>The dynamic linker invokes one of these functions when a symbol binding occurs between two shared objects that have been marked for auditing notification by <b>la_objopen</b>(). The <b>la_symbind32</b>() function is employed on 32-bit platforms; the <b>la_symbind64</b>() function is employed on 64-bit platforms.</p>
+<p>The <i>sym</i> argument is a pointer to a structure that provides information about the symbol being bound. The structure definition is shown in <i>&lt;<a href="../headers/elf.html">elf.h</a>&gt;</i>. Among the fields of this structure, <i>st_value</i> indicates the address to which the symbol is bound.</p>
+<p>The <i>ndx</i> argument gives the index of the symbol in the symbol table of the bound shared object.</p>
+<p>The <i>refcook</i> argument identifies the shared object that is making the symbol reference; this is the same identifier that is provided to the <b>la_objopen</b>() function that returned <b>LA_FLG_BINDFROM</b>. The <i>defcook</i> argument identifies the shared object that defines the referenced symbol; this is the same identifier that is provided to the <b>la_objopen</b>() function that returned <b>LA_FLG_BINDTO</b>.</p>
+<p>The <i>symname</i> argument points a string containing the name of the symbol.</p>
+<p>The <i>flags</i> argument is a bit mask that both provides information about the symbol and can be used to modify further auditing of this PLT (Procedure Linkage Table) entry. The dynamic linker may supply the following bit values in this argument:</p>
+<dl compact="compact">
+<dt><b>LA_SYMB_DLSYM</b></dt>
+<dd>The binding resulted from a call to <b><a href="../man3/dlsym.3.html">dlsym</a></b>(3).</dd>
+<dt><b>LA_SYMB_ALTVALUE</b></dt>
+<dd>A previous <b>la_symbind*</b>() call returned an alternate value for this symbol.</dd>
+</dl>
+<p>By default, if the auditing library implements <b>la_pltenter</b>() and <b>la_pltexit</b>() functions (see below), then these functions are invoked, after <b>la_symbind</b>(), for PLT entries, each time the symbol is referenced. The following flags can be ORed into <i>*flags</i> to change this default behavior:</p>
+<dl compact="compact">
+<dt><b>LA_SYMB_NOPLTENTER</b></dt>
+<dd>Don't call <b>la_pltenter</b>() for this symbol.</dd>
+<dt><b>LA_SYMB_NOPLTEXIT</b></dt>
+<dd>Don't call <b>la_pltexit</b>() for this symbol.</dd>
+</dl>
+<p>The return value of <b>la_symbind32</b>() and <b>la_symbind64</b>() is the address to which control should be passed after the function returns. If the auditing library is simply monitoring symbol bindings, then it should return <i>sym-&gt;st_name</i>. A different value may be returned if the library wishes to direct control to an alternate location. <a id="lbAL">&nbsp;</a></p>
+<h3>la_pltenter()</h3>
+The precise name and argument types for this function depend on the hardware platform. (The appropriate definition is supplied by <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>.) Here is the definition for x86-32:
+<pre>
+
+<b>Elf32_Addr la_i86_gnu_pltenter(Elf32_Sym *</b><i>sym</i><b>, unsigned int </b><i>ndx</i><b>,</b>
+<b>                 uintptr_t *</b><i>refcook</i><b>, uintptr_t *</b><i>defcook</i><b>,</b>
+<b>                 La_i86_regs *</b><i>regs</i><b>, unsigned int *</b><i>flags</i><b>,</b>
+<b>                 const char *</b><i>symname</i><b>, long int *</b><i>framesizep</i><b>);</b>
+</pre>
+<p>This function is invoked just before a PLT entry is called, between two shared objects that have been marked for binding notification.</p>
+<p>The <i>sym</i>, <i>ndx</i>, <i>refcook</i>, <i>defcook</i>, and <i>symname</i> are as for <b>la_symbind*</b>().</p>
+<p>The <i>regs</i> argument points to a structure (defined in <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>) containing the values of registers to be used for the call to this PLT entry.</p>
+<p>The <i>flags</i> argument points to a bit mask that conveys information about, and can be used to modify subsequent auditing of, this PLT entry, as for <b>la_symbind*</b>().</p>
+<p>The <i>framesizep</i> argument points to a <i>long&nbsp;int</i> buffer that can be used to explicitly set the frame size used for the call to this PLT entry. If different <b>la_pltenter</b>() invocations for this symbol return different values, then the maximum returned value is used. The <b>la_pltenter</b>() function is only called if this buffer is explicitly set to a suitable value.</p>
+<p>The return value of <b>la_pltenter</b>() is as for <b>la_symbind*</b>(). <a id="lbAM">&nbsp;</a></p>
+<h3>la_pltexit()</h3>
+The precise name and argument types for this function depend on the hardware platform. (The appropriate definition is supplied by <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>.) Here is the definition for x86-32:
+<pre>
+
+<b>unsigned int la_i86_gnu_pltexit(Elf32_Sym *</b><i>sym</i><b>, unsigned int </b><i>ndx</i><b>,</b>
+<b>                 uintptr_t *</b><i>refcook</i><b>, uintptr_t *</b><i>defcook</i><b>,</b>
+<b>                 const La_i86_regs *</b><i>inregs</i><b>, La_i86_retval *</b><i>outregs</i><b>,</b>
+<b>                 const char *</b><i>symname</i><b>);</b>
+</pre>
+<p>This function is called when a PLT entry, made between two shared objects that have been marked for binding notification, returns. The function is called just before control returns to the caller of the PLT entry.</p>
+<p>The <i>sym</i>, <i>ndx</i>, <i>refcook</i>, <i>defcook</i>, and <i>symname</i> are as for <b>la_symbind*</b>().</p>
+<p>The <i>inregs</i> argument points to a structure (defined in <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>) containing the values of registers used for the call to this PLT entry. The <i>outregs</i> argument points to a structure (defined in <i>&lt;<a href="../headers/link.html">link.h</a>&gt;</i>) containing return values for the call to this PLT entry. These values can be modified by the caller, and the changes will be visible to the caller of the PLT entry.</p>
+<p>In the current GNU implementation, the return value of <b>la_pltexit()</b> is ignored. <a id="lbAN">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+This API is nonstandard, but very similar to the Solaris API, described in the Solaris <i>Linker and Libraries Guide</i>, in the chapter <i>Runtime Linker Auditing Interface</i>. <a id="lbAO">&nbsp;</a>
+<h2>NOTES</h2>
+Note the following differences from the Solaris dynamic linker auditing API:
+<dl compact="compact">
+<dt>*</dt>
+<dd>The Solaris <b>la_objfilter</b>() interface is not supported by the GNU implementation.</dd>
+<dt>*</dt>
+<dd>The Solaris <b>la_symbind32</b>() and <b>la_pltexit</b>() functions do not provide a <i>symname</i> argument.</dd>
+<dt>*</dt>
+<dd>The Solaris <b>la_pltexit</b>() function does not provide <i>inregs</i> and <i>outregs</i> arguments (but does provide a <i>retval</i> argument with the function return value).</dd>
+</dl>
+<a id="lbAP">&nbsp;</a>
+<h2>EXAMPLE</h2>
+<pre>
+#include &lt;<a href="../headers/link.html">link.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+
+unsigned int
+la_version(unsigned int version)
+{
+    printf(&quot;la_version(): %d\n&quot;, version);
+
+    return version;
+}
+
+char *
+la_objsearch(const char *name, uintptr_t *cookie, unsigned int flag)
+{
+    printf(&quot;la_objsearch(): name = %s; cookie = %x&quot;, name, cookie);
+    printf(&quot;; flag = %s\n&quot;,
+            (flag == LA_SER_ORIG) ?    &quot;LA_SER_ORIG&quot; :
+            (flag == LA_SER_LIBPATH) ? &quot;LA_SER_LIBPATH&quot; :
+            (flag == LA_SER_RUNPATH) ? &quot;LA_SER_RUNPATH&quot; :
+            (flag == LA_SER_DEFAULT) ? &quot;LA_SER_DEFAULT&quot; :
+            (flag == LA_SER_CONFIG) ?  &quot;LA_SER_CONFIG&quot; :
+            (flag == LA_SER_SECURE) ?  &quot;LA_SER_SECURE&quot; :
+            &quot;???&quot;);
+
+    return name;
+}
+
+void
+la_activity (uintptr_t *cookie, unsigned int flag)
+{
+    printf(&quot;la_activity(): cookie = %x; flag = %s\n&quot;, cookie,
+            (flag == LA_ACT_CONSISTENT) ? &quot;LA_ACT_CONSISTENT&quot; :
+            (flag == LA_ACT_ADD) ?        &quot;LA_ACT_ADD&quot; :
+            (flag == LA_ACT_DELETE) ?     &quot;LA_ACT_DELETE&quot; :
+            &quot;???&quot;);
+}
+
+unsigned int
+la_objopen(struct link_map *map, Lmid_t lmid, uintptr_t *cookie)
+{
+    printf(&quot;la_objopen(): loading \&quot;%s\&quot;; lmid = %s; cookie=%x\n&quot;,
+            map-&gt;l_name,
+            (lmid == LM_ID_BASE) ?  &quot;LM_ID_BASE&quot; :
+            (lmid == LM_ID_NEWLM) ? &quot;LM_ID_NEWLM&quot; :
+            &quot;???&quot;,
+            cookie);
+
+    return LA_FLG_BINDTO | LA_FLG_BINDFROM;
+}
+
+unsigned int
+la_objclose (uintptr_t *cookie)
+{
+    printf(&quot;la_objclose(): %x\n&quot;, cookie);
+
+    return 0;
+}
+
+void
+la_preinit(uintptr_t *cookie)
+{
+    printf(&quot;la_preinit(): %x\n&quot;, cookie);
+}
+
+uintptr_t
+la_symbind32(Elf32_Sym *sym, unsigned int ndx, uintptr_t *refcook,
+        uintptr_t *defcook, unsigned int *flags, const char *symname)
+{
+    printf(&quot;la_symbind32(): symname = %s; sym-&gt;st_value = %p\n&quot;,
+            symname, sym-&gt;st_value);
+    printf(&quot;        ndx = %d; flags = 0x%x&quot;, ndx, *flags);
+    printf(&quot;; refcook = %x; defcook = %x\n&quot;, refcook, defcook);
+
+    return sym-&gt;st_value;
+}
+
+uintptr_t
+la_symbind64(Elf64_Sym *sym, unsigned int ndx, uintptr_t *refcook,
+        uintptr_t *defcook, unsigned int *flags, const char *symname)
+{
+    printf(&quot;la_symbind64(): symname = %s; sym-&gt;st_value = %p\n&quot;,
+            symname, sym-&gt;st_value);
+    printf(&quot;        ndx = %d; flags = 0x%x&quot;, ndx, *flags);
+    printf(&quot;; refcook = %x; defcook = %x\n&quot;, refcook, defcook);
+
+    return sym-&gt;st_value;
+}
+
+Elf32_Addr
+la_i86_gnu_pltenter(Elf32_Sym *sym, unsigned int ndx,
+        uintptr_t *refcook, uintptr_t *defcook, La_i86_regs *regs,
+        unsigned int *flags, const char *symname, long int *framesizep)
+{
+    printf(&quot;la_i86_gnu_pltenter(): %s (%p)\n&quot;, symname, sym-&gt;st_value);
+
+    return sym-&gt;st_value;
+}
+</pre>
+ldd(1), <b><a href="../man3/dlopen.3.html">dlopen</a></b>(3), <b>ld.so</b>(8), <b>ldconfig</b>(8) <a id="lbAS">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">la_version()</a></dt>
+<dt><a href="#lbAF">la_objsearch()</a></dt>
+<dt><a href="#lbAG">la_activity()</a></dt>
+<dt><a href="#lbAH">la_objopen()</a></dt>
+<dt><a href="#lbAI">la_objclose()</a></dt>
+<dt><a href="#lbAJ">la_preinit()</a></dt>
+<dt><a href="#lbAK">la_symbind*()</a></dt>
+<dt><a href="#lbAL">la_pltenter()</a></dt>
+<dt><a href="#lbAM">la_pltexit()</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAN">CONFORMING TO</a></dt>
+<dt><a href="#lbAO">NOTES</a></dt>
+<dt><a href="#lbAP">EXAMPLE</a></dt>
+<dt><a href="#lbAQ">BUGS</a></dt>
+<dt><a href="#lbAR">SEE ALSO</a></dt>
+<dt><a href="#lbAS">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

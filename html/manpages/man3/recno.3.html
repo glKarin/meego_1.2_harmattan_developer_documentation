@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RECNO</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 13, 20], [0, 1, 1, 1, 13, 20], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RECNO</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+recno - record number database access method <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/sys/types.html">sys/types.h</a>&gt;
+#include &lt;db.h&gt;
+</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+The routine <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) is the library interface to database files. One of the supported file formats is record number files. The general description of the database access methods is in <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), this manual page describes only the recno specific information.
+<p>The record number data structure is either variable or fixed-length records stored in a flat-file format, accessed by the logical record number. The existence of record number five implies the existence of records one through four, and the deletion of record number one causes record number five to be renumbered to record number four, as well as the cursor, if positioned after record number one, to shift down one record.</p>
+<p>The recno access method specific data structure provided to <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) is defined in the <i>&lt;db.h&gt;</i> include file as follows:</p>
+<pre>
+typedef struct {
+    unsigned long flags;
+    unsigned int  cachesize;
+    unsigned int  psize;
+    int           lorder;
+    size_t        reclen;
+    unsigned char bval;
+    char         *bfname;
+} RECNOINFO;
+</pre>
+<p>The elements of this structure are defined as follows:</p>
+<dl compact="compact">
+<dt>flags</dt>
+<dd>The flag value is specified by <i>or</i>'ing any of the following values:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>R_FIXEDLEN</b></dt>
+<dd>The records are fixed-length, not byte delimited. The structure element <i>reclen</i> specifies the length of the record, and the structure element <i>bval</i> is used as the pad character. Any records, inserted into the database, that are less than <i>reclen</i> bytes long are automatically padded.</dd>
+<dt><b>R_NOKEY</b></dt>
+<dd>In the interface specified by <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), the sequential record retrieval fills in both the caller's key and data structures. If the <b>R_NOKEY</b> flag is specified, the <i>cursor</i> routines are not required to fill in the key structure. This permits applications to retrieve records at the end of files without reading all of the intervening records.</dd>
+<dt><b>R_SNAPSHOT</b></dt>
+<dd>This flag requires that a snapshot of the file be taken when <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) is called, instead of permitting any unmodified records to be read from the original file.</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><i>cachesize</i></dt>
+<dd>A suggested maximum size, in bytes, of the memory cache. This value is <b>only</b> advisory, and the access method will allocate more memory rather than fail. If <i>cachesize</i> is 0 (no size is specified) a default cache is used.</dd>
+<dt><i>psize</i></dt>
+<dd>The recno access method stores the in-memory copies of its records in a btree. This value is the size (in bytes) of the pages used for nodes in that tree. If <i>psize</i> is 0 (no page size is specified) a page size is chosen based on the underlying file system I/O block size. See <b><a href="../man3/btree.3.html">btree</a></b>(3) for more information.</dd>
+<dt><i>lorder</i></dt>
+<dd>The byte order for integers in the stored database metadata. The number should represent the order as an integer; for example, big endian order would be the number 4,321. If <i>lorder</i> is 0 (no order is specified) the current host order is used.</dd>
+<dt><i>reclen</i></dt>
+<dd>The length of a fixed-length record.</dd>
+<dt><i>bval</i></dt>
+<dd>The delimiting byte to be used to mark the end of a record for variable-length records, and the pad character for fixed-length records. If no value is specified, newlines (&quot;\n&quot;) are used to mark the end of variable-length records and fixed-length records are padded with spaces.</dd>
+<dt><i>bfname</i></dt>
+<dd>The recno access method stores the in-memory copies of its records in a btree. If <i>bfname</i> is non-NULL, it specifies the name of the btree file, as if specified as the filename for a <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) of a btree file.</dd>
+</dl>
+<p>The data part of the key/data pair used by the <i>recno</i> access method is the same as other access methods. The key is different. The <i>data</i> field of the key should be a pointer to a memory location of type <i>recno_t</i>, as defined in th <i>&lt;db.h&gt;</i> include file. This type is normally the largest unsigned integral type available to the implementation. The <i>size</i> field of the key should be the size of that type.</p>
+<p>Because there can be no metadata associated with the underlying recno access method files, any changes made to the default values (e.g., fixed record length or byte separator value) must be explicitly specified each time the file is opened.</p>
+<p>In the interface specified by <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), using the <i>put</i> interface to create a new record will cause the creation of multiple, empty records if the record number is more than one greater than the largest record currently in the database. <a id="lbAE">&nbsp;</a></p>
+<h2>ERRORS</h2>
+The <i>recno</i> access method routines may fail and set <i>errno</i> for any of the errors specified for the library routine <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3) or the following:
+<dl compact="compact">
+<dt><b>EINVAL</b></dt>
+<dd>An attempt was made to add a record to a fixed-length database that was too large to fit.</dd>
+</dl>
+<a id="lbAF">&nbsp;</a>
+<h2>BUGS</h2>
+Only big and little endian byte order is supported. <a id="lbAG">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man3/btree.3.html">btree</a></b>(3), <b><a href="../man3/dbopen.3.html">dbopen</a></b>(3), <b><a href="../man3/hash.3.html">hash</a></b>(3), <b><a href="../man3/mpool.3.html">mpool</a></b>(3)
+<p><i>Document Processing in a Relational Database System</i>, Michael Stonebraker, Heidi Stettner, Joseph Kalash, Antonin Guttman, Nadene Lynn, Memorandum No. UCB/ERL M82/32, May 1982. <a id="lbAH">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dt><a href="#lbAE">ERRORS</a></dt>
+<dt><a href="#lbAF">BUGS</a></dt>
+<dt><a href="#lbAG">SEE ALSO</a></dt>
+<dt><a href="#lbAH">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

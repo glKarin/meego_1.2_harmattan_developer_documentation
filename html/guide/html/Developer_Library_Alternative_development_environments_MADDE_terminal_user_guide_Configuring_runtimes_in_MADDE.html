@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Configuring runtimes in MADDE</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 10, 1, 2]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Configuring runtimes in MADDE</h1>
+<div id="bodyContent">
+<p><br />
+<b>Note:</b> Qt SDK installer sets up a runtime for your target automatically.</p>
+<p>Runtime environments are used to run the cross-compiled software. There are two types of runtime environments:</p>
+<ul>
+<li>device runtimes</li>
+<li>QEMU runtimes</li>
+</ul>
+<p>To run your application on the Harmattan device, you must create a device runtime. Names for the device runtimes are not predefined.</p>
+<p>To run your application on the emulator, you must create a QEMU runtime for the platform version for which you are developing applications. A tailored version of <a href="http://www.qemu.org/" class="external text" title="http://www.qemu.org/" rel="nofollow" target="_blank">QEMU</a> is used to emulate a device. There is a predefined list of QEMU runtimes. Each of the listed runtimes corresponds to a specific target software release in the <tt>MADROOT/cache/madde.conf.d</tt> directory in the corresponding target configuration file, such as <tt>harmattan.conf</tt>. The list links a runtime name to the file that contains all the data needed to emulate the specific target in QEMU. The file is searched from <tt>MADROOT/cache</tt>. For QEMU runtimes, only preconfigured runtime names are used.</p>
+<p><b>Note</b>: In the MADDE terminal user guide, MADROOT refers to the &lt;MADDE install path&gt;.</p>
+<a id="Viewing_runtimes"></a>
+<h2><span class="mw-headline">Viewing runtimes</span></h2>
+<p>Before running an application, verify that you have the needed runtime installed in MADDE.</p>
+<p>1. To view the available platform versions for QEMU runtimes and see to which targets these are bound, enter the following command:</p>
+<pre>
+mad list -v
+</pre>
+<p>2. Check the status of the runtime that you want to select.</p>
+<ul>
+<li>If the runtime is marked 'default', you are ready to start developing.</li>
+<li>If the runtime is marked as 'installable', you have to install it before you can start using it. For instructions, see sections <a href="#Installing_QEMU_runtimes" title="">Installing QEMU runtimes</a> and <a href="#Installing_device_runtimes" title="">Installing device runtimes</a>.</li>
+<li>If the runtime is marked 'installed', you are ready to start developing. However, to facilitate application development with MADDE, you can <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_Configuring_MADDE_development_targets.html#Setting_a_default_target" title="Developer Library/Alternative development environments/MADDE terminal user guide/Configuring MADDE development targets">set the target to which the runtime is bound as default</a>.</li>
+</ul>
+<p><b>Note</b>: You can only set the runtime to default by setting the target that the runtime is bound to as the default target. A QEMU runtime cannot be set as default explicitly.</p>
+<a id="Installing_QEMU_runtimes"></a>
+<h2><span class="mw-headline">Installing QEMU runtimes</span></h2>
+<p>1. To create a runtime, enter the following command</p>
+<pre>
+mad-admin create &lt;runtime name&gt;
+</pre>
+<p>It can take several minutes to create a QEMU runtime. During command execution, the QEMU runtime is started and it stays open after the command is finished.</p>
+<p>2. After the command has finished, enter the following command:</p>
+<pre>
+mad list
+</pre>
+<p>The created runtime appears on the list as either 'installed' or 'default'.</p>
+<p>After the QEMU runtime has been created, it can be switched on and off with the following commands:</p>
+<pre>
+mad remote -r &lt;runtime name&gt; poweron 
+mad remote -r &lt;runtime name&gt; poweroff
+</pre>
+<p>Note that all the changes you make in a QEMU runtime when it is running (such as installing Debian packages or copying, removing, or modifying files) are stored and available after closing (poweroff) and opening (poweron) a QEMU runtime again. To reset a QEMU runtime back to initial (factory) state, remove it and create it again. Enter the following commands:</p>
+<pre>
+mad-admin remove &lt;runtime name&gt;
+mad-admin create &lt;runtime name&gt;
+</pre>
+<a id="Cloning_QEMU_runtimes"></a>
+<h3><span class="mw-headline">Cloning QEMU runtimes</span></h3>
+<p>To take a snapshot of a QEMU runtime, use the <code>mad-admin clone</code> command. The runtime must not be running when cloning is done. Enter the following command:</p>
+<pre>
+mad-admin clone &lt;snapshot name&gt;
+</pre>
+<p>If the runtime is not specified with the <code>-r</code> option, a runtime bound to the default target is cloned. To specify a runtime to be cloned, enter the following command:</p>
+<pre>
+mad-admin clone -r &lt;runtime name&gt; &lt;snapshot name&gt;
+</pre>
+<a id="Installing_device_runtimes"></a>
+<h2><span class="mw-headline">Installing device runtimes</span></h2>
+<p>1. <a href="Developer_Library_Getting_started_with_Harmattan_using_Qt_SDK_Connecting_the_device_to_Qt_SDK.html" title="Developer Library/Getting started with Harmattan using Qt SDK/Connecting the device to Qt SDK">Configure the device-to-SDK connection</a>.</p>
+<p>2. When your workstation is connected to your device, start the SDK Connectivity tool on your device (if not running yet), select <b>Password</b>, and let the generated password stay on the screen.</p>
+<p>3. In the host workstation, enter the following command:</p>
+<pre>
+mad-admin create &lt;runtime name&gt; -a &lt;ip-address&gt;
+</pre>
+<p>In this command, &lt;ip-address&gt; is the IP address of the used networking interface in the device. Enter the password shown on the SDK Connectivity tool when requested. After the command is executed, select <b>Close</b> in the SDK Connectivity tool and close the application.</p>
+<p>4. After the command has finished, enter the following command:</p>
+<pre>
+mad list
+</pre>
+<p>The created runtime appears on the list as either 'installed' or 'default'.</p>
+<p>For example, if you created a device runtime named 'n900', the following line is found in the output of the <code>mad list</code> command under <tt>Runtimes</tt>:</p>
+<pre>
+n900           (installed)
+</pre>
+<a id="Running_runtime_commands"></a>
+<h2><span class="mw-headline">Running runtime commands</span></h2>
+<p>Installed runtimes can be managed with the <code>mad remote</code> command. If a QEMU runtime is in the 'default' state, it is not necessary to specify the runtime when giving a command.</p>
+<p>For example, to log into a runtime with SSH as a developer user:</p>
+<pre>
+mad remote shell
+</pre>
+<p>If a QEMU runtime is in 'installed' state, the <code>mad remote</code> command requires the runtime to be explicitly defined:</p>
+<pre>
+mad remote -r &lt;runtime name&gt; shell
+</pre>
+<p><b>Note</b>: When using the <code>-r &lt;runtime name&gt;</code> option, ensure that your application is compatible with the defined runtime.</p>
+<p>Alternatively, you can define the used QEMU runtime by specifying the target to which the QEMU runtime is bound. Enter the following command:</p>
+<pre>
+mad -t &lt;target name&gt; remote shell
+</pre>
+<p>When a target is set as 'default', the runtime bound to that target is also set as default. When developing for a target and using a QEMU runtime, it is always safe to use <code>-t &lt;target name&gt;</code> with remote commands. This option guarantees that the application is binary-compatible with the runtime to be used.</p>
+<a id="Other_tasks"></a>
+<h3><span class="mw-headline">Other tasks</span></h3>
+<p>You can also use the following commands:</p>
+<ul>
+<li>To remove files from a runtime, enter the following command:</li>
+</ul>
+<pre>
+mad remote -r &lt;runtime name&gt; remove &lt;file&gt;
+</pre>
+<ul>
+<li>To uninstall Debian packages, enter the following command:</li>
+</ul>
+<pre>
+mad remote -r &lt;runtime name&gt; uninstall &lt;Debian package&gt;
+</pre>
+<ul>
+<li>To check if a runtime is up and connectable, enter the following command:</li>
+</ul>
+<pre>
+mad remote -r &lt;runtime name&gt; ping
+</pre>
+<p>For a full list of MADDE commands, see <a href="Developer_Library_Alternative_development_environments_MADDE_terminal_user_guide_MADDE_command_reference.html" title="Developer Library/Alternative development environments/MADDE terminal user guide/MADDE command reference">MADDE Command reference</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

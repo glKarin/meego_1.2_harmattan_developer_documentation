@@ -1,0 +1,519 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>inttypes.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1997-2001, 2004, 2007 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99: 7.8 Format conversion of integer types &lt;inttypes.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _INTTYPES_H</strong></font>
+<font color="#0000FF"><strong>#define _INTTYPES_H        1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#444444">/* Get the type definitions.  */</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stdint.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get a definition for wchar_t.  But we must not define wchar_t itself.  */</font>
+<font color="#0000FF"><strong>#ifndef ____gwchar_t_defined</strong></font>
+<font color="#0000FF"><strong># ifdef __cplusplus</strong></font>
+<font color="#0000FF"><strong>#  define __gwchar_t wchar_t</strong></font>
+<font color="#0000FF"><strong># elif defined __WCHAR_TYPE__</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__WCHAR_TYPE__</font> <font color="#2040A0">__gwchar_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define __need_wchar_t</strong></font>
+<font color="#0000FF"><strong>#  include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+<strong>typedef</strong> <font color="#2040A0">wchar_t</font> <font color="#2040A0">__gwchar_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># define ____gwchar_t_defined      1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* The ISO C99 standard specifies that these macros must only be
+   defined if explicitly requested.  */</font>
+<font color="#0000FF"><strong>#if !defined __cplusplus || defined __STDC_FORMAT_MACROS</strong></font>
+
+<font color="#0000FF"><strong># if __WORDSIZE == 64</strong></font>
+<font color="#0000FF"><strong>#  define __PRI64_PREFIX   <font color="#008000">&quot;l&quot;</font></strong></font>
+<font color="#0000FF"><strong>#  define __PRIPTR_PREFIX  <font color="#008000">&quot;l&quot;</font></strong></font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  define __PRI64_PREFIX   <font color="#008000">&quot;ll&quot;</font></strong></font>
+<font color="#0000FF"><strong>#  define __PRIPTR_PREFIX</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+
+<font color="#444444">/* Macros for printing format specifiers.  */</font>
+
+<font color="#444444">/* Decimal notation.  */</font>
+<font color="#0000FF"><strong># define PRId8             <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRId16            <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRId32            <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRId64            __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIdLEAST8        <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdLEAST16       <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdLEAST32       <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdLEAST64       __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIdFAST8 <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIdFAST64        __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+
+<font color="#0000FF"><strong># define PRIi8             <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIi16            <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIi32            <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIi64            __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIiLEAST8        <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiLEAST16       <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiLEAST32       <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiLEAST64       __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIiFAST8 <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiFAST64        __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#444444">/* Octal notation.  */</font>
+<font color="#0000FF"><strong># define PRIo8             <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIo16            <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIo32            <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIo64            __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIoLEAST8        <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoLEAST16       <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoLEAST32       <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoLEAST64       __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIoFAST8 <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoFAST64        __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#444444">/* Unsigned integers.  */</font>
+<font color="#0000FF"><strong># define PRIu8             <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIu16            <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIu32            <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIu64            __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIuLEAST8        <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuLEAST16       <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuLEAST32       <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuLEAST64       __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIuFAST8 <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuFAST64        __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#444444">/* lowercase hexadecimal notation.  */</font>
+<font color="#0000FF"><strong># define PRIx8             <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIx16            <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIx32            <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIx64            __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIxLEAST8        <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxLEAST16       <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxLEAST32       <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxLEAST64       __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIxFAST8 <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxFAST64        __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#444444">/* UPPERCASE hexadecimal notation.  */</font>
+<font color="#0000FF"><strong># define PRIX8             <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIX16            <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIX32            <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIX64            __PRI64_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIXLEAST8        <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXLEAST16       <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXLEAST32       <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXLEAST64       __PRI64_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define PRIXFAST8 <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXFAST64        __PRI64_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+
+
+<font color="#444444">/* Macros for printing `intmax_t' and `uintmax_t'.  */</font>
+<font color="#0000FF"><strong># define PRIdMAX   __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiMAX   __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoMAX   __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuMAX   __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxMAX   __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXMAX   __PRI64_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+
+
+<font color="#444444">/* Macros for printing `intptr_t' and `uintptr_t'.  */</font>
+<font color="#0000FF"><strong># define PRIdPTR   __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIiPTR   __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIoPTR   __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIuPTR   __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIxPTR   __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define PRIXPTR   __PRIPTR_PREFIX <font color="#008000">&quot;X&quot;</font></strong></font>
+
+
+<font color="#444444">/* Macros for scanning format specifiers.  */</font>
+
+<font color="#444444">/* Signed decimal notation.  */</font>
+<font color="#0000FF"><strong># define SCNd8             <font color="#008000">&quot;hhd&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNd16            <font color="#008000">&quot;hd&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNd32            <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNd64            __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNdLEAST8        <font color="#008000">&quot;hhd&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdLEAST16       <font color="#008000">&quot;hd&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdLEAST32       <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdLEAST64       __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNdFAST8 <font color="#008000">&quot;hhd&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNdFAST64        __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+
+<font color="#444444">/* Signed decimal notation.  */</font>
+<font color="#0000FF"><strong># define SCNi8             <font color="#008000">&quot;hhi&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNi16            <font color="#008000">&quot;hi&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNi32            <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNi64            __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNiLEAST8        <font color="#008000">&quot;hhi&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiLEAST16       <font color="#008000">&quot;hi&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiLEAST32       <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiLEAST64       __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNiFAST8 <font color="#008000">&quot;hhi&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiFAST64        __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+
+<font color="#444444">/* Unsigned decimal notation.  */</font>
+<font color="#0000FF"><strong># define SCNu8             <font color="#008000">&quot;hhu&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNu16            <font color="#008000">&quot;hu&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNu32            <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNu64            __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNuLEAST8        <font color="#008000">&quot;hhu&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuLEAST16       <font color="#008000">&quot;hu&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuLEAST32       <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuLEAST64       __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNuFAST8 <font color="#008000">&quot;hhu&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuFAST64        __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+
+<font color="#444444">/* Octal notation.  */</font>
+<font color="#0000FF"><strong># define SCNo8             <font color="#008000">&quot;hho&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNo16            <font color="#008000">&quot;ho&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNo32            <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNo64            __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNoLEAST8        <font color="#008000">&quot;hho&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoLEAST16       <font color="#008000">&quot;ho&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoLEAST32       <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoLEAST64       __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNoFAST8 <font color="#008000">&quot;hho&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoFAST64        __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+
+<font color="#444444">/* Hexadecimal notation.  */</font>
+<font color="#0000FF"><strong># define SCNx8             <font color="#008000">&quot;hhx&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNx16            <font color="#008000">&quot;hx&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNx32            <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNx64            __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNxLEAST8        <font color="#008000">&quot;hhx&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxLEAST16       <font color="#008000">&quot;hx&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxLEAST32       <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxLEAST64       __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#0000FF"><strong># define SCNxFAST8 <font color="#008000">&quot;hhx&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxFAST16        __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxFAST32        __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxFAST64        __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+
+<font color="#444444">/* Macros for scanning `intmax_t' and `uintmax_t'.  */</font>
+<font color="#0000FF"><strong># define SCNdMAX   __PRI64_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiMAX   __PRI64_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoMAX   __PRI64_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuMAX   __PRI64_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxMAX   __PRI64_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#444444">/* Macros for scaning `intptr_t' and `uintptr_t'.  */</font>
+<font color="#0000FF"><strong># define SCNdPTR   __PRIPTR_PREFIX <font color="#008000">&quot;d&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNiPTR   __PRIPTR_PREFIX <font color="#008000">&quot;i&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNoPTR   __PRIPTR_PREFIX <font color="#008000">&quot;o&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNuPTR   __PRIPTR_PREFIX <font color="#008000">&quot;u&quot;</font></strong></font>
+<font color="#0000FF"><strong># define SCNxPTR   __PRIPTR_PREFIX <font color="#008000">&quot;x&quot;</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* C++ &amp;&amp; format macros */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#if __WORDSIZE == 64</strong></font>
+
+<font color="#444444">/* We have to define the `uintmax_t' type using `ldiv_t'.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>long</strong> <strong>int</strong> <font color="#2040A0">quot</font><font color="#4444FF">;</font>           <font color="#444444">/* Quotient.  */</font>
+    <strong>long</strong> <strong>int</strong> <font color="#2040A0">rem</font><font color="#4444FF">;</font>            <font color="#444444">/* Remainder.  */</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">imaxdiv_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#else</strong></font>
+
+<font color="#444444">/* We have to define the `uintmax_t' type using `lldiv_t'.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">quot</font><font color="#4444FF">;</font>             <font color="#444444">/* Quotient.  */</font>
+    <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">rem</font><font color="#4444FF">;</font>              <font color="#444444">/* Remainder.  */</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">imaxdiv_t</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Compute absolute value of N.  */</font>
+<strong>extern</strong> <font color="#2040A0">intmax_t</font> <font color="#2040A0">imaxabs</font> <font color="#4444FF">(</font><font color="#2040A0">intmax_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the `imaxdiv_t' representation of the value of NUMER over DENOM. */</font>
+<strong>extern</strong> <font color="#2040A0">imaxdiv_t</font> <font color="#2040A0">imaxdiv</font> <font color="#4444FF">(</font><font color="#2040A0">intmax_t</font> <font color="#2040A0">__numer</font>, <font color="#2040A0">intmax_t</font> <font color="#2040A0">__denom</font><font color="#4444FF">)</font>
+      <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like `strtol' but convert to `intmax_t'.  */</font>
+<strong>extern</strong> <font color="#2040A0">intmax_t</font> <font color="#2040A0">strtoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                           <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like `strtoul' but convert to `uintmax_t'.  */</font>
+<strong>extern</strong> <font color="#2040A0">uintmax_t</font> <font color="#2040A0">strtoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font> <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like `wcstol' but convert to `intmax_t'.  */</font>
+<strong>extern</strong> <font color="#2040A0">intmax_t</font> <font color="#2040A0">wcstoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                           <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Like `wcstoul' but convert to `uintmax_t'.  */</font>
+<strong>extern</strong> <font color="#2040A0">uintmax_t</font> <font color="#2040A0">wcstoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                            <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font> <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_EXTERN_INLINES</strong></font>
+
+<font color="#0000FF"><strong># if __WORDSIZE == 64</strong></font>
+
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__strtol_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                   <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                   <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `strtol' but convert to `intmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">intmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">strtoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>,
+                  <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__strtol_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__strtoul_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+                                             <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                             <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font> <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                             <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `strtoul' but convert to `uintmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">uintmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">strtoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>,
+                  <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__strtoul_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__wcstol_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font> <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                   <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                   <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `wcstol' but convert to `intmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">intmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">wcstoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>,
+                  <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>, <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__wcstol_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__wcstoul_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font>
+                                             <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                             <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>
+                                             <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                             <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `wcstoul' but convert to `uintmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">uintmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">wcstoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>,
+                  <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>, <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__wcstoul_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong># else<font color="#444444"> /* __WORDSIZE == 32 */</font></strong></font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__strtoll_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                         <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                         <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `strtol' but convert to `intmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">intmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">strtoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>,
+                  <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__strtoll_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__strtoull_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font>
+                                                   <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                                   <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font>
+                                                   <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                                   <strong>int</strong> <font color="#2040A0">__base</font>,
+                                                   <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `strtoul' but convert to `uintmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">uintmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">strtoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>,
+                  <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__strtoull_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__wcstoll_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font>
+                                         <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                         <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                         <strong>int</strong> <font color="#2040A0">__base</font>, <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `wcstol' but convert to `intmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">intmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">wcstoimax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>,
+                  <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>, <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__wcstoll_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__wcstoull_internal</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font>
+                                                   <font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                                   <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font>
+                                                   <font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                                   <strong>int</strong> <font color="#2040A0">__base</font>,
+                                                   <strong>int</strong> <font color="#2040A0">__group</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Like `wcstoul' but convert to `uintmax_t'.  */</font>
+<font color="#2040A0">__extern_inline</font> <font color="#2040A0">uintmax_t</font>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">wcstoumax</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">nptr</font>,
+                  <font color="#2040A0">__gwchar_t</font> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">endptr</font>, <strong>int</strong> <font color="#2040A0">base</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">__wcstoull_internal</font> <font color="#4444FF">(</font><font color="#2040A0">nptr</font>, <font color="#2040A0">endptr</font>, <font color="#2040A0">base</font>, <font color="#FF0000">0</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444">      /* __WORDSIZE == 32     */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use extern inlines.  */</font></strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* inttypes.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

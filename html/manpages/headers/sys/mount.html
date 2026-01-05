@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>mount.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Header file for mounting/unmount Linux filesystems.
+   Copyright (C) 1996,1997,1998,1999,2000,2004 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/* This is taken from /usr/include/linux/fs.h.  */</font>
+
+<font color="#0000FF"><strong>#ifndef _SYS_MOUNT_H</strong></font>
+<font color="#0000FF"><strong>#define _SYS_MOUNT_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;sys/ioctl.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define BLOCK_SIZE 1024</strong></font>
+<font color="#0000FF"><strong>#define BLOCK_SIZE_BITS    10</strong></font>
+
+
+<font color="#444444">/* These are the fs-independent mount-flags: up to 16 flags are
+   supported  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">MS_RDONLY</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,          <font color="#444444">/* Mount read-only.  */</font>
+<font color="#0000FF"><strong>#define MS_RDONLY  MS_RDONLY</strong></font>
+  <font color="#2040A0">MS_NOSUID</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,          <font color="#444444">/* Ignore suid and sgid bits.  */</font>
+<font color="#0000FF"><strong>#define MS_NOSUID  MS_NOSUID</strong></font>
+  <font color="#2040A0">MS_NODEV</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>,                   <font color="#444444">/* Disallow access to device special files.  */</font>
+<font color="#0000FF"><strong>#define MS_NODEV   MS_NODEV</strong></font>
+  <font color="#2040A0">MS_NOEXEC</font> <font color="#4444FF">=</font> <font color="#FF0000">8</font>,          <font color="#444444">/* Disallow program execution.  */</font>
+<font color="#0000FF"><strong>#define MS_NOEXEC  MS_NOEXEC</strong></font>
+  <font color="#2040A0">MS_SYNCHRONOUS</font> <font color="#4444FF">=</font> <font color="#FF0000">16</font>,            <font color="#444444">/* Writes are synced at once.  */</font>
+<font color="#0000FF"><strong>#define MS_SYNCHRONOUS     MS_SYNCHRONOUS</strong></font>
+  <font color="#2040A0">MS_REMOUNT</font> <font color="#4444FF">=</font> <font color="#FF0000">32</font>,                <font color="#444444">/* Alter flags of a mounted FS.  */</font>
+<font color="#0000FF"><strong>#define MS_REMOUNT MS_REMOUNT</strong></font>
+  <font color="#2040A0">MS_MANDLOCK</font> <font color="#4444FF">=</font> <font color="#FF0000">64</font>,               <font color="#444444">/* Allow mandatory locks on an FS.  */</font>
+<font color="#0000FF"><strong>#define MS_MANDLOCK        MS_MANDLOCK</strong></font>
+  <font color="#2040A0">S_WRITE</font> <font color="#4444FF">=</font> <font color="#FF0000">128</font>,          <font color="#444444">/* Write on file/directory/symlink.  */</font>
+<font color="#0000FF"><strong>#define S_WRITE            S_WRITE</strong></font>
+  <font color="#2040A0">S_APPEND</font> <font color="#4444FF">=</font> <font color="#FF0000">256</font>,         <font color="#444444">/* Append-only file.  */</font>
+<font color="#0000FF"><strong>#define S_APPEND   S_APPEND</strong></font>
+  <font color="#2040A0">S_IMMUTABLE</font> <font color="#4444FF">=</font> <font color="#FF0000">512</font>,              <font color="#444444">/* Immutable file.  */</font>
+<font color="#0000FF"><strong>#define S_IMMUTABLE        S_IMMUTABLE</strong></font>
+  <font color="#2040A0">MS_NOATIME</font> <font color="#4444FF">=</font> <font color="#FF0000">1024</font>,              <font color="#444444">/* Do not update access times.  */</font>
+<font color="#0000FF"><strong>#define MS_NOATIME MS_NOATIME</strong></font>
+  <font color="#2040A0">MS_NODIRATIME</font> <font color="#4444FF">=</font> <font color="#FF0000">2048</font>,           <font color="#444444">/* Do not update directory access times.  */</font>
+<font color="#0000FF"><strong>#define MS_NODIRATIME      MS_NODIRATIME</strong></font>
+  <font color="#2040A0">MS_BIND</font> <font color="#4444FF">=</font> <font color="#FF0000">4096</font>,         <font color="#444444">/* Bind directory at different place.  */</font>
+<font color="#0000FF"><strong>#define MS_BIND            MS_BIND</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Flags that can be altered by MS_REMOUNT  */</font>
+<font color="#0000FF"><strong>#define MS_RMT_MASK (MS_RDONLY|MS_SYNCHRONOUS|MS_MANDLOCK|MS_NOATIME \</strong></font>
+                     <font color="#4444FF">|</font><font color="#2040A0">MS_NODIRATIME</font><font color="#4444FF">)</font>
+
+
+<font color="#444444">/* Magic mount flag number. Has to be or-ed to the flag values.  */</font>
+
+<font color="#0000FF"><strong>#define MS_MGC_VAL 0xc0ed0000<font color="#444444">        /* Magic flag number to indicate &quot;new&quot; flags */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_MGC_MSK 0xffff0000<font color="#444444">        /* Magic flag number mask */</font></strong></font>
+
+
+<font color="#444444">/* The read-only stuff doesn't really belong here, but any other place
+   is probably as bad and I don't want to create yet another include
+   file.  */</font>
+
+<font color="#0000FF"><strong>#define BLKROSET   _IO(0x12, 93)<font color="#444444"> /* Set device read-only (0 = read-write).  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKROGET   _IO(0x12, 94)<font color="#444444"> /* Get read-only status (0 = read_write).  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRRPART  _IO(0x12, 95)<font color="#444444"> /* Re-read partition table.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKGETSIZE _IO(0x12, 96)<font color="#444444"> /* Return device size.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFLSBUF  _IO(0x12, 97)<font color="#444444"> /* Flush buffer cache.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRASET   _IO(0x12, 98)<font color="#444444"> /* Set read ahead for block device.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRAGET   _IO(0x12, 99)<font color="#444444"> /* Get current read ahead setting.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFRASET  _IO(0x12,100)<font color="#444444"> /* Set filesystem read-ahead.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFRAGET  _IO(0x12,101)<font color="#444444"> /* Get filesystem read-ahead.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSECTSET _IO(0x12,102)<font color="#444444"> /* Set max sectors per request.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSECTGET _IO(0x12,103)<font color="#444444"> /* Get max sectors per request.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSSZGET  _IO(0x12,104)<font color="#444444"> /* Get block device sector size.  */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKBSZGET  _IOR(0x12,112,size_t)</strong></font>
+<font color="#0000FF"><strong>#define BLKBSZSET  _IOW(0x12,113,size_t)</strong></font>
+<font color="#0000FF"><strong>#define BLKGETSIZE64 _IOR(0x12,114,size_t)<font color="#444444"> /* return device size.  */</font></strong></font>
+
+
+<font color="#444444">/* Possible value for FLAGS parameter of `umount2'.  */</font>
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">MNT_FORCE</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,          <font color="#444444">/* Force unmounting.  */</font>
+<font color="#0000FF"><strong>#define MNT_FORCE MNT_FORCE</strong></font>
+  <font color="#2040A0">MNT_DETACH</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,         <font color="#444444">/* Just detach from the tree.  */</font>
+<font color="#0000FF"><strong>#define MNT_DETACH MNT_DETACH</strong></font>
+  <font color="#2040A0">MNT_EXPIRE</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>          <font color="#444444">/* Mark for expiry.  */</font>
+<font color="#0000FF"><strong>#define MNT_EXPIRE MNT_EXPIRE</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Mount a filesystem.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mount</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__special_file</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__dir</font>,
+                  <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__fstype</font>, <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__rwflag</font>,
+                  <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__data</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Unmount a filesystem.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">umount</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__special_file</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Unmount a filesystem.  Force unmounting if FLAGS is set to MNT_FORCE.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">umount2</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__special_file</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _SYS_MOUNT_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of RAW</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>RAW</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+raw, SOCK_RAW - Linux IPv4 raw sockets <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<b>#include &lt;<a href="../headers/sys/socket.html">sys/socket.h</a>&gt;</b><br />
+<b>#include &lt;<a href="../headers/netinet/in.html">netinet/in.h</a>&gt;</b><br />
+<b>raw_socket = socket(AF_INET, SOCK_RAW, int</b> <i>protocol</i><b>);</b> <a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+Raw sockets allow new IPv4 protocols to be implemented in user space. A raw socket receives or sends the raw datagram not including link level headers.
+<p>The IPv4 layer generates an IP header when sending a packet unless the <b>IP_HDRINCL</b> socket option is enabled on the socket. When it is enabled, the packet must contain an IP header. For receiving the IP header is always included in the packet.</p>
+<p>Only processes with an effective user ID of 0 or the <b>CAP_NET_RAW</b> capability are allowed to open raw sockets.</p>
+<p>All packets or errors matching the <i>protocol</i> number specified for the raw socket are passed to this socket. For a list of the allowed protocols see RFC&nbsp;1700 assigned numbers and <b><a href="../man3/getprotobyname.3.html">getprotobyname</a></b>(3).</p>
+<p>A protocol of <b>IPPROTO_RAW</b> implies enabled <b>IP_HDRINCL</b> and is able to send any IP protocol that is specified in the passed header. Receiving of all IP protocols via <b>IPPROTO_RAW</b> is not possible using raw sockets.</p>
+<dl compact="compact">
+<dd>
+<table border="1">
+<tr valign="top">
+<td align="center" colspan="2">IP Header fields modified on sending by <b>IP_HDRINCL</b><br /></td>
+</tr>
+<tr valign="top">
+<td>IP Checksum</td>
+<td>Always filled in.<br /></td>
+</tr>
+<tr valign="top">
+<td>Source Address</td>
+<td>Filled in when zero.<br /></td>
+</tr>
+<tr valign="top">
+<td>Packet Id</td>
+<td>Filled in when zero.<br /></td>
+</tr>
+<tr valign="top">
+<td>Total Length</td>
+<td>Always filled in.<br /></td>
+</tr>
+</table>
+</dd>
+</dl>
+<p>If <b>IP_HDRINCL</b> is specified and the IP header has a nonzero destination address then the destination address of the socket is used to route the packet. When <b>MSG_DONTROUTE</b> is specified, the destination address should refer to a local interface, otherwise a routing table lookup is done anyway but gatewayed routes are ignored.</p>
+<p>If <b>IP_HDRINCL</b> isn't set, then IP header options can be set on raw sockets with <b><a href="../man2/setsockopt.2.html">setsockopt</a></b>(2); see <b><a href="../man7/ip.7.html">ip</a></b>(7) for more information.</p>
+<p>In Linux 2.2, all IP header fields and options can be set using IP socket options. This means raw sockets are usually only needed for new protocols or protocols with no user interface (like ICMP).</p>
+<p>When a packet is received, it is passed to any raw sockets which have been bound to its protocol before it is passed to other protocol handlers (e.g., kernel protocol modules). <a id="lbAE">&nbsp;</a></p>
+<h3>Address Format</h3>
+Raw sockets use the standard <i>sockaddr_in</i> address structure defined in <b><a href="../man7/ip.7.html">ip</a></b>(7). The <i>sin_port</i> field could be used to specify the IP protocol number, but it is ignored for sending in Linux 2.2 and should be always set to 0 (see BUGS). For incoming packets, <i>sin_port</i> is set to the protocol of the packet. See the <i>&lt;<a href="../headers/netinet/in.html">netinet/in.h</a>&gt;</i> include file for valid IP protocols. <a id="lbAF">&nbsp;</a>
+<h3>Socket Options</h3>
+Raw socket options can be set with <b><a href="../man2/setsockopt.2.html">setsockopt</a></b>(2) and read with <b><a href="../man2/getsockopt.2.html">getsockopt</a></b>(2) by passing the <b>IPPROTO_RAW</b> family flag.
+<dl compact="compact">
+<dt><b>ICMP_FILTER</b></dt>
+<dd>Enable a special filter for raw sockets bound to the <b>IPPROTO_ICMP</b> protocol. The value has a bit set for each ICMP message type which should be filtered out. The default is to filter no ICMP messages.</dd>
+</dl>
+<p>In addition, all <b><a href="../man7/ip.7.html">ip</a></b>(7) <b>IPPROTO_IP</b> socket options valid for datagram sockets are supported. <a id="lbAG">&nbsp;</a></p>
+<h3>Error Handling</h3>
+Errors originating from the network are only passed to the user when the socket is connected or the <b>IP_RECVERR</b> flag is enabled. For connected sockets, only <b>EMSGSIZE</b> and <b>EPROTO</b> are passed for compatibility. With <b>IP_RECVERR</b>, all network errors are saved in the error queue. <a id="lbAH">&nbsp;</a>
+<h2>ERRORS</h2>
+<dl compact="compact">
+<dt><b>EACCES</b></dt>
+<dd>User tried to send to a broadcast address without having the broadcast flag set on the socket.</dd>
+<dt><b>EFAULT</b></dt>
+<dd>An invalid memory address was supplied.</dd>
+<dt><b>EINVAL</b></dt>
+<dd>Invalid argument.</dd>
+<dt><b>EMSGSIZE</b></dt>
+<dd>Packet too big. Either Path MTU Discovery is enabled (the <b>IP_MTU_DISCOVER</b> socket flag) or the packet size exceeds the maximum allowed IPv4 packet size of 64KB.</dd>
+<dt><b>EOPNOTSUPP</b></dt>
+<dd>Invalid flag has been passed to a socket call (like <b>MSG_OOB</b>).</dd>
+<dt><b>EPERM</b></dt>
+<dd>The user doesn't have permission to open raw sockets. Only processes with an effective user ID of 0 or the <b>CAP_NET_RAW</b> attribute may do that.</dd>
+<dt><b>EPROTO</b></dt>
+<dd>An ICMP error has arrived reporting a parameter problem.</dd>
+</dl>
+<a id="lbAI">&nbsp;</a>
+<h2>VERSIONS</h2>
+<b>IP_RECVERR</b> and <b>ICMP_FILTER</b> are new in Linux 2.2. They are Linux extensions and should not be used in portable programs.
+<p>Linux 2.0 enabled some bug-to-bug compatibility with BSD in the raw socket code when the <b>SO_BSDCOMPAT</b> socket option was set --- since Linux 2.2, this option no longer has that effect. <a id="lbAJ">&nbsp;</a></p>
+<h2>NOTES</h2>
+By default, raw sockets do path MTU (Maximum Transmission Unit) discovery. This means the kernel will keep track of the MTU to a specific target IP address and return <b>EMSGSIZE</b> when a raw packet write exceeds it. When this happens, the application should decrease the packet size. Path MTU discovery can be also turned off using the <b>IP_MTU_DISCOVER</b> socket option or the <i>/proc/sys/net/ipv4/ip_no_pmtu_disc</i> file, see <b><a href="../man7/ip.7.html">ip</a></b>(7) for details. When turned off, raw sockets will fragment outgoing packets that exceed the interface MTU. However, disabling it is not recommended for performance and reliability reasons.
+<p>A raw socket can be bound to a specific local address using the <b><a href="../man2/bind.2.html">bind</a></b>(2) call. If it isn't bound, all packets with the specified IP protocol are received. In addition, a RAW socket can be bound to a specific network device using <b>SO_BINDTODEVICE</b>; see <b><a href="../man7/socket.7.html">socket</a></b>(7).</p>
+<p>An <b>IPPROTO_RAW</b> socket is send only. If you really want to receive all IP packets, use a <b><a href="../man7/packet.7.html">packet</a></b>(7) socket with the <b>ETH_P_IP</b> protocol. Note that packet sockets don't reassemble IP fragments, unlike raw sockets.</p>
+<p>If you want to receive all ICMP packets for a datagram socket, it is often better to use <b>IP_RECVERR</b> on that particular socket; see <b><a href="../man7/ip.7.html">ip</a></b>(7).</p>
+<p>Raw sockets may tap all IP protocols in Linux, even protocols like ICMP or TCP which have a protocol module in the kernel. In this case, the packets are passed to both the kernel module and the raw socket(s). This should not be relied upon in portable programs, many other BSD socket implementation have limitations here.</p>
+<p>Linux never changes headers passed from the user (except for filling in some zeroed fields as described for <b>IP_HDRINCL</b>). This differs from many other implementations of raw sockets.</p>
+<p>RAW sockets are generally rather unportable and should be avoided in programs intended to be portable.</p>
+<p>Sending on raw sockets should take the IP protocol from <i>sin_port</i>; this ability was lost in Linux 2.2. The workaround is to use <b>IP_HDRINCL</b>. <a id="lbAK">&nbsp;</a></p>
+<h2>BUGS</h2>
+Transparent proxy extensions are not described.
+<p>When the <b>IP_HDRINCL</b> option is set, datagrams will not be fragmented and are limited to the interface MTU.</p>
+<p>Setting the IP protocol for sending in <i>sin_port</i> got lost in Linux 2.2. The protocol that the socket was bound to or that was specified in the initial <b><a href="../man2/socket.2.html">socket</a></b>(2) call is always used. <a id="lbAL">&nbsp;</a></p>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/recvmsg.2.html">recvmsg</a></b>(2), <b><a href="../man2/sendmsg.2.html">sendmsg</a></b>(2), <b><a href="../man7/capabilities.7.html">capabilities</a></b>(7), <b><a href="../man7/ip.7.html">ip</a></b>(7), <b><a href="../man7/socket.7.html">socket</a></b>(7)
+<p><b>RFC&nbsp;1191</b> for path MTU discovery.</p>
+<p><b>RFC&nbsp;791</b> and the <i>&lt;<a href="../headers/linux/ip.html">linux/ip.h</a>&gt;</i> include file for the IP protocol. <a id="lbAM">&nbsp;</a></p>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">Address Format</a></dt>
+<dt><a href="#lbAF">Socket Options</a></dt>
+<dt><a href="#lbAG">Error Handling</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAH">ERRORS</a></dt>
+<dt><a href="#lbAI">VERSIONS</a></dt>
+<dt><a href="#lbAJ">NOTES</a></dt>
+<dt><a href="#lbAK">BUGS</a></dt>
+<dt><a href="#lbAL">SEE ALSO</a></dt>
+<dt><a href="#lbAM">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

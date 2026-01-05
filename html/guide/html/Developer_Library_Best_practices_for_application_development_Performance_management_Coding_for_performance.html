@@ -1,0 +1,403 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Coding for performance</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 1, 1]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Coding for performance</h1>
+<div id="bodyContent">
+<p>This section includes best practices for optimising your code. For coding hints and tips with Qt containers, see Qt documentation online.</p>
+<a id="Selecting_the_correct_compiler_optimisation_options"></a>
+<h2><span class="mw-headline">Selecting the correct compiler optimisation options</span></h2>
+<p>You can significantly increase the execution speed of the compiled binary by selecting the correct optimisation options and compiler. In some cases the difference can be several hundred percents with the same target device.</p>
+<p>By default, -O2 is a good optimisation level. If you use -O3 GCC optimisation level instead of -O2, it can increase the amount of code, especially C++, and make it slower. It is recommended that you measure the effect of compiler options.</p>
+<p>For a summary of the available GCC command options, see <a href="http://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html" class="external text" title="http://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html" rel="nofollow" target="_blank">Invoking GCC</a>.</p>
+<a id="Avoiding_linked_lists_in_the_data_structure"></a>
+<h2><span class="mw-headline">Avoiding linked lists in the data structure</span></h2>
+<p>Linked lists and other data structures that do not have an ordered and coherent structure in the memory decrease CPU cache utilisation. The reason for this is that successive data items are not located in a compact memory area that can be loaded into cache at once. Thus, you need access to the main memory each time a new data item is dereferenced.</p>
+<p>Instead of linked lists, tables (vectors) provide a much more coherent structure and thus enable you to better utilise the CPU cache.</p>
+<p>However, linked lists have the following benefit over tables: adding and removing items in the middle of linked lists can be done in constant time, regardless of the number of items in the list. To do the same with tables, you need a faster growing algorithm because adding and removing items in the middle of tables becomes slower as the size of the table increases. However, in all other use cases linked lists are significantly slower than tables.</p>
+<p><b>Note</b>: If there are a lot of data items and the data structure is dynamic in nature, consider more sophisticated data structures, such as binary trees, instead of tables. Even though the sophisticated data structures commonly utilise pointers in the same way as linked lists, the algorithms used with them are much more powerful, which justifies the consumed cache.</p>
+<a id="Avoiding_floating_points"></a>
+<h2><span class="mw-headline">Avoiding floating points</span></h2>
+<p>Do not use floating points instead of integers unless you know that there really is a need to use them. Since floating point arithmetic is much slower than calculating with integers, especially avoid using floating point variables. The speed difference between floats and integers is high especially on current ARM Cortex-A8 based devices. Also on ARM double precision is even slower than single precision.</p>
+<p>If you need floats, do not combine integers and floats unless they are independent computations from each others.</p>
+<p>If calculating with integers is not enough:</p>
+<ul>
+<li>Do not use <a href="http://en.wikipedia.org/wiki/Fixed-point_arithmetic" class="external text" title="http://en.wikipedia.org/wiki/Fixed-point_arithmetic" rel="nofollow" target="_blank">fixed point arithmetic</a>, or simulate floating points with integers, simply use a floating point instead.</li>
+<li>Try to avoid using <a href="http://en.wikipedia.org/wiki/Double_precision" class="external text" title="http://en.wikipedia.org/wiki/Double_precision" rel="nofollow" target="_blank">double precision</a> (64 bit) floating points (<tt>double</tt> type in C/C++), because they produce a significant performance hit (slower and usually more code generated). Use the <tt>f</tt> suffix in our floating point constants in C/C++ code. In Qt, use constructions such as <tt>qreal(0.5)</tt> to express single precision constant on ARM platform and double precision on others.</li>
+</ul>
+<a id="Avoiding_static_C.2B.2B_objects"></a>
+<h2><span class="mw-headline">Avoiding static C++ objects</span></h2>
+<p>Static C++ objects are constructed when a library is linked, at application startup or when it is dlopened. Thus, especially avoid static C++ objects in libraries. Since you cannot control their allocation lifetimes, it is difficult to troubleshoot problems.</p>
+<p>If you need to have static C++ objects, at least make sure that their constructions do not create allocations or sockets.</p>
+<a id="Using_initialisation_instead_of_assignment"></a>
+<h2><span class="mw-headline">Using initialisation instead of assignment</span></h2>
+<p>In C++, always initialise objects when you define them. If you first define and only later assign values, creating the object invokes both the default constructor and then the assignment operator. If you initialise objects instead, it invokes only the copy constructor. Why make two separate steps when one step can do the same?</p>
+<p>The following example illustrates how the <tt>MyClass</tt> default constructor is first called when <tt>myObject</tt> is created. After that, all values of <tt>myObject</tt> are overwritten by assigning <tt>anotherObject</tt> to it:</p>
+<pre>
+MyClass myObject;
+myObject = anotherObject;
+</pre>
+<p>To avoid this unnecessary step, you can instantiate the object with copy constructor in either of the following ways:</p>
+<ul>
+<li><code>MyClass myObject = anotherObject;</code></li>
+<li><code>MyClass myObject( anotherObject );</code></li>
+</ul>
+<p>In both cases, <tt>myObject</tt> is instantiated with proper values when it is created, as copy constructor is used instead of default constructor. This increases the speed but also the complexity of the object's class.</p>
+<p><b>Note</b>: Default copy constructors (implicit copy constructors) do only shallow copies. If class encapsulates pointers, complex data structures or holds exclusive access to some resources, deep copies are needed. Declare the copy constructor, destructor and also <tt>operator=</tt> explicitly. See <a href="http://en.wikipedia.org/wiki/Rule_of_three_(C%2B%2B_programming)" class="external text" title="http://en.wikipedia.org/wiki/Rule_of_three_(C%2B%2B_programming)" rel="nofollow" target="_blank">C++ rule of three</a> for more information. Another way around it is to use <a href="http://en.wikipedia.org/wiki/Smart_pointer" class="external text" title="http://en.wikipedia.org/wiki/Smart_pointer" rel="nofollow" target="_blank">smart pointers</a>. However, for some solutions this implementation approach may be too heavy.</p>
+<a id="Using_references_to_pass_large_parameters"></a>
+<h2><span class="mw-headline">Using references to pass large parameters</span></h2>
+<p>Memory performance of OMAP3-based devices is fairly limited compared to modern workstation hardware. Since memory copying has a very high impact on performance, avoid it when possible.</p>
+<p>The following example shows an instance of the <tt>MyClass</tt> class passed as value to the <tt>DoSomething</tt> function:</p>
+<pre>
+int DoSomething( MyClass myObject )
+{
+    // Use myObject for something.
+    int myReturnValue = myObject.GenerateValue();
+
+    return myReturnValue;
+}
+</pre>
+<p>When this function is called, a new instance of the <tt>MyClass</tt> class is created through its copy constructor, which is implicitly used upon the function call. This means that all data of the passed object is copied to a newly created object of the same class, which is used only inside the scope of function. When the function returns, the destructor of <tt>MyClass</tt> is also implicitly called.</p>
+<p>You can implement the same functionality without implicit constructor and destructor calls, and thus data copying, in a very simple way. Use <a href="http://en.wikipedia.org/wiki/Reference_(C%2B%2B)" class="external text" title="http://en.wikipedia.org/wiki/Reference_(C%2B%2B)" rel="nofollow" target="_blank">C++ reference</a> instead: just add '&amp;' to the front of object name in function declaration. The following example shows the same function if you pass the reference instead of the value:</p>
+<pre>
+int DoSomething( const MyClass&amp; myObject )
+{
+    // Use myObject for something.
+    int myReturnValue = myObject.GenerateValue(); 
+
+    return myReturnValue;
+}
+</pre>
+<p>When the <tt>DoSomething</tt> function is called after this modification, the (<tt>myObject</tt>) object is passed as a reference, which means that no copy constructor or destructor is called, and no unnecessary memory copying occurs. In fact, <tt>myObject</tt> is the same object that was passed. The larger the passed object, the more significant the gained performance improvement, but even with small objects, there is always some benefit when you pass references instead of values.</p>
+<a id="Using_references_to_avoid_complex_return_values"></a>
+<h2><span class="mw-headline">Using references to avoid complex return values</span></h2>
+<p>If you use a reference, you can also make changes to the passed parameters inside the function. This means that there is no need to create complex data types inside functions to be used as function return values. Instead, you can give the values as reference parameters.</p>
+<p>The following example illustrates how the <tt>DoSomething</tt> function creates a new object (<tt>myReturnValue</tt>) of the <tt>MyClass</tt> class when it is called. The new object is used as a return value for the function. After the assignment in the <tt>main</tt> function, the <tt>myReturnValue</tt> object is destroyed. This means that there is one additional constructor, destructor, and assignment operator.</p>
+<pre>
+MyClass DoSomething( int i )
+{
+    MyClass myReturnValue( i );
+
+    return myReturnValue;
+}
+
+int main( int argc, char** argv )
+{
+    MyClass myObject = DoSomething( 42 );
+
+    return 0;
+}
+</pre>
+<p>In the following example, the same result is achieved by using a reference instead of a function:</p>
+<pre>
+void DoSomething( int i, MyClass&amp; objectReference )
+{
+    objectReference.SetValue( i );
+}
+
+int main( int argc, char** argv )
+{
+    MyClass myObject; 
+
+    DoSomething( 42, myObject );
+
+    return 0;
+}
+</pre>
+<p>Now, the <tt>DoSomething</tt> function changes the value of the passed reference object, (<tt>objectReference</tt>). This saves additional constructor and destructor calls. Instead of class-specific assign operator, it uses the <tt>SetValue</tt> method of the <tt>MyClass</tt> class.</p>
+<a id="Avoiding_deep_copies_in_Qt"></a>
+<h2><span class="mw-headline">Avoiding deep copies in Qt</span></h2>
+<p>Qt provides implicit sharing for all of its containers and other classes, such as <tt>QByteArray</tt>, <tt>QBrush</tt>, <tt>QFont</tt>, <tt>QImage</tt>, <tt>QPixmap</tt>, and <tt>QString</tt>. This makes these classes very efficient to pass by value, both as function parameters and as return values. Implicit sharing guarantees that the data is not copied if you do not modify it. In classes that do not provide implicit sharing, pass references instead.</p>
+<p>When you pass a container as a value, Qt's implicit sharing optimisation ensures that no unnecessary memory copying occurs. This means that copying a Qt container is almost as fast as copying a single pointer. Only if one of the created copies is changed, the data is actually copied. All this is handled automatically within Qt containers. For this reason, implicit sharing is sometimes called 'copy on write'.</p>
+<p>Implicit sharing encourages you to adopt a clean programming style where objects are returned by value, see the following example.</p>
+<pre>
+QVector&lt;float&gt; SineTable()
+{
+    QVector&lt;float&gt; vect( 360 );
+    for( int i = 0; i &lt; 360; i++ )
+        vect[ i ] = std::sin( i / (2 * M_PI) );
+    return vect;
+}
+
+</pre>
+<p>In this case, the call to the function is:</p>
+<pre>
+QVector&lt;float&gt; table = SineTable();
+</pre>
+<p>This is as fast as passing a reference, due to Qt's implicit sharing. Without implicit sharing, pass reference to the function to avoid implicit call to copy constructor. The following example illustrates the same functionality with reference:</p>
+<pre>
+void SineTable( std::vector&lt;float&gt;&amp; vect )
+{
+    vect.resize( 360 );
+    for( int i = 0; i &lt; 360; i++ )
+        vect[ i ] = std::sin( i / (2 * M_PI) );
+    return vect;
+}
+</pre>
+<p>In this case, the call to the function is:</p>
+<pre>
+std::vector&lt;float&gt; table;
+SineTable( table );
+
+</pre>
+<p>To get the best out of implicit sharing, use the <tt>at()</tt> function rather than the <tt>[]</tt> operator for read-only access of a (non-const) vector or list. Since Qt's containers cannot tell whether <tt>[]</tt> appears on the left side of an assignement or not, it assumes the worst and forces a deep copy to occur. The <tt>at()</tt> fucntion is not allowed on the left side of an assignment and thus it does not create a deep copy.</p>
+<p>A similar issue occurs when you iterate over a container with Qt's STL-style iterators. Whenever <tt>begin()</tt> or <tt>end()</tt> is called on a non-const container, Qt forces a deep copy to occur if the data is shared. To prevent this, use <tt>const_iterator</tt>, <tt>constBegin()</tt>, and <tt>constEnd()</tt> whenever possible.</p>
+<a id="Using_references_instead_of_pointers"></a>
+<h2><span class="mw-headline">Using references instead of pointers</span></h2>
+<p>Consider using references instead of pointers. The following example illustrates both functions:</p>
+<pre>
+int x;
+void PointerFunction( const int* p ) { x += *p; }
+void ReferenceFunction( const int&amp; p ) { x += p; }
+</pre>
+<p>Both functions generate exactly the same machine language, but <tt>ReferenceFunction</tt> has some advantages:</p>
+<ul>
+<li>There is no need to check that the reference is not NULL. References are never NULL.</li>
+<li>References do not require a dereference operator (*). Less typing leads to cleaner code.</li>
+<li>There is an 'opportunity' for greater efficiency with references:
+<ul>
+<li>A major challenge for compiler writers is producing high performance code with pointers. Pointers make it extremely difficult for a compiler to know when different variables refer to the same location, which prevents the compiler from generating the fastest possible code.</li>
+<li>Since reference points always to the same location during its entire life, compiler can do a better job than with pointer-based code.</li>
+</ul>
+</li>
+</ul>
+<a id="Avoiding_constructors_and_destructors_in_loop"></a>
+<h2><span class="mw-headline">Avoiding constructors and destructors in loop</span></h2>
+<p>In the following example, in each iteration of the loop, a new instance of <tt>MyClass</tt> is allocated from stack, its constructor and destructor is called, and finally, the stack is released.</p>
+<pre>
+for( int i = 0; i &lt; bigNum; i++ )
+{
+    MyClass myObject;
+    GetDataForMyObject( i, myObject );
+    DoSomething( myObject );
+}
+</pre>
+<p>The following example illustrates how an instance is created outside the scope of a loop:</p>
+<pre>
+MyClass myObject;
+for( int i = 0; i &lt; bigNum; i++ )
+{
+    GetDataForMyObject( i, myObject );
+    DoSomething( myObject );
+}
+</pre>
+<p>This is far more efficient, since the constructor is only called once for the loop (and destructor is called when the execution moves out of the current scope).</p>
+<a id="Avoiding_pointer_dereferencing_in_loops"></a>
+<h2><span class="mw-headline">Avoiding pointer dereferencing in loops</span></h2>
+<p>Avoid pointer dereferencing because it is quite an expensive operation. The following example illustrates how multiple unnecessary pointer dereferences are evaluated inside a loop.</p>
+<pre>
+for( int i = 0; i &lt; BigNum; i++ )
+{
+    database-&gt;Data-&gt;OldData-&gt;Values[ i ] = someValue;
+}
+
+</pre>
+<p>The following examples illustrate how you can implement the same functionality more efficiently:</p>
+<pre>
+ClassOfOldData* oldData= database-&gt;Data-&gt;OldData;
+for( int i = 0; i &lt; BigNum; i++ )
+{
+    oldData-&gt;Values[ i ] = someValue;
+} 
+</pre>
+<pre>
+TypeOfValue* values = database-&gt;Data-&gt;OldData-&gt;Values;
+for( int i = 0; i &lt; BigNum; i++ )
+{
+    *values++ = someValue;
+}
+
+</pre>
+<p><b>Note</b>: Using compiler optimisation options can often do the same and move the dereferencing outside the loop. However, it is not available for all optimisation levels and it may not help in all possible situations.</p>
+<a id="Avoiding_division_inside_a_loop"></a>
+<h2><span class="mw-headline">Avoiding division inside a loop</span></h2>
+<p>Integer division always generates a function call in ARMv7A architecture / Cortex-A8 CPUs (used in Harmattan devices). That is, the CPUs used in the Harmattan devices lack native support of integer division.</p>
+<p>In practice, when integer division is used in code, gcc has to create a call to an external function, <code>__aeabi_idiv</code>, which implements the division. This function is part of libgcc library.</p>
+<p>In time-critical loops, avoid the code illustrated by the following example:</p>
+<pre>
+for( int i = 0; i &lt; BigNum; i++ )
+{
+    array[ i ] = array[ i ] / someValue;
+}
+</pre>
+<p>Instead, use the code illustrated by the following example:</p>
+<pre>
+int divisionFactor = (1 &lt;&lt; shiftFactor) / someValue; 
+
+for ( int i = 0; i &lt; BigNum; i++ )
+{
+    array[ i ] = (array[ i ] * divisionFactor) &gt;&gt; shiftFactor;
+}
+
+</pre>
+<p>Now, division inside a loop has been replaced by multiplication and bitwise shift, which are faster operations than division. However, this works only if the result of <code>(1 &lt;&lt; shiftFactor)</code> is large enough in comparison to <tt>someValue</tt>. Also, the result may be slightly different compared to division operation due to integer rounding, depending from the used divisor.</p>
+<p>In general, if you want to divide by 2, 4, 8, ..., 2<sup>n</sup>, consider bitwise right shift instead of division. For example, <code>a/8</code> is equal to <code>a &gt;&gt; 3</code> .</p>
+<p><b>Note</b>: Left shifting (&lt;&lt;) may cause an overflow if very large numbers or/and shifts are used.</p>
+<p>Even if the following example may appear to be a good alternative for traversing a two-dimensional table, avoid this due to division and modulus inside loop:</p>
+<pre>
+for( i = 0; i &lt; M * N; i++ )
+{
+    x = i / N;
+    y = i&nbsp;% N;
+    do_something_with( a[x][y] );
+}
+</pre>
+<p>The following example illustrates how you can achieve the same functionality more efficiently:</p>
+<pre>
+for( x = 0; x &lt; M; x++ )
+{
+    for( y = 0; y &lt; N; y++ )
+    {
+        do_something_with( a[x][y] );
+    }
+}
+</pre>
+<a id="Avoiding_repeating_the_same_expression"></a>
+<h2><span class="mw-headline">Avoiding repeating the same expression</span></h2>
+<p>The following example shows how a heavy method call <tt>HeavyMethod</tt> is used in a conditional statement:</p>
+<pre>
+if( ( myObject-&gt;HeavyMethod() ) &lt; 10 )
+{
+    // Do something.
+} 
+else if( ( myObject-&gt;HeavyMethod() ) &gt; 30 )
+{
+    // Do something else.
+}
+</pre>
+<p>In the above example, <tt>HeavyMethod</tt> is evaluated in both branches, which means that it is always called twice even though it produces same result. The following example illustrates how you can achieve the same functionality with a single execution of <tt>HeavyMethod</tt> by moving the calculation before if statement.</p>
+<pre>
+int resultOfHeavyMethod = myObject-&gt;HeavyMethod(); 
+
+if( resultOfHeavyMethod &lt; 10 )
+{
+    // Do something.
+}
+else if( resultOfHeavyMethod &gt; 30 )
+{
+    // Do something else.
+}
+</pre>
+<p>Now <tt>HeavyMethod</tt> is called only once, and its return value (<tt>resultOfHeavyMethod</tt>) can be used in conditions instead.</p>
+<a id="Using_stdio_instead_of_iostream_.28printf_over_cout.29"></a>
+<h2><span class="mw-headline">Using <tt>stdio</tt> instead of <tt>iostream</tt> (<tt>printf</tt> over <tt>cout</tt>)</span></h2>
+<p>C++ stream IO is a very flexible and safe method of creating input and output. It allows you to define specific output formats for your own objects. The compiler notifies you if an object does not support output. On the other hand, <code>printf</code> is not very safe. If you specify wrong numbers for parameters, or give them in the wrong order, you crash. However, GCC warns you about these mistakes if you have enabled warnings. You cannot define new output formats either. However, <tt>printf</tt> does have a few benefits: it is fast, easy to use, and often easier to read than long lines of &lt;&lt; operators.</p>
+<p>The following examples display the same results, but <code>printf</code> does it more efficiently and the code is more readably. Use the <tt>&lt;cstdio&gt;</tt> family of functions instead of the <tt>&lt;iostream&gt;</tt> family when speed is critical.</p>
+<pre>
+// C++ stream io
+cout &lt;&lt; 'a' &lt;&lt; ' ' &lt;&lt; 1234 &lt;&lt; ' ' &lt;&lt; setiosflags( ios::showpoint )
+&lt;&lt; setiosflags( ios::fixed ) &lt;&lt; 1234.5678 &lt;&lt; ' ' &lt;&lt; 
+setiosflags( ios::hex ) &lt;&lt; &amp;i &lt;&lt; ' ' &lt;&lt; "abcd" &lt;&lt; '\n';
+</pre>
+<pre>
+// stdio
+printf( "%c&nbsp;%d&nbsp;%f&nbsp;%p&nbsp;%s\n", 'a', 1234, 1234.5678, &amp;i, "abcd" );
+</pre>
+<a id="Using_inline_functions_cautiously"></a>
+<h2><span class="mw-headline">Using inline functions cautiously</span></h2>
+<p>Inlining functions in C++ is a very simple way to optimise applications. When an inline keyword is used, the function is not called, but its contents are copied to the places where it is used. The performance can increase considerably, since you avoid the function call, stack frame manipulation, and the function return.</p>
+<p>However, inline functions commonly increase the size of a compiled application (binary) and in some cases they can also increase the execution time. As the size of the binary increases, the "inner loop" of the application may no longer fit in the CPU's cache, which causes unnecessary cache misses and accesses to memory that could be avoided without inlining.</p>
+<p>To increase performance:</p>
+<ul>
+<li>Avoid inlining functions until profiling indicates which functions could benefit from inline.</li>
+<li>Use static where applicable. Compiler can optimise local functions much better than global ones.</li>
+<li>Only inline functions where the function call overhead is large in relation to the function's own code.</li>
+<li>Do not inline large functions or functions that call other (possibly inlined) functions.</li>
+</ul>
+<p><b>Note</b>: GCC -O3 optimisation level automatically performs more inlining.</p>
+<p>For information on the GCC inline functions, see <a href="http://gcc.gnu.org/onlinedocs/gcc/Inline.html" class="external text" title="http://gcc.gnu.org/onlinedocs/gcc/Inline.html" rel="nofollow" target="_blank">An Inline Function is As Fast As a Macro</a>.</p>
+<a id="Checking_the_parameter_buffer_usage_of_your_application"></a>
+<h2><span class="mw-headline">Checking the parameter buffer usage of your application</span></h2>
+<p>Games that use OpenGL APIs directly or applications that contain a high amount of geometry may require a higher parameter buffer than 1 MiB which is available by default. For these applications, do either of the following:</p>
+<ul>
+<li>Fix the issue to ensure that the application meets the performance and resource usage requirements. This is the recommended solution in most cases.</li>
+<li><a href="Developer_Library_Best_practices_for_application_development_Performance_management_Optimising_performance_for_OpenGL_applications.html" title="Developer Library/Best practices for application development/Performance management/Optimising performance for OpenGL applications">Increase the size of the parameter buffer</a>.</li>
+<li>Use initialisation lists rather than assignment in constructors:</li>
+</ul>
+<pre>
+Foo::Foo()&nbsp;: x_(expressions) { }
+</pre>
+<p>instead of:</p>
+<pre>
+Foo::Foo(){ x_ = expressions; }
+</pre>
+<p>The former way is preferable as it does not create a temporary object to accomplish the same thing.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

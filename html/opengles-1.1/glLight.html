@@ -1,0 +1,464 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>glLight</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.75.2" />
+<script type="text/javascript">
+//<![CDATA[
+function malign (l)
+{
+var m = 0;
+for ( i = 0; i < l.length ; i++)
+{
+ m = Math.max(m,l[i].offsetLeft);
+}
+for ( i = 0; i < l.length ; i++)
+{
+ l[i].style.marginLeft=m - l[i].offsetLeft;
+}
+}
+
+function mrowStretch (opid,opt,ope,opm,opb){
+opH = opid.offsetHeight;
+var opH;
+var i;
+var es;
+if (mrowH > opH * 2) {
+m= "<font size='+1' face='symbol'>" + opm + "<\/font><br/>" ;
+if ((mrowH < opH * 3) &&(opm == ope) ) m="";
+es="";
+for ( i = 3; i <= mrowH / (2*opH) ; i += 1) es += "<font size='+1' face='symbol'>" + ope + "<\/font><br/>" ;
+opid.innerHTML="<table class='lr'><tr><td><font size='+1' face='symbol'>" +
+          opt + "<\/font><br/>" +
+       es +
+       m +
+       es +
+ "<font size='+1' face='symbol'>" + opb + "<\/font><\/td><\/tr><\/table>";
+}
+}
+
+function msubsup (bs,bbs,x,b,p){
+
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+b.style.setExpression("top",bs + ".offsetTop + " + (bbs.offsetHeight - b.offsetHeight*.5));
+x.style.setExpression("marginLeft",Math.max(p.offsetWidth,b.offsetWidth));
+        document.recalc(true);
+}
+
+function msup (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop -"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function msub (bs,x,p){
+p.style.setExpression("top",bs +" .offsetTop +"  + (p.offsetHeight/2));
+x.style.setExpression("marginLeft", bs +"p.offsetWidth");
+x.style.setExpression("height", bs + ".offsetHeight + " + p.offsetHeight);
+document.recalc(true);
+}
+
+function toggle (x) {
+for ( i = 0 ; i < x.childNodes.length ; i++) {
+if (x.childNodes.item(i).style.display=='inline') {
+ x.childNodes.item(i).style.display='none';
+if ( i+1 == x.childNodes.length) {
+x.childNodes.item(0).style.display='inline';
+} else {
+x.childNodes.item(i+1).style.display='inline';
+};
+break;
+}
+}
+}
+//]]>
+</script>
+<style type="text/css">
+/*<![CDATA[*/
+#body-content,#body-content H1,#body-content H2,#body-content H3,#body-content H4,#body-content H5,#body-content H6,#body-content P,#body-content CENTER,#body-content TD,#body-content TH,#body-content UL,#body-content DL,#body-content DIV {
+font-family: Arial, Geneva, Helvetica, sans-serif;
+}
+#body-content a:link { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:visited { 
+font-weight: normal; 
+color: #0000FF
+}
+#body-content a:hover { 
+background-color: #f2f2ff 
+}
+#body-content .msubsup {
+
+font-size: 80%;
+position: absolute;
+}
+
+#body-content .munderover {
+display: inline;
+vertical-align: middle;
+}
+        
+#body-content .lr {
+display: inline;
+vertical-align: middle;
+}
+
+#body-content .mi {
+font-style: serif;
+}
+
+
+#body-content .mspace{
+display: inline;
+}
+#body-content .mtext {
+font-style: serif;
+}
+#body-content .ms {
+font-style: monospace;
+}
+
+#body-content .mi1 {
+font-style: italic;
+}
+
+#body-content .doublestruck {
+font-family:  castellar, algerian,niagara engraved;
+}
+#body-content .mo {
+padding-right: .3em;
+padding-left: .3em;
+}
+
+#body-content .mn {
+}
+
+#body-content .msqrt {
+border-style: solid;
+border-color: black;
+border-width: .1em 0pt 0pt .1em;
+padding-left: .2em;
+margin-left: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .actuarial {
+border-style: solid;
+border-color: black;
+border-width: .1em .1em 0pt 0pt ;
+padding-right: .2em;
+margin-right: 0em;
+margin-top: .2em;
+display: inline;
+}
+
+#body-content .ssa {
+ position:relative; top:+0.5ex;  
+width: 0pt;
+color: red;
+}
+
+
+#body-content .mover {
+margin: 0pt;
+padding: 0pt;
+display: inline;
+vertical-align: middle;
+text-align: center;
+}
+
+#body-content .mtable {
+display: inline;
+vertical-align: middle;
+}
+
+
+#body-content .mfrac {
+text-align: center;
+display:inline;
+vertical-align: middle;
+}
+
+#body-content .mfraca {
+vertical-align: bottom;
+}
+
+#body-content .mfracaa {
+border-width: 0em 0em .2ex 0em ; border-style: solid;
+   border-color: black;
+}
+
+
+#body-content .mfracb {
+vertical-align: top;
+}
+
+#body-content .merror{
+background-color: white  ;
+border-style: solid;
+border-color: #FF0000;
+color: #FF0000;
+}
+#body-content .mphantom{
+visibility: hidden;
+}
+/*]]>*/
+</style>
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/opengl_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 2, 1, 54], [0, 0, 2, 54], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="refentry" title="glLight"><a id="glLight" shape="rect"></a>
+<div class="titlepage"></div>
+<div class="refnamediv">
+<h2>Name</h2>
+<p>glLight — set light source parameters</p>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glLightf</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">light</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfloat <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glLightx</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">light</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLfixed <var class="pdparam">param</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>light</code></em></span></dt>
+<dd>
+<p>Specifies a light. The number of lights depends on the implementation, but at least eight lights are supported. They are identified by symbolic names of the form <code class="constant">GL_LIGHT</code><em class="replaceable"><code>i</code></em> where <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id327448" class="mrow"><span class="mn">0</span><span id="id327456" class="mo">&lt;=</span><span class="mi1">i</span><span id="id327462" class="mo">&lt;</span><span class="mi">GL_MAX_LIGHTS</span></span>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies a single-valued light source parameter for <em class="parameter"><code>light</code></em>. <code class="constant">GL_SPOT_EXPONENT</code>, <code class="constant">GL_SPOT_CUTOFF</code>, <code class="constant">GL_CONSTANT_ATTENUATION</code>, <code class="constant">GL_LINEAR_ATTENUATION</code>, and <code class="constant">GL_QUADRATIC_ATTENUATION</code> are accepted.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>param</code></em></span></dt>
+<dd>
+<p>Specifies the value that parameter <em class="parameter"><code>pname</code></em> of light source <em class="parameter"><code>light</code></em> will be set to.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsynopsisdiv" title="C Specification">
+<h2>C Specification</h2>
+<div class="funcsynopsis">
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glLightfv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">light</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfloat * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+<table border="0" summary="Function synopsis" cellspacing="0" cellpadding="0" class="funcprototype-table">
+<tr>
+<td rowspan="1" colspan="1"><code class="funcdef">void <b class="fsfunc">glLightxv</b>(</code></td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">light</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">GLenum <var class="pdparam">pname</var>,</td>
+</tr>
+<tr>
+<td rowspan="1" colspan="1">&#160;</td>
+<td rowspan="1" colspan="1">const GLfixed * <var class="pdparam">params</var><code>)</code>;</td>
+</tr>
+</table>
+<div class="funcprototype-spacer">&#160;</div>
+</div>
+</div>
+<div class="refsect1" title="Parameters"><a id="parameters2" shape="rect"></a>
+<h2>Parameters</h2>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><em class="parameter"><code>light</code></em></span></dt>
+<dd>
+<p>Specifies a light. The number of lights depends on the implementation, but at least eight lights are supported. They are identified by symbolic names of the form <code class="constant">GL_LIGHT</code><em class="replaceable"><code>i</code></em> where <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id327761" class="mrow"><span class="mn">0</span><span id="id327768" class="mo">&lt;=</span><span class="mi1">i</span><span id="id327775" class="mo">&lt;</span><span class="mi">GL_MAX_LIGHTS</span></span>.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>pname</code></em></span></dt>
+<dd>
+<p>Specifies a light source parameter for <em class="parameter"><code>light</code></em>. <code class="constant">GL_AMBIENT</code>, <code class="constant">GL_DIFFUSE</code>, <code class="constant">GL_SPECULAR</code>, <code class="constant">GL_EMISSION</code>, <code class="constant">GL_POSITION</code>, <code class="constant">GL_SPOT_CUTOFF</code>, <code class="constant">GL_SPOT_DIRECTION</code>, <code class="constant">GL_SPOT_EXPONENT</code>, <code class="constant">GL_CONSTANT_ATTENUATION</code>, <code class="constant">GL_LINEAR_ATTENUATION</code>, and <code class="constant">GL_QUADRATIC_ATTENUATION</code> are accepted.</p>
+</dd>
+<dt><span class="term"><em class="parameter"><code>params</code></em></span></dt>
+<dd>
+<p>Specifies a pointer to the value or values that parameter <em class="parameter"><code>pname</code></em> of light source <em class="parameter"><code>light</code></em> will be set to.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Description"><a id="description" shape="rect"></a>
+<h2>Description</h2>
+<p><code class="function">glLight</code> sets the values of individual light source parameters. <em class="parameter"><code>light</code></em> names the light and is a symbolic name of the form <code class="constant">GL_LIGHT</code><em class="replaceable"><code>i</code></em>, where <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id327925" class="mrow"><span class="mn">0</span><span id="id327932" class="mo">&lt;=</span><span class="mi1">i</span><span id="id327939" class="mo">&lt;</span><span class="mi">GL_MAX_LIGHTS</span></span>. <em class="parameter"><code>pname</code></em> specifies one of ten light source parameters, again by symbolic name. <em class="parameter"><code>params</code></em> is either a single value or a pointer to an array that contains the new values.</p>
+<p>To enable and disable lighting calculation, call <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a> and <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDisable</span></span></a> with argument <code class="constant">GL_LIGHTING</code>. Lighting is initially disabled. When it is enabled, light sources that are enabled contribute to the lighting calculation. Light source <em class="replaceable"><code>i</code></em> is enabled and disabled using <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a> and <a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glDisable</span></span></a> with argument <code class="constant">GL_LIGHT</code><em class="replaceable"><code>i</code></em>.</p>
+<p>The ten light parameters are as follows:</p>
+<div class="variablelist">
+<dl>
+<dt><span class="term"><code class="constant">GL_AMBIENT</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains four fixed-point or floating-point values that specify the ambient RGBA intensity of the light. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped. The initial ambient light intensity is (0, 0, 0, 1).</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_DIFFUSE</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains four fixed-point or floating-point values that specify the diffuse RGBA intensity of the light. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped. The initial value for <code class="constant">GL_LIGHT0</code> is (1, 1, 1, 1). For other lights, the initial value is (0, 0, 0, 0).</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_SPECULAR</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains four fixed-point or floating-point values that specify the specular RGBA intensity of the light. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped. The initial value for <code class="constant">GL_LIGHT0</code> is (1, 1, 1, 1). For other lights, the initial value is (0, 0, 0, 0).</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_EMISSION</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains four fixed-point or floating-point values that specify the RGBA emitted light intensity of the material. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped. The initial emission intensity for both front and back facing materials is (0, 0, 0, 1).</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_POSITION</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains four fixed-point or floating-point values that specify the position of the light in homogeneous object coordinates. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped.</p>
+<p>The position is transformed by the modelview matrix when <code class="function">glLight</code> is called (just as if it were a point), and it is stored in eye coordinates. If the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id328187" class="mrow"><span class="mi1" style="font-style: italic;">w</span></span> component of the position is 0, the light is treated as a directional source. Diffuse and specular lighting calculations take the light's direction, but not its actual position, into account, and attenuation is disabled. Otherwise, diffuse and specular lighting calculations are based on the actual location of the light in eye coordinates, and attenuation is enabled. The initial position is (0, 0, 1, 0); thus, the initial light source is directional, parallel to, and in the direction of the <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id328202" class="mrow"><span id="id328207" class="mrow"><span id="id328209" class="mo">−</span><span class="mi1" style="font-style: italic;">z</span></span></span> axis.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_SPOT_DIRECTION</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> contains three fixed-point or floating-point values that specify the direction of the light in homogeneous object coordinates. Both fixed-point and floating-point values are mapped directly. Neither fixed-point nor floating-point values are clamped.</p>
+<p>The spot direction is transformed by the upper 3x3 of the modelview matrix when <code class="function">glLight</code> is called, and it is stored in eye coordinates. It is significant only when <code class="constant">GL_SPOT_CUTOFF</code> is not 180, which it is initially. The initial direction is (0, 0, -1).</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_SPOT_EXPONENT</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> is a single fixed-point or floating-point value that specifies the intensity distribution of the light. Fixed-point and floating-point values are mapped directly. Only values in the range [0, 128] are accepted.</p>
+<p>Effective light intensity is attenuated by the cosine of the angle between the direction of the light and the direction from the light to the vertex being lighted, raised to the power of the spot exponent. Thus, higher spot exponents result in a more focused light source, regardless of the spot cutoff angle (see <code class="constant">GL_SPOT_CUTOFF</code>, next paragraph). The initial spot exponent is 0, resulting in uniform light distribution.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_SPOT_CUTOFF</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> is a single fixed-point or floating-point value that specifies the maximum spread angle of a light source. Fixed-point and floating-point values are mapped directly. Only values in the range [0, 90] and the special value 180 are accepted. If the angle between the direction of the light and the direction from the light to the vertex being lighted is greater than the spot cutoff angle, the light is completely masked. Otherwise, its intensity is controlled by the spot exponent and the attenuation factors. The initial spot cutoff is 180, resulting in uniform light distribution.</p>
+</dd>
+<dt><span class="term"><code class="constant">GL_CONSTANT_ATTENUATION</code>, <code class="constant">GL_LINEAR_ATTENUATION</code>, <code class="constant">GL_QUADRATIC_ATTENUATION</code></span></dt>
+<dd>
+<p><em class="parameter"><code>params</code></em> is a single fixed-point or floating-point value that specifies one of the three light attenuation factors. Fixed-point and floating-point values are mapped directly. Only nonnegative values are accepted. If the light is positional, rather than directional, its intensity is attenuated by the reciprocal of the sum of the constant factor, the linear factor times the distance between the light and the vertex being lighted, and the quadratic factor times the square of the same distance. The initial attenuation factors are (1, 0, 0), resulting in no attenuation.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="refsect1" title="Notes"><a id="notes" shape="rect"></a>
+<h2>Notes</h2>
+<p>It is always the case that <span xmlns:m="http://www.w3.org/1998/Math/MathML" id="id328370" class="mrow"><span class="mi">GL_LIGHT</span><span class="mi1">i</span><span id="id328379" class="mo">=</span><span class="mi">GL_LIGHT0</span><span id="id328384" class="mo">+</span><span class="mi1">i</span></span>.</p>
+</div>
+<div class="refsect1" title="Errors"><a id="errors" shape="rect"></a>
+<h2>Errors</h2>
+<p><code class="constant">GL_INVALID_ENUM</code> is generated if either <em class="parameter"><code>light</code></em> or <em class="parameter"><code>pname</code></em> is not an accepted value.</p>
+<p><code class="constant">GL_INVALID_VALUE</code> is generated if a spot exponent value is specified outside the range [0, 128], or if spot cutoff is specified outside the range [0, 90] (except for the special value 180), or if a negative attenuation factor is specified.</p>
+</div>
+<div class="refsect1" title="See Also"><a id="seealso" shape="rect"></a>
+<h2>See Also</h2>
+<p><a class="citerefentry" href="glEnable.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glEnable</span></span></a>, <a class="citerefentry" href="glLightModel.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glLightModel</span></span></a>, <a class="citerefentry" href="glMaterial.html" shape="rect"><span class="citerefentry"><span class="refentrytitle">glMaterial</span></span></a></p>
+</div>
+<div class="refsect1" title="Copyright"><a id="copyright" shape="rect"></a>
+<h2>Copyright</h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under the SGI Free Software B License. For details, see <a class="ulink" href="http://oss.sgi.com/projects/FreeB/" shape="rect" target="_blank">http://oss.sgi.com/projects/FreeB/</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

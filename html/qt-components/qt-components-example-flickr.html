@@ -1,0 +1,415 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!-- qt-components-example-flickr.qdoc -->
+<title>qt-components : Flickr Example</title>
+<link rel="stylesheet" type="text/css" href="style/offline.css" />
+<link rel="stylesheet" type="text/css" href="../default.css" />
+<link rel="stylesheet" type="text/css" href="../css/qdoc_extra.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../treedata.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div class="header" id="qtdocheader">
+<div class="content"><a href="qt-components.html" class="qtref"><span>MeeGo Components Documentation</span></a></div>
+<div class="breadcrumb toolblock">
+<ul>
+<li class="first"><a href="qt-components.html">Home</a></li>
+<!--  Breadcrumbs go here -->
+<li>Flickr Example</li>
+</ul>
+</div>
+</div>
+<div class="content mainContent">
+<div class="toc">
+<h3><a id="toc">Contents</a></h3>
+<ul>
+<li class="level1"><a href="#application-structure">Application Structure</a></li>
+<li class="level1"><a href="#flickr-qml">flickr.qml</a></li>
+<li class="level1"><a href="#thumbnail-page">Thumbnail Page</a></li>
+<li class="level1"><a href="#largeimage-page">LargeImage Page</a></li>
+<li class="level1"><a href="#details-page">Details Page</a></li>
+</ul>
+</div>
+<h1 class="title">Flickr Example</h1>
+<!-- $$$qt-components-example-flickr.html-description -->
+<div class="descr"><a id="details"></a>
+<p>This demo uses Qt Quick components to create a simple Flickr client. It shows a selection of the images that have most recently been added to Flickr. The chief purpose of the demo is to show how to use Qt Quick components to create a user interface that responds to orientation changes.</p>
+<p>It also demonstrates the use of the following Qt Quick components: Window, Page, <a href="qt-components-meego-pagestack.html">PageStack</a>, Button, ProgressBar, TextField, Toolbar, ToolBarLayout, ToolButton, Slider, ScrollDecorator and StatusBar.</p>
+<p>Source: <a href="demos-symbian-flickr.html">Browse here</a></p>
+<p class="centerAlign"><img src="images/example-flickr-splash.png" /></p>
+<a id="application-structure"></a>
+<h2>Application Structure</h2>
+<p>The Flickr demo is almost completely written in QML. Qt Quick components are used to create the UI and a simple C++ wrapper collects the QML files and image files of the application into a single binary using the Qt resource system. The main.cpp sets the network proxy for the <a href="../qt4/qapplication.html">QApplication</a> that runs the demo. Note that if FLICKR_FULLSCREEN is defined, then the demo will be compiled to run in fullscreen mode. This is required when compiling the application for mobile devices.</p>
+<p>The code in main.cpp sets the main QML file of the application to be flickr.qml which starts loading the first page and shows a splash screen for a short period while network requests to Flickr service are being made.</p>
+<pre class="cpp">
+ <span class="preprocessor">#include &lt;QApplication&gt;</span>
+ <span class="preprocessor">#include &lt;QDeclarativeEngine&gt;</span>
+ <span class="preprocessor">#include &lt;QDeclarativeView&gt;</span>
+ <span class="preprocessor">#include &lt;QNetworkProxy&gt;</span>
+ <span class="preprocessor">#include &lt;QUrl&gt;</span>
+
+ <span class="type">int</span> main(<span class="type">int</span> argc<span class="operator">,</span> <span class="type">char</span> <span class="operator">*</span><span class="operator">*</span>argv)
+ {
+     <span class="type"><a href="../qt4/qapplication.html">QApplication</a></span> app(argc<span class="operator">,</span> argv);
+
+     <span class="type"><a href="../qt4/qurl.html">QUrl</a></span> proxyUrl(qgetenv(<span class="string">&quot;http_proxy&quot;</span>));
+     <span class="keyword">if</span> (proxyUrl<span class="operator">.</span>isValid() <span class="operator">&amp;</span><span class="operator">&amp;</span> <span class="operator">!</span>proxyUrl<span class="operator">.</span>host()<span class="operator">.</span>isEmpty()) {
+         <span class="type">int</span> proxyPort <span class="operator">=</span> (proxyUrl<span class="operator">.</span>port() <span class="operator">&gt;</span> <span class="number">0</span>) <span class="operator">?</span> proxyUrl<span class="operator">.</span>port() : <span class="number">8080</span>;
+         <span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span> proxy(<span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span><span class="operator">::</span>HttpProxy<span class="operator">,</span> proxyUrl<span class="operator">.</span>host()<span class="operator">,</span> proxyPort);
+         <span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span><span class="operator">::</span>setApplicationProxy(proxy);
+     }
+     <span class="keyword">else</span> {
+         <span class="type"><a href="../qt4/qnetworkproxyquery.html">QNetworkProxyQuery</a></span> query(<span class="type"><a href="../qt4/qurl.html">QUrl</a></span>(QLatin1String(<span class="string">&quot;http://www.flickr.com&quot;</span>)));
+         <span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span> proxy <span class="operator">=</span> <span class="type"><a href="../qt4/qnetworkproxyfactory.html">QNetworkProxyFactory</a></span><span class="operator">::</span>systemProxyForQuery(query)<span class="operator">.</span>value(<span class="number">0</span>);
+         <span class="keyword">if</span> (proxy<span class="operator">.</span>type() <span class="operator">!</span><span class="operator">=</span> <span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span><span class="operator">::</span>NoProxy)
+             <span class="type"><a href="../qt4/qnetworkproxy.html">QNetworkProxy</a></span><span class="operator">::</span>setApplicationProxy(proxy);
+     }
+
+     <span class="type"><a href="../qt4/qdeclarativeview.html">QDeclarativeView</a></span> view;
+     view<span class="operator">.</span>setSource(<span class="type"><a href="../qt4/qurl.html">QUrl</a></span>(<span class="string">&quot;qrc:/qml/flickr.qml&quot;</span>));
+
+ <span class="preprocessor">#if defined(FLICKR_FULLSCREEN)</span>
+     view<span class="operator">.</span>window()<span class="operator">-</span><span class="operator">&gt;</span>showFullScreen();
+ <span class="preprocessor">#else</span>
+     view<span class="operator">.</span>window()<span class="operator">-</span><span class="operator">&gt;</span>show();
+ <span class="preprocessor">#endif</span>
+
+     <span class="type"><a href="../qt4/qobject.html">QObject</a></span><span class="operator">::</span>connect(view<span class="operator">.</span>engine()<span class="operator">,</span> SIGNAL(quit())<span class="operator">,</span> <span class="operator">&amp;</span>view<span class="operator">,</span> SLOT(close()));
+     <span class="keyword">return</span> app<span class="operator">.</span>exec();
+ }
+</pre>
+<a id="flickr-qml"></a>
+<h2>flickr.qml</h2>
+<p>The Window component is the root component of the application. It provides the means to react to orientation changes, as well as sizing the application.</p>
+<p>The <a href="qt-components-meego-pagestack.html">PageStack</a> component manages a stack of Page components, which in turn implement the different views of the Flickr application. There are three Page components in the application:</p>
+<ul>
+<li>ThumbnailPage: shows a list of image thumbnails in portrait orientation, and a grid of thumbnails in landscape orientation.</li>
+<li>LargeImagePage: a large image view that shows a larger version of a thumbnail.</li>
+<li>DetailsPage: implements a details view that shows detailed information about an image.</li>
+</ul>
+<p>All three Page components share a common ancestor, the FlickrPage component, which implements background graphics.</p>
+<p>The <a href="qt-components-meego-toolbar.html">ToolBar</a> component shows the buttons for the different Pages. A Page component can specify the a set of tools that automatically show up in the <a href="qt-components-meego-toolbar.html">ToolBar</a> when the page is on the top of the stack of pages in the <a href="qt-components-meego-pagestack.html">PageStack</a>.</p>
+<p>When the application starts the Component.onCompleted() handler in Window pushes the ThumbnailPage to the <a href="qt-components-meego-pagestack.html">PageStack</a>.</p>
+<p>The StatusBar and <a href="qt-components-meego-toolbar.html">ToolBar</a> are hidden based on <tt>largeImagePage.chromeOpacity</tt>.</p>
+<p>Note the use of the <tt>PageStack.replace()</tt> function, pressing on the rightmost button of the LargeImagePage will not increase the stack depth in <a href="qt-components-meego-pagestack.html">PageStack</a>, it will instead replace the LargeImagePage with a DetailsPage object with the id <tt>detailsPage</tt>. The LargeImagePage object will not be destroyed even if it is not in the <a href="qt-components-meego-pagestack.html">PageStack</a> as it is defined within the Window element in flickr.qml. The <tt>PageStack.replace()</tt> function is used similarly in the DetailsPage to replace itself with the id <tt>largeImagePage</tt>.</p>
+<pre class="qml">
+ <span class="type"><a href="qt-components-meego-window.html">Window</a></span> {
+     <span class="name">id</span>: <span class="name">window</span>
+
+     <span class="type"><a href="qt-components-meego-pagestack.html">PageStack</a></span> {
+         <span class="name">id</span>: <span class="name">pageStack</span>
+
+         <span class="name">anchors</span>.fill: <span class="name">parent</span>
+         <span class="name">toolBar</span>: <span class="name">toolBar</span>
+         <span class="name">onDepthChanged</span>: <span class="name">searchBar</span>.<span class="name">close</span>();
+     }
+
+     <span class="type">StatusBar</span> {
+         <span class="name">id</span>: <span class="name">statusBar</span>
+
+         <span class="type">anchors</span> { <span class="name">top</span>: <span class="name">parent</span>.<span class="name">top</span>; <span class="name">left</span>: <span class="name">parent</span>.<span class="name">left</span>; <span class="name">right</span>: <span class="name">parent</span>.<span class="name">right</span> }
+         <span class="name">opacity</span>: <span class="name">largeImagePage</span>.<span class="name">chromeOpacity</span>
+     }
+
+     <span class="type">SearchBar</span> {
+         <span class="name">id</span>: <span class="name">searchBar</span>
+
+         <span class="name">anchors</span>.top: <span class="name">statusBar</span>.<span class="name">bottom</span>
+         <span class="name">width</span>: <span class="name">statusBar</span>.<span class="name">width</span>
+         <span class="name">onSearchTagChanged</span>: <span class="name">photoFeedModel</span>.<span class="name">tags</span> <span class="operator">=</span> <span class="name">searchTag</span>
+     }
+
+     <span class="type"><a href="qt-components-meego-toolbar.html">ToolBar</a></span> {
+         <span class="name">id</span>: <span class="name">toolBar</span>
+
+         <span class="type">anchors</span> { <span class="name">bottom</span>: <span class="name">parent</span>.<span class="name">bottom</span>; <span class="name">left</span>: <span class="name">parent</span>.<span class="name">left</span>; <span class="name">right</span>: <span class="name">parent</span>.<span class="name">right</span> }
+         <span class="name">opacity</span>: <span class="name">largeImagePage</span>.<span class="name">chromeOpacity</span>
+     }
+
+     <span class="type">ThumbnailPage</span> {
+         <span class="name">id</span>: <span class="name">thumbnailPage</span>
+
+         <span class="type">anchors</span> { <span class="name">fill</span>: <span class="name">parent</span>; <span class="name">topMargin</span>: <span class="name">statusBar</span>.<span class="name">height</span>; <span class="name">bottomMargin</span>: <span class="name">toolBar</span>.<span class="name">height</span> }
+         <span class="name">inPortrait</span>: <span class="name">window</span>.<span class="name">inPortrait</span>
+         <span class="name">model</span>: <span class="name">PhotoFeedModel</span> {
+             <span class="name">id</span>: <span class="name">photoFeedModel</span>
+         }
+         <span class="name">tools</span>: <span class="name">ToolBarLayout</span> {
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_back.svg&quot;</span>
+                 <span class="name">onClicked</span>: <span class="name">Qt</span>.<span class="name">quit</span>();
+             }
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_reload.svg&quot;</span>
+                 <span class="name">onClicked</span>: {
+                     <span class="name">photoFeedModel</span>.<span class="name">reload</span>();
+                     <span class="name">searchBar</span>.<span class="name">close</span>();
+                 }
+             }
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_search.svg&quot;</span>
+                 <span class="name">onClicked</span>: <span class="name">searchBar</span>.<span class="name">toggle</span>();
+             }
+         }
+         <span class="name">onPhotoClicked</span>: {
+             <span class="name">largeImagePage</span>.<span class="name">setPhotoData</span>(<span class="name">url</span>, <span class="name">photoWidth</span>, <span class="name">photoHeight</span>);
+             <span class="name">detailsPage</span>.<span class="name">setPhotoData</span>(<span class="name">author</span>, <span class="name">date</span>, <span class="name">description</span>, <span class="name">tags</span>, <span class="name">title</span>,
+                                      <span class="name">photoWidth</span>, <span class="name">photoHeight</span>);
+             <span class="name">pageStack</span>.<span class="name">push</span>(<span class="name">largeImagePage</span>);
+         }
+     }
+
+     <span class="type">LargeImagePage</span> {
+         <span class="name">id</span>: <span class="name">largeImagePage</span>
+
+         <span class="name">tools</span>: <span class="name">ToolBarLayout</span> {
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_back.svg&quot;</span>
+                 <span class="name">onClicked</span>: <span class="name">pageStack</span>.<span class="name">pop</span>();
+             }
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_info.svg&quot;</span>
+                 <span class="name">checked</span>: <span class="number">false</span>
+                 <span class="name">onClicked</span>: <span class="name">pageStack</span>.<span class="name">replace</span>(<span class="name">detailsPage</span>);
+             }
+         }
+     }
+
+     <span class="type">DetailsPage</span> {
+         <span class="name">id</span>: <span class="name">detailsPage</span>
+
+         <span class="type">anchors</span> { <span class="name">fill</span>: <span class="name">parent</span>; <span class="name">topMargin</span>: <span class="name">statusBar</span>.<span class="name">height</span>; <span class="name">bottomMargin</span>: <span class="name">toolBar</span>.<span class="name">height</span> }
+
+         <span class="name">tools</span>: <span class="name">ToolBarLayout</span> {
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_back.svg&quot;</span>
+                 <span class="name">onClicked</span>: <span class="name">pageStack</span>.<span class="name">pop</span>();
+             }
+             <span class="type">ToolButton</span> {
+                 <span class="name">iconSource</span>: <span class="string">&quot;images/tb_info.svg&quot;</span>
+                 <span class="name">checked</span>: <span class="number">true</span>
+                 <span class="name">onClicked</span>: <span class="name">pageStack</span>.<span class="name">replace</span>(<span class="name">largeImagePage</span>);
+             }
+         }
+     }
+
+     <span class="type">Splash</span> {
+         <span class="name">id</span>: <span class="name">splash</span>
+
+         <span class="name">image</span> : <span class="string">&quot;images/splash.png&quot;</span>
+         <span class="name">timeout</span>: <span class="number">1000</span>
+         <span class="name">fadeout</span>: <span class="number">700</span>
+         <span class="name">Component</span>.onCompleted: <span class="name">splash</span>.<span class="name">activate</span>();
+         <span class="name">onFinished</span>: <span class="name">splash</span>.<span class="name">destroy</span>();
+     }
+
+     <span class="name">Component</span>.onCompleted: <span class="name">pageStack</span>.<span class="name">push</span>(<span class="name">thumbnailPage</span>);
+ }
+</pre>
+<a id="thumbnail-page"></a>
+<h2>Thumbnail Page</h2>
+<p>When the Flickr application starts, it shows most recently added images from Flickr as thumbnails. The ThumbnailPage implements this view, it shows the thumbnails differently in portrait and landscape orientations.</p>
+<pre class="qml">
+ import QtQuick 1.1
+ import com.nokia.symbian 1.1
+ import &quot;UIConstants.js&quot; as UI
+
+ <span class="type">FlickrPage</span> {
+     <span class="name">id</span>: <span class="name">thumbnailPage</span>
+
+     property <span class="type"><a href="../qt4/qml-xmllistmodel.html">XmlListModel</a></span> <span class="name">model</span>
+     property <span class="type">bool</span> <span class="name">inPortrait</span>
+
+     signal <span class="type">photoClicked</span>(string url, int photoWidth, int photoHeight,
+                         string author, string date, string description,
+                         string tags, string title)
+
+     <span class="type"><a href="../qt4/qml-loader.html">Loader</a></span> {
+         <span class="name">sourceComponent</span>: <span class="name">inPortrait</span> ? <span class="name">listComponent</span> : <span class="name">gridComponent</span>
+         <span class="type">anchors</span> { <span class="name">fill</span>: <span class="name">parent</span>; <span class="name">margins</span>: <span class="name">UI</span>.<span class="name">LISTVIEW_MARGIN</span> }
+     }
+
+     <span class="type"><a href="../qt4/qml-component.html">Component</a></span> {
+         <span class="name">id</span>: <span class="name">gridComponent</span>
+
+         <span class="type"><a href="../qt4/qml-gridview.html">GridView</a></span> {
+             property <span class="type">int</span> <span class="name">thumbnailsInRow</span>: <span class="number">4</span>
+
+             <span class="keyword">function</span> <span class="name">cellWidth</span>() {
+                 <span class="keyword">return</span> <span class="name">Math</span>.<span class="name">floor</span>(<span class="name">width</span> <span class="operator">/</span> <span class="name">thumbnailsInRow</span>);
+             }
+
+             <span class="name">cacheBuffer</span>: <span class="number">2</span> <span class="operator">*</span> <span class="name">height</span>
+             <span class="name">cellHeight</span>: <span class="name">cellWidth</span>
+             <span class="name">cellWidth</span>: <span class="name">cellWidth</span>()
+             <span class="name">delegate</span>: <span class="name">GridDelegate</span> {
+                 <span class="name">onPhotoClicked</span>: {
+                     <span class="name">thumbnailPage</span>.<span class="name">photoClicked</span>(<span class="name">url</span>, <span class="name">photoWidth</span>, <span class="name">photoHeight</span>, <span class="name">author</span>,
+                                                <span class="name">date</span>, <span class="name">description</span>, <span class="name">tags</span>, <span class="name">title</span>);
+                 }
+             }
+             <span class="name">model</span>: <span class="name">thumbnailPage</span>.<span class="name">model</span>
+
+             <span class="name">onWidthChanged</span>: {
+                 <span class="name">thumbnailsInRow</span> <span class="operator">=</span> <span class="name">width</span> <span class="operator">/</span> (<span class="name">UI</span>.<span class="name">THUMBNAIL_WRAPPER_SIDE</span> <span class="operator">+</span> <span class="name">UI</span>.<span class="name">THUMBNAIL_SPACING</span>);
+             }
+         }
+     }
+
+     <span class="type"><a href="../qt4/qml-component.html">Component</a></span> {
+         <span class="name">id</span>: <span class="name">listComponent</span>
+
+         <span class="type"><a href="../qt4/qml-listview.html">ListView</a></span> {
+             <span class="name">cacheBuffer</span>: <span class="number">2</span> <span class="operator">*</span> <span class="name">height</span>
+             <span class="name">delegate</span>: <span class="name">ListDelegate</span> {
+                 <span class="name">onPhotoClicked</span>: {
+                     <span class="name">thumbnailPage</span>.<span class="name">photoClicked</span>(<span class="name">url</span>, <span class="name">photoWidth</span>, <span class="name">photoHeight</span>, <span class="name">author</span>,
+                                                <span class="name">date</span>, <span class="name">description</span>, <span class="name">tags</span>, <span class="name">title</span>);
+                 }
+             }
+             <span class="name">model</span>: <span class="name">thumbnailPage</span>.<span class="name">model</span>
+         }
+     }
+ }
+</pre>
+<p>The property <tt>inPortrait</tt> is used to control whether a list of thumbnails or a grid of thumbnails is loaded by a Loader element. The <a href="../qt4/qml-gridview.html">GridView</a> component is loaded in <tt>!inPortrait</tt> mode and the <a href="../qt4/qml-listview.html">ListView</a> component in <tt>inPortrait</tt> mode. The <tt>inPortrait</tt> property is bound to <tt>window.inPortrait</tt> in flickr.qml.</p>
+<p>The <a href="../qt4/qml-gridview.html">GridView</a> and <a href="../qt4/qml-listview.html">ListView</a> use a common specialized <a href="../qt4/qml-xmllistmodel.html">XmlListModel</a> (PhotoFeedModel) that fetches the thumbnail information from an online feed provided by Flickr. Sharing the model reduces code duplication and improves performance as the shared model fetches the thumbnail information only once for both views.</p>
+<p>Image of the ThumbnailPage in portrait orientation:</p>
+<p class="centerAlign"><img src="images/example-flickr-listview.png" /></p>
+<p>Image of the ThumbnailPage showing a grid of thumbnails in landscape orientation:</p>
+<p class="centerAlign"><img src="images/example-flickr-gridview.png" /></p>
+<p>Image of the ThumbnailPage with the SearchBar visible:</p>
+<p class="centerAlign"><img src="images/example-flickr-search.png" /></p>
+<p>The Flickr demo will show the a larger version of an image when the user clicks or taps on the thumbnail. This action is handled in the delegates of <a href="../qt4/qml-listview.html">ListView</a> and <a href="../qt4/qml-gridview.html">GridView</a>, both emitting the <tt>photoClicked()</tt> signal that is handled in flickr.qml so that the LargeImagePage gets pushed to the <a href="qt-components-meego-pagestack.html">PageStack</a> with the function <tt>PageStack.push()</tt>.</p>
+<a id="largeimage-page"></a>
+<h2>LargeImage Page</h2>
+<p>The LargeImagePage shows a larger version of an image that is flickable and zoomable.</p>
+<p>The LargeImagePage shows a ProgressBar while loading an image. Once the image is loaded, ProgressBar will be hidden and the actual image is shown.</p>
+<pre class="qml">
+ <span class="type">ProgressBar</span> {
+     <span class="name">anchors</span>.centerIn: <span class="name">parent</span>
+     <span class="name">minimumValue</span>: <span class="number">1</span>
+     <span class="name">maximumValue</span>: <span class="number">100</span>
+     <span class="name">value</span>: <span class="name">image</span>.<span class="name">progress</span> <span class="operator">*</span> <span class="number">100</span>
+     <span class="name">visible</span>: <span class="name">image</span>.<span class="name">status</span> <span class="operator">!=</span> <span class="name">Image</span>.<span class="name">Ready</span>
+
+     <span class="type"><a href="../qt4/qml-text.html">Text</a></span> {
+         <span class="name">text</span>: <span class="name">Math</span>.<span class="name">floor</span>(<span class="name">parent</span>.<span class="name">value</span>) <span class="operator">+</span> <span class="name">qsTr</span>(<span class="string">&quot; %&quot;</span>);
+         <span class="name">anchors</span>.horizontalCenter: <span class="name">parent</span>.<span class="name">horizontalCenter</span>
+         <span class="name">anchors</span>.bottom: <span class="name">parent</span>.<span class="name">top</span>
+         <span class="name">anchors</span>.bottomMargin: <span class="name">UI</span>.<span class="name">PROGRESSBAR_LABEL_BOTTOM_MARGIN</span>
+         <span class="name">font</span>.bold: <span class="number">true</span>
+         <span class="name">color</span>: <span class="name">UI</span>.<span class="name">PROGRESSBAR_LABEL_COLOR</span>
+     }
+ }
+</pre>
+<p>The Slider component is used to zoom the image, dragging the Slider handle scales the image creating a zoom effect.</p>
+<pre class="qml">
+ <span class="type">Slider</span> {
+     <span class="name">id</span>: <span class="name">slider</span>
+
+     <span class="name">maximumValue</span>: <span class="number">1</span>
+     <span class="name">stepSize</span>: (<span class="name">maximumValue</span> <span class="operator">-</span> <span class="name">minimumValue</span>) <span class="operator">/</span> <span class="number">100</span>
+     <span class="name">opacity</span>: <span class="name">UI</span>.<span class="name">SLIDER_OPACITY</span>
+     <span class="type">anchors</span> {
+         <span class="name">bottom</span>: <span class="name">parent</span>.<span class="name">bottom</span>
+         <span class="name">bottomMargin</span>: <span class="name">UI</span>.<span class="name">SLIDER_BOTTOM_MARGIN</span>
+         <span class="name">left</span>: <span class="name">parent</span>.<span class="name">left</span>
+         <span class="name">leftMargin</span>: <span class="name">UI</span>.<span class="name">SLIDER_SIDE_MARGIN</span>
+         <span class="name">right</span>: <span class="name">parent</span>.<span class="name">right</span>
+         <span class="name">rightMargin</span>: <span class="name">UI</span>.<span class="name">SLIDER_SIDE_MARGIN</span>
+     }
+ }
+
+ <span class="type"><a href="../qt4/qml-binding.html">Binding</a></span> { <span class="name">target</span>: <span class="name">image</span>; <span class="name">property</span>: <span class="string">&quot;scale&quot;</span>; <span class="name">value</span>: <span class="name">slider</span>.<span class="name">value</span>; <span class="name">when</span>: <span class="name">slider</span>.<span class="name">visible</span> }
+</pre>
+<p>If the zoom level is such that the image is larger than the screen size, scroll decorators are visible. ScrollDecorator indicates the part of the image that is shown while flicking. The <tt>flickableItem</tt> property of ScrollDecorator is bound to the id <tt>flickable</tt>, which identifies the Flickable element that wraps the image.</p>
+<pre class="qml">
+ <span class="type">ScrollDecorator</span> {
+     <span class="name">flickableItem</span>: <span class="name">flickable</span>
+ }
+</pre>
+<p>The following image depicts the LargeImagePage component in action, the scroll decorators are visible as the user has zoomed in on the image.</p>
+<p class="centerAlign"><img src="images/example-flickr-scrolldecorator.png" /></p>
+<a id="details-page"></a>
+<h2>Details Page</h2>
+<p>The Details page, implemented in the file DetailsPage.qml, shows detailed information of the image.</p>
+<p class="centerAlign"><img src="images/example-flickr-details.png" /></p>
+</div>
+<!-- @@@qt-components-example-flickr.html -->
+<div class="ft"></div>
+</div>
+<div class="footer">
+<p><acronym title="Copyright">&copy;</acronym> 2008-2011 Nokia Corporation and/or its subsidiaries. Nokia, Qt and their respective logos are trademarks of Nokia Corporation in Finland and/or other countries worldwide.</p>
+<p>All other trademarks are property of their respective owners. <a title="Privacy Policy" href="http://qt.nokia.com/about/privacy-policy" target="_blank">Privacy Policy</a></p>
+<br />
+<p>Licensees holding valid Qt Commercial licenses may use this document in accordance with the Qt Commercial License Agreement provided with the Software or, alternatively, in accordance with the terms contained in a written agreement between you and Nokia.</p>
+<p>Alternatively, this document may be used under the terms of the <a href="http://www.gnu.org/licenses/fdl.html" target="_blank">GNU Free Documentation License version 1.3</a> as published by the Free Software Foundation.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Using OProfile</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 6, 5, 4, 4]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Using OProfile</h1>
+<div id="bodyContent">
+<p>OProfile is a system-wide profiler for Linux systems, capable of profiling all running code at low overhead. OProfile is released under the GNU General Public License. OProfile consists of a kernel driver and a daemon for collecting sample data, and several post-profiling tools for turning data into information.</p>
+<p>OProfile leverages the hardware performance counters of the CPU to enable profiling of a wide variety of interesting statistics. The statistics can also be used for basic time-spent profiling to find CPU usage bottlenecks in the whole system, and within processes. All code is profiled: hardware and software interrupt handlers, kernel modules, the kernel, shared libraries, and applications.</p>
+<p>OProfile is currently in alpha status. However, it has been proven as stable on a large number of differing configurations.</p>
+<p>Use OProfile to find the bottleneck processes and functions in applications. You can then use Valgrind or Callgrind on the device to get callgraph data for your application, and Kcachegrind on Linux to view callgraphs to see why a piece of code ends in those bottleneck functions. This is due to the following:</p>
+<ul>
+<li>OProfile provides system-wide information (important in case the usage of a system daemon is a bottleneck) whereas Valgrind profiles only the given process.</li>
+<li>As OProfile profiles the whole system, its callgraphs' depth cannot be very deep for performance reasons. Valgrind-provided callgraphs are more informative and readable.</li>
+</ul>
+<p>Valgrind is the recommended tool to, for example, find leaks, causes for crashes, and racy data accesses. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Using Valgrind</a>.</p>
+<a id="Packages"></a>
+<h2><span class="mw-headline">Packages</span></h2>
+<p><b>source</b>: oprofile</p>
+<p><b>binary</b>: oprofile</p>
+<a id="Installing_OProfile_on_the_Harmattan_device"></a>
+<h2><span class="mw-headline">Installing OProfile on the Harmattan device</span></h2>
+<p>Install OProfile through the developer mode applet.</p>
+<p><b>Prerequisite:</b> Developer mode must be enabled.</p>
+<ol>
+<li>Select <b>Settings</b> &gt; <b>Security</b> &gt; <b>Developer mode</b>.</li>
+<li>Install the <b>Performance</b> bundle package by clicking <b>Install</b>.</li>
+<li>You get a notification screen that lists all the applications to be installed in the bundle package. To install, click <b>OK</b>.</li>
+<li>A dependency notice appears. Click <b>Accept</b>.</li>
+</ol>
+<p>For more information on developer mode and installable tools, see <a href="Developer_Library_Developing_for_Harmattan_Activating_developer_mode.html" title="Developer Library/Developing for Harmattan/Activating developer mode">Activating developer mode</a>.</p>
+<a id="Installing_debug_symbols"></a>
+<h3><span class="mw-headline">Installing debug symbols</span></h3>
+<p>In order to view any useful profiling information at functions level, you have to install debugging symbols also. Debug symbols normally come with debugging (-dbg) packages. The easiest way to install all dbg packages required for a given binary is to use <code>debug-dep-install</code> script which comes with the maemo-debug-scripts package. Install maemo-debug-scripts with the developer mode applet. For more information, see <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_maemo-debug-scripts.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/maemo-debug-scripts">maemo-debug-scripts</a>.</p>
+<p>Debug symbols packages must match the binary package. You can install them after profiling, if you see that the report does not give symbols for all the libraries and binaries you are interested in.</p>
+<a id="Using_the_tool"></a>
+<h2><span class="mw-headline">Using the tool</span></h2>
+<p>You can use OProfile to collect system statistics and profiling information of the system.</p>
+<a id="Collecting_statistics"></a>
+<h3><span class="mw-headline">Collecting statistics</span></h3>
+<p>1. On the device, enter the following commands:</p>
+<pre>
+opcontrol --deinit
+opcontrol --no-vmlinux
+opcontrol --separate=kernel
+opcontrol --init
+</pre>
+<p>In the same way as the <code>--separate=library</code> option, the <code>--separate=kernel</code> option separates the collected statistics for each process and their components. In most use cases, processes (implicitly) request other processes, such as X server and hildon-desktop, to do work for them. To optimise the CPU usage, you need to see which processes need to use most CPU and in which of its components (binary or libraries) in the whole system. The <code>--separate=kernel</code> option also assigns CPU usage within kernel under the processes that caused it. The <code>vmlinux</code> binary name is used for this part.</p>
+<p>2. Reset the collected statistics if you have profiled something else before (in any case it does not do any harm). Enter the following command:</p>
+<pre>
+opcontrol --reset
+</pre>
+<p>3. Start the use case you are interested in and enter the following command:</p>
+<pre>
+opcontrol --start
+</pre>
+<p>4. When you have finished, enter the following command:</p>
+<pre>
+opcontrol --stop
+</pre>
+<p>Now you have collected the data.</p>
+<p>Before looking into the results, see the <a href="http://oprofile.sourceforge.net/doc/interpreting.html" class="external text" title="http://oprofile.sourceforge.net/doc/interpreting.html" rel="nofollow" target="_blank">Interpreting profiling results</a> documentation.</p>
+<a id="Viewing_profile_reports"></a>
+<h3><span class="mw-headline">Viewing profile reports</span></h3>
+<p>To see a basic report for each process, enter the following command:</p>
+<pre>
+ opreport 
+Overflow stats not available
+CPU: CPU with timer interrupt, speed 0 MHz (estimated)
+Profiling through timer interrupt
+          TIMER:0|
+  samples|     -%|
+------------------
+    65956 77.0217 functracer                    &lt;- this process percentage of total CPU usage
+                  TIMER:0|
+          samples|     -%|
+        ------------------
+            58174 88.2012 no-vmlinux            &lt;- this process kernel load (percentage of above 77%)
+             4626  7.0138 libc-2.10.1.so
+             1815  2.7518 libunwind-arm.so.7.0.0
+             1180  1.7891 functracer
+               74  0.1122 libsp-rtrace1.so.1.0.2
+               55  0.0834 memory.so
+               32  0.0485 libbfd-2.19.51.20090709.so
+    12368 14.4430 no-vmlinux                    &lt;- kernel activity under no process = IDLE
+     4952  5.7828 xrestop
+                  TIMER:0|
+          samples|     -%|
+        ------------------
+             4383 88.5097 no-vmlinux
+              190  3.8368 libxcb.so.1.1.0
+              164  3.3118 libX11.so.6.3.0
+              150  3.0291 libc-2.10.1.so
+               30  0.6058 anon (tgid:8373 range:0x3aac9000-0x3aaca000)
+               22  0.4443 xrestop
+               10  0.2019 libncurses.so.5.7
+                3  0.0606 libXRes.so.1.0.0
+     1719  2.0074 Xorg
+                  TIMER:0|
+          samples|     -%|
+        ------------------
+             1176 68.4119 no-vmlinux
+              467 27.1670 Xorg
+               49  2.8505 libc-2.10.1.so
+               20  1.1635 fbdev_drv.so
+                5  0.2909 libudev.so.0.5.0
+                2  0.1163 libextmod.so
+      308  0.3597 busybox
+           ...
+</pre>
+<p>After you know the processes and components with the highest CPU usage, you need to find out the bottleneck functions or functionality in them. For this, you need to install debug symbols for them.</p>
+<p><b>Note</b>: If there is a lot of CPU activity for kernel that is not assigned under any process with the <code>--separate=kernel</code> option, it means that the system or kernel is idle. If your use case is (unexpectedly) slow despite system idling a lot, these kinds of issues are usually related to locking and other inter-process interaction issues that cannot be analysed by looking at the CPU usage. You may be able to analyse the issue with <a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">strace</a>.</p>
+<p>To see more detailed symbol analysis, enter the following command:</p>
+<pre>
+ opreport -l
+Overflow stats not available
+warning: /no-vmlinux could not be found.
+CPU: CPU with timer interrupt, speed 0 MHz (estimated)
+Profiling through timer interrupt
+samples -%        image name               app name                 symbol name
+58174    68.1027  no-vmlinux               functracer               /no-vmlinux
+12368    14.4789  no-vmlinux               no-vmlinux               /no-vmlinux         &lt;- kernel activity under no app/process = IDLE
+4383      5.1311  no-vmlinux               xrestop                  /no-vmlinux
+1815      2.1248  libunwind-arm.so.7.0.0   functracer               /usr/lib/libunwind-arm.so.7.0.0
+1362      1.5945  libc-2.10.1.so           functracer               strncpy
+1176      1.3767  no-vmlinux               Xorg                     /no-vmlinux
+527       0.6169  libc-2.10.1.so           functracer               memmove
+467       0.5467  Xorg                     Xorg                     /usr/bin/Xorg
+398       0.4659  libc-2.10.1.so           functracer               vfprintf
+314       0.3676  libc-2.10.1.so           functracer               ptrace
+198       0.2318  no-vmlinux               busybox                  /no-vmlinux
+176       0.2060  libc-2.10.1.so           functracer               memcpy
+...
+</pre>
+<p>In the example above, the function names are shown for C-library calls from functracer, but not for functionalities with the highest usage inside the functracer, the xrestop and Xorg processes and the libunwind library, so additional debug symbols should be installed and <tt>opreport -l</tt> run again. Note that anything with less than a few hundreds samples is not very reliable statistically.</p>
+<p>Once you know which functionality is a bottleneck, you need to find out whether your program is (indirectly) causing the use of that functionality in the first place, is it using it too much or too often, or should the bottleneck functionality itself be optimised. Analysis of this falls to the developers of the tested program as only they know what their program is trying to achieve, why and how. Before this kind of analysis, it is too early to assign or to report bugs for the lower-level components.</p>
+<a id="Profiling_kernel"></a>
+<h3><span class="mw-headline">Profiling kernel</span></h3>
+<p>If you want to profile the kernel, you need to specify the <tt>vmlinux</tt> file corresponding to your kernel. Enter the following command:</p>
+<pre>
+ opcontrol --vmlinux=/usr/lib/debug/vmlinux-&lt;version&gt;
+</pre>
+<p>This file contains both the kernel binary and its debug symbols, it comes from the <tt>kernel-debug</tt> package. The <code>opreport</code> command can then show, for example, the kernel function names in the report output.</p>
+<p>To get the result with callgraph and kernel modules symbols, enter the following command:</p>
+<pre>
+ opreport -l -c -p /lib/modules/&lt;version&gt;/ &gt; opreport.txt
+</pre>
+<a id="Using_opannotate"></a>
+<h3><span class="mw-headline">Using opannotate</span></h3>
+<p>See <a href="http://cworth.org/exa/opannotate_i965_prepare_composite/" class="external text" title="http://cworth.org/exa/opannotate_i965_prepare_composite/" rel="nofollow" target="_blank">Using opannotate to make sense of profiles</a>.</p>
+<a id="Other_profiling_events_supported_by_OProfile"></a>
+<h3><span class="mw-headline">Other profiling events supported by OProfile</span></h3>
+<p>Although OProfile supports several different methods for profiling, different ones work in different products. Default is set to the one that works.</p>
+<p>For more information, see <a href="http://oprofile.sourceforge.net/doc/controlling.html" class="external text" title="http://oprofile.sourceforge.net/doc/controlling.html" rel="nofollow" target="_blank">OProfile documentation</a>.</p>
+<a id="Further_information"></a>
+<h2><span class="mw-headline">Further information</span></h2>
+<p>For more information on the tools, see the following links:</p>
+<ul>
+<li><a href="http://maemo.org/development/documentation/man_pages/oprofile/" class="external text" title="http://maemo.org/development/documentation/man_pages/oprofile/" rel="nofollow" target="_blank">OProfile manual reference page</a></li>
+<li><a href="http://oprofile.sourceforge.net/about/" class="external text" title="http://oprofile.sourceforge.net/about/" rel="nofollow" target="_blank">About OProfile</a></li>
+<li><a href="http://oprofile.sourceforge.net/doc/controlling.html" class="external text" title="http://oprofile.sourceforge.net/doc/controlling.html" rel="nofollow" target="_blank">Controlling the profiler</a></li>
+<li><a href="http://kcachegrind.sourceforge.net/cgi-bin/show.cgi" class="external text" title="http://kcachegrind.sourceforge.net/cgi-bin/show.cgi" rel="nofollow" target="_blank">KCachegrind</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_strace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using strace">Using strace</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_latrace.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using latrace">Using latrace</a></li>
+<li><a href="Developer_Library_Developing_for_Harmattan_Developer_tools_Debugging_tools_Using_Valgrind.html" title="Developer Library/Developing for Harmattan/Developer tools/Debugging tools/Using Valgrind">Using Valgrind</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

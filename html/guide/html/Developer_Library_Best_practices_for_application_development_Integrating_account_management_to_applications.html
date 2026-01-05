@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Integrating account management to applications</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 7]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Integrating account management to applications</h1>
+<div id="bodyContent">
+<p>MeeGo 1.2 Harmattan uses a centralized user accounts framework. The main menu of the device contains an accounts management application that can be used to integrate user accounts in online services such as Facebook, Flickr and Mail for Exchange with applications on the device by saving user ID's and passwords from the online services to the accounts framework.</p>
+<p>Harmattan devices also use a Single Sign-On (SSO) feature on top of the accounts framework, which makes it possible for the user to authenticate only once to an online service even though the same online service can be accessed by multiple applications. SSO is customisable so that the user can select which applications can authenticate directly to which online services.</p>
+<p>All passwords are stored on the device encrypted.</p>
+<p>While the native applications have the accounts framework integration built in, you can also develop your own applications to use it. This is done with account plugins, which are divided into two categories:</p>
+<ul>
+<li><b>provider plugins</b> - for handling settings that have effects throughout the whole registered account</li>
+<li><b>service plugins</b> - for handling specific services within an account</li>
+</ul>
+<p>The plugin types and account settings are defined as <tt>.service</tt> XML files that must be placed in path <tt>/usr/share/accounts/</tt> on the device during the application install process. An example XML file for an instant messaging application may look like the following:</p>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"&nbsp;?&gt;
+&lt;service id="myservice"&gt;
+  &lt;type&gt;IM&lt;/type&gt;
+  &lt;provider&gt;David Developer&lt;/provider&gt;
+  &lt;name&gt;IM test app&lt;/name&gt;
+  &lt;icon&gt;icon_myservice&lt;/icon&gt;
+
+  &lt;ui&gt;
+    &lt;layout type ="linear"&gt;
+      &lt;layout type ="linear"&gt;
+        &lt;widget type="string" key="parameters/server"/&gt;
+        &lt;widget type="integer" key="parameters/port"/&gt;
+        &lt;widget type="checkbox" key="parameters/old-ssl"/&gt;
+      &lt;/layout&gt;
+      &lt;layout type ="flow"&gt;
+        &lt;widget type="string" key="parameters/proxy"/&gt;
+      &lt;/layout&gt;
+    &lt;/layout&gt;
+  &lt;/ui&gt;
+&lt;/service&gt;
+</pre>
+<p>The attribute inside the <tt>&lt;type&gt;</tt> tags defines the application type. The available service types are:</p>
+<ul>
+<li>calendar</li>
+<li>e-mail</li>
+<li>IM</li>
+<li>ovinotifications</li>
+<li>sharing</li>
+<li>social.service</li>
+</ul>
+<p>Harmattan provides two APIs for creating accounts plugins. For more information, see:</p>
+<ul>
+<li><a href="../../accounts-qt/main.html" class="external text" target="_top" title="../../accounts-qt/main.html" rel="nofollow">Accounts-Qt</a></li>
+<li><tt>libaccounts-glib</tt> in <a href="http://harmattan-dev.nokia.com/docs/platform-api-reference" class="external text" title="http://harmattan-dev.nokia.com/docs/platform-api-reference" rel="nofollow" target="_blank">Platform API reference</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

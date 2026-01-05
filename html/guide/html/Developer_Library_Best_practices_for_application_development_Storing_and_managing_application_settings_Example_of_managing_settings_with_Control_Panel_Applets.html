@@ -1,0 +1,293 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Example of managing settings with Control Panel Applets</title>
+<link rel="stylesheet" href="../../default.css" type="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], [0, 8, 6, 0]];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<div id="globalWrapper">
+<div id="column-content">
+<div id="content"><a id="top"></a>
+<h1 id="firstHeading" class="firstHeading">Example of managing settings with Control Panel Applets</h1>
+<div id="bodyContent">
+<p>This section shows how to implement complete settings management support with a Control Panel Applet in your application. The process contains multiple parts. The first half of the example describes the configuration files, install scripts and required modifications. The second half of the example describes how to launch the Control Panel Applet from your application.</p>
+<ul>
+<li><a href="#Adding_Control_Panel_Applet_files_to_the_project" title="">Adding Control Panel Applet files to the project</a>
+<ul>
+<li><a href="#.desktop_file" title="">.desktop file</a></li>
+<li><a href="#XML_file" title="">XML file</a></li>
+<li><a href="#Pre-_and_postinstall_scripts" title="">Pre- and postinstall scripts</a></li>
+<li><a href="#Modifications_to_the_project_file" title="">Modifications to the project file</a></li>
+</ul>
+</li>
+<li><a href="#Opening_the_Control_Panel_Applet_from_the_application" title="">Opening the Control Panel Applet from the application</a>
+<ul>
+<li><a href="#header_file" title="">header file</a></li>
+<li><a href="#source_file" title="">source file</a></li>
+<li><a href="#Further_actions" title="">Further actions</a></li>
+</ul>
+</li>
+</ul>
+<a id="Adding_Control_Panel_Applet_files_to_the_project"></a>
+<h2><span class="mw-headline">Adding Control Panel Applet files to the project</span></h2>
+<a id=".desktop_file"></a>
+<h3><span class="mw-headline">.desktop file</span></h3>
+<p>An example .desktop file looks like this:</p>
+<pre>
+[Desktop Entry]
+Type=ControlPanelApplet
+Name=Settings Example
+X-logical-id=decl_exampl_1
+X-translation-catalog=duisettings
+Icon=
+
+# This has to be specified in order that the .desktop file can also be
+# used as an action (for example for search to know how to open the applet)
+X-Maemo-Service=com.nokia.DuiControlPanel
+X-Maemo-Method=com.nokia.DuiControlPanelIf.appletPage
+X-Maemo-Object-Path=/
+# this has to be the same as Name
+X-Maemo-Fixed-Args=Settings Example
+
+[DUI]
+X-DUIApplet-Applet=libdeclarative.so
+
+[DCP]
+Category=Applications
+Order=10
+Part=example1.xml
+</pre>
+<p>The <tt>Category</tt> attribute determines where in the hierarchy of the Control Panel the Applet appears. Some of the values are <tt>Applications</tt> for regular applications or <tt>Events Feed</tt> for an application that pushes data to the <a href="Developer_Library_Developing_for_Harmattan_Integrating_event_feed_into_applications.html" title="Developer Library/Developing for Harmattan/Integrating event feed into applications">Events view</a> of the device.</p>
+<a id="XML_file"></a>
+<h3><span class="mw-headline">XML file</span></h3>
+<p>An example XML file looks like this. It contains two text fields, a multiple choice selection, a boolean toggle, and a slider that returns an integer value.</p>
+<pre>
+&lt;?xml version='1.0' encoding='UTF-8'?&gt;
+&lt;settings&gt;
+  &lt;group title="Group 1"&gt;
+      &lt;text key="/apps/ControlPanel/Example/Text1" title="Please specify a text" &gt;
+      &lt;/text&gt;
+      &lt;text key="/apps/ControlPanel/Example/Text2" title="Please specify a text" &gt;
+      &lt;/text&gt;
+      &lt;selection key="/apps/ControlPanel/Example/Enum1" title="Please select a value"&gt;
+        &lt;option title="1" &gt;1&lt;/option&gt;
+        &lt;option title="2" &gt;2&lt;/option&gt;
+        &lt;option title="3" &gt;3&lt;/option&gt;
+        &lt;option title="4" &gt;4&lt;/option&gt;
+    &lt;/selection&gt;
+  &lt;/group&gt;
+  &lt;group title="Group 2"&gt;
+    &lt;boolean key="/apps/ControlPanel/Example/Bool1" title="Please switch me"&gt;
+    &lt;/boolean&gt;
+    &lt;integer key="/apps/ControlPanel/Example/Integer1" title="Please select a number" min="30" max="60"&gt;
+    &lt;/integer&gt;
+  &lt;/group&gt;
+&lt;/settings&gt;
+</pre>
+<a id="Pre-_and_postinstall_scripts"></a>
+<h3><span class="mw-headline">Pre- and postinstall scripts</span></h3>
+<p>The standard installation process can be enhanced with scripts that are run when the application is installed. The <tt>postinst</tt> script is run during installation and <tt>prerm</tt> during uninstallation. Using installation scripts can be very useful when, for example, application settings have default values that you want to be in effect when the application is first run.</p>
+<p>The installation scripts use the <tt>gconftool</tt> command. During installation, <tt>gconftool</tt> is called to set the default values and during uninstallation, all application settings are removed with the <tt>--recursive-unset</tt> flag.</p>
+<p><tt>postinst</tt> file:</p>
+<pre>
+#!/bin/sh
+/usr/bin/aegis-exec -s -u user /usr/bin/gconftool -s --type=int /apps/ControlPanel/SettingsExample/Scale 10
+/usr/bin/aegis-exec -s -u user /usr/bin/gconftool -s --type=string /apps/ControlPanel/SettingsExample/Message "Default text"
+exit 0
+</pre>
+<p><tt>prerm</tt> file:</p>
+<pre>
+#!/bin/sh
+/usr/bin/aegis-exec -s -u user /usr/bin/gconftool --recursive-unset /apps/ControlPanel/SettingsExample
+exit 0
+</pre>
+<a id="Modifications_to_the_project_file"></a>
+<h3><span class="mw-headline">Modifications to the project file</span></h3>
+<p>To ensure that the <tt>.desktop</tt> file, install scripts and XML files are installed in the correct location, you need to include them in the project file (.pro) and define their install parameters:</p>
+<pre>
+settingsdesktop.path = /usr/share/duicontrolpanel/desktops
+settingsdesktop.files = &lt;path/to/example.desktop&gt;
+
+settingsxml.path = /usr/share/duicontrolpanel/uidescriptions
+settingsxml.files = &lt;path/to/example.xml&gt;
+
+INSTALLS += settingsdesktop settingsxml
+OTHER_FILES += qtc_packaging/debian_harmattan/prerm \
+               qtc_packaging/debian_harmattan/postinst
+</pre>
+<a id="Opening_the_Control_Panel_Applet_from_the_application"></a>
+<h2><span class="mw-headline">Opening the Control Panel Applet from the application</span></h2>
+<p>This example <tt>SettingsApplet</tt> class file implements a function (<tt>SettingsApplet::open</tt>) that sends a D-Bus call to the Control Panel with <tt>createMethodCall</tt>.</p>
+<a id="header_file"></a>
+<h3><span class="mw-headline">header file</span></h3>
+<pre>
+#ifndef SETTINGSAPPLET_H
+#define SETTINGSAPPLET_H 
+
+#include &lt;QObject&gt;
+
+class SettingsApplet&nbsp;: public QObject
+{
+   Q_OBJECT
+   Q_PROPERTY(QString name READ name WRITE setName)
+
+public:
+   explicit SettingsApplet(QObject *parent = 0);
+
+   const QString &amp;name();
+   void setName(const QString &amp;newName);
+
+signals:
+
+public slots:
+   void open();
+
+private:
+   QString _name;
+};
+
+#endif // SETTINGSAPPLET_H
+</pre>
+<a id="source_file"></a>
+<h3><span class="mw-headline">source file</span></h3>
+<pre>
+#include &lt;QDebug&gt;
+#include &lt;QDBusMessage&gt;
+#include &lt;QDBusConnection&gt;
+#include "settingsapplet.h"
+
+SettingsApplet::SettingsApplet(QObject *parent)&nbsp;: QObject(parent) {
+}
+
+const QString &amp; SettingsApplet::name() {
+   return _name;
+}
+
+void SettingsApplet::setName(const QString &amp;newName)
+{
+   _name = newName;
+}
+
+void SettingsApplet::open()
+{
+   qDebug() &lt;&lt; "Opening settings applet: " &lt;&lt; _name;
+
+   QDBusMessage message = QDBusMessage::createMethodCall(
+       "com.nokia.DuiControlPanel",
+       "/",
+       "com.nokia.DuiControlPanelIf",
+       "appletPage");
+
+   QList&lt;QVariant&gt; args;
+   args.append(QVariant(_name));
+   message.setArguments(args);
+
+   QDBusConnection bus = QDBusConnection::sessionBus();
+
+   if (bus.isConnected())
+   {
+       bus.send(message);
+   }
+   else
+   {
+       qDebug() &lt;&lt; "Could not connect to dbus!";
+   }
+}
+</pre>
+<a id="Further_actions"></a>
+<h3><span class="mw-headline">Further actions</span></h3>
+<p>After the D-Bus call is functional, it can be integrated into the overall application structure by making the D-Bus call visible to the QML UI structure in the <tt>main.cpp</tt> main loop with the following registration:</p>
+<pre>
+qmlRegisterType&lt;SettingsApplet&gt;("MeeGoSettings", 1, 0, "SettingsApplet");
+</pre>
+<p>You can then create a QML element such as a Menu to send the D-Bus call and launch the Control Panel Applet:</p>
+<pre>
+import MeeGoSettings 1.0
+
+   SettingsApplet {
+       id: settingsApplet
+       name: "Settings Example"
+   }
+
+Menu {
+   // ...
+   MenuItem {
+       text: qsTr("Settings...")
+       onClicked: { settingsApplet.open() }
+   }
+}
+</pre>
+<p>Note that the <tt>name</tt> attribute in <tt>SettingsApplet</tt> QML element must be similar as the <tt>Name</tt> in the <a href="#.desktop_file" title="">.desktop file</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

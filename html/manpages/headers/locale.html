@@ -1,0 +1,283 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>locale.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991,1992,1995-2002,2007,2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.11 Localization     &lt;locale.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _LOCALE_H</strong></font>
+<font color="#0000FF"><strong>#define    _LOCALE_H       1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define __need_NULL</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/locale.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* These are the possibilities for the first argument to setlocale.
+   The code assumes that the lowest LC_* symbol has the value zero.  */</font>
+<font color="#0000FF"><strong>#define LC_CTYPE          __LC_CTYPE</strong></font>
+<font color="#0000FF"><strong>#define LC_NUMERIC        __LC_NUMERIC</strong></font>
+<font color="#0000FF"><strong>#define LC_TIME           __LC_TIME</strong></font>
+<font color="#0000FF"><strong>#define LC_COLLATE        __LC_COLLATE</strong></font>
+<font color="#0000FF"><strong>#define LC_MONETARY       __LC_MONETARY</strong></font>
+<font color="#0000FF"><strong>#define LC_MESSAGES       __LC_MESSAGES</strong></font>
+<font color="#0000FF"><strong>#define    LC_ALL            __LC_ALL</strong></font>
+<font color="#0000FF"><strong>#define LC_PAPER     __LC_PAPER</strong></font>
+<font color="#0000FF"><strong>#define LC_NAME              __LC_NAME</strong></font>
+<font color="#0000FF"><strong>#define LC_ADDRESS   __LC_ADDRESS</strong></font>
+<font color="#0000FF"><strong>#define LC_TELEPHONE         __LC_TELEPHONE</strong></font>
+<font color="#0000FF"><strong>#define LC_MEASUREMENT       __LC_MEASUREMENT</strong></font>
+<font color="#0000FF"><strong>#define LC_IDENTIFICATION __LC_IDENTIFICATION</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+
+<font color="#444444">/* Structure giving information about numeric and monetary notation.  */</font>
+<strong>struct</strong> <font color="#2040A0">lconv</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#444444">/* Numeric (non-monetary) information.  */</font>
+
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">decimal_point</font><font color="#4444FF">;</font>            <font color="#444444">/* Decimal point character.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">thousands_sep</font><font color="#4444FF">;</font>            <font color="#444444">/* Thousands separator.  */</font>
+  <font color="#444444">/* Each element is the number of digits in each group;
+     elements with higher indices are farther left.
+     An element with value CHAR_MAX means that no further grouping is done.
+     An element with value 0 means that the previous element is used
+     for all groups farther left.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">grouping</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Monetary information.  */</font>
+
+  <font color="#444444">/* First three chars are a currency symbol from ISO 4217.
+     Fourth char is the separator.  Fifth char is '\0'.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">int_curr_symbol</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">currency_symbol</font><font color="#4444FF">;</font>  <font color="#444444">/* Local currency symbol.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mon_decimal_point</font><font color="#4444FF">;</font>        <font color="#444444">/* Decimal point character.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mon_thousands_sep</font><font color="#4444FF">;</font>        <font color="#444444">/* Thousands separator.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mon_grouping</font><font color="#4444FF">;</font>             <font color="#444444">/* Like `grouping' element (above).  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">positive_sign</font><font color="#4444FF">;</font>            <font color="#444444">/* Sign for positive values.  */</font>
+  <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">negative_sign</font><font color="#4444FF">;</font>            <font color="#444444">/* Sign for negative values.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_frac_digits</font><font color="#4444FF">;</font>               <font color="#444444">/* Int'l fractional digits.  */</font>
+  <strong>char</strong> <font color="#2040A0">frac_digits</font><font color="#4444FF">;</font>           <font color="#444444">/* Local fractional digits.  */</font>
+  <font color="#444444">/* 1 if currency_symbol precedes a positive value, 0 if succeeds.  */</font>
+  <strong>char</strong> <font color="#2040A0">p_cs_precedes</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 iff a space separates currency_symbol from a positive value.  */</font>
+  <strong>char</strong> <font color="#2040A0">p_sep_by_space</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 if currency_symbol precedes a negative value, 0 if succeeds.  */</font>
+  <strong>char</strong> <font color="#2040A0">n_cs_precedes</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 iff a space separates currency_symbol from a negative value.  */</font>
+  <strong>char</strong> <font color="#2040A0">n_sep_by_space</font><font color="#4444FF">;</font>
+  <font color="#444444">/* Positive and negative sign positions:
+     0 Parentheses surround the quantity and currency_symbol.
+     1 The sign string precedes the quantity and currency_symbol.
+     2 The sign string follows the quantity and currency_symbol.
+     3 The sign string immediately precedes the currency_symbol.
+     4 The sign string immediately follows the currency_symbol.  */</font>
+  <strong>char</strong> <font color="#2040A0">p_sign_posn</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">n_sign_posn</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+  <font color="#444444">/* 1 if int_curr_symbol precedes a positive value, 0 if succeeds.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_p_cs_precedes</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 iff a space separates int_curr_symbol from a positive value.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_p_sep_by_space</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 if int_curr_symbol precedes a negative value, 0 if succeeds.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_n_cs_precedes</font><font color="#4444FF">;</font>
+  <font color="#444444">/* 1 iff a space separates int_curr_symbol from a negative value.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_n_sep_by_space</font><font color="#4444FF">;</font>
+  <font color="#444444">/* Positive and negative sign positions:
+     0 Parentheses surround the quantity and int_curr_symbol.
+     1 The sign string precedes the quantity and int_curr_symbol.
+     2 The sign string follows the quantity and int_curr_symbol.
+     3 The sign string immediately precedes the int_curr_symbol.
+     4 The sign string immediately follows the int_curr_symbol.  */</font>
+  <strong>char</strong> <font color="#2040A0">int_p_sign_posn</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">int_n_sign_posn</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#else</strong></font>
+  <strong>char</strong> <font color="#2040A0">__int_p_cs_precedes</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">__int_p_sep_by_space</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">__int_n_cs_precedes</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">__int_n_sep_by_space</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">__int_p_sign_posn</font><font color="#4444FF">;</font>
+  <strong>char</strong> <font color="#2040A0">__int_n_sign_posn</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Set and/or return the current locale.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">setlocale</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__category</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__locale</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the numeric/monetary information for the current locale.  */</font>
+<strong>extern</strong> <strong>struct</strong> <font color="#2040A0">lconv</font> <font color="#4444FF">*</font><font color="#2040A0">localeconv</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_XOPEN2K</strong></font>
+<font color="#444444">/* The concept of one static locale per category is not very well
+   thought out.  Many applications will need to process its data using
+   information from several different locales.  Another application is
+   the implementation of the internationalization handling in the
+   upcoming ISO C++ standard library.  To support this another set of
+   the functions using locale data exist which have an additional
+   argument.
+
+   Attention: all these functions are *not* standardized in any form.
+   This is a proof-of-concept implementation.  */</font>
+
+<font color="#444444">/* Get locale datatype definition.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Return a reference to a data structure representing a set of locale
+   datasets.  Unlike for the CATEGORY parameter for `setlocale' the
+   CATEGORY_MASK parameter here uses a single bit for each category,
+   made by OR'ing together LC_*_MASK bits above.  */</font>
+<strong>extern</strong> <font color="#2040A0">__locale_t</font> <font color="#2040A0">newlocale</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__category_mask</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__locale</font>,
+                             <font color="#2040A0">__locale_t</font> <font color="#2040A0">__base</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* These are the bits that can be set in the CATEGORY_MASK argument to
+   `newlocale'.  In the GNU implementation, LC_FOO_MASK has the value
+   of (1 &lt;&lt; LC_FOO), but this is not a part of the interface that
+   callers can assume will be true.  */</font>
+<font color="#0000FF"><strong># define LC_CTYPE_MASK             (1 &lt;&lt; __LC_CTYPE)</strong></font>
+<font color="#0000FF"><strong># define LC_NUMERIC_MASK   (1 &lt;&lt; __LC_NUMERIC)</strong></font>
+<font color="#0000FF"><strong># define LC_TIME_MASK              (1 &lt;&lt; __LC_TIME)</strong></font>
+<font color="#0000FF"><strong># define LC_COLLATE_MASK   (1 &lt;&lt; __LC_COLLATE)</strong></font>
+<font color="#0000FF"><strong># define LC_MONETARY_MASK  (1 &lt;&lt; __LC_MONETARY)</strong></font>
+<font color="#0000FF"><strong># define LC_MESSAGES_MASK  (1 &lt;&lt; __LC_MESSAGES)</strong></font>
+<font color="#0000FF"><strong># define LC_PAPER_MASK             (1 &lt;&lt; __LC_PAPER)</strong></font>
+<font color="#0000FF"><strong># define LC_NAME_MASK              (1 &lt;&lt; __LC_NAME)</strong></font>
+<font color="#0000FF"><strong># define LC_ADDRESS_MASK   (1 &lt;&lt; __LC_ADDRESS)</strong></font>
+<font color="#0000FF"><strong># define LC_TELEPHONE_MASK (1 &lt;&lt; __LC_TELEPHONE)</strong></font>
+<font color="#0000FF"><strong># define LC_MEASUREMENT_MASK       (1 &lt;&lt; __LC_MEASUREMENT)</strong></font>
+<font color="#0000FF"><strong># define LC_IDENTIFICATION_MASK    (1 &lt;&lt; __LC_IDENTIFICATION)</strong></font>
+<font color="#0000FF"><strong># define LC_ALL_MASK               (LC_CTYPE_MASK \</strong></font>
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_NUMERIC_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_TIME_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_COLLATE_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_MONETARY_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_MESSAGES_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_PAPER_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_NAME_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_ADDRESS_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_TELEPHONE_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_MEASUREMENT_MASK</font> \
+                                 <font color="#4444FF">|</font> <font color="#2040A0">LC_IDENTIFICATION_MASK</font> \
+                                 <font color="#4444FF">)</font>
+
+<font color="#444444">/* Return a duplicate of the set of locale in DATASET.  All usage
+   counters are increased if necessary.  */</font>
+<strong>extern</strong> <font color="#2040A0">__locale_t</font> <font color="#2040A0">duplocale</font> <font color="#4444FF">(</font><font color="#2040A0">__locale_t</font> <font color="#2040A0">__dataset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Free the data associated with a locale dataset previously returned
+   by a call to `setlocale_r'.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">freelocale</font> <font color="#4444FF">(</font><font color="#2040A0">__locale_t</font> <font color="#2040A0">__dataset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Switch the current thread's locale to DATASET.
+   If DATASET is null, instead just return the current setting.
+   The special value LC_GLOBAL_LOCALE is the initial setting
+   for all threads and can also be installed any time, meaning
+   the thread uses the global settings controlled by `setlocale'.  */</font>
+<strong>extern</strong> <font color="#2040A0">__locale_t</font> <font color="#2040A0">uselocale</font> <font color="#4444FF">(</font><font color="#2040A0">__locale_t</font> <font color="#2040A0">__dataset</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* This value can be passed to `uselocale' and may be returned by it.
+   Passing this value to any other function has undefined behavior.  */</font>
+<font color="#0000FF"><strong># define LC_GLOBAL_LOCALE  ((__locale_t) -1L)</strong></font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* locale.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

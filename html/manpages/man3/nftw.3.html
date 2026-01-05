@@ -1,0 +1,258 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="../../default.css" rel="stylesheet" type="text/css" />
+<title>Man page of NFTW</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[0, 6, 0, 1, 10, 70], [0, 1, 1, 1, 10, 70], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<h1>NFTW</h1>
+<a id="lbAB">&nbsp;</a>
+<h2>NAME</h2>
+ftw, nftw - file tree walk <a id="lbAC">&nbsp;</a>
+<h2>SYNOPSIS</h2>
+<pre>
+<b>#include &lt;<a href="../headers/ftw.html">ftw.h</a>&gt;</b>
+
+<b>int ftw(const char *</b><i>dirpath</i><b>,</b>
+<b>        int (*</b><i>fn</i><b>) (const char *</b><i>fpath</i><b>, const struct stat *</b><i>sb</i><b>,</b>
+<b>                   int </b><i>typeflag</i><b>),</b>
+<b>        int </b><i>nopenfd</i><b>);</b>
+
+<b>#define _XOPEN_SOURCE 500</b>
+<b>#include &lt;<a href="../headers/ftw.html">ftw.h</a>&gt;</b>
+
+<b>int nftw(const char *</b><i>dirpath</i><b>,</b>
+<b>        int (*</b><i>fn</i><b>) (const char *</b><i>fpath</i><b>, const struct stat *</b><i>sb</i><b>,</b>
+<b>                   int </b><i>typeflag</i><b>, struct FTW *</b><i>ftwbuf</i><b>),</b>
+<b>        int </b><i>nopenfd</i><b>, int </b><i>flags</i><b>);</b>
+</pre>
+<a id="lbAD">&nbsp;</a>
+<h2>DESCRIPTION</h2>
+<b>ftw</b>() walks through the directory tree that is located under the directory <i>dirpath</i>, and calls <i>fn</i>() once for each entry in the tree. By default, directories are handled before the files and subdirectories they contain (preorder traversal).
+<p>To avoid using up all of the calling process's file descriptors, <i>nopenfd</i> specifies the maximum number of directories that <b>ftw</b>() will hold open simultaneously. When the search depth exceeds this, <b>ftw</b>() will become slower because directories have to be closed and reopened. <b>ftw</b>() uses at most one file descriptor for each level in the directory tree.</p>
+<p>For each entry found in the tree, <b>ftw</b>() calls <i>fn</i>() with three arguments: <i>fpath</i>, <i>sb</i>, and <i>typeflag</i>. <i>fpath</i> is the pathname of the entry, and is expressed either as a pathname relative to the calling process's current working directory at the time of the call to <b>ftw</b>(), if <i>dirpath</i> was expressed as a relative pathname, or as an absolute pathname, if <i>dirpath</i> was expressed as an absolute pathname. <i>sb</i> is a pointer to the <i>stat</i> structure returned by a call to <b><a href="../man2/stat.2.html">stat</a></b>(2) for <i>fpath</i>. <i>typeflag</i> is an integer that has one of the following values:</p>
+<dl compact="compact">
+<dt><b>FTW_F</b></dt>
+<dd><i>fpath</i> is a regular file.</dd>
+<dt><b>FTW_D</b></dt>
+<dd><i>fpath</i> is a directory.</dd>
+<dt><b>FTW_DNR</b></dt>
+<dd><i>fpath</i> is a directory which can't be read.</dd>
+<dt><b>FTW_NS</b></dt>
+<dd>The <b><a href="../man2/stat.2.html">stat</a></b>(2) call failed on <i>fpath</i>, which is not a symbolic link.
+<p>If <i>fpath</i> is a symbolic link and <b><a href="../man2/stat.2.html">stat</a></b>(2) failed, POSIX.1-2001 states that it is undefined whether <b>FTW_NS</b> or <b>FTW_SL</b> (see below) is passed in <i>typeflag</i>.</p>
+</dd>
+</dl>
+<p>To stop the tree walk, <i>fn</i>() returns a nonzero value; this value will become the return value of <b>ftw</b>(). As long as <i>fn</i>() returns 0, <b>ftw</b>() will continue either until it has traversed the entire tree, in which case it will return zero, or until it encounters an error (such as a <b><a href="../man3/malloc.3.html">malloc</a></b>(3) failure), in which case it will return -1.</p>
+<p>Because <b>ftw</b>() uses dynamic data structures, the only safe way to exit out of a tree walk is to return a nonzero value from <i>fn</i>(). To allow a signal to terminate the walk without causing a memory leak, have the handler set a global flag that is checked by <i>fn</i>(). <i>Don't</i> use <b><a href="../man3/longjmp.3.html">longjmp</a></b>(3) unless the program is going to terminate. <a id="lbAE">&nbsp;</a></p>
+<h3>nftw()</h3>
+The function <b>nftw</b>() is the same as <b>ftw</b>(), except that it has one additional argument, <i>flags</i>, and calls <i>fn</i>() with one more argument, <i>ftwbuf</i>.
+<p>This <i>flags</i> argument is formed by ORing zero or more of the following flags:</p>
+<dl compact="compact">
+<dt><b>FTW_ACTIONRETVAL</b> (since glibc 2.3.3)</dt>
+<dd>If this glibc-specific flag is set, then <b>nftw</b>() handles the return value from <i>fn</i>() differently. <i>fn</i>() should return one of the following values:
+<dl compact="compact">
+<dd>
+<dl compact="compact">
+<dt><b>FTW_CONTINUE</b></dt>
+<dd>Instructs <b>nftw</b>() to continue normally.</dd>
+<dt><b>FTW_SKIP_SIBLINGS</b></dt>
+<dd>If <i>fn</i>() returns this value, then siblings of the current entry will be skipped, and processing continues in the parent.</dd>
+<dt><b>FTW_SKIP_SUBTREE</b></dt>
+<dd>If <i>fn</i>() is called with an entry that is a directory (<i>typeflag</i> is <b>FTW_D</b>), this return value will prevent objects within that directory from being passed as arguments to <i>fn</i>(). <b>nftw</b>() continues processing with the next sibling of the directory.</dd>
+<dt><b>FTW_STOP</b></dt>
+<dd>Causes <b>nftw</b>() to return immediately with the return value <b>FTW_STOP</b>.</dd>
+</dl>
+<p>Other return values could be associated with new actions in the future; <i>fn</i>() should not return values other than those listed above.</p>
+<p>The feature test macro <b>_GNU_SOURCE</b> must be defined (before including <i>any</i> header files) in order to obtain the definition of <b>FTW_ACTIONRETVAL</b> from <i>&lt;<a href="../headers/ftw.html">ftw.h</a>&gt;</i>.</p>
+</dd>
+</dl>
+</dd>
+<dt><b>FTW_CHDIR</b></dt>
+<dd>If set, do a <b><a href="../man2/chdir.2.html">chdir</a></b>(2) to each directory before handling its contents. This is useful if the program needs to perform some action in the directory in which <i>fpath</i> resides.</dd>
+<dt><b>FTW_DEPTH</b></dt>
+<dd>If set, do a post-order traversal, that is, call <i>fn</i>() for the directory itself <i>after</i> handling the contents of the directory and its subdirectories. (By default, each directory is handled <i>before</i> its contents.)</dd>
+<dt><b>FTW_MOUNT</b></dt>
+<dd>If set, stay within the same file system (i.e., do not cross mount points).</dd>
+<dt><b>FTW_PHYS</b></dt>
+<dd>If set, do not follow symbolic links. (This is what you want.) If not set, symbolic links are followed, but no file is reported twice.
+<p>If <b>FTW_PHYS</b> is not set, but <b>FTW_DEPTH</b> is set, then the function <i>fn</i>() is never called for a directory that would be a descendant of itself.</p>
+</dd>
+</dl>
+<p>For each entry in the directory tree, <b>nftw</b>() calls <i>fn</i>() with four arguments. <i>fpath</i> and <i>sb</i> are as for <b>ftw</b>(). <i>typeflag</i> may receive any of the same values as with <b>ftw</b>(), or any of the following values:</p>
+<dl compact="compact">
+<dt><b>FTW_DP</b></dt>
+<dd><i>fpath</i> is a directory, and <b>FTW_DEPTH</b> was specified in <i>flags</i>. All of the files and subdirectories within <i>fpath</i> have been processed.</dd>
+<dt><b>FTW_SL</b></dt>
+<dd><i>fpath</i> is a symbolic link, and <b>FTW_PHYS</b> was set in <i>flags</i>.</dd>
+<dt><b>FTW_SLN</b></dt>
+<dd><i>fpath</i> is a symbolic link pointing to a nonexistent file. (This occurs only if <b>FTW_PHYS</b> is not set.)</dd>
+</dl>
+<p>The fourth argument that <b>nftw</b>() supplies when calling <i>fn</i>() is a structure of type <i>FTW</i>:</p>
+<pre>
+
+struct FTW {
+    int base;
+    int level;
+};
+
+</pre>
+<i>base</i> is the offset of the filename (i.e., basename component) in the pathname given in <i>fpath</i>. <i>level</i> is the depth of <i>fpath</i> in the directory tree, relative to the root of the tree (<i>dirpath</i>, which has depth 0). <a id="lbAF">&nbsp;</a>
+<h2>RETURN VALUE</h2>
+These functions return 0 on success, and -1 if an error occurs.
+<p>If <i>fn</i>() returns nonzero, then the tree walk is terminated and the value returned by <i>fn</i>() is returned as the result of <b>ftw</b>() or <b>nftw</b>().</p>
+<p>If <b>nftw</b>() is called with the <b>FTW_ACTIONRETVAL</b> flag, then the only nonzero value that should be used by <i>fn</i>() to terminate the tree walk is <b>FTW_STOP</b>, and that value is returned as the result of <b>nftw</b>(). <a id="lbAG">&nbsp;</a></p>
+<h2>CONFORMING TO</h2>
+POSIX.1-2001, SVr4, SUSv1. POSIX.1-2008 marks <b>ftw</b>() as obsolete. <a id="lbAH">&nbsp;</a>
+<h2>NOTES</h2>
+POSIX.1-2001 note that the results are unspecified if <i>fn</i> does not preserve the current working directory.
+<p>The function <b>nftw</b>() and the use of <b>FTW_SL</b> with <b>ftw</b>() were introduced in SUSv1.</p>
+<p>On some systems <b>ftw</b>() will never use <b>FTW_SL</b>, on other systems <b>FTW_SL</b> occurs only for symbolic links that do not point to an existing file, and again on other systems <b>ftw</b>() will use <b>FTW_SL</b> for each symbolic link. For predictable control, use <b>nftw</b>().</p>
+<p>Under Linux, libc4 and libc5 and glibc 2.0.6 will use <b>FTW_F</b> for all objects (files, symbolic links, FIFOs, etc.) that can be stat'ed but are not a directory.</p>
+<p>The function <b>nftw</b>() is available since glibc 2.1.</p>
+<p><b>FTW_ACTIONRETVAL</b> is glibc-specific. <a id="lbAI">&nbsp;</a></p>
+<h2>EXAMPLE</h2>
+The following program traverses the directory tree under the path named in its first command-line argument, or under the current directory if no argument is supplied. It displays various information about each file. The second command-line argument can be used to specify characters that control the value assigned to the <i>flags</i> argument when calling <b>nftw</b>().
+<pre>
+
+#define _XOPEN_SOURCE 500
+#include &lt;<a href="../headers/ftw.html">ftw.h</a>&gt;
+#include &lt;<a href="../headers/stdio.html">stdio.h</a>&gt;
+#include &lt;<a href="../headers/stdlib.html">stdlib.h</a>&gt;
+#include &lt;<a href="../headers/string.html">string.h</a>&gt;
+#include &lt;<a href="../headers/stdint.html">stdint.h</a>&gt;
+
+static int
+display_info(const char *fpath, const struct stat *sb,
+             int tflag, struct FTW *ftwbuf)
+{
+    printf(&quot;%-3s %2d %7jd   %-40s %d %s\n&quot;,
+        (tflag == FTW_D) ?   &quot;d&quot;   : (tflag == FTW_DNR) ? &quot;dnr&quot; :
+        (tflag == FTW_DP) ?  &quot;dp&quot;  : (tflag == FTW_F) ?   &quot;f&quot; :
+        (tflag == FTW_NS) ?  &quot;ns&quot;  : (tflag == FTW_SL) ?  &quot;sl&quot; :
+        (tflag == FTW_SLN) ? &quot;sln&quot; : &quot;???&quot;,
+        ftwbuf-&gt;level, (intmax_t) sb-&gt;st_size,
+        fpath, ftwbuf-&gt;base, fpath + ftwbuf-&gt;base);
+    return 0;           /* To tell nftw() to continue */
+}
+
+int
+main(int argc, char *argv[])
+{
+    int flags = 0;
+
+    if (argc &gt; 2 &amp;&amp; strchr(argv[2], 'd') != NULL)
+        flags |= FTW_DEPTH;
+    if (argc &gt; 2 &amp;&amp; strchr(argv[2], 'p') != NULL)
+        flags |= FTW_PHYS;
+
+    if (nftw((argc &lt; 2) ? &quot;.&quot; : argv[1], display_info, 20, flags)
+            == -1) {
+        perror(&quot;nftw&quot;);
+        exit(EXIT_FAILURE);
+    }
+    exit(EXIT_SUCCESS);
+}
+</pre>
+<a id="lbAJ">&nbsp;</a>
+<h2>SEE ALSO</h2>
+<b><a href="../man2/stat.2.html">stat</a></b>(2), <b><a href="../man3/fts.3.html">fts</a></b>(3), <b><a href="../man3/readdir.3.html">readdir</a></b>(3), <b><a href="../man7/feature_test_macros.7.html">feature_test_macros</a></b>(7) <a id="lbAK">&nbsp;</a>
+<h2>COLOPHON</h2>
+This page is part of release 3.27 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a href="http://www.kernel.org/doc/man-pages/." target="_blank">http://www.kernel.org/doc/man-pages/.</a>
+<hr />
+<a id="index">&nbsp;</a>
+<h2>Index</h2>
+<dl>
+<dt><a href="#lbAB">NAME</a></dt>
+<dt><a href="#lbAC">SYNOPSIS</a></dt>
+<dt><a href="#lbAD">DESCRIPTION</a></dt>
+<dd>
+<dl>
+<dt><a href="#lbAE">nftw()</a></dt>
+</dl>
+</dd>
+<dt><a href="#lbAF">RETURN VALUE</a></dt>
+<dt><a href="#lbAG">CONFORMING TO</a></dt>
+<dt><a href="#lbAH">NOTES</a></dt>
+<dt><a href="#lbAI">EXAMPLE</a></dt>
+<dt><a href="#lbAJ">SEE ALSO</a></dt>
+<dt><a href="#lbAK">COLOPHON</a></dt>
+</dl>
+<hr />
+<table width="100%" cellspacing="0" border="0">
+<tr class="address">
+<td width="30%" align="left">Copyright: Under various copyrights</td>
+<td width="30%" align="right">
+<div align="right">MeeGo 1.2 Harmattan API</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

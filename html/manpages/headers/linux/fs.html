@@ -1,0 +1,441 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>fs.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#0000FF"><strong>#ifndef _LINUX_FS_H</strong></font>
+<font color="#0000FF"><strong>#define _LINUX_FS_H</strong></font>
+
+<font color="#444444">/*
+ * This file has definitions for some important file table
+ * structures etc.
+ */</font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/limits.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/ioctl.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * It's silly to have NR_OPEN bigger than NR_FILE, but you can change
+ * the file limit at runtime and only root can increase the per-process
+ * nr_file rlimit, so it's safe to set up a ridiculously high absolute
+ * upper limit on files-per-process.
+ *
+ * Some programs (notably those using select()) may have to be 
+ * recompiled to take full advantage of the new limits..  
+ */</font>
+
+<font color="#444444">/* Fixed constants first: */</font>
+<font color="#0000FF"><strong>#undef NR_OPEN</strong></font>
+<font color="#0000FF"><strong>#define INR_OPEN 1024      <font color="#444444">  /* Initial setting for nfile rlimits */</font></strong></font>
+
+<font color="#0000FF"><strong>#define BLOCK_SIZE_BITS 10</strong></font>
+<font color="#0000FF"><strong>#define BLOCK_SIZE (1&lt;&lt;BLOCK_SIZE_BITS)</strong></font>
+
+<font color="#0000FF"><strong>#define SEEK_SET   0<font color="#444444"> /* seek relative to beginning of file */</font></strong></font>
+<font color="#0000FF"><strong>#define SEEK_CUR   1<font color="#444444"> /* seek relative to current file position */</font></strong></font>
+<font color="#0000FF"><strong>#define SEEK_END   2<font color="#444444"> /* seek relative to end of file */</font></strong></font>
+<font color="#0000FF"><strong>#define SEEK_MAX   SEEK_END</strong></font>
+
+<font color="#444444">/* And dynamically-tunable limits and defaults: */</font>
+<strong>struct</strong> <font color="#2040A0">files_stat_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">nr_files</font><font color="#4444FF">;</font>         <font color="#444444">/* read only */</font>
+        <strong>int</strong> <font color="#2040A0">nr_free_files</font><font color="#4444FF">;</font>    <font color="#444444">/* read only */</font>
+        <strong>int</strong> <font color="#2040A0">max_files</font><font color="#4444FF">;</font>                <font color="#444444">/* tunable */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">inodes_stat_t</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong> <font color="#2040A0">nr_inodes</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">nr_unused</font><font color="#4444FF">;</font>
+        <strong>int</strong> <font color="#2040A0">dummy</font><font color="#4444FF">[</font><font color="#FF0000">5</font><font color="#4444FF">]</font><font color="#4444FF">;</font>            <font color="#444444">/* padding for sysctl ABI compatibility */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong>#define NR_FILE  8192<font color="#444444">        /* this can well be larger on a larger system */</font></strong></font>
+
+<font color="#0000FF"><strong>#define MAY_EXEC 1</strong></font>
+<font color="#0000FF"><strong>#define MAY_WRITE 2</strong></font>
+<font color="#0000FF"><strong>#define MAY_READ 4</strong></font>
+<font color="#0000FF"><strong>#define MAY_APPEND 8</strong></font>
+<font color="#0000FF"><strong>#define MAY_ACCESS 16</strong></font>
+<font color="#0000FF"><strong>#define MAY_OPEN 32</strong></font>
+
+<font color="#444444">/*
+ * flags in file.f_mode.  Note that FMODE_READ and FMODE_WRITE must correspond
+ * to O_WRONLY and O_RDWR via the strange trick in __dentry_open()
+ */</font>
+
+<font color="#444444">/* file is open for reading */</font>
+<font color="#0000FF"><strong>#define FMODE_READ         ((fmode_t)1)</strong></font>
+<font color="#444444">/* file is open for writing */</font>
+<font color="#0000FF"><strong>#define FMODE_WRITE                ((fmode_t)2)</strong></font>
+<font color="#444444">/* file is seekable */</font>
+<font color="#0000FF"><strong>#define FMODE_LSEEK                ((fmode_t)4)</strong></font>
+<font color="#444444">/* file can be accessed using pread */</font>
+<font color="#0000FF"><strong>#define FMODE_PREAD                ((fmode_t)8)</strong></font>
+<font color="#444444">/* file can be accessed using pwrite */</font>
+<font color="#0000FF"><strong>#define FMODE_PWRITE               ((fmode_t)16)</strong></font>
+<font color="#444444">/* File is opened for execution with sys_execve / sys_uselib */</font>
+<font color="#0000FF"><strong>#define FMODE_EXEC         ((fmode_t)32)</strong></font>
+<font color="#444444">/* File is opened with O_NDELAY (only set for block devices) */</font>
+<font color="#0000FF"><strong>#define FMODE_NDELAY               ((fmode_t)64)</strong></font>
+<font color="#444444">/* File is opened with O_EXCL (only set for block devices) */</font>
+<font color="#0000FF"><strong>#define FMODE_EXCL         ((fmode_t)128)</strong></font>
+<font color="#444444">/* File is opened using open(.., 3, ..) and is writeable only for ioctls
+   (specialy hack for floppy.c) */</font>
+<font color="#0000FF"><strong>#define FMODE_WRITE_IOCTL  ((fmode_t)256)</strong></font>
+
+<font color="#444444">/*
+ * Don't update ctime and mtime.
+ *
+ * Currently a special hack for the XFS open_by_handle ioctl, but we'll
+ * hopefully graduate it to a proper O_CMTIME flag supported by open(2) soon.
+ */</font>
+<font color="#0000FF"><strong>#define FMODE_NOCMTIME             ((fmode_t)2048)</strong></font>
+
+<font color="#444444">/* Expect random access pattern */</font>
+<font color="#0000FF"><strong>#define FMODE_RANDOM               ((fmode_t)4096)</strong></font>
+
+<font color="#444444">/*
+ * The below are the various read and write types that we support. Some of
+ * them include behavioral modifiers that send information down to the
+ * block layer and IO scheduler. Terminology:
+ *
+ *      The block layer uses device plugging to defer IO a little bit, in
+ *      the hope that we will see more IO very shortly. This increases
+ *      coalescing of adjacent IO and thus reduces the number of IOs we
+ *      have to send to the device. It also allows for better queuing,
+ *      if the IO isn't mergeable. If the caller is going to be waiting
+ *      for the IO, then he must ensure that the device is unplugged so
+ *      that the IO is dispatched to the driver.
+ *
+ *      All IO is handled async in Linux. This is fine for background
+ *      writes, but for reads or writes that someone waits for completion
+ *      on, we want to notify the block layer and IO scheduler so that they
+ *      know about it. That allows them to make better scheduling
+ *      decisions. So when the below references 'sync' and 'async', it
+ *      is referencing this priority hint.
+ *
+ * With that in mind, the available types are:
+ *
+ * READ                 A normal read operation. Device will be plugged.
+ * READ_SYNC            A synchronous read. Device is not plugged, caller can
+ *                      immediately wait on this read without caring about
+ *                      unplugging.
+ * READA                Used for read-ahead operations. Lower priority, and the
+ *                       block layer could (in theory) choose to ignore this
+ *                      request if it runs into resource problems.
+ * WRITE                A normal async write. Device will be plugged.
+ * SWRITE               Like WRITE, but a special case for ll_rw_block() that
+ *                      tells it to lock the buffer first. Normally a buffer
+ *                      must be locked before doing IO.
+ * WRITE_SYNC_PLUG      Synchronous write. Identical to WRITE, but passes down
+ *                      the hint that someone will be waiting on this IO
+ *                      shortly. The device must still be unplugged explicitly,
+ *                      WRITE_SYNC_PLUG does not do this as we could be
+ *                      submitting more writes before we actually wait on any
+ *                      of them.
+ * WRITE_SYNC           Like WRITE_SYNC_PLUG, but also unplugs the device
+ *                      immediately after submission. The write equivalent
+ *                      of READ_SYNC.
+ * WRITE_ODIRECT        Special case write for O_DIRECT only.
+ * SWRITE_SYNC
+ * SWRITE_SYNC_PLUG     Like WRITE_SYNC/WRITE_SYNC_PLUG, but locks the buffer.
+ *                      See SWRITE.
+ * WRITE_BARRIER        Like WRITE, but tells the block layer that all
+ *                      previously submitted writes must be safely on storage
+ *                      before this one is started. Also guarantees that when
+ *                      this write is complete, it itself is also safely on
+ *                      storage. Prevents reordering of writes on both sides
+ *                      of this IO.
+ *
+ */</font>
+<font color="#0000FF"><strong>#define RW_MASK            1</strong></font>
+<font color="#0000FF"><strong>#define RWA_MASK           16</strong></font>
+<font color="#0000FF"><strong>#define READ 0</strong></font>
+<font color="#0000FF"><strong>#define WRITE 1</strong></font>
+<font color="#0000FF"><strong>#define READA                      16<font color="#444444"> /* readahead - don't block if no resources */</font></strong></font>
+<font color="#0000FF"><strong>#define SWRITE                     17<font color="#444444"> /* for ll_rw_block(), wait for buffer lock */</font></strong></font>
+<font color="#0000FF"><strong>#define READ_SYNC  (READ | (1 &lt;&lt; BIO_RW_SYNCIO) | (1 &lt;&lt; BIO_RW_UNPLUG))</strong></font>
+<font color="#0000FF"><strong>#define READ_META  (READ | (1 &lt;&lt; BIO_RW_META))</strong></font>
+<font color="#0000FF"><strong>#define WRITE_SYNC_PLUG    (WRITE | (1 &lt;&lt; BIO_RW_SYNCIO) | (1 &lt;&lt; BIO_RW_NOIDLE))</strong></font>
+<font color="#0000FF"><strong>#define WRITE_SYNC (WRITE_SYNC_PLUG | (1 &lt;&lt; BIO_RW_UNPLUG))</strong></font>
+<font color="#0000FF"><strong>#define WRITE_ODIRECT      (WRITE | (1 &lt;&lt; BIO_RW_SYNCIO) | (1 &lt;&lt; BIO_RW_UNPLUG))</strong></font>
+<font color="#0000FF"><strong>#define SWRITE_SYNC_PLUG   \</strong></font>
+                        <font color="#4444FF">(</font><font color="#2040A0">SWRITE</font> <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#FF0000">1</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#2040A0">BIO_RW_SYNCIO</font><font color="#4444FF">)</font> <font color="#4444FF">|</font> <font color="#4444FF">(</font><font color="#FF0000">1</font> <font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font> <font color="#2040A0">BIO_RW_NOIDLE</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define SWRITE_SYNC        (SWRITE_SYNC_PLUG | (1 &lt;&lt; BIO_RW_UNPLUG))</strong></font>
+<font color="#0000FF"><strong>#define WRITE_BARRIER      (WRITE | (1 &lt;&lt; BIO_RW_BARRIER))</strong></font>
+
+<font color="#444444">/*
+ * These aren't really reads or writes, they pass down information about
+ * parts of device that are now unused by the file system.
+ */</font>
+<font color="#0000FF"><strong>#define DISCARD_NOBARRIER (WRITE | (1 &lt;&lt; BIO_RW_DISCARD))</strong></font>
+<font color="#0000FF"><strong>#define DISCARD_BARRIER (DISCARD_NOBARRIER | (1 &lt;&lt; BIO_RW_BARRIER))</strong></font>
+<font color="#0000FF"><strong>#define DISCARD_SECURE (DISCARD_NOBARRIER | (1 &lt;&lt; BIO_RW_SECURE))</strong></font>
+
+<font color="#0000FF"><strong>#define SEL_IN             1</strong></font>
+<font color="#0000FF"><strong>#define SEL_OUT            2</strong></font>
+<font color="#0000FF"><strong>#define SEL_EX             4</strong></font>
+
+<font color="#444444">/* public flags for file_system_type */</font>
+<font color="#0000FF"><strong>#define FS_REQUIRES_DEV 1 </strong></font>
+<font color="#0000FF"><strong>#define FS_BINARY_MOUNTDATA 2</strong></font>
+<font color="#0000FF"><strong>#define FS_HAS_SUBTYPE 4</strong></font>
+<font color="#0000FF"><strong>#define FS_REVAL_DOT       16384<font color="#444444">     /* Check the paths &quot;.&quot;, &quot;..&quot; for staleness */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_RENAME_DOES_D_MOVE      32768   /* FS will handle d_move()</strong></font>
+                                         <font color="#4444FF">*</font> <font color="#2040A0">during</font> <font color="#2040A0">rename</font><font color="#4444FF">(</font><font color="#4444FF">)</font> <font color="#2040A0">internally</font>.
+                                         <font color="#4444FF">*</font>/
+
+<font color="#444444">/*
+ * These are the fs-independent mount-flags: up to 32 flags are supported
+ */</font>
+<font color="#0000FF"><strong>#define MS_RDONLY   1<font color="#444444">        /* Mount read-only */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_NOSUID   2<font color="#444444">        /* Ignore suid and sgid bits */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_NODEV    4<font color="#444444">        /* Disallow access to device special files */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_NOEXEC   8<font color="#444444">        /* Disallow program execution */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_SYNCHRONOUS     16<font color="#444444">        /* Writes are synced at once */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_REMOUNT 32<font color="#444444">        /* Alter flags of a mounted FS */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_MANDLOCK        64<font color="#444444">        /* Allow mandatory locks on an FS */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_DIRSYNC 128<font color="#444444">       /* Directory modifications are synchronous */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_NOATIME 1024<font color="#444444">      /* Do not update access times. */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_NODIRATIME      2048<font color="#444444">      /* Do not update directory access times */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_BIND            4096</strong></font>
+<font color="#0000FF"><strong>#define MS_MOVE            8192</strong></font>
+<font color="#0000FF"><strong>#define MS_REC             16384</strong></font>
+<font color="#0000FF"><strong>#define MS_VERBOSE 32768   /* War is peace. Verbosity is silence.</strong></font>
+                                   <font color="#2040A0">MS_VERBOSE</font> <font color="#2040A0">is</font> <font color="#2040A0">deprecated</font>. <font color="#4444FF">*</font>/
+<font color="#0000FF"><strong>#define MS_SILENT  32768</strong></font>
+<font color="#0000FF"><strong>#define MS_POSIXACL        (1&lt;&lt;16)<font color="#444444">     /* VFS does not apply the umask */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_UNBINDABLE      (1&lt;&lt;17)<font color="#444444">     /* change to unbindable */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_PRIVATE (1&lt;&lt;18)<font color="#444444">     /* change to private */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_SLAVE   (1&lt;&lt;19)<font color="#444444">     /* change to slave */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_SHARED  (1&lt;&lt;20)<font color="#444444">     /* change to shared */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_RELATIME        (1&lt;&lt;21)<font color="#444444">     /* Update atime relative to mtime/ctime. */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_KERNMOUNT       (1&lt;&lt;22)<font color="#444444"> /* this is a kern_mount call */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_I_VERSION       (1&lt;&lt;23)<font color="#444444"> /* Update inode I_version field */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_STRICTATIME     (1&lt;&lt;24)<font color="#444444"> /* Always perform atime updates */</font></strong></font>
+<font color="#0000FF"><strong>#define MS_ACTIVE  (1&lt;&lt;30)</strong></font>
+<font color="#0000FF"><strong>#define MS_NOUSER  (1&lt;&lt;31)</strong></font>
+
+<font color="#444444">/*
+ * Superblock flags that can be altered by MS_REMOUNT
+ */</font>
+<font color="#0000FF"><strong>#define MS_RMT_MASK        (MS_RDONLY|MS_SYNCHRONOUS|MS_MANDLOCK|MS_I_VERSION)</strong></font>
+
+<font color="#444444">/*
+ * Old magic mount flag and mask
+ */</font>
+<font color="#0000FF"><strong>#define MS_MGC_VAL 0xC0ED0000</strong></font>
+<font color="#0000FF"><strong>#define MS_MGC_MSK 0xffff0000</strong></font>
+
+<font color="#444444">/* Inode flags - they have nothing to superblock flags now */</font>
+
+<font color="#0000FF"><strong>#define S_SYNC             1<font color="#444444"> /* Writes are synced at once */</font></strong></font>
+<font color="#0000FF"><strong>#define S_NOATIME  2<font color="#444444"> /* Do not update access times */</font></strong></font>
+<font color="#0000FF"><strong>#define S_APPEND   4<font color="#444444"> /* Append-only file */</font></strong></font>
+<font color="#0000FF"><strong>#define S_IMMUTABLE        8<font color="#444444"> /* Immutable file */</font></strong></font>
+<font color="#0000FF"><strong>#define S_DEAD             16<font color="#444444">        /* removed, but still open directory */</font></strong></font>
+<font color="#0000FF"><strong>#define S_NOQUOTA  32<font color="#444444">        /* Inode is not counted to quota */</font></strong></font>
+<font color="#0000FF"><strong>#define S_DIRSYNC  64<font color="#444444">        /* Directory modifications are synchronous */</font></strong></font>
+<font color="#0000FF"><strong>#define S_NOCMTIME 128<font color="#444444">       /* Do not update file c/mtime */</font></strong></font>
+<font color="#0000FF"><strong>#define S_SWAPFILE 256<font color="#444444">       /* Do not truncate: swapon got its bmaps */</font></strong></font>
+<font color="#0000FF"><strong>#define S_PRIVATE  512<font color="#444444">       /* Inode is fs-internal */</font></strong></font>
+
+<font color="#444444">/*
+ * Note that nosuid etc flags are inode-specific: setting some file-system
+ * flags just means all the inodes inherit those flags by default. It might be
+ * possible to override it selectively if you really wanted to with some
+ * ioctl() that is not currently implemented.
+ *
+ * Exception: MS_RDONLY is always applied to the entire file system.
+ *
+ * Unfortunately, it is possible to change a filesystems flags with it mounted
+ * with files in use.  This means that all of the inodes will not have their
+ * i_flags updated.  Hence, i_flags no longer inherit the superblock mount
+ * flags, so these have to be checked separately. -- rmk@arm.uk.linux.org
+ */</font>
+<font color="#0000FF"><strong>#define __IS_FLG(inode,flg) ((inode)-&gt;i_sb-&gt;s_flags &amp; (flg))</strong></font>
+
+<font color="#0000FF"><strong>#define IS_RDONLY(inode) ((inode)-&gt;i_sb-&gt;s_flags &amp; MS_RDONLY)</strong></font>
+<font color="#0000FF"><strong>#define IS_SYNC(inode)             (__IS_FLG(inode, MS_SYNCHRONOUS) || \</strong></font>
+                                        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">inode</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">i_flags</font> <font color="#4444FF">&amp;</font> <font color="#2040A0">S_SYNC</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define IS_DIRSYNC(inode)  (__IS_FLG(inode, MS_SYNCHRONOUS|MS_DIRSYNC) || \</strong></font>
+                                        <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">inode</font><font color="#4444FF">)</font><font color="#4444FF">-</font><font color="#4444FF">&gt;</font><font color="#2040A0">i_flags</font> <font color="#4444FF">&amp;</font> <font color="#4444FF">(</font><font color="#2040A0">S_SYNC</font><font color="#4444FF">|</font><font color="#2040A0">S_DIRSYNC</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#define IS_MANDLOCK(inode) __IS_FLG(inode, MS_MANDLOCK)</strong></font>
+<font color="#0000FF"><strong>#define IS_NOATIME(inode)   __IS_FLG(inode, MS_RDONLY|MS_NOATIME)</strong></font>
+<font color="#0000FF"><strong>#define IS_I_VERSION(inode)   __IS_FLG(inode, MS_I_VERSION)</strong></font>
+
+<font color="#0000FF"><strong>#define IS_NOQUOTA(inode)  ((inode)-&gt;i_flags &amp; S_NOQUOTA)</strong></font>
+<font color="#0000FF"><strong>#define IS_APPEND(inode)   ((inode)-&gt;i_flags &amp; S_APPEND)</strong></font>
+<font color="#0000FF"><strong>#define IS_IMMUTABLE(inode)        ((inode)-&gt;i_flags &amp; S_IMMUTABLE)</strong></font>
+<font color="#0000FF"><strong>#define IS_POSIXACL(inode) __IS_FLG(inode, MS_POSIXACL)</strong></font>
+
+<font color="#0000FF"><strong>#define IS_DEADDIR(inode)  ((inode)-&gt;i_flags &amp; S_DEAD)</strong></font>
+<font color="#0000FF"><strong>#define IS_NOCMTIME(inode) ((inode)-&gt;i_flags &amp; S_NOCMTIME)</strong></font>
+<font color="#0000FF"><strong>#define IS_SWAPFILE(inode) ((inode)-&gt;i_flags &amp; S_SWAPFILE)</strong></font>
+<font color="#0000FF"><strong>#define IS_PRIVATE(inode)  ((inode)-&gt;i_flags &amp; S_PRIVATE)</strong></font>
+
+<font color="#444444">/* the read-only stuff doesn't really belong here, but any other place is
+   probably as bad and I don't want to create yet another include file. */</font>
+
+<font color="#0000FF"><strong>#define BLKROSET   _IO(0x12,93)<font color="#444444">      /* set device read-only (0 = read-write) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKROGET   _IO(0x12,94)<font color="#444444">      /* get read-only status (0 = read_write) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRRPART  _IO(0x12,95)<font color="#444444">      /* re-read partition table */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKGETSIZE _IO(0x12,96)<font color="#444444">      /* return device size /512 (long *arg) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFLSBUF  _IO(0x12,97)<font color="#444444">      /* flush buffer cache */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRASET   _IO(0x12,98)<font color="#444444">      /* set read ahead for block device */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKRAGET   _IO(0x12,99)<font color="#444444">      /* get current read ahead setting */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFRASET  _IO(0x12,100<font color="#444444">)/* set filesystem (mm/filemap.c) read-ahead */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKFRAGET  _IO(0x12,101<font color="#444444">)/* get filesystem (mm/filemap.c) read-ahead */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSECTSET _IO(0x12,102<font color="#444444">)/* set max sectors per request (ll_rw_blk.c) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSECTGET _IO(0x12,103<font color="#444444">)/* get max sectors per request (ll_rw_blk.c) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKSSZGET  _IO(0x12,104<font color="#444444">)/* get block device sector size */</font></strong></font>
+<font color="#0000FF"><strong>#if 0</strong></font>
+<font color="#0000FF"><strong>#define BLKPG      _IO(0x12,105<font color="#444444">)/* See blkpg.h */</font></strong></font>
+
+<font color="#444444">/* Some people are morons.  Do not use sizeof! */</font>
+
+<font color="#0000FF"><strong>#define BLKELVGET  _IOR(0x12,106,size_t<font color="#444444">)/* elevator get */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKELVSET  _IOW(0x12,107,size_t<font color="#444444">)/* elevator set */</font></strong></font>
+<font color="#444444">/* This was here just to show that the number is taken -
+   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#444444">/* A jump here: 108-111 have been used for various private purposes. */</font>
+<font color="#0000FF"><strong>#define BLKBSZGET  _IOR(0x12,112,size_t)</strong></font>
+<font color="#0000FF"><strong>#define BLKBSZSET  _IOW(0x12,113,size_t)</strong></font>
+<font color="#0000FF"><strong>#define BLKGETSIZE64 _IOR(0x12,114,size_t)<font color="#444444">   /* return device size in bytes (u64 *arg) */</font></strong></font>
+<font color="#0000FF"><strong>#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)</strong></font>
+<font color="#0000FF"><strong>#define BLKTRACESTART _IO(0x12,116)</strong></font>
+<font color="#0000FF"><strong>#define BLKTRACESTOP _IO(0x12,117)</strong></font>
+<font color="#0000FF"><strong>#define BLKTRACETEARDOWN _IO(0x12,118)</strong></font>
+<font color="#0000FF"><strong>#define BLKDISCARD _IO(0x12,119)</strong></font>
+<font color="#0000FF"><strong>#define BLKIOMIN _IO(0x12,120)</strong></font>
+<font color="#0000FF"><strong>#define BLKIOOPT _IO(0x12,121)</strong></font>
+<font color="#0000FF"><strong>#define BLKALIGNOFF _IO(0x12,122)</strong></font>
+<font color="#0000FF"><strong>#define BLKPBSZGET _IO(0x12,123)</strong></font>
+<font color="#0000FF"><strong>#define BLKDISCARDZEROES _IO(0x12,124)</strong></font>
+<font color="#0000FF"><strong>#define BLKSECDISCARD _IO(0x12,125)</strong></font>
+
+<font color="#0000FF"><strong>#define BMAP_IOCTL 1       <font color="#444444">  /* obsolete - kept for compatibility */</font></strong></font>
+<font color="#0000FF"><strong>#define FIBMAP        _IO(0x00,1)<font color="#444444">    /* bmap access */</font></strong></font>
+<font color="#0000FF"><strong>#define FIGETBSZ   _IO(0x00,2)<font color="#444444">       /* get the block size used for bmap */</font></strong></font>
+<font color="#0000FF"><strong>#define FIFREEZE   _IOWR('X', 119, int)<font color="#444444">      /* Freeze */</font></strong></font>
+<font color="#0000FF"><strong>#define FITHAW             _IOWR('X', 120, int)<font color="#444444">      /* Thaw */</font></strong></font>
+
+<font color="#0000FF"><strong>#define    FS_IOC_GETFLAGS                 _IOR('f', 1, long)</strong></font>
+<font color="#0000FF"><strong>#define    FS_IOC_SETFLAGS                 _IOW('f', 2, long)</strong></font>
+<font color="#0000FF"><strong>#define    FS_IOC_GETVERSION               _IOR('v', 1, long)</strong></font>
+<font color="#0000FF"><strong>#define    FS_IOC_SETVERSION               _IOW('v', 2, long)</strong></font>
+<font color="#0000FF"><strong>#define FS_IOC_FIEMAP                      _IOWR('f', 11, struct fiemap)</strong></font>
+<font color="#0000FF"><strong>#define FS_IOC32_GETFLAGS          _IOR('f', 1, int)</strong></font>
+<font color="#0000FF"><strong>#define FS_IOC32_SETFLAGS          _IOW('f', 2, int)</strong></font>
+<font color="#0000FF"><strong>#define FS_IOC32_GETVERSION                _IOR('v', 1, int)</strong></font>
+<font color="#0000FF"><strong>#define FS_IOC32_SETVERSION                _IOW('v', 2, int)</strong></font>
+
+<font color="#444444">/*
+ * Inode flags (FS_IOC_GETFLAGS / FS_IOC_SETFLAGS)
+ */</font>
+<font color="#0000FF"><strong>#define    FS_SECRM_FL                     0x00000001<font color="#444444"> /* Secure deletion */</font></strong></font>
+<font color="#0000FF"><strong>#define    FS_UNRM_FL                      0x00000002<font color="#444444"> /* Undelete */</font></strong></font>
+<font color="#0000FF"><strong>#define    FS_COMPR_FL                     0x00000004<font color="#444444"> /* Compress file */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_SYNC_FL                 0x00000008<font color="#444444"> /* Synchronous updates */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_IMMUTABLE_FL                    0x00000010<font color="#444444"> /* Immutable file */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_APPEND_FL                       0x00000020<font color="#444444"> /* writes to file may only append */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_NODUMP_FL                       0x00000040<font color="#444444"> /* do not dump file */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_NOATIME_FL                      0x00000080<font color="#444444"> /* do not update atime */</font></strong></font>
+<font color="#444444">/* Reserved for compression usage... */</font>
+<font color="#0000FF"><strong>#define FS_DIRTY_FL                        0x00000100</strong></font>
+<font color="#0000FF"><strong>#define FS_COMPRBLK_FL                     0x00000200<font color="#444444"> /* One or more compressed clusters */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_NOCOMP_FL                       0x00000400<font color="#444444"> /* Don't compress */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_ECOMPR_FL                       0x00000800<font color="#444444"> /* Compression error */</font></strong></font>
+<font color="#444444">/* End compression flags --- maybe not all used */</font>
+<font color="#0000FF"><strong>#define FS_BTREE_FL                        0x00001000<font color="#444444"> /* btree format dir */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_INDEX_FL                        0x00001000<font color="#444444"> /* hash-indexed directory */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_IMAGIC_FL                       0x00002000<font color="#444444"> /* AFS directory */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_JOURNAL_DATA_FL         0x00004000<font color="#444444"> /* Reserved for ext3 */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_NOTAIL_FL                       0x00008000<font color="#444444"> /* file tail should not be merged */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_DIRSYNC_FL                      0x00010000<font color="#444444"> /* dirsync behaviour (directories only) */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_TOPDIR_FL                       0x00020000<font color="#444444"> /* Top of directory hierarchies*/</font></strong></font>
+<font color="#0000FF"><strong>#define FS_EXTENT_FL                       0x00080000<font color="#444444"> /* Extents */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_DIRECTIO_FL                     0x00100000<font color="#444444"> /* Use direct i/o */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_RESERVED_FL                     0x80000000<font color="#444444"> /* reserved for ext2 lib */</font></strong></font>
+
+<font color="#0000FF"><strong>#define FS_FL_USER_VISIBLE         0x0003DFFF<font color="#444444"> /* User visible flags */</font></strong></font>
+<font color="#0000FF"><strong>#define FS_FL_USER_MODIFIABLE              0x000380FF<font color="#444444"> /* User modifiable flags */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#define SYNC_FILE_RANGE_WAIT_BEFORE        1</strong></font>
+<font color="#0000FF"><strong>#define SYNC_FILE_RANGE_WRITE              2</strong></font>
+<font color="#0000FF"><strong>#define SYNC_FILE_RANGE_WAIT_AFTER 4</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _LINUX_FS_H */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

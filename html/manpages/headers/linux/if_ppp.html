@@ -1,0 +1,248 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>if_ppp.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * if_ppp.h - Point-to-Point Protocol definitions.
+ *
+ * Copyright (c) 1989 Carnegie Mellon University.
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms are permitted
+ * provided that the above copyright notice and this paragraph are
+ * duplicated in all such forms and that any documentation,
+ * advertising materials, and other materials related to such
+ * distribution and use acknowledge that the software was developed
+ * by Carnegie Mellon University.  The name of the
+ * University may not be used to endorse or promote products derived
+ * from this software without specific prior written permission.
+ * THIS SOFTWARE IS PROVIDED ``AS IS'' AND WITHOUT ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
+ * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ */</font>
+
+<font color="#444444">/*
+ *  ==FILEVERSION 20050812==
+ *
+ *  NOTE TO MAINTAINERS:
+ *     If you modify this file at all, please set the above date.
+ *     if_ppp.h is shipped with a PPP distribution as well as with the kernel;
+ *     if everyone increases the FILEVERSION number above, then scripts
+ *     can do the right thing when deciding whether to install a new if_ppp.h
+ *     file.  Don't change the format of that line otherwise, so the
+ *     installation script can recognize it.
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _IF_PPP_H_</strong></font>
+<font color="#0000FF"><strong>#define _IF_PPP_H_</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+
+<font color="#444444">/*
+ * Packet sizes
+ */</font>
+
+<font color="#0000FF"><strong>#define    PPP_MTU         1500<font color="#444444">      /* Default MTU (size of Info field) */</font></strong></font>
+<font color="#0000FF"><strong>#define PPP_MAXMRU 65000<font color="#444444">     /* Largest MRU we allow */</font></strong></font>
+<font color="#0000FF"><strong>#define PROTO_IPX  0x002b<font color="#444444">    /* protocol numbers */</font></strong></font>
+<font color="#0000FF"><strong>#define PROTO_DNA_RT    0x0027 <font color="#444444"> /* DNA Routing */</font></strong></font>
+
+
+<font color="#444444">/*
+ * Bit definitions for flags.
+ */</font>
+
+<font color="#0000FF"><strong>#define SC_COMP_PROT       0x00000001<font color="#444444">        /* protocol compression (output) */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_COMP_AC 0x00000002<font color="#444444">        /* header compression (output) */</font></strong></font>
+<font color="#0000FF"><strong>#define    SC_COMP_TCP     0x00000004<font color="#444444">        /* TCP (VJ) compression (output) */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_NO_TCP_CCID     0x00000008<font color="#444444">        /* disable VJ connection-id comp. */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_REJ_COMP_AC     0x00000010<font color="#444444">        /* reject adrs/ctrl comp. on input */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_REJ_COMP_TCP    0x00000020<font color="#444444">        /* reject TCP (VJ) comp. on input */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_CCP_OPEN        0x00000040<font color="#444444">        /* Look at CCP packets */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_CCP_UP  0x00000080<font color="#444444">        /* May send/recv compressed packets */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_ENABLE_IP       0x00000100<font color="#444444">        /* IP packets may be exchanged */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_LOOP_TRAFFIC    0x00000200<font color="#444444">        /* send traffic to pppd */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_MULTILINK       0x00000400<font color="#444444">        /* do multilink encapsulation */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_MP_SHORTSEQ     0x00000800<font color="#444444">        /* use short MP sequence numbers */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_COMP_RUN        0x00001000<font color="#444444">        /* compressor has been inited */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_DECOMP_RUN      0x00002000<font color="#444444">        /* decompressor has been inited */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_MP_XSHORTSEQ    0x00004000<font color="#444444">        /* transmit short MP seq numbers */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_DEBUG   0x00010000<font color="#444444">        /* enable debug messages */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_LOG_INPKT       0x00020000<font color="#444444">        /* log contents of good pkts recvd */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_LOG_OUTPKT      0x00040000<font color="#444444">        /* log contents of pkts sent */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_LOG_RAWIN       0x00080000<font color="#444444">        /* log all chars received */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_LOG_FLUSH       0x00100000<font color="#444444">        /* log all chars flushed */</font></strong></font>
+<font color="#0000FF"><strong>#define    SC_SYNC         0x00200000<font color="#444444">        /* synchronous serial mode */</font></strong></font>
+<font color="#0000FF"><strong>#define    SC_MUST_COMP    0x00400000<font color="#444444">        /* no uncompressed packets may be sent or received */</font></strong></font>
+<font color="#0000FF"><strong>#define    SC_MASK         0x0f600fff<font color="#444444">        /* bits that user can change */</font></strong></font>
+
+<font color="#444444">/* state bits */</font>
+<font color="#0000FF"><strong>#define SC_XMIT_BUSY       0x10000000<font color="#444444">        /* (used by isdn_ppp?) */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_RCV_ODDP        0x08000000<font color="#444444">        /* have rcvd char with odd parity */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_RCV_EVNP        0x04000000<font color="#444444">        /* have rcvd char with even parity */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_RCV_B7_1        0x02000000<font color="#444444">        /* have rcvd char with bit 7 = 1 */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_RCV_B7_0        0x01000000<font color="#444444">        /* have rcvd char with bit 7 = 0 */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_DC_FERROR       0x00800000<font color="#444444">        /* fatal decomp error detected */</font></strong></font>
+<font color="#0000FF"><strong>#define SC_DC_ERROR        0x00400000<font color="#444444">        /* non-fatal decomp error detected */</font></strong></font>
+
+<font color="#444444">/*
+ * Ioctl definitions.
+ */</font>
+
+<strong>struct</strong> <font color="#2040A0">npioctl</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>int</strong>            <font color="#2040A0">protocol</font><font color="#4444FF">;</font>      <font color="#444444">/* PPP protocol, e.g. PPP_IP */</font>
+        <strong>enum</strong> <font color="#2040A0">NPmode</font>       <font color="#2040A0">mode</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Structure describing a CCP configuration option, for PPPIOCSCOMPRESS */</font>
+<strong>struct</strong> <font color="#2040A0">ppp_option_data</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u8</font>       <font color="#4444FF">*</font><font color="#2040A0">ptr</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u32</font>      <font color="#2040A0">length</font><font color="#4444FF">;</font>
+        <strong>int</strong>    <font color="#2040A0">transmit</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ifpppstatsreq</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">ifreq</font>       <font color="#2040A0">b</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">ppp_stats</font> <font color="#2040A0">stats</font><font color="#4444FF">;</font>                  <font color="#444444">/* statistic information */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">ifpppcstatsreq</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">ifreq</font>            <font color="#2040A0">b</font><font color="#4444FF">;</font>
+        <strong>struct</strong> <font color="#2040A0">ppp_comp_stats</font> <font color="#2040A0">stats</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* For PPPIOCGL2TPSTATS */</font>
+<strong>struct</strong> <font color="#2040A0">pppol2tp_ioc_stats</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">tunnel_id</font><font color="#4444FF">;</font>     <font color="#444444">/* redundant */</font>
+        <font color="#2040A0">__u16</font>              <font color="#2040A0">session_id</font><font color="#4444FF">;</font>    <font color="#444444">/* if zero, get tunnel stats */</font>
+        <font color="#2040A0">__u32</font>              <font color="#2040A0">using_ipsec</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>        <font color="#444444">/* valid only for session_id == 0 */</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">tx_packets</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">tx_bytes</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">tx_errors</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">rx_packets</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">rx_bytes</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">rx_seq_discards</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">rx_oos_packets</font><font color="#4444FF">;</font>
+        <font color="#2040A0">aligned_u64</font>        <font color="#2040A0">rx_errors</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#define ifr__name       b.ifr_ifrn.ifrn_name</strong></font>
+<font color="#0000FF"><strong>#define stats_ptr       b.ifr_ifru.ifru_data</strong></font>
+
+<font color="#444444">/*
+ * Ioctl definitions.
+ */</font>
+
+<font color="#0000FF"><strong>#define    PPPIOCGFLAGS    _IOR('t', 90, int)<font color="#444444">        /* get configuration flags */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCSFLAGS    _IOW('t', 89, int)<font color="#444444">        /* set configuration flags */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCGASYNCMAP _IOR('t', 88, int)<font color="#444444">        /* get async map */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCSASYNCMAP _IOW('t', 87, int)<font color="#444444">        /* set async map */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCGUNIT     _IOR('t', 86, int)<font color="#444444">        /* get ppp unit number */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCGRASYNCMAP _IOR('t', 85, int)<font color="#444444">       /* get receive async map */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCSRASYNCMAP _IOW('t', 84, int)<font color="#444444">       /* set receive async map */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCGMRU      _IOR('t', 83, int)<font color="#444444">        /* get max receive unit */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCSMRU      _IOW('t', 82, int)<font color="#444444">        /* set max receive unit */</font></strong></font>
+<font color="#0000FF"><strong>#define    PPPIOCSMAXCID   _IOW('t', 81, int)<font color="#444444">        /* set VJ max slot ID */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGXASYNCMAP _IOR('t', 80, ext_accm)<font color="#444444"> /* get extended ACCM */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSXASYNCMAP _IOW('t', 79, ext_accm)<font color="#444444"> /* set extended ACCM */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCXFERUNIT     _IO('t', 78)    <font color="#444444">  /* transfer PPP unit */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSCOMPRESS    _IOW('t', 77, struct ppp_option_data)</strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGNPMODE      _IOWR('t', 76, struct npioctl)<font color="#444444"> /* get NP mode */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSNPMODE      _IOW('t', 75, struct npioctl) <font color="#444444"> /* set NP mode */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSPASS        _IOW('t', 71, struct sock_fprog)<font color="#444444"> /* set pass filter */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSACTIVE      _IOW('t', 70, struct sock_fprog)<font color="#444444"> /* set active filt */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGDEBUG       _IOR('t', 65, int)<font color="#444444">        /* Read debug level */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSDEBUG       _IOW('t', 64, int)<font color="#444444">        /* Set debug level */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGIDLE        _IOR('t', 63, struct ppp_idle)<font color="#444444"> /* get idle time */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCNEWUNIT      _IOWR('t', 62, int)<font color="#444444">       /* create new ppp unit */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCATTACH       _IOW('t', 61, int)<font color="#444444">        /* attach to ppp unit */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCDETACH       _IOW('t', 60, int)<font color="#444444">        /* detach from ppp unit/chan */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCSMRRU        _IOW('t', 59, int)<font color="#444444">        /* set multilink MRU */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCCONNECT      _IOW('t', 58, int)<font color="#444444">        /* connect channel to unit */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCDISCONN      _IO('t', 57)    <font color="#444444">  /* disconnect channel */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCATTCHAN      _IOW('t', 56, int)<font color="#444444">        /* attach to ppp channel */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGCHAN        _IOR('t', 55, int)<font color="#444444">        /* get ppp channel number */</font></strong></font>
+<font color="#0000FF"><strong>#define PPPIOCGL2TPSTATS _IOR('t', 54, struct pppol2tp_ioc_stats)</strong></font>
+
+<font color="#0000FF"><strong>#define SIOCGPPPSTATS   (SIOCDEVPRIVATE + 0)</strong></font>
+<font color="#0000FF"><strong>#define SIOCGPPPVER     (SIOCDEVPRIVATE + 1)<font color="#444444"> /* NEVER change this!! */</font></strong></font>
+<font color="#0000FF"><strong>#define SIOCGPPPCSTATS  (SIOCDEVPRIVATE + 2)</strong></font>
+
+<font color="#0000FF"><strong>#if !defined(ifr_mtu)</strong></font>
+<font color="#0000FF"><strong>#define ifr_mtu    ifr_ifru.ifru_metric</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* _IF_PPP_H_ */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,989 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>stdlib.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1991-2007, 2009 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ *      ISO C99 Standard: 7.20 General utilities        &lt;stdlib.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    _STDLIB_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get size_t, wchar_t and NULL from &lt;stddef.h&gt;.  */</font>
+<font color="#0000FF"><strong>#define            __need_size_t</strong></font>
+<font color="#0000FF"><strong>#ifndef __need_malloc_and_calloc</strong></font>
+<font color="#0000FF"><strong># define   __need_wchar_t</strong></font>
+<font color="#0000FF"><strong># define   __need_NULL</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;stddef.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#0000FF"><strong>#ifndef __need_malloc_and_calloc</strong></font>
+<font color="#0000FF"><strong>#define    _STDLIB_H       1</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_XOPEN &amp;&amp; !defined _SYS_WAIT_H</strong></font>
+<font color="#444444">/* XPG requires a few symbols from &lt;sys/wait.h&gt; being defined.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/waitflags.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/waitstatus.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># ifdef __USE_BSD</strong></font>
+
+<font color="#444444">/* Lots of hair to allow traditional BSD use of `union wait'
+   as well as POSIX.1 use of `int' for the status word.  */</font>
+
+<font color="#0000FF"><strong>#  if defined __GNUC__ &amp;&amp; !defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_INT(status) \</strong></font>
+  <font color="#4444FF">(</font><font color="#2040A0">__extension__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#4444FF">(</font><strong>union</strong> <font color="#4444FF"><strong>{</strong></font> <font color="#2040A0">__typeof</font><font color="#4444FF">(</font><font color="#2040A0">status</font><font color="#4444FF">)</font> <font color="#2040A0">__in</font><font color="#4444FF">;</font> <strong>int</strong> <font color="#2040A0">__i</font><font color="#4444FF">;</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font> \
+                   <font color="#4444FF"><strong>{</strong></font> .<font color="#2040A0">__in</font> <font color="#4444FF">=</font> <font color="#4444FF">(</font><font color="#2040A0">status</font><font color="#4444FF">)</font> <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">)</font>.<font color="#2040A0">__i</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_INT(status)      (*(int *) &amp;(status))</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#444444">/* This is the type of the argument to `wait'.  The funky union
+   causes redeclarations with ether `int *' or `union wait *' to be
+   allowed without complaint.  __WAIT_STATUS_DEFN is the type used in
+   the actual function definitions.  */</font>
+
+<font color="#0000FF"><strong>#  if !defined __GNUC__ || __GNUC__ &lt; 2 || defined __cplusplus</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS   void *</strong></font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS_DEFN      void *</strong></font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#444444">/* This works in GCC 2.6.1 and later.  */</font>
+<strong>typedef</strong> <strong>union</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>union</strong> <font color="#2040A0">wait</font> <font color="#4444FF">*</font><font color="#2040A0">__uptr</font><font color="#4444FF">;</font>
+    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__iptr</font><font color="#4444FF">;</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">__WAIT_STATUS</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__transparent_union__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#   define __WAIT_STATUS_DEFN      int *</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+
+<font color="#0000FF"><strong># else<font color="#444444"> /* Don't use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#  define __WAIT_INT(status)       (status)</strong></font>
+<font color="#0000FF"><strong>#  define __WAIT_STATUS            int *</strong></font>
+<font color="#0000FF"><strong>#  define __WAIT_STATUS_DEFN       int *</strong></font>
+
+<font color="#0000FF"><strong># endif<font color="#444444"> /* Use BSD.  */</font></strong></font>
+
+<font color="#444444">/* Define the macros &lt;sys/wait.h&gt; also would define this way.  */</font>
+<font color="#0000FF"><strong># define WEXITSTATUS(status)       __WEXITSTATUS(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WTERMSIG(status)  __WTERMSIG(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WSTOPSIG(status)  __WSTOPSIG(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFEXITED(status) __WIFEXITED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFSIGNALED(status)       __WIFSIGNALED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># define WIFSTOPPED(status)        __WIFSTOPPED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># ifdef __WIFCONTINUED</strong></font>
+<font color="#0000FF"><strong>#  define WIFCONTINUED(status)     __WIFCONTINUED(__WAIT_INT(status))</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* X/Open and &lt;sys/wait.h&gt; not included.  */</font></strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Returned by `div'.  */</font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>int</strong> <font color="#2040A0">quot</font><font color="#4444FF">;</font>                 <font color="#444444">/* Quotient.  */</font>
+    <strong>int</strong> <font color="#2040A0">rem</font><font color="#4444FF">;</font>                  <font color="#444444">/* Remainder.  */</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">div_t</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Returned by `ldiv'.  */</font>
+<font color="#0000FF"><strong>#ifndef __ldiv_t_defined</strong></font>
+<strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>long</strong> <strong>int</strong> <font color="#2040A0">quot</font><font color="#4444FF">;</font>           <font color="#444444">/* Quotient.  */</font>
+    <strong>long</strong> <strong>int</strong> <font color="#2040A0">rem</font><font color="#4444FF">;</font>            <font color="#444444">/* Remainder.  */</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">ldiv_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define __ldiv_t_defined  1</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 &amp;&amp; !defined __lldiv_t_defined</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Returned by `lldiv'.  */</font>
+<font color="#2040A0">__extension__</font> <strong>typedef</strong> <strong>struct</strong>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">quot</font><font color="#4444FF">;</font>             <font color="#444444">/* Quotient.  */</font>
+    <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">rem</font><font color="#4444FF">;</font>              <font color="#444444">/* Remainder.  */</font>
+  <font color="#4444FF"><strong>}</strong></font> <font color="#2040A0">lldiv_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># define __lldiv_t_defined 1</strong></font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* The largest number rand will return (same as INT_MAX).  */</font>
+<font color="#0000FF"><strong>#define    RAND_MAX        2147483647</strong></font>
+
+
+<font color="#444444">/* We define these the same for all machines.
+   Changes from this to the outside world should be done in `_exit'.  */</font>
+<font color="#0000FF"><strong>#define    EXIT_FAILURE    1<font color="#444444"> /* Failing exit status.  */</font></strong></font>
+<font color="#0000FF"><strong>#define    EXIT_SUCCESS    0<font color="#444444"> /* Successful exit status.  */</font></strong></font>
+
+
+<font color="#444444">/* Maximum length of a multibyte character in the current locale.  */</font>
+<font color="#0000FF"><strong>#define    MB_CUR_MAX      (__ctype_get_mb_cur_max ())</strong></font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">__ctype_get_mb_cur_max</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Convert a string to a floating-point number.  */</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">atof</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a string to an integer.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">atoi</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a string to a long integer.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">atol</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 || (defined __GLIBC_HAVE_LONG_LONG &amp;&amp; defined __USE_MISC)</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Convert a string to a long long integer.  */</font>
+<font color="#2040A0">__extension__</font> <strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">atoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Convert a string to a floating-point number.  */</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">strtod</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                      <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Likewise for `float' and `long double' sizes of floating-point numbers.  */</font>
+<strong>extern</strong> <strong>float</strong> <font color="#2040A0">strtof</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                     <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>long</strong> <strong>double</strong> <font color="#2040A0">strtold</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                            <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Convert a string to a long integer.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtol</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a string to an unsigned long integer.  */</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoul</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                  <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#if defined __GLIBC_HAVE_LONG_LONG &amp;&amp; defined __USE_BSD</strong></font>
+<font color="#444444">/* Convert a string to a quadword integer.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoq</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                             <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a string to an unsigned quadword integer.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtouq</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                       <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* GCC and use BSD.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_ISOC99 || (defined __GLIBC_HAVE_LONG_LONG &amp;&amp; defined __USE_MISC)</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Convert a string to a quadword integer.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                              <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a string to an unsigned quadword integer.  */</font>
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoull</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                        <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* ISO C99 or GCC and use MISC.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* The concept of one static locale per category is not very well
+   thought out.  Many applications will need to process its data using
+   information from several different locales.  Another application is
+   the implementation of the internationalization handling in the
+   upcoming ISO C++ standard library.  To support this another set of
+   the functions using locale data exist which have an additional
+   argument.
+
+   Attention: all these functions are *not* standardized in any form.
+   This is a proof-of-concept implementation.  */</font>
+
+<font color="#444444">/* Structure for reentrant locale using functions.  This is an
+   (almost) opaque type for the user level programs.  */</font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;xlocale.h&gt;</font></strong></font>
+
+<font color="#444444">/* Special versions of the functions above which take the locale to
+   use as an additional parameter.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtol_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                          <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font>,
+                          <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoul_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                    <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                    <strong>int</strong> <font color="#2040A0">__base</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoll_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <strong>int</strong> <font color="#2040A0">__base</font>,
+                                <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#2040A0">__extension__</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">strtoull_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                                          <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                                          <strong>int</strong> <font color="#2040A0">__base</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">strtod_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                        <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>float</strong> <font color="#2040A0">strtof_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                       <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>, <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>long</strong> <strong>double</strong> <font color="#2040A0">strtold_l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__nptr</font>,
+                              <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__endptr</font>,
+                              <font color="#2040A0">__locale_t</font> <font color="#2040A0">__loc</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* GNU */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_EXTERN_INLINES</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#2040A0">__extern_inline</font> <strong>double</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">atof</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">strtod</font> <font color="#4444FF">(</font><font color="#2040A0">__nptr</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">NULL</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#2040A0">__extern_inline</font> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">atoi</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#4444FF">(</font><strong>int</strong><font color="#4444FF">)</font> <font color="#2040A0">strtol</font> <font color="#4444FF">(</font><font color="#2040A0">__nptr</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">NULL</font>, <font color="#FF0000">10</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#2040A0">__extern_inline</font> <strong>long</strong> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">atol</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">strtol</font> <font color="#4444FF">(</font><font color="#2040A0">__nptr</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">NULL</font>, <font color="#FF0000">10</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong># if defined __USE_MISC || defined __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#2040A0">__extension__</font> <font color="#2040A0">__extern_inline</font> <strong>long</strong> <strong>long</strong> <strong>int</strong>
+<font color="#2040A0">__NTH</font> <font color="#4444FF">(</font><font color="#2040A0">atoll</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__nptr</font><font color="#4444FF">)</font><font color="#4444FF">)</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>return</strong> <font color="#2040A0">strtoll</font> <font color="#4444FF">(</font><font color="#2040A0">__nptr</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#4444FF">)</font> <font color="#2040A0">NULL</font>, <font color="#FF0000">10</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Optimizing and Inlining.  */</font></strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Convert N to base 64 using the digits &quot;./0-9A-Za-z&quot;, least-significant
+   digit first.  Returns a pointer to static storage overwritten by the
+   next call.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">l64a</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Read a number from a string S in base 64 as above.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">a64l</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_pure__</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use SVID || extended X/Open.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN_EXTENDED || defined __USE_BSD</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/types.h&gt;</font><font color="#444444">   /* we need int32_t... */</font></strong></font>
+
+<font color="#444444">/* These are the functions that actually do things.  The `random', `srandom',
+   `initstate' and `setstate' functions are those from BSD Unices.
+   The `rand' and `srand' functions are required by the ANSI standard.
+   We provide both interfaces to the same random number generator.  */</font>
+<font color="#444444">/* Return a random long integer between 0 and RAND_MAX inclusive.  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">random</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Seed the random number generator with the given number.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">srandom</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Initialize the random number generator to use state buffer STATEBUF,
+   of length STATELEN, and seed it with SEED.  Optimal lengths are 8, 16,
+   32, 64, 128 and 256, the bigger the better; values less than 8 will
+   cause an error and values greater than 256 will be rounded down.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">initstate</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seed</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__statebuf</font>,
+                        <font color="#2040A0">size_t</font> <font color="#2040A0">__statelen</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Switch the random number generator to state buffer STATEBUF,
+   which should have been previously initialized by `initstate'.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">setstate</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__statebuf</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong># ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Reentrant versions of the `random' family of functions.
+   These functions all use the following data structure to contain
+   state, rather than global state variables.  */</font>
+
+<strong>struct</strong> <font color="#2040A0">random_data</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">fptr</font><font color="#4444FF">;</font>            <font color="#444444">/* Front pointer.  */</font>
+    <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">rptr</font><font color="#4444FF">;</font>            <font color="#444444">/* Rear pointer.  */</font>
+    <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">state</font><font color="#4444FF">;</font>           <font color="#444444">/* Array of state values.  */</font>
+    <strong>int</strong> <font color="#2040A0">rand_type</font><font color="#4444FF">;</font>            <font color="#444444">/* Type of random number generator.  */</font>
+    <strong>int</strong> <font color="#2040A0">rand_deg</font><font color="#4444FF">;</font>             <font color="#444444">/* Degree of random number generator.  */</font>
+    <strong>int</strong> <font color="#2040A0">rand_sep</font><font color="#4444FF">;</font>             <font color="#444444">/* Distance between front and rear.  */</font>
+    <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">end_ptr</font><font color="#4444FF">;</font>         <font color="#444444">/* Pointer behind state table.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">random_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">random_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                     <font color="#2040A0">int32_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">srandom_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seed</font>, <strong>struct</strong> <font color="#2040A0">random_data</font> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">initstate_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seed</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__statebuf</font>,
+                        <font color="#2040A0">size_t</font> <font color="#2040A0">__statelen</font>,
+                        <strong>struct</strong> <font color="#2040A0">random_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setstate_r</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__statebuf</font>,
+                       <strong>struct</strong> <font color="#2040A0">random_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* Use misc.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use SVID || extended X/Open || BSD. */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return a random integer between 0 and RAND_MAX inclusive.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rand</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Seed the random number generator with the given number.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">srand</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">__seed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_POSIX</strong></font>
+<font color="#444444">/* Reentrant interface according to POSIX.1.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rand_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__seed</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<font color="#444444">/* System V style 48-bit random number generator functions.  */</font>
+
+<font color="#444444">/* Return non-negative, double-precision floating-point value in [0.0,1.0).  */</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">drand48</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>double</strong> <font color="#2040A0">erand48</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return non-negative, long integer in [0,2^31).  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">lrand48</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">nrand48</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return signed, long integers in [-2^31,2^31).  */</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">mrand48</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">jrand48</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Seed random number generator.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">srand48</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__seedval</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">seed48</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__seed16v</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">lcong48</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__param</font><font color="#4444FF">[</font><font color="#FF0000">7</font><font color="#4444FF">]</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Data structure for communication with thread safe versions.  This
+   type is to be regarded as opaque.  It's only exported because users
+   have to allocate objects of this type.  */</font>
+<strong>struct</strong> <font color="#2040A0">drand48_data</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__x</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* Current state.  */</font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__old_x</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font><font color="#4444FF">;</font> <font color="#444444">/* Old state.  */</font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__c</font><font color="#4444FF">;</font> <font color="#444444">/* Additive const. in congruential formula.  */</font>
+    <strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__init</font><font color="#4444FF">;</font>      <font color="#444444">/* Flag for initializing.  */</font>
+    <strong>unsigned</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__a</font><font color="#4444FF">;</font>    <font color="#444444">/* Factor in congruential formula.  */</font>
+  <font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return non-negative, double-precision floating-point value in [0.0,1.0).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">drand48_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>double</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">erand48_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font>,
+                      <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>double</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return non-negative, long integer in [0,2^31).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lrand48_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>long</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">nrand48_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font>,
+                      <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>long</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return signed, long integers in [-2^31,2^31).  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mrand48_r</font> <font color="#4444FF">(</font><strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>long</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">jrand48_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__xsubi</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font>,
+                      <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buffer</font>,
+                      <strong>long</strong> <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__result</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Seed random number generator.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">srand48_r</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__seedval</font>, <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">seed48_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__seed16v</font><font color="#4444FF">[</font><font color="#FF0000">3</font><font color="#4444FF">]</font>,
+                     <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">lcong48_r</font> <font color="#4444FF">(</font><strong>unsigned</strong> <strong>short</strong> <strong>int</strong> <font color="#2040A0">__param</font><font color="#4444FF">[</font><font color="#FF0000">7</font><font color="#4444FF">]</font>,
+                      <strong>struct</strong> <font color="#2040A0">drand48_data</font> <font color="#4444FF">*</font><font color="#2040A0">__buffer</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* Use misc.  */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* Use SVID or X/Open.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* don't just need malloc and calloc */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifndef __malloc_and_calloc_defined</strong></font>
+<font color="#0000FF"><strong># define __malloc_and_calloc_defined</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Allocate SIZE bytes of memory.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">malloc</font> <font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Allocate NMEMB elements of SIZE bytes each, all initialized to 0.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">calloc</font> <font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__nmemb</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifndef __need_malloc_and_calloc</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Re-allocate the previously allocated block
+   in PTR, making the new block SIZE bytes long.  */</font>
+<font color="#444444">/* __attribute_malloc__ is not used, because if realloc returns
+   the same pointer that was passed to it, aliasing needs to be allowed
+   between objects pointed by the old and new pointers.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">realloc</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_warn_unused_result__</font><font color="#4444FF">;</font>
+<font color="#444444">/* Free a block allocated by `malloc', `realloc' or `calloc'.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">free</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* Free a block.  An alias for `free'.    (Sun Unices).  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">cfree</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__ptr</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use misc.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_GNU || defined __USE_BSD || defined __USE_MISC</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;alloca.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Use GNU, BSD, or misc.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Allocate SIZE bytes on a page boundary.  The storage cannot be freed.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">valloc</font> <font color="#4444FF">(</font><font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute_malloc__</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Allocate memory of SIZE bytes with an alignment of ALIGNMENT.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">posix_memalign</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__memptr</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__alignment</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Abort execution and generate a core-dump.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">abort</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Register a function to be called when `exit' is called.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">atexit</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__func</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+// <font color="#2040A0">XXX</font> <font color="#2040A0">There</font> <font color="#2040A0">should</font> <font color="#2040A0">be</font> <font color="#2040A0">a</font> <font color="#2040A0">macro</font> <font color="#2040A0">to</font> <font color="#2040A0">signal</font> <font color="#2040A0">with</font> <font color="#2040A0">C</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#2040A0">revision</font> <font color="#2040A0">is</font> <font color="#2040A0">used</font>.
+// <font color="#2040A0">XXX</font> <font color="#2040A0">This</font> <font color="#2040A0">function</font> <font color="#2040A0">is</font> <font color="#2040A0">in</font> <font color="#2040A0">the</font> <font color="#2040A0">C</font><font color="#4444FF">+</font><font color="#4444FF">+</font>1<font color="#2040A0">x</font> <font color="#2040A0">revision</font>.
+<font color="#444444">/* Register a function to be called when `quick_exit' is called.  */</font>
+<font color="#0000FF"><strong># ifdef __cplusplus</strong></font>
+<strong>extern</strong> <font color="#008000">&quot;C++&quot;</font> <strong>int</strong> <font color="#2040A0">at_quick_exit</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__func</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__asm</font> <font color="#4444FF">(</font><font color="#008000">&quot;at_quick_exit&quot;</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">at_quick_exit</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__func</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* Register a function to be called with the status
+   given to `exit' and the given argument.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">on_exit</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__func</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__status</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font><font color="#4444FF">)</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Call all functions registered with `atexit' and `on_exit',
+   in the reverse of the order in which they were registered,
+   perform stdio cleanup, and terminate program execution with STATUS.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">exit</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__status</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+// <font color="#2040A0">XXX</font> <font color="#2040A0">There</font> <font color="#2040A0">should</font> <font color="#2040A0">be</font> <font color="#2040A0">a</font> <font color="#2040A0">macro</font> <font color="#2040A0">to</font> <font color="#2040A0">signal</font> <font color="#2040A0">with</font> <font color="#2040A0">C</font><font color="#4444FF">+</font><font color="#4444FF">+</font> <font color="#2040A0">revision</font> <font color="#2040A0">is</font> <font color="#2040A0">used</font>.
+// <font color="#2040A0">XXX</font> <font color="#2040A0">This</font> <font color="#2040A0">function</font> <font color="#2040A0">is</font> <font color="#2040A0">in</font> <font color="#2040A0">the</font> <font color="#2040A0">C</font><font color="#4444FF">+</font><font color="#4444FF">+</font>1<font color="#2040A0">x</font> <font color="#2040A0">revision</font>.
+<font color="#444444">/* Call all functions registered with `at_quick_exit' in the reverse
+   of the order in which they were registered and terminate program
+   execution with STATUS.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">quick_exit</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__status</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#444444">/* Terminate the program with STATUS without calling any of the
+   functions registered with `atexit' or `on_exit'.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">_Exit</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__status</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__noreturn__</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the value of envariable NAME, or NULL if it doesn't exist.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">getenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#444444">/* This function is similar to the above but returns NULL if the
+   programs is running with SUID or SGID enabled.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__secure_getenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN</strong></font>
+<font color="#444444">/* The SVID says this is in &lt;stdio.h&gt;, but this seems a better place.       */</font>
+<font color="#444444">/* Put STRING, which is of the form &quot;NAME=VALUE&quot;, in the environment.
+   If there is no `=', remove NAME from the environment.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">putenv</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__string</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Set NAME to VALUE in the environment.
+   If REPLACE is nonzero, overwrite an existing value.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">setenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font>, <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__replace</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Remove the variable NAME from the environment.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">unsetenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef     __USE_MISC</strong></font>
+<font color="#444444">/* The `clearenv' was planned to be added to POSIX.1 but probably
+   never made it.  Nevertheless the POSIX.9 standard (POSIX bindings
+   for Fortran 77) requires this function.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">clearenv</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_MISC || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Generate a unique temporary file name from TEMPLATE.
+   The last six characters of TEMPLATE must be &quot;XXXXXX&quot;;
+   they are replaced with a string that makes the file name unique.
+   Returns TEMPLATE, or a null pointer if it cannot get a unique file name.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mktemp</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Generate a unique temporary file name from TEMPLATE.
+   The last six characters of TEMPLATE must be &quot;XXXXXX&quot;;
+   they are replaced with a string that makes the filename unique.
+   Returns a file descriptor open on the file for reading and writing,
+   or -1 if it cannot create a uniquely-named file.
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mkstemp</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">mkstemp</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font><font color="#4444FF">)</font>, <font color="#2040A0">mkstemp64</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define mkstemp mkstemp64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mkstemp64</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN2K8</strong></font>
+<font color="#444444">/* Create a unique temporary directory from TEMPLATE.
+   The last six characters of TEMPLATE must be &quot;XXXXXX&quot;;
+   they are replaced with a string that makes the directory name unique.
+   Returns TEMPLATE, or a null pointer if it cannot get a unique name.
+   The directory is created mode 700.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">mkdtemp</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Generate a unique temporary file name from TEMPLATE similar to
+   mkstemp.  But allow the caller to pass additional flags which are
+   used in the open call to create the file..
+
+   This function is a possible cancellation points and therefore not
+   marked with __THROW.  */</font>
+<font color="#0000FF"><strong># ifndef __USE_FILE_OFFSET64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mkostemp</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># else</strong></font>
+<font color="#0000FF"><strong>#  ifdef __REDIRECT</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">__REDIRECT</font> <font color="#4444FF">(</font><font color="#2040A0">mkostemp</font>, <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font>, <font color="#2040A0">mkostemp64</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   define mkostemp mkostemp64</strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong># ifdef __USE_LARGEFILE64</strong></font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mkostemp64</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__template</font>, <strong>int</strong> <font color="#2040A0">__flags</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Execute the given line as a shell command.
+
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">system</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__command</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#0000FF"><strong>#ifdef     __USE_GNU</strong></font>
+<font color="#444444">/* Return a malloc'd string containing the canonical absolute name of the
+   existing named file.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">canonicalize_file_name</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__name</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#if defined __USE_BSD || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Return the canonical absolute name of file NAME.  If RESOLVED is
+   null, the result is malloc'd; otherwise, if the canonical name is
+   PATH_MAX chars or more, returns null with `errno' set to
+   ENAMETOOLONG; if the name fits in fewer than PATH_MAX chars,
+   returns the name in RESOLVED.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">realpath</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__name</font>,
+                       <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__resolved</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Shorthand for type of comparison functions.  */</font>
+<font color="#0000FF"><strong>#ifndef __COMPAR_FN_T</strong></font>
+<font color="#0000FF"><strong># define __COMPAR_FN_T</strong></font>
+<strong>typedef</strong> <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__compar_fn_t</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># ifdef    __USE_GNU</strong></font>
+<strong>typedef</strong> <font color="#2040A0">__compar_fn_t</font> <font color="#2040A0">comparison_fn_t</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif</strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>typedef</strong> <strong>int</strong> <font color="#4444FF">(</font><font color="#4444FF">*</font><font color="#2040A0">__compar_d_fn_t</font><font color="#4444FF">)</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Do a binary search for KEY in BASE, which consists of NMEMB elements
+   of SIZE bytes each, using COMPAR to perform the comparisons.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">bsearch</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font>, <font color="#2040A0">__const</font> <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__base</font>,
+                      <font color="#2040A0">size_t</font> <font color="#2040A0">__nmemb</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>, <font color="#2040A0">__compar_fn_t</font> <font color="#2040A0">__compar</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">5</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Sort NMEMB elements of BASE, of SIZE bytes each,
+   using COMPAR to perform the comparisons.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">qsort</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__base</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nmemb</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                   <font color="#2040A0">__compar_fn_t</font> <font color="#2040A0">__compar</font><font color="#4444FF">)</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">qsort_r</font> <font color="#4444FF">(</font><strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__base</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__nmemb</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__size</font>,
+                     <font color="#2040A0">__compar_d_fn_t</font> <font color="#2040A0">__compar</font>, <strong>void</strong> <font color="#4444FF">*</font><font color="#2040A0">__arg</font><font color="#4444FF">)</font>
+  <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Return the absolute value of X.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">abs</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__x</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">labs</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__x</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+<font color="#2040A0">__extension__</font> <strong>extern</strong> <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">llabs</font> <font color="#4444FF">(</font><strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__x</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the `div_t', `ldiv_t' or `lldiv_t' representation
+   of the value of NUMER over DENOM. */</font>
+<font color="#444444">/* GCC may have built-ins for these someday.  */</font>
+<strong>extern</strong> <font color="#2040A0">div_t</font> <font color="#2040A0">div</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__numer</font>, <strong>int</strong> <font color="#2040A0">__denom</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <font color="#2040A0">ldiv_t</font> <font color="#2040A0">ldiv</font> <font color="#4444FF">(</font><strong>long</strong> <strong>int</strong> <font color="#2040A0">__numer</font>, <strong>long</strong> <strong>int</strong> <font color="#2040A0">__denom</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_ISOC99</strong></font>
+<font color="#2040A0">__BEGIN_NAMESPACE_C99</font>
+<font color="#2040A0">__extension__</font> <strong>extern</strong> <font color="#2040A0">lldiv_t</font> <font color="#2040A0">lldiv</font> <font color="#4444FF">(</font><strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__numer</font>,
+                                    <strong>long</strong> <strong>long</strong> <strong>int</strong> <font color="#2040A0">__denom</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__attribute__</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#2040A0">__const__</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_C99</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#if defined __USE_SVID || defined __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Convert floating point numbers to strings.  The returned values are
+   valid only until another call to the same function.  */</font>
+
+<font color="#444444">/* Convert VALUE to a string with NDIGIT digits and return a pointer to
+   this.  Set *DECPT with the position of the decimal character and *SIGN
+   with the sign of the number.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ecvt</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>,
+                   <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Convert VALUE to a string rounded to NDIGIT decimal digits.  Set *DECPT
+   with the position of the decimal character and *SIGN with the sign of
+   the number.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">fcvt</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>,
+                   <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* If possible convert VALUE to a string with NDIGIT significant digits.
+   Otherwise use exponential representation.  The resulting string will
+   be written to BUF.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">gcvt</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#0000FF"><strong># ifdef __USE_MISC</strong></font>
+<font color="#444444">/* Long double versions of above functions.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">qecvt</font> <font color="#4444FF">(</font><strong>long</strong> <strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>,
+                    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">qfcvt</font> <font color="#4444FF">(</font><strong>long</strong> <strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>,
+                    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">qgcvt</font> <font color="#4444FF">(</font><strong>long</strong> <strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Reentrant version of the functions above which provide their own
+   buffers.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ecvt_r</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>,
+                   <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                   <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font>, <font color="#FF0000">5</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fcvt_r</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>,
+                   <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>,
+                   <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font>, <font color="#FF0000">5</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">qecvt_r</font> <font color="#4444FF">(</font><strong>long</strong> <strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>,
+                    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font>,
+                    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font>, <font color="#FF0000">5</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">qfcvt_r</font> <font color="#4444FF">(</font><strong>long</strong> <strong>double</strong> <font color="#2040A0">__value</font>, <strong>int</strong> <font color="#2040A0">__ndigit</font>,
+                    <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__decpt</font>, <strong>int</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__sign</font>,
+                    <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__len</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">3</font>, <font color="#FF0000">4</font>, <font color="#FF0000">5</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444">      /* misc */</font></strong></font>
+<font color="#0000FF"><strong>#endif<font color="#444444">       /* use MISC || use X/Open Unix */</font></strong></font>
+
+
+<font color="#2040A0">__BEGIN_NAMESPACE_STD</font>
+<font color="#444444">/* Return the length of the multibyte character
+   in S, which is no longer than N.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mblen</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Return the length of the given multibyte character,
+   putting its `wchar_t' representation in *PWC.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">mbtowc</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pwc</font>,
+                   <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#444444">/* Put the multibyte character represented
+   by WCHAR in S, returning its length.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">wctomb</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__s</font>, <font color="#2040A0">wchar_t</font> <font color="#2040A0">__wchar</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Convert a multibyte string to a wide char string.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">mbstowcs</font> <font color="#4444FF">(</font><font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font>  <font color="#2040A0">__pwcs</font>,
+                        <font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#444444">/* Convert a wide char string to multibyte string.  */</font>
+<strong>extern</strong> <font color="#2040A0">size_t</font> <font color="#2040A0">wcstombs</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__s</font>,
+                        <font color="#2040A0">__const</font> <font color="#2040A0">wchar_t</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__pwcs</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__n</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#2040A0">__END_NAMESPACE_STD</font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_SVID</strong></font>
+<font color="#444444">/* Determine whether the string value of RESPONSE matches the affirmation
+   or negative response expression as specified by the LC_MESSAGES category
+   in the program's current locale.  Returns 1 if affirmative, 0 if
+   negative, and -1 if not matching.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">rpmatch</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__response</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN_EXTENDED</strong></font>
+<font color="#444444">/* Parse comma separated suboption from *OPTIONP and match against
+   strings in TOKENS.  If found return index and set *VALUEP to
+   optional value introduced by an equal sign.  If the suboption is
+   not part of TOKENS return in *VALUEP beginning of unknown
+   suboption.  On exit *OPTIONP is set to the beginning of the next
+   token or at the terminating NUL character.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getsubopt</font> <font color="#4444FF">(</font><strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__optionp</font>,
+                      <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__const</font> <font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__tokens</font>,
+                      <strong>char</strong> <font color="#4444FF">*</font><font color="#4444FF">*</font><font color="#2040A0">__restrict</font> <font color="#2040A0">__valuep</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font>, <font color="#FF0000">2</font>, <font color="#FF0000">3</font><font color="#4444FF">)</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* Setup DES tables according KEY.  */</font>
+<strong>extern</strong> <strong>void</strong> <font color="#2040A0">setkey</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__key</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* X/Open pseudo terminal handling.  */</font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN2K</strong></font>
+<font color="#444444">/* Return a master pseudo-terminal handle.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">posix_openpt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__oflag</font><font color="#4444FF">)</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_XOPEN</strong></font>
+<font color="#444444">/* The next four functions all take a master pseudo-tty fd and
+   perform an operation on the associated slave:  */</font>
+
+<font color="#444444">/* Chown the slave to the calling user.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">grantpt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Release an internal lock so the slave can be opened.
+   Call after grantpt().  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">unlockpt</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return the pathname of the pseudo terminal slave assoicated with
+   the master FD is open on, or NULL on errors.
+   The returned storage is good until the next call to this function.  */</font>
+<strong>extern</strong> <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">ptsname</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font> <font color="#2040A0">__wur</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+<font color="#444444">/* Store at most BUFLEN characters of the pathname of the slave pseudo
+   terminal associated with the master FD is open on in BUF.
+   Return 0 on success, otherwise an error number.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">ptsname_r</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__fd</font>, <strong>char</strong> <font color="#4444FF">*</font><font color="#2040A0">__buf</font>, <font color="#2040A0">size_t</font> <font color="#2040A0">__buflen</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">2</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Open a master pseudo terminal and return its file descriptor.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getpt</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_BSD</strong></font>
+<font color="#444444">/* Put the 1 minute, 5 minute and 15 minute load averages into the first
+   NELEM elements of LOADAVG.  Return the number written (never more than
+   three, but may be less than NELEM), or -1 if an error occurred.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">getloadavg</font> <font color="#4444FF">(</font><strong>double</strong> <font color="#2040A0">__loadavg</font><font color="#4444FF">[</font><font color="#4444FF">]</font>, <strong>int</strong> <font color="#2040A0">__nelem</font><font color="#4444FF">)</font>
+     <font color="#2040A0">__THROW</font> <font color="#2040A0">__nonnull</font> <font color="#4444FF">(</font><font color="#4444FF">(</font><font color="#FF0000">1</font><font color="#4444FF">)</font><font color="#4444FF">)</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+
+<font color="#444444">/* Define some macros helping to catch buffer overflows.  */</font>
+<font color="#0000FF"><strong>#if __USE_FORTIFY_LEVEL &gt; 0 &amp;&amp; defined __extern_always_inline</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/stdlib.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+<font color="#0000FF"><strong>#ifdef __LDBL_COMPAT</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/stdlib-ldbl.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* don't just need malloc and calloc */</font></strong></font>
+<font color="#0000FF"><strong>#undef __need_malloc_and_calloc</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* stdlib.h  */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

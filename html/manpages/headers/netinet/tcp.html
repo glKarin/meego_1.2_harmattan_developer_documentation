@@ -1,0 +1,321 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>tcp.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * Copyright (c) 1982, 1986, 1993
+ *      The Regents of the University of California.  All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 4. Neither the name of the University nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ *
+ *      @(#)tcp.h       8.1 (Berkeley) 6/10/93
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _NETINET_TCP_H</strong></font>
+<font color="#0000FF"><strong>#define _NETINET_TCP_H     1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/*
+ * User-settable options (used with setsockopt).
+ */</font>
+<font color="#0000FF"><strong>#define    TCP_NODELAY      1<font color="#444444">        /* Don't delay send to coalesce packets  */</font></strong></font>
+<font color="#0000FF"><strong>#define    TCP_MAXSEG       2<font color="#444444">        /* Set maximum segment size  */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_CORK    3<font color="#444444">        /* Control sending of partial frames  */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_KEEPIDLE        4<font color="#444444">        /* Start keeplives after this period */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_KEEPINTVL       5<font color="#444444">        /* Interval between keepalives */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_KEEPCNT         6<font color="#444444">        /* Number of keepalives before death */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_SYNCNT  7<font color="#444444">        /* Number of SYN retransmits */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_LINGER2         8<font color="#444444">        /* Life time of orphaned FIN-WAIT-2 state */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_DEFER_ACCEPT 9<font color="#444444">   /* Wake up listener only when data arrive */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_WINDOW_CLAMP 10<font color="#444444">  /* Bound advertised window */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_INFO    11<font color="#444444">       /* Information about this connection. */</font></strong></font>
+<font color="#0000FF"><strong>#define    TCP_QUICKACK     12<font color="#444444">       /* Bock/reenable quick ACKs.  */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_CONGESTION      13<font color="#444444">       /* Congestion control algorithm.  */</font></strong></font>
+<font color="#0000FF"><strong>#define TCP_MD5SIG  14<font color="#444444">       /* TCP MD5 Signature (RFC2385) */</font></strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_MISC</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/types.h&gt;</font></strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;sys/socket.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong># ifdef __FAVOR_BSD</strong></font>
+<strong>typedef</strong>        <font color="#2040A0">u_int32_t</font> <font color="#2040A0">tcp_seq</font><font color="#4444FF">;</font>
+<font color="#444444">/*
+ * TCP header.
+ * Per RFC 793, September, 1981.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">tcphdr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">th_sport</font><font color="#4444FF">;</font>           <font color="#444444">/* source port */</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">th_dport</font><font color="#4444FF">;</font>           <font color="#444444">/* destination port */</font>
+    <font color="#2040A0">tcp_seq</font> <font color="#2040A0">th_seq</font><font color="#4444FF">;</font>               <font color="#444444">/* sequence number */</font>
+    <font color="#2040A0">tcp_seq</font> <font color="#2040A0">th_ack</font><font color="#4444FF">;</font>               <font color="#444444">/* acknowledgement number */</font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+    <font color="#2040A0">u_int8_t</font> <font color="#2040A0">th_x2</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>            <font color="#444444">/* (unused) */</font>
+    <font color="#2040A0">u_int8_t</font> <font color="#2040A0">th_off</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>           <font color="#444444">/* data offset */</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+    <font color="#2040A0">u_int8_t</font> <font color="#2040A0">th_off</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>           <font color="#444444">/* data offset */</font>
+    <font color="#2040A0">u_int8_t</font> <font color="#2040A0">th_x2</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>            <font color="#444444">/* (unused) */</font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+    <font color="#2040A0">u_int8_t</font> <font color="#2040A0">th_flags</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  define TH_FIN   0x01</strong></font>
+<font color="#0000FF"><strong>#  define TH_SYN   0x02</strong></font>
+<font color="#0000FF"><strong>#  define TH_RST   0x04</strong></font>
+<font color="#0000FF"><strong>#  define TH_PUSH  0x08</strong></font>
+<font color="#0000FF"><strong>#  define TH_ACK   0x10</strong></font>
+<font color="#0000FF"><strong>#  define TH_URG   0x20</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">th_win</font><font color="#4444FF">;</font>             <font color="#444444">/* window */</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">th_sum</font><font color="#4444FF">;</font>             <font color="#444444">/* checksum */</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">th_urp</font><font color="#4444FF">;</font>             <font color="#444444">/* urgent pointer */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># else<font color="#444444"> /* !__FAVOR_BSD */</font></strong></font>
+<strong>struct</strong> <font color="#2040A0">tcphdr</font>
+  <font color="#4444FF"><strong>{</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">source</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">dest</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">seq</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int32_t</font> <font color="#2040A0">ack_seq</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  if __BYTE_ORDER == __LITTLE_ENDIAN</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">res1</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">doff</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">fin</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">syn</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">rst</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">psh</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">ack</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">urg</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">res2</font><font color="#4444FF">:</font><font color="#FF0000">2</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  elif __BYTE_ORDER == __BIG_ENDIAN</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">doff</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">res1</font><font color="#4444FF">:</font><font color="#FF0000">4</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">res2</font><font color="#4444FF">:</font><font color="#FF0000">2</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">urg</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">ack</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">psh</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">rst</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">syn</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">fin</font><font color="#4444FF">:</font><font color="#FF0000">1</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#  else</strong></font>
+<font color="#0000FF"><strong>#   error <font color="#008000">&quot;Adjust your &lt;bits/endian.h&gt; defines&quot;</font></strong></font>
+<font color="#0000FF"><strong>#  endif</strong></font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">window</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">check</font><font color="#4444FF">;</font>
+    <font color="#2040A0">u_int16_t</font> <font color="#2040A0">urg_ptr</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong># endif<font color="#444444"> /* __FAVOR_BSD */</font></strong></font>
+
+<strong>enum</strong>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">TCP_ESTABLISHED</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+  <font color="#2040A0">TCP_SYN_SENT</font>,
+  <font color="#2040A0">TCP_SYN_RECV</font>,
+  <font color="#2040A0">TCP_FIN_WAIT1</font>,
+  <font color="#2040A0">TCP_FIN_WAIT2</font>,
+  <font color="#2040A0">TCP_TIME_WAIT</font>,
+  <font color="#2040A0">TCP_CLOSE</font>,
+  <font color="#2040A0">TCP_CLOSE_WAIT</font>,
+  <font color="#2040A0">TCP_LAST_ACK</font>,
+  <font color="#2040A0">TCP_LISTEN</font>,
+  <font color="#2040A0">TCP_CLOSING</font>   <font color="#444444">/* now a valid state */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong># define TCPOPT_EOL                0</strong></font>
+<font color="#0000FF"><strong># define TCPOPT_NOP                1</strong></font>
+<font color="#0000FF"><strong># define TCPOPT_MAXSEG             2</strong></font>
+<font color="#0000FF"><strong># define TCPOLEN_MAXSEG            4</strong></font>
+<font color="#0000FF"><strong># define TCPOPT_WINDOW             3</strong></font>
+<font color="#0000FF"><strong># define TCPOLEN_WINDOW            3</strong></font>
+<font color="#0000FF"><strong># define TCPOPT_SACK_PERMITTED     4       <font color="#444444">  /* Experimental */</font></strong></font>
+<font color="#0000FF"><strong># define TCPOLEN_SACK_PERMITTED    2</strong></font>
+<font color="#0000FF"><strong># define TCPOPT_SACK               5       <font color="#444444">  /* Experimental */</font></strong></font>
+<font color="#0000FF"><strong># define TCPOPT_TIMESTAMP  8</strong></font>
+<font color="#0000FF"><strong># define TCPOLEN_TIMESTAMP 10</strong></font>
+<font color="#0000FF"><strong># define TCPOLEN_TSTAMP_APPA       (TCPOLEN_TIMESTAMP+2)<font color="#444444"> /* appendix A */</font></strong></font>
+
+<font color="#0000FF"><strong># define TCPOPT_TSTAMP_HDR \</strong></font>
+    <font color="#4444FF">(</font><font color="#2040A0">TCPOPT_NOP</font><font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font><font color="#FF0000">24</font><font color="#4444FF">|</font><font color="#2040A0">TCPOPT_NOP</font><font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font><font color="#FF0000">16</font><font color="#4444FF">|</font><font color="#2040A0">TCPOPT_TIMESTAMP</font><font color="#4444FF">&lt;</font><font color="#4444FF">&lt;</font><font color="#FF0000">8</font><font color="#4444FF">|</font><font color="#2040A0">TCPOLEN_TIMESTAMP</font><font color="#4444FF">)</font>
+
+<font color="#444444">/*
+ * Default maximum segment size for TCP.
+ * With an IP MSS of 576, this is 536,
+ * but 512 is probably more convenient.
+ * This should be defined as MIN(512, IP_MSS - sizeof (struct tcpiphdr)).
+ */</font>
+<font color="#0000FF"><strong># define TCP_MSS   512</strong></font>
+
+<font color="#0000FF"><strong># define TCP_MAXWIN        65535<font color="#444444">     /* largest value for (unscaled) window */</font></strong></font>
+
+<font color="#0000FF"><strong># define TCP_MAX_WINSHIFT  14<font color="#444444">        /* maximum window shift */</font></strong></font>
+
+<font color="#0000FF"><strong># define SOL_TCP           6<font color="#444444"> /* TCP level */</font></strong></font>
+
+
+<font color="#0000FF"><strong># define TCPI_OPT_TIMESTAMPS       1</strong></font>
+<font color="#0000FF"><strong># define TCPI_OPT_SACK             2</strong></font>
+<font color="#0000FF"><strong># define TCPI_OPT_WSCALE   4</strong></font>
+<font color="#0000FF"><strong># define TCPI_OPT_ECN              8</strong></font>
+
+<font color="#444444">/* Values for tcpi_state.  */</font>
+<strong>enum</strong> <font color="#2040A0">tcp_ca_state</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">TCP_CA_Open</font> <font color="#4444FF">=</font> <font color="#FF0000">0</font>,
+  <font color="#2040A0">TCP_CA_Disorder</font> <font color="#4444FF">=</font> <font color="#FF0000">1</font>,
+  <font color="#2040A0">TCP_CA_CWR</font> <font color="#4444FF">=</font> <font color="#FF0000">2</font>,
+  <font color="#2040A0">TCP_CA_Recovery</font> <font color="#4444FF">=</font> <font color="#FF0000">3</font>,
+  <font color="#2040A0">TCP_CA_Loss</font> <font color="#4444FF">=</font> <font color="#FF0000">4</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<strong>struct</strong> <font color="#2040A0">tcp_info</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_state</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_ca_state</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_retransmits</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_probes</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_backoff</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_options</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpi_snd_wscale</font> <font color="#4444FF">:</font> <font color="#FF0000">4</font>, <font color="#2040A0">tcpi_rcv_wscale</font> <font color="#4444FF">:</font> <font color="#FF0000">4</font><font color="#4444FF">;</font>
+
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rto</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_ato</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_snd_mss</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rcv_mss</font><font color="#4444FF">;</font>
+
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_unacked</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_sacked</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_lost</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_retrans</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_fackets</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Times. */</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_last_data_sent</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_last_ack_sent</font><font color="#4444FF">;</font>    <font color="#444444">/* Not remembered, sorry.  */</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_last_data_recv</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_last_ack_recv</font><font color="#4444FF">;</font>
+
+  <font color="#444444">/* Metrics. */</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_pmtu</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rcv_ssthresh</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rtt</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rttvar</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_snd_ssthresh</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_snd_cwnd</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_advmss</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_reordering</font><font color="#4444FF">;</font>
+
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rcv_rtt</font><font color="#4444FF">;</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_rcv_space</font><font color="#4444FF">;</font>
+
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">tcpi_total_retrans</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* For TCP_MD5SIG socket option.  */</font>
+<font color="#0000FF"><strong>#define TCP_MD5SIG_MAXKEYLEN       80</strong></font>
+
+<strong>struct</strong> <font color="#2040A0">tcp_md5sig</font>
+<font color="#4444FF"><strong>{</strong></font>
+  <strong>struct</strong> <font color="#2040A0">sockaddr_storage</font> <font color="#2040A0">tcpm_addr</font><font color="#4444FF">;</font>             <font color="#444444">/* Address associated.  */</font>
+  <font color="#2040A0">u_int16_t</font>        <font color="#2040A0">__tcpm_pad1</font><font color="#4444FF">;</font>                   <font color="#444444">/* Zero.  */</font>
+  <font color="#2040A0">u_int16_t</font>        <font color="#2040A0">tcpm_keylen</font><font color="#4444FF">;</font>                   <font color="#444444">/* Key length.  */</font>
+  <font color="#2040A0">u_int32_t</font>        <font color="#2040A0">__tcpm_pad2</font><font color="#4444FF">;</font>                   <font color="#444444">/* Zero.  */</font>
+  <font color="#2040A0">u_int8_t</font> <font color="#2040A0">tcpm_key</font><font color="#4444FF">[</font><font color="#2040A0">TCP_MD5SIG_MAXKEYLEN</font><font color="#4444FF">]</font><font color="#4444FF">;</font>   <font color="#444444">/* Key (binary).  */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* Misc.  */</font></strong></font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* netinet/tcp.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

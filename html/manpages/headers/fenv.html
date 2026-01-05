@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>fenv.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../treedata.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/* Copyright (C) 1997, 1999, 2000 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, write to the Free
+   Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+   02111-1307 USA.  */</font>
+
+<font color="#444444">/*
+ * ISO C99 7.6: Floating-point environment      &lt;fenv.h&gt;
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef _FENV_H</strong></font>
+<font color="#0000FF"><strong>#define _FENV_H    1</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;features.h&gt;</font></strong></font>
+
+<font color="#444444">/* Get the architecture dependend definitions.  The following definitions
+   are expected to be done:
+
+   fenv_t       type for object representing an entire floating-point
+                environment
+
+   FE_DFL_ENV   macro of type pointer to fenv_t to be used as the argument
+                to functions taking an argument of type fenv_t; in this
+                case the default environment will be used
+
+   fexcept_t    type for object representing the floating-point exception
+                flags including status associated with the flags
+
+   The following macros are defined iff the implementation supports this
+   kind of exception.
+   FE_INEXACT           inexact result
+   FE_DIVBYZERO         division by zero
+   FE_UNDERFLOW         result not representable due to underflow
+   FE_OVERFLOW          result not representable due to overflow
+   FE_INVALID           invalid operation
+
+   FE_ALL_EXCEPT        bitwise OR of all supported exceptions
+
+   The next macros are defined iff the appropriate rounding mode is
+   supported by the implementation.
+   FE_TONEAREST         round to nearest
+   FE_UPWARD            round toward +Inf
+   FE_DOWNWARD          round toward -Inf
+   FE_TOWARDZERO        round toward 0
+*/</font>
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;bits/fenv.h&gt;</font></strong></font>
+
+<font color="#2040A0">__BEGIN_DECLS</font>
+
+<font color="#444444">/* Floating-point exception handling.  */</font>
+
+<font color="#444444">/* Clear the supported exceptions represented by EXCEPTS.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feclearexcept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Store implementation-defined representation of the exception flags
+   indicated by EXCEPTS in the object pointed to by FLAGP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fegetexceptflag</font> <font color="#4444FF">(</font><font color="#2040A0">fexcept_t</font> <font color="#4444FF">*</font><font color="#2040A0">__flagp</font>, <strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Raise the supported exceptions represented by EXCEPTS.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feraiseexcept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Set complete status for exceptions indicated by EXCEPTS according to
+   the representation in the object pointed to by FLAGP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fesetexceptflag</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">fexcept_t</font> <font color="#4444FF">*</font><font color="#2040A0">__flagp</font>, <strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Determine which of subset of the exceptions specified by EXCEPTS are
+   currently set.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fetestexcept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Rounding control.  */</font>
+
+<font color="#444444">/* Get current rounding direction.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fegetround</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Establish the rounding direction represented by ROUND.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fesetround</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__rounding_direction</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Floating-point environment.  */</font>
+
+<font color="#444444">/* Store the current floating-point environment in the object pointed
+   to by ENVP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fegetenv</font> <font color="#4444FF">(</font><font color="#2040A0">fenv_t</font> <font color="#4444FF">*</font><font color="#2040A0">__envp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Save the current environment in the object pointed to by ENVP, clear
+   exception flags and install a non-stop mode (if available) for all
+   exceptions.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feholdexcept</font> <font color="#4444FF">(</font><font color="#2040A0">fenv_t</font> <font color="#4444FF">*</font><font color="#2040A0">__envp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Establish the floating-point environment represented by the object
+   pointed to by ENVP.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fesetenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">fenv_t</font> <font color="#4444FF">*</font><font color="#2040A0">__envp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Save current exceptions in temporary storage, install environment
+   represented by object pointed to by ENVP and raise exceptions
+   according to saved exceptions.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feupdateenv</font> <font color="#4444FF">(</font><font color="#2040A0">__const</font> <font color="#2040A0">fenv_t</font> <font color="#4444FF">*</font><font color="#2040A0">__envp</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+
+<font color="#444444">/* Include optimization.  */</font>
+<font color="#0000FF"><strong>#ifdef __OPTIMIZE__</strong></font>
+<font color="#0000FF"><strong># include <font color="#008000">&lt;bits/fenvinline.h&gt;</font></strong></font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#0000FF"><strong>#ifdef __USE_GNU</strong></font>
+
+<font color="#444444">/* Enable individual exceptions.  Will not enable more exceptions than
+   EXCEPTS specifies.  Returns the previous enabled exceptions if all
+   exceptions are successfully set, otherwise returns -1.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">feenableexcept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Disable individual exceptions.  Will not disable more exceptions than
+   EXCEPTS specifies.  Returns the previous enabled exceptions if all
+   exceptions are successfully disabled, otherwise returns -1.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fedisableexcept</font> <font color="#4444FF">(</font><strong>int</strong> <font color="#2040A0">__excepts</font><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+
+<font color="#444444">/* Return enabled exceptions.  */</font>
+<strong>extern</strong> <strong>int</strong> <font color="#2040A0">fegetexcept</font> <font color="#4444FF">(</font><strong>void</strong><font color="#4444FF">)</font> <font color="#2040A0">__THROW</font><font color="#4444FF">;</font>
+<font color="#0000FF"><strong>#endif</strong></font>
+
+<font color="#2040A0">__END_DECLS</font>
+
+<font color="#0000FF"><strong>#endif<font color="#444444"> /* fenv.h */</font></strong></font>
+</pre></div>
+</div>
+</body>
+</html>

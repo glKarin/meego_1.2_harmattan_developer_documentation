@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>x25.h</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/page.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/print.css" media="print" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery-ui-1.8.6.custom.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/css/fonts-min.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/skins/sam/treeview.css" />
+<link rel="stylesheet" type="text/css" href="../../../assets/treeview/assets/css/menu/tree.css" />
+<script type="text/javascript" src="../../../treedata.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-1.4.2.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery-ui-1.8.6.custom.min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/jquery.tabs.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/yahoo-dom-event.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/treeview-min.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/offline.js">
+</script>
+<script type="text/javascript" src="../../../assets/js/functions.js">
+</script>
+<script type="text/javascript" src="../../../assets/treeview/json-min.js">
+</script><!-- jquery-tooltip plugin -->
+
+<script type="text/javascript" src="../../../assets/js/jquery.tooltip.js">
+</script>
+<link rel="stylesheet" type="text/css" href="../../../assets/css/jquery.tooltip.css" />
+<style type="text/css">
+/*<![CDATA[*/
+    .ui-resizable-e {right:0px;}
+/*]]>*/
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+     var treecodes = [[], [], []];
+     var useTreeCookie = true;
+     var build = "2012-04-24-10-13-07";
+     var relpath = "../../..";
+     $(document).ready(init);
+     if (top.location != self.location) top.location = self.location;
+//]]>
+</script>
+</head>
+<body>
+<div id="logoarea"><a id="librarylink" href="http://www.developer.nokia.com/"><img src="../../../assets/ui_images/nokia_developer_logo.png" alt="" /></a></div>
+<div id="tabs">
+<div id="title_and_swipe"><!-- <h5>MeeGo 1.2 Harmattan Developer Documentation</h5> -->
+<a id="maintitle"><img id="maintitleimg" src="../../../assets/ui_images/meego_1.2_harmattan_developer_documentation.png" alt="MeeGo 1.2 Harmattan Developer Documentation" /></a> <a id="swipelink" href="http://www.developer.nokia.com/swipe/"><img id="swipeimg" src="../../../assets/ui_images/develop_for_the_nokia_n9_normal.png" alt="Develop for the Nokia N9" /></a></div>
+<ul class="tabs">
+<li><a href="#treeview-2"><img id="select-guide" title="Developer Library" src="../../../assets/ui_images/tabs/developer_library.png" alt="" /></a></li>
+<li><a href="#treeview-0"><img id="select-services" title="API Topics" src="../../../assets/ui_images/tabs/topics.png" alt="" /></a></li>
+<li><a href="#treeview-1"><img id="select-libraries" title="API Libraries" src="../../../assets/ui_images/tabs/libraries.png" alt="" /></a></li>
+</ul>
+</div>
+<div id="content_and_sidebar"><!-- <img id="tabs-show" class="tabs-show-hide" title="Show the tab view" src="../../../assets/ui_images/expand-arrow.png"/> -->
+<div id="sidebar"><!-- <img id="tabs-hide" class="tabs-show-hide" title="Hide the tab view" src="../../../assets/ui_images/hide-arrow.png"/> -->
+<div id="treeview-0" class="sidebar-tab"><!--$TREE1--></div>
+<div id="treeview-1" class="sidebar-tab"><!--$TREE2--></div>
+<div id="treeview-2" class="sidebar-tab"></div>
+</div>
+<div id="body-content" class="body-content-small">
+<pre>
+<font color="#444444">/*
+ * These are the public elements of the Linux kernel X.25 implementation.
+ *
+ *      History
+ *      mar/20/00       Daniela Squassoni Disabling/enabling of facilities 
+ *                                        negotiation.
+ *      apr/02/05       Shaun Pereira Selective sub address matching with
+ *                                      call user data
+ */</font>
+
+<font color="#0000FF"><strong>#ifndef    X25_KERNEL_H</strong></font>
+<font color="#0000FF"><strong>#define    X25_KERNEL_H</strong></font>
+
+<font color="#0000FF"><strong>#include <font color="#008000">&lt;linux/types.h&gt;</font></strong></font>
+
+<font color="#0000FF"><strong>#define    SIOCX25GSUBSCRIP        (SIOCPROTOPRIVATE + 0)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25SSUBSCRIP        (SIOCPROTOPRIVATE + 1)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25GFACILITIES      (SIOCPROTOPRIVATE + 2)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25SFACILITIES      (SIOCPROTOPRIVATE + 3)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25GCALLUSERDATA    (SIOCPROTOPRIVATE + 4)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25SCALLUSERDATA    (SIOCPROTOPRIVATE + 5)</strong></font>
+<font color="#0000FF"><strong>#define    SIOCX25GCAUSEDIAG       (SIOCPROTOPRIVATE + 6)</strong></font>
+<font color="#0000FF"><strong>#define SIOCX25SCUDMATCHLEN        (SIOCPROTOPRIVATE + 7)</strong></font>
+<font color="#0000FF"><strong>#define SIOCX25CALLACCPTAPPRV   (SIOCPROTOPRIVATE + 8)</strong></font>
+<font color="#0000FF"><strong>#define SIOCX25SENDCALLACCPT    (SIOCPROTOPRIVATE + 9)</strong></font>
+<font color="#0000FF"><strong>#define SIOCX25GDTEFACILITIES (SIOCPROTOPRIVATE + 10)</strong></font>
+<font color="#0000FF"><strong>#define SIOCX25SDTEFACILITIES (SIOCPROTOPRIVATE + 11)</strong></font>
+
+<font color="#444444">/*
+ *      Values for {get,set}sockopt.
+ */</font>
+<font color="#0000FF"><strong>#define    X25_QBITINCL            1</strong></font>
+
+<font color="#444444">/*
+ *      X.25 Packet Size values.
+ */</font>
+<font color="#0000FF"><strong>#define    X25_PS16                4</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS32                5</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS64                6</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS128               7</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS256               8</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS512               9</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS1024              10</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS2048              11</strong></font>
+<font color="#0000FF"><strong>#define    X25_PS4096              12</strong></font>
+
+<font color="#444444">/*
+ * An X.121 address, it is held as ASCII text, null terminated, up to 15
+ * digits and a null terminator.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_address</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong> <font color="#2040A0">x25_addr</font><font color="#4444FF">[</font><font color="#FF0000">16</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Linux X.25 Address structure, used for bind, and connect mostly.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">sockaddr_x25</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">sa_family_t</font>           <font color="#2040A0">sx25_family</font><font color="#4444FF">;</font>                <font color="#444444">/* Must be AF_X25 */</font>
+        <strong>struct</strong> <font color="#2040A0">x25_address</font> <font color="#2040A0">sx25_addr</font><font color="#4444FF">;</font>            <font color="#444444">/* X.121 Address */</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      DTE/DCE subscription options.
+ *
+ *      As this is missing lots of options, user should expect major
+ *      changes of this structure in 2.5.x which might break compatibilty.
+ *      The somewhat ugly dimension 200-sizeof() is needed to maintain
+ *      backward compatibility.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_subscrip_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>char</strong> <font color="#2040A0">device</font><font color="#4444FF">[</font><font color="#FF0000">200</font><font color="#4444FF">-</font><strong>sizeof</strong><font color="#4444FF">(</font><strong>unsigned</strong> <strong>long</strong><font color="#4444FF">)</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>long</strong> <font color="#2040A0">global_facil_mask</font><font color="#4444FF">;</font>     <font color="#444444">/* 0 to disable negotiation */</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">extended</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/* values for above global_facil_mask */</font>
+
+<font color="#0000FF"><strong>#define    X25_MASK_REVERSE        0x01    </strong></font>
+<font color="#0000FF"><strong>#define    X25_MASK_THROUGHPUT     0x02</strong></font>
+<font color="#0000FF"><strong>#define    X25_MASK_PACKET_SIZE    0x04</strong></font>
+<font color="#0000FF"><strong>#define    X25_MASK_WINDOW_SIZE    0x08</strong></font>
+
+<font color="#0000FF"><strong>#define X25_MASK_CALLING_AE 0x10</strong></font>
+<font color="#0000FF"><strong>#define X25_MASK_CALLED_AE 0x20</strong></font>
+
+
+<font color="#444444">/*
+ *      Routing table control structure.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_route_struct</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>struct</strong> <font color="#2040A0">x25_address</font> <font color="#2040A0">address</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>     <font color="#2040A0">sigdigits</font><font color="#4444FF">;</font>
+        <strong>char</strong>              <font color="#2040A0">device</font><font color="#4444FF">[</font><font color="#FF0000">200</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Facilities structure.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_facilities</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">winsize_in</font>, <font color="#2040A0">winsize_out</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">pacsize_in</font>, <font color="#2040A0">pacsize_out</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">throughput</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">reverse</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+* ITU DTE facilities
+* Only the called and calling address
+* extension are currently implemented.
+* The rest are in place to avoid the struct
+* changing size if someone needs them later
+*/</font>
+
+<strong>struct</strong> <font color="#2040A0">x25_dte_facilities</font> <font color="#4444FF"><strong>{</strong></font>
+        <font color="#2040A0">__u16</font> <font color="#2040A0">delay_cumul</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font> <font color="#2040A0">delay_target</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u16</font> <font color="#2040A0">delay_max</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">min_throughput</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">expedited</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">calling_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">called_len</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">calling_ae</font><font color="#4444FF">[</font><font color="#FF0000">20</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+        <font color="#2040A0">__u8</font> <font color="#2040A0">called_ae</font><font color="#4444FF">[</font><font color="#FF0000">20</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Call User Data structure.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_calluserdata</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong>  <font color="#2040A0">cudlength</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cuddata</font><font color="#4444FF">[</font><font color="#FF0000">128</font><font color="#4444FF">]</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Call clearing Cause and Diagnostic structure.
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_causediag</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">cause</font><font color="#4444FF">;</font>
+        <strong>unsigned</strong> <strong>char</strong> <font color="#2040A0">diagnostic</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#444444">/*
+ *      Further optional call user data match length selection
+ */</font>
+<strong>struct</strong> <font color="#2040A0">x25_subaddr</font> <font color="#4444FF"><strong>{</strong></font>
+        <strong>unsigned</strong> <strong>int</strong> <font color="#2040A0">cudmatchlength</font><font color="#4444FF">;</font>
+<font color="#4444FF"><strong>}</strong></font><font color="#4444FF">;</font>
+
+<font color="#0000FF"><strong>#endif</strong></font>
+</pre></div>
+</div>
+</body>
+</html>
